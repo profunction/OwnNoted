@@ -28,9 +28,9 @@ jobs:
             fi
             cat report
           done
-      - name: Add offline fallback to the existing release
+      - name: Upload the verified daily goals HTML
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v0.3.0 --json assets --jq ".assets[].name" | grep -qx OwnNoted-Calendar.zip; then exit 0; fi
-          gh release upload v0.3.0 OwnNoted-Calendar.zip
+          cp OwnNoted.html OwnNoted-Daily-Goals.html
+          gh release upload v0.3.0 OwnNoted-Daily-Goals.html

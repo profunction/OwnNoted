@@ -69,6 +69,8 @@ with sync_playwright() as p:
     click('[data-view="2"]')
     assert "找客户" in page.inner_text("#content")
     click('[data-view="3"]')
+    page.fill("#day",page.evaluate("state.history[0].date"))
+    page.dispatch_event("#day","change")
     assert "25 分钟" in page.inner_text("#content")
     page.set_viewport_size(dict(width=375, height=820))
     click('[data-view="5"]')

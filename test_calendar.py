@@ -1,9 +1,11 @@
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get("CHROME","/usr/bin/chromium"),args=["--enable-unsafe-swiftshader"])
     page=browser.new_page(viewport=dict(width=1440,height=960),timezone_id="Asia/Singapore")
+    page.clock.set_fixed_time(datetime(2026,12,17,2,tzinfo=timezone.utc))
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.set_default_timeout(8000)
@@ -15,8 +17,14 @@ with sync_playwright() as p:
             if page.evaluate(expr):return
             page.wait_for_timeout(50)
         raise AssertionError((expr,errors))
-    page.wait_for_selector('.fc-timeGridWeek-view')
+    page.wait_for_selector('.fc-timeGridDay-view')
+    page.fill('#goalText','完成客户提案\n联系客户')
+    click('#dailyGoal button')
+    wait('state.goals?.[day.value]?.startsWith("完成客户提案")')
+    click('[data-layout=week]')
+    page.get_by_text('目标 · 完成客户提案',exact=True).wait_for()
     click('[data-layout=month]')
+    page.get_by_text('目标 · 完成客户提案',exact=True).wait_for()
     page.fill('#day','2026-12-31')
     page.dispatch_event('#day','change')
     click('#next')
@@ -55,6 +63,12 @@ with sync_playwright() as p:
     click('#today')
     page.reload()
     wait('state?.items[0]?.time==="10:00"')
+    assert page.input_value('#goalText')=='完成客户提案\n联系客户'
+    click('#add')
+    page.fill('#title','取消这条安排')
+    click('#cancelEdit')
+    assert not page.locator('#editor').is_visible()
+    assert page.evaluate('state.items.length')==1
     page.set_viewport_size(dict(width=375,height=830))
     for layout in ['day','week','month']:
         click('[data-layout='+layout+']')

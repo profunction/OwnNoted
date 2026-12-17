@@ -600,6 +600,40 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .fc .fc-timegrid-slot-minor[data-time$=":15:00"],.fc .fc-timegrid-slot-minor[data-time$=":45:00"]{border-top-color:transparent}
 .fc .fc-timegrid-event .fc-event-resizer-end{bottom:0;height:7px;cursor:ns-resize}
 .fc .fc-timegrid-event:hover .fc-event-resizer-end:after{content:"";display:block;background:currentColor;opacity:.55;width:22px;height:3px;border-radius:2px;margin:2px auto}
+
+#dailyGoal {
+  padding: 16px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+}
+#goalDate, #goalStatus { color: #526282; font-size: .8rem; }
+#goalDate { margin-inline-start: .4rem; }
+#goalText { width: 100%; margin-top: 8px; resize: vertical; }
+.goal-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.calendar-goal {
+  display: block;
+  background: #eff1ff;
+  color: #353b92;
+  border-radius: 5px;
+  padding: 2px 4px;
+  font-size: .7rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.fc .fc-daygrid-day-top { min-width: 0; }
+.fc .fc-daygrid-day-number { min-width: 0; max-width: 100%; }
+.fc .dayHead { max-width: 100%; }
 </style>
   <header>
     <strong><i></i>OwnNoted</strong>
@@ -659,6 +693,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
         </article>
         <input id="filterLog" placeholder="搜索当前项目记录" />
       </div>
+      <form id="dailyGoal" hidden>
+        <label for="goalText"><strong>当天目标</strong> <span id="goalDate"></span></label>
+        <textarea id="goalText" rows="2" maxlength="1000" placeholder="今天想完成什么？每行可以写一个目标。"></textarea>
+        <div class="goal-actions">
+          <small id="goalStatus" role="status"></small>
+          <button class="primary">保存目标</button>
+        </div>
+      </form>
       <div id="content"></div>
     </section>
     <aside>
@@ -1132,8 +1174,55 @@ var FullCalendar=function(e){"use strict";var t,n,r,i,s,o,a,l,c,d={},u=[],h=/aci
 </script>
   <script>// FullCalendar handles month boundaries, local time and pointer interactions.
 const calendarTypes={day:"timeGridDay",week:"timeGridWeek",month:"dayGridMonth"}
-let layout=matchMedia("(max-width:680px)").matches?"day":"week"
+let layout="day"
 let calendar,targetMinute=null
+const goalDrafts = new Map()
+const goalForm = document.getElementById("dailyGoal")
+const goalText = document.getElementById("goalText")
+
+goalText.oninput = () => {
+  goalDrafts.set(goalForm.dataset.date, goalText.value)
+  $("goalStatus").textContent = "有未保存的修改"
+}
+goalForm.onsubmit = async (event) => {
+  event.preventDefault()
+  const date = goalForm.dataset.date
+  const draft = goalText.value
+  const goal = draft.trim()
+  const saved = await change(s => {
+    s.goals ||= {}
+    if (goal) s.goals[date] = goal
+    else delete s.goals[date]
+  })
+  const unchanged = goalDrafts.get(date) === draft
+  if (saved && unchanged) goalDrafts.delete(date)
+  if (goalForm.dataset.date !== date) return
+  if (saved && unchanged) goalText.value = goal
+  $("goalStatus").textContent = saved
+    ? goalDrafts.has(date) ? "有未保存的修改" : "已保存"
+    : "未保存，请重试"
+}
+
+function renderDailyGoal() {
+  goalForm.hidden = view !== 0 || layout !== "day"
+  if (goalForm.hidden) return
+  const date = day.value
+  const text = goalDrafts.get(date) ?? state.goals?.[date] ?? ""
+  goalForm.dataset.date = date
+  $("goalDate").textContent = shortDate(dayStart(date))
+  if (goalText.value !== text) goalText.value = text
+  $("goalStatus").textContent = goalDrafts.has(date) ? "有未保存的修改" : ""
+}
+
+function calendarGoal(date) {
+  const text = state.goals?.[iso(date)]
+  if (!text) return []
+  const label = document.createElement("span")
+  label.className = "calendar-goal"
+  label.textContent = "目标 · " + text.split("\n")[0]
+  label.title = text
+  return [label]
+}
 const nowMinutes=()=>new Date().getHours()*60+new Date().getMinutes()
 const durationOf=x=>Number.isInteger(x.duration)&&x.duration>0?x.duration:25
 const shortDate=d=>d.getMonth()+1+"月"+d.getDate()+"日"
@@ -1226,10 +1315,13 @@ function bindCalendar(oldScroll){
      const button=document.createElement("button")
      button.className="dayHead"
      button.innerHTML=label+" <b>"+arg.date.getDate()+"</b>"
+     if (layout === "week") button.append(...calendarGoal(arg.date))
      button.onclick=()=>goDay(arg.date)
      return {domNodes:[button]}
    },
-   dayCellContent:arg=>String(arg.date.getDate()),
+   dayCellContent:arg=>({
+     domNodes:[document.createTextNode(String(arg.date.getDate())), ...(month ? calendarGoal(arg.date) : [])]
+   }),
    eventTimeFormat:{hour:"2-digit",minute:"2-digit",hour12:false},
    displayEventEnd:!month,eventMinHeight:21,
    eventDidMount:arg=>{
@@ -1325,6 +1417,11 @@ async function change(fn) {
   }
 }
 function show(v) {
+  if (v === 0 && view !== 0) {
+    view = 0;
+    goDay(new Date());
+    return;
+  }
   view = v;
   render();
 }
@@ -1434,6 +1531,7 @@ function render() {
   }
   const scroll = [$("canvas")?.scrollLeft || 0, $("canvas")?.scrollTop || 0];
   $("content").innerHTML = html;
+  renderDailyGoal();
   if(view===0)bindCalendar(oldScroll);
   document.querySelectorAll("img[data-picture]").forEach(img=>loadImage(img,decodeURIComponent(img.dataset.picture)));zoom.detach();
   zoom.attach(document.querySelectorAll(".gallery img"));
