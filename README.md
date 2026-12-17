@@ -2,7 +2,11 @@
 
 [下载日历网页版 v0.3.0](https://github.com/profunction/OwnNoted/releases/download/v0.3.0/OwnNoted-Calendar.zip) · [版本说明](https://github.com/profunction/OwnNoted/releases/tag/v0.3.0)
 
-解压后用 Chrome 普通窗口打开 **OwnNoted.html**。无需安装应用。点月历里的日期查看当天，拖动周历里的安排改期，拉动底边调整时长。3D 时钟使用 Three.js，日历使用 FullCalendar。
+[下载含日历和 Whisper 的语音版](https://github.com/profunction/OwnNoted/releases/download/v0.3.0/OwnNoted-Voice.zip)
+
+两个版本选一个即可。语音版解压后请保留整个文件夹，用 Chrome 普通窗口打开 **OwnNoted-Voice.html**。请保留旁边的 Whisper.js。点「随手记」下方的「录音转文字」，允许麦克风，讲完点「停止录音」。也可导入音频。首次加载模型需要时间和内存，转写可能出错，请核对后保存。录音和转写在本机处理。
+
+轻量版解压后用 Chrome 普通窗口打开 **OwnNoted.html**。无需安装应用。点月历里的日期查看当天，拖动周历里的安排改期，拉动底边调整时长。3D 时钟使用 Three.js，日历使用 FullCalendar。
 
 以下是示例周历。首次打开的日历为空。
 
