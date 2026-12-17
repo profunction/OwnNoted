@@ -1,0 +1,1601 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>OwnNoted · 我的工作台</title>
+  <style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f7f3;
+  color: #1e3933;
+  font:
+    15px system-ui,
+    "Noto Sans CJK SC",
+    sans-serif;
+}
+header,
+.row,
+nav,
+.controls,
+strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header,
+.row {
+  justify-content: space-between;
+}
+header {
+  padding: 20px max(4%, (100% - 1120px)/2);
+  background: white;
+  border-bottom: 1px solid #e4e8e4;
+}
+strong {
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+i {
+  background: #167460;
+  width: 28px;
+  height: 30px;
+  transform: rotate(-10deg);
+  border-radius: 7px;
+  box-shadow: 4px 3px #c0e6ce;
+  position: relative;
+}
+i:after {
+  content: "";
+  position: absolute;
+  inset: 10px 6px;
+  border-block: 2px solid white;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #fff;
+}
+button {
+  cursor: pointer;
+  font-weight: 550;
+  font-size: 14px;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+nav button {
+  padding-inline: 20px;
+}
+button.active,
+#plan {
+  background: #e4f1e9;
+  color: #136652;
+}
+.primary,
+#note {
+  background: #176b57;
+  color: white;
+  padding-inline: 20px;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 38px;
+  width: 92%;
+  max-width: 1120px;
+  margin: 42px auto;
+}
+h1 {
+  margin: 0;
+  font-size: 30px;
+}
+h2 {
+  font-size: 19px;
+}
+small {
+  color: #70837b;
+  font-size: 13px;
+}
+article,
+dialog,
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid #e5e9e3;
+  margin-bottom: 18px;
+}
+#dates {
+  justify-content: flex-start;
+  margin: 22px 0;
+  gap: 6px;
+}
+#dates button {
+  font-size: 17px;
+  padding: 8px 15px;
+}
+#dates #today {
+  font-size: 14px;
+}
+.focus {
+  background: #134d42;
+  color: white;
+  text-align: center;
+  padding: 26px;
+  border: 0;
+}
+.focus small {
+  color: #bfe0d5;
+}
+#clock {
+  font: 560 66px system-ui;
+  letter-spacing: -3px;
+  margin: 24px 0 5px;
+  font-variant-numeric: tabular-nums;
+}
+#target {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #c5e5d9;
+}
+.controls {
+  margin-top: 30px;
+}
+.controls button {
+  background: #34685f;
+  padding: 12px 18px;
+}
+#start {
+  background: #ccf5a8;
+  color: #163c32;
+  flex: 1;
+}
+.quick {
+  background: #fff3ce;
+  border-color: #f2e7c1;
+}
+.quick textarea {
+  background: transparent;
+  height: 128px;
+  padding-inline: 0;
+  margin: 12px 0;
+}
+#plan {
+  background: #ffffffa8;
+}
+textarea,
+input,
+select {
+  width: 100%;
+  border: 1px solid #dfe6dd;
+}
+textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+.quick textarea {
+  border: 0;
+}
+#day {
+  width: auto;
+}
+dialog {
+  margin: auto;
+  width: min(440px, 94vw);
+}
+dialog::backdrop {
+  background: #13383166;
+}
+label {
+  display: block;
+  margin-bottom: 16px;
+}
+label > * {
+  display: block;
+  margin-top: 6px;
+}
+#remove {
+  color: #ad4834;
+}
+.card {
+  padding: 16px;
+  margin-bottom: 9px;
+  overflow-wrap: anywhere;
+}
+.card .edit {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+  white-space: normal;
+  font-size: 16px;
+  padding: 4px;
+}
+.card p {
+  white-space: pre-wrap;
+  color: #60736c;
+  font-size: 14px;
+  margin: 6px 0;
+}
+.done .edit {
+  text-decoration: line-through;
+  color: #79928a;
+}
+.empty {
+  text-align: center;
+  padding: 52px 12px;
+  border: 1px dashed #cdd9cf;
+  border-radius: 18px;
+  color: #667c74;
+  line-height: 2.2;
+}
+.empty button {
+  display: block;
+  margin: 18px auto 0;
+}
+#query {
+  margin: 20px 0;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.board .card {
+  display: block;
+}
+.board button {
+  display: block;
+  width: 100%;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 850px) {
+  main {
+    grid-template-columns: 1fr;
+    margin: 22px auto;
+    gap: 20px;
+  }
+  header {
+    flex-wrap: wrap;
+    padding-block: 12px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+    gap: 0;
+  }
+  nav button {
+    padding: 8px 14px;
+  }
+  .board {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 10px;
+    gap: 4px;
+  }
+  .card button {
+    padding: 8px;
+  }
+  #dates button {
+    padding: 8px 10px;
+  }
+}
+#wallet {
+  border-top: 1px solid #ffffff33;
+  padding: 16px 0;
+  margin-top: 18px;
+  color: #ccf5a8;
+}
+.focus .row button {
+  color: #134d42;
+  padding: 8px;
+  font-size: 13px;
+}
+#warning {
+  font-size: 12px;
+  color: #c5e5d9;
+  margin-bottom: 0;
+}
+#answer {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  margin-top: 18px;
+}
+#ask {
+  margin-top: 12px;
+}
+@media (max-width: 930px) {
+  nav button {
+    padding-inline: 8px;
+  }
+}
+#canvas {
+  height: 550px;
+  overflow: auto;
+  background: radial-gradient(#b9c9bf 1px, transparent 1px) 0 0/18px 18px;
+  border: 1px solid #d7e2d9;
+  border-radius: 18px;
+}
+#surface {
+  width: 1600px;
+  height: 1400px;
+  position: relative;
+}
+.sticky {
+  position: absolute;
+  width: 190px;
+  height: 135px;
+  box-shadow: 0 4px 10px #15372514;
+  background: #fff2b9;
+  overflow: hidden;
+  border-radius: 6px;
+  padding: 10px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.sticky:nth-child(even) {
+  background: #d2efde;
+}
+.grip {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  color: #6a786c;
+  padding-bottom: 6px;
+}
+.sticky button {
+  background: transparent;
+  text-align: left;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  height: 80px;
+}
+@media (max-width: 550px) {
+  nav button {
+    padding: 8px 5px;
+    font-size: 13px;
+  }
+  section {
+    min-width: 0;
+  }
+}
+.record {
+  flex: 1;
+  min-width: 0;
+}
+.record .edit {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.gallery,
+#editPics,
+#entryPics,
+#agents,
+#projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gallery img,
+#entryPics img,
+#editPics img {
+  width: 88px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 9px;
+  vertical-align: middle;
+}
+.medium-zoom-image--opened {
+  object-fit: contain !important;
+}
+.medium-zoom-overlay,
+.medium-zoom-image--opened {
+  z-index: 10;
+}
+#entryPics button,
+#editPics button {
+  padding: 6px;
+}
+#workspace {
+  margin: 20px 0;
+}
+#agents,
+#projects,
+#entry,
+#editPics {
+  margin-bottom: 12px;
+}
+#agents button,
+#projects button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#agents button.active {
+  background: #176b57;
+  color: white;
+}
+#projects {
+  border-bottom: 1px solid #dfebe5;
+  padding-bottom: 12px;
+}
+#room {
+  padding: 16px;
+}
+#summary,
+#feedback {
+  font-size: 13px;
+  color: #477367;
+}
+#feedback:not(:empty) {
+  display: block;
+  margin-top: 10px;
+}
+#addPics {
+  background: #e4f1e9;
+}
+#editor {
+  max-height: 90dvh;
+}
+@media (max-width: 1050px) {
+  nav button {
+    padding-inline: 6px;
+  }
+  nav {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+}
+@media (max-width: 550px) {
+  .card {
+    flex-wrap: wrap;
+  }
+  .record {
+    flex-basis: 100%;
+  }
+  #compose small {
+    font-size: 11px;
+  }
+  nav button {
+    padding-inline: 4px;
+  }
+}
+#settings {
+  background: transparent;
+  color: #d0ecda;
+  margin: -12px auto 10px;
+  font-size: 13px;
+}
+.voice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.voice button {
+  background: #e4f1e9;
+  color: #136652;
+  font-size: 13px;
+}
+.voice small {
+  width: 100%;
+}
+</style>
+  <header>
+    <strong><i></i>OwnNoted</strong>
+    <nav>
+      <button data-view="0">日程</button><button data-view="1">笔记</button
+      ><button data-view="2">看板</button><button data-view="3">回顾</button
+      >
+      <button data-view="5">白板</button>
+      <button data-view="6">Agents</button>
+    </nav>
+    <button id="add" class="primary">＋ 新建记录</button>
+  </header>
+  <details style="width:92%;max-width:1120px;margin:18px auto">
+<summary style="cursor:pointer">离线版 · 备份与恢复</summary>
+<p>仅保存在此浏览器中。请用 Chrome 普通窗口打开，避免清除网站数据或移动文件。重要记录请导出备份。备份含图片和正文，请妥善保管。</p>
+<p>语音输入可在文本框中使用 Mac 的「编辑 → 开始听写」。计时期间请保持页面打开和电脑唤醒。</p>
+<button id="backup">导出备份</button> <button id="restore">恢复备份</button><input id="archive" type="file" hidden accept=".json">
+</details><main>
+    <section>
+      <div class="row">
+        <h1 id="heading"></h1>
+        <small id="sync">连接中</small>
+      </div>
+      <div id="dates" class="row">
+        <button id="prev">‹</button
+        ><input type="date" id="day" required /><button id="next">›</button
+        ><button id="today">今天</button>
+      </div>
+      <input id="query" placeholder="搜索标题、正文或 #标签" hidden />
+      <div id="workspace" hidden>
+        <div id="agents"></div>
+        <article id="room">
+          <div id="projects"></div>
+          <div id="compose" hidden>
+            <p id="summary"></p>
+            <textarea
+              id="entry"
+              rows="3"
+              placeholder="写项目进展，粘贴截图，或输入 /todo 跟进事项"
+            ></textarea>
+            <div id="entryPics"></div>
+            <div class="row">
+              <button id="attach">＋ 图片</button>
+              <input
+                type="file"
+                id="files"
+                hidden
+                multiple
+                accept="image/jpeg,image/png,image/webp"
+              />
+              <small>Ctrl + Enter</small>
+              <button class="primary" id="send">发送</button>
+            </div>
+            <small id="feedback" role="status"></small>
+          </div>
+        </article>
+        <input id="filterLog" placeholder="搜索当前项目记录" />
+      </div>
+      <div id="content"></div>
+    </section>
+    <aside>
+      <article class="focus">
+        <div class="row"><b>专注时钟</b><small>25 分钟</small></div>
+        <div id="clock">25:00</div>
+        <div id="target"></div>
+        <div class="controls">
+          <button id="start">开始专注</button><button id="reset">重置</button>
+        </div>
+        <div id="wallet"></div>
+        <button id="settings">奖励设置</button>
+        <div class="row">
+          <button id="reward">使用 15 分钟</button
+          ><button id="alarm">设闹钟</button><button id="sound">试听</button>
+        </div>
+        <p id="warning">请保持页面开启，锁屏可能延迟响铃</p>
+      </article>
+      <article class="quick">
+        <b>随手记</b>
+        <textarea
+          id="draft"
+          placeholder="想到什么就记下来…&#10;第一行作为标题，支持 #标签"
+        ></textarea>
+        <div class="row">
+          <button id="plan">加入日程</button><button id="note">保存笔记</button>
+        </div>
+      </article>
+    </aside>
+  </main>
+  <dialog id="editor">
+    <form id="form">
+      <div class="row">
+        <h2>记录详情</h2>
+        <button type="button" id="close">✕</button>
+      </div>
+      <label>所属项目<select id="project"></select></label>
+      <label>标题<input id="title" maxlength="250" /></label>
+      <label
+        >笔记<textarea
+          id="body"
+          rows="5"
+          placeholder="补充细节或 #标签"
+        ></textarea>
+      </label>
+      <label
+        >类型<select id="kind">
+          <option>笔记</option>
+          <option>待办</option>
+          <option>定时任务</option>
+          <option>已完成</option>
+        </select></label
+      >
+      <div id="editPics"></div>
+      <button id="addPics" type="button">＋ 添加图片或粘贴截图</button>
+      <input
+        type="file"
+        hidden
+        id="editFiles"
+        multiple
+        accept="image/jpeg,image/png,image/webp"
+      />
+      <p id="photoStatus" role="status"></p>
+      <div id="slot">
+        <label>日期<input type="date" id="date" /></label
+        ><label
+          >开始时间 · 持续 25 分钟<input type="time" id="time" max="23:35"
+        /></label>
+      </div>
+      <div class="row">
+        <button type="button" id="remove">删除</button
+        ><button class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="rewards">
+    <form id="preferences">
+      <h2>奖励设置</h2>
+      <label
+        >每专注 25 分钟，奖励几分钟<input
+          type="number"
+          id="earn"
+          min="1"
+          max="180"
+          required
+      /></label>
+      <label
+        >每次使用几分钟自由时间<input
+          type="number"
+          id="spend"
+          min="1"
+          max="180"
+          required
+      /></label>
+      <p>下次开始专注时生效，已有余额不变。</p>
+      <div class="row">
+        <button type="button" id="cancelPref">取消</button
+        ><button class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="ring">
+    <h2 id="message"></h2>
+    <button class="primary" id="dismiss">关闭闹钟</button>
+  </dialog>
+  <script>/*!
+ * Compressor.js v1.2.1
+ * https://fengyuanchen.github.io/compressorjs
+ *
+ * Copyright 2018-present Chen Fengyuan
+ * Released under the MIT license
+ *
+ * Date: 2023-02-28T14:09:41.732Z
+ */
+!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?module.exports=t():"function"==typeof define&&define.amd?define(t):(e="undefined"!=typeof globalThis?globalThis:e||self).Compressor=t()}(this,function(){"use strict";function t(t,e){var r,i=Object.keys(t);return Object.getOwnPropertySymbols&&(r=Object.getOwnPropertySymbols(t),e&&(r=r.filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable})),i.push.apply(i,r)),i}function n(i){for(var e=1;e<arguments.length;e++){var n=null!=arguments[e]?arguments[e]:{};e%2?t(Object(n),!0).forEach(function(e){var t,r;t=i,r=n[e=e],(e=o(e))in t?Object.defineProperty(t,e,{value:r,enumerable:!0,configurable:!0,writable:!0}):t[e]=r}):Object.getOwnPropertyDescriptors?Object.defineProperties(i,Object.getOwnPropertyDescriptors(n)):t(Object(n)).forEach(function(e){Object.defineProperty(i,e,Object.getOwnPropertyDescriptor(n,e))})}return i}function a(e,t){for(var r=0;r<t.length;r++){var i=t[r];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,o(i.key),i)}}function s(){return(s=Object.assign?Object.assign.bind():function(e){for(var t=1;t<arguments.length;t++){var r,i=arguments[t];for(r in i)Object.prototype.hasOwnProperty.call(i,r)&&(e[r]=i[r])}return e}).apply(this,arguments)}function o(e){e=function(e,t){if("object"!=typeof e||null===e)return e;var r=e[Symbol.toPrimitive];if(void 0===r)return("string"===t?String:Number)(e);if("object"!=typeof(r=r.call(e,t||"default")))return r;throw new TypeError("@@toPrimitive must return a primitive value.")}(e,"string");return"symbol"==typeof e?e:String(e)}function O(e){return 0<e&&e<1/0}var e,r,l,c,h,u,f,d,i={exports:{}},j=(e=i,"undefined"!=typeof window&&(l=(r=window).HTMLCanvasElement&&r.HTMLCanvasElement.prototype,c=r.Blob&&function(){try{return Boolean(new Blob)}catch(e){return!1}}(),h=c&&r.Uint8Array&&function(){try{return 100===new Blob([new Uint8Array(100)]).size}catch(e){return!1}}(),u=r.BlobBuilder||r.WebKitBlobBuilder||r.MozBlobBuilder||r.MSBlobBuilder,f=/^data:((.*?)(;charset=.*?)?)(;base64)?,/,d=(c||u)&&r.atob&&r.ArrayBuffer&&r.Uint8Array&&function(e){var t,r,i,n,a,o=e.match(f);if(!o)throw new Error("invalid data URI");for(t=o[2]?o[1]:"text/plain"+(o[3]||";charset=US-ASCII"),a=!!o[4],e=e.slice(o[0].length),r=(a?atob:decodeURIComponent)(e),o=new ArrayBuffer(r.length),i=new Uint8Array(o),n=0;n<r.length;n+=1)i[n]=r.charCodeAt(n);return c?new Blob([h?i:o],{type:t}):((a=new u).append(o),a.getBlob(t))},r.HTMLCanvasElement&&!l.toBlob&&(l.mozGetAsFile?l.toBlob=function(e,t,r){var i=this;setTimeout(function(){r&&l.toDataURL&&d?e(d(i.toDataURL(t,r))):e(i.mozGetAsFile("blob",t))})}:l.toDataURL&&d&&(l.msToBlob?l.toBlob=function(e,t,r){var i=this;setTimeout(function(){(t&&"image/png"!==t||r)&&l.toDataURL&&d?e(d(i.toDataURL(t,r))):e(i.msToBlob(t))})}:l.toBlob=function(e,t,r){var i=this;setTimeout(function(){e(d(i.toDataURL(t,r)))})})),e.exports?e.exports=d:r.dataURLtoBlob=d),i.exports),m={strict:!0,checkOrientation:!0,retainExif:!1,maxWidth:1/0,maxHeight:1/0,minWidth:0,minHeight:0,width:void 0,height:void 0,resize:"none",quality:.8,mimeType:"auto",convertTypes:["image/png"],convertSize:5e6,beforeDraw:null,drew:null,success:null,error:null},b="undefined"!=typeof window&&void 0!==window.document?window:{},p=Array.prototype.slice;function x(e){return Array.from?Array.from(e):p.call(e)}var g=/^image\/.+$/;function T(e){return g.test(e)}var y=String.fromCharCode;var w=b.btoa;function A(e,t){for(var r=[],i=new Uint8Array(e);0<i.length;)r.push(y.apply(null,x(i.subarray(0,8192)))),i=i.subarray(8192);return"data:".concat(t,";base64,").concat(w(r.join("")))}function v(e){var t,r,i,n,a,o,l,s=new DataView(e);try{if(255===s.getUint8(0)&&216===s.getUint8(1))for(var c=s.byteLength,h=2;h+1<c;){if(255===s.getUint8(h)&&225===s.getUint8(h+1)){r=h;break}h+=1}if(i=r&&(n=r+10,"Exif"===function(e,t,r){var i,n="";for(r+=t,i=t;i<r;i+=1)n+=y(e.getUint8(i));return n}(s,r+4,4))&&((l=18761===(a=s.getUint16(n)))||19789===a)&&42===s.getUint16(n+2,l)&&8<=(o=s.getUint32(n+4,l))?n+o:i)for(var u,f=s.getUint16(i,l),d=0;d<f;d+=1)if(u=i+12*d+2,274===s.getUint16(u,l)){u+=8,t=s.getUint16(u,l),s.setUint16(u,1,l);break}}catch(e){t=1}return t}var B=/\.\d*(?:0|9){12}\d*$/;function R(e,t){t=1<arguments.length&&void 0!==t?t:1e11;return B.test(e)?Math.round(e*t)/t:e}function E(e,t){var r,i=e.aspectRatio,n=e.height,e=e.width,t=1<arguments.length&&void 0!==t?t:"none",a=O(e),o=O(n);return a&&o?(r=n*i,("contain"===t||"none"===t)&&e<r||"cover"===t&&r<e?n=e/i:e=n*i):a?n=e/i:o&&(e=n*i),{width:e,height:n}}var U=b.ArrayBuffer,k=b.FileReader,M=b.URL||b.webkitURL,D=/\.\w+$/,L=b.Compressor;return function(){function r(e,t){if(!(this instanceof r))throw new TypeError("Cannot call a class as a function");this.file=e,this.exif=[],this.image=new Image,this.options=n(n({},m),t),this.aborted=!1,this.result=null,this.init()}var e,t,i;return e=r,i=[{key:"noConflict",value:function(){return window.Compressor=L,r}},{key:"setDefaults",value:function(e){s(m,e)}}],(t=[{key:"init",value:function(){var i,n,a,e,o=this,l=this.file,t=this.options;e=l,"undefined"!=typeof Blob&&(e instanceof Blob||"[object Blob]"===Object.prototype.toString.call(e))?T(i=l.type)?M&&k?(U||(t.checkOrientation=!1,t.retainExif=!1),n=(e="image/jpeg"===i)&&t.checkOrientation,a=e&&t.retainExif,!M||n||a?(e=new k,(this.reader=e).onload=function(e){var e=e.target.result,t={},r=1;n&&1<(r=v(e))&&s(t,function(e){var t=0,r=1,i=1;switch(e){case 2:r=-1;break;case 3:t=-180;break;case 4:i=-1;break;case 5:t=90,i=-1;break;case 6:t=90;break;case 7:t=90,r=-1;break;case 8:t=-90}return{rotate:t,scaleX:r,scaleY:i}}(r)),a&&(o.exif=function(e){for(var t=x(new Uint8Array(e)),r=t.length,i=[],n=0;n+3<r;){var a=t[n],o=t[n+1];if(255===a&&218===o)break;255===a&&216===o?n+=2:(a=n+(256*t[n+2]+t[n+3])+2,o=t.slice(n,a),i.push(o),n=a)}return i.reduce(function(e,t){return 255===t[0]&&225===t[1]?e.concat(t):e},[])}(e)),t.url=n||a?!M||1<r?A(e,i):M.createObjectURL(l):e,o.load(t)},e.onabort=function(){o.fail(new Error("Aborted to read the image with FileReader."))},e.onerror=function(){o.fail(new Error("Failed to read the image with FileReader."))},e.onloadend=function(){o.reader=null},n||a?e.readAsArrayBuffer(l):e.readAsDataURL(l)):this.load({url:M.createObjectURL(l)})):this.fail(new Error("The current browser does not support image compression.")):this.fail(new Error("The first argument must be an image File or Blob object.")):this.fail(new Error("The first argument must be a File or Blob object."))}},{key:"load",value:function(e){var t=this,r=this.file,i=this.image;i.onload=function(){t.draw(n(n({},e),{},{naturalWidth:i.naturalWidth,naturalHeight:i.naturalHeight}))},i.onabort=function(){t.fail(new Error("Aborted to load the image."))},i.onerror=function(){t.fail(new Error("Failed to load the image."))},b.navigator&&/(?:iPad|iPhone|iPod).*?AppleWebKit/i.test(b.navigator.userAgent)&&(i.crossOrigin="anonymous"),i.alt=r.name,i.src=e.url}},{key:"draw",value:function(e){var n=this,a=e.naturalWidth,o=e.naturalHeight,t=e.rotate,t=void 0===t?0:t,r=e.scaleX,r=void 0===r?1:r,e=e.scaleY,e=void 0===e?1:e,i=this.file,l=this.image,s=this.options,c=document.createElement("canvas"),h=c.getContext("2d"),u=Math.abs(t)%180==90,f=("contain"===s.resize||"cover"===s.resize)&&O(s.width)&&O(s.height),d=Math.max(s.maxWidth,0)||1/0,m=Math.max(s.maxHeight,0)||1/0,b=Math.max(s.minWidth,0)||0,p=Math.max(s.minHeight,0)||0,g=a/o,y=s.width,w=s.height,v=(u&&(d=(v=[m,d])[0],m=v[1],b=(v=[p,b])[0],p=v[1],y=(v=[w,y])[0],w=v[1]),E({aspectRatio:g=f?y/w:g,width:d,height:m},"contain")),v=(d=v.width,m=v.height,E({aspectRatio:g,width:b,height:p},"cover")),v=(b=v.width,p=v.height,w=f?(y=(v=E({aspectRatio:g,width:y,height:w},s.resize)).width,v.height):(y=void 0===(B=(v=E({aspectRatio:g,width:y,height:w})).width)?a:B,void 0===(B=v.height)?o:B),-(y=Math.floor(R(Math.min(Math.max(y,b),d))))/2),B=-(w=Math.floor(R(Math.min(Math.max(w,p),m))))/2,b=y,d=w,p=[],m=(f&&(0,m=(g=E({aspectRatio:g,width:m=a,height:f=o},{contain:"cover",cover:"contain"}[s.resize])).width,f=g.height,p.push((a-m)/2,(o-f)/2,m,f)),p.push(v,B,b,d),u&&(y=(g=[w,y])[0],w=g[1]),c.width=y,c.height=w,T(s.mimeType)||(s.mimeType=i.type),"transparent"),U=(i.size>s.convertSize&&0<=s.convertTypes.indexOf(s.mimeType)&&(s.mimeType="image/jpeg"),"image/jpeg"===s.mimeType);h.fillStyle=m=U?"#fff":m,h.fillRect(0,0,y,w),s.beforeDraw&&s.beforeDraw.call(this,h,c),this.aborted||(h.save(),h.translate(y/2,w/2),h.rotate(t*Math.PI/180),h.scale(r,e),h.drawImage.apply(h,[l].concat(p)),h.restore(),s.drew&&s.drew.call(this,h,c),this.aborted)||(f=function(e){var i,t,r;n.aborted||(i=function(e){return n.done({naturalWidth:a,naturalHeight:o,result:e})},e&&U&&s.retainExif&&n.exif&&0<n.exif.length?(t=function(e){return i(j(A((e=e,t=n.exif,255!==(r=x(new Uint8Array(e)))[2]||224!==r[3]?e:(e=256*r[4]+r[5],t=[255,216].concat(t,r.slice(4+e)),new Uint8Array(t))),s.mimeType)));var t,r},e.arrayBuffer?e.arrayBuffer().then(t).catch(function(){n.fail(new Error("Failed to read the compressed image with Blob.arrayBuffer()."))}):(r=new k,(n.reader=r).onload=function(e){e=e.target;t(e.result)},r.onabort=function(){n.fail(new Error("Aborted to read the compressed image with FileReader."))},r.onerror=function(){n.fail(new Error("Failed to read the compressed image with FileReader."))},r.onloadend=function(){n.reader=null},r.readAsArrayBuffer(e))):i(e))},c.toBlob?c.toBlob(f,s.mimeType,s.quality):f(j(c.toDataURL(s.mimeType,s.quality))))}},{key:"done",value:function(e){var t=e.naturalWidth,r=e.naturalHeight,e=e.result,i=this.file,n=this.image,a=this.options;M&&0===n.src.indexOf("blob:")&&M.revokeObjectURL(n.src),!e||a.strict&&!a.retainExif&&e.size>i.size&&a.mimeType===i.type&&!(a.width>t||a.height>r||a.minWidth>t||a.minHeight>r||a.maxWidth<t||a.maxHeight<r)?e=i:(n=new Date,e.lastModified=n.getTime(),e.lastModifiedDate=n,e.name=i.name,e.name&&e.type!==i.type&&(e.name=e.name.replace(D,(t=T(t=e.type)?t.substr(6):"",".".concat(t="jpeg"===t?"jpg":t))))),this.result=e,a.success&&a.success.call(this,e)}},{key:"fail",value:function(e){var t=this.options;if(!t.error)throw e;t.error.call(this,e)}},{key:"abort",value:function(){this.aborted||(this.aborted=!0,this.reader?this.reader.abort():this.image.complete?this.fail(new Error("The compression process has been aborted.")):(this.image.onload=null,this.image.onabort()))}}])&&a(e.prototype,t),i&&a(e,i),Object.defineProperty(e,"prototype",{writable:!1}),r}()});
+</script>
+  <script>/*! medium-zoom 1.1.0 | MIT License | https://github.com/francoischalifour/medium-zoom */
+!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?module.exports=t():"function"==typeof define&&define.amd?define(t):(e=e||self).mediumZoom=t()}(this,(function(){"use strict";var e=Object.assign||function(e){for(var t=1;t<arguments.length;t++){var o=arguments[t];for(var n in o)Object.prototype.hasOwnProperty.call(o,n)&&(e[n]=o[n])}return e},t=function(e){return"IMG"===e.tagName},o=function(e){return e&&1===e.nodeType},n=function(e){return".svg"===(e.currentSrc||e.src).substr(-4).toLowerCase()},i=function(e){try{return Array.isArray(e)?e.filter(t):function(e){return NodeList.prototype.isPrototypeOf(e)}(e)?[].slice.call(e).filter(t):o(e)?[e].filter(t):"string"==typeof e?[].slice.call(document.querySelectorAll(e)).filter(t):[]}catch(e){throw new TypeError("The provided selector is invalid.\nExpects a CSS selector, a Node element, a NodeList or an array.\nSee: https://github.com/francoischalifour/medium-zoom")}},r=function(e){var t=document.createElement("div");return t.classList.add("medium-zoom-overlay"),t.style.background=e,t},d=function(e){var t=e.getBoundingClientRect(),o=t.top,n=t.left,i=t.width,r=t.height,d=e.cloneNode(),a=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0,m=window.pageXOffset||document.documentElement.scrollLeft||document.body.scrollLeft||0;return d.removeAttribute("id"),d.style.position="absolute",d.style.top=o+a+"px",d.style.left=n+m+"px",d.style.width=i+"px",d.style.height=r+"px",d.style.transform="",d},a=function(t,o){var n=e({bubbles:!1,cancelable:!1,detail:void 0},o);if("function"==typeof window.CustomEvent)return new CustomEvent(t,n);var i=document.createEvent("CustomEvent");return i.initCustomEvent(t,n.bubbles,n.cancelable,n.detail),i};return function(e,t){void 0===t&&(t={});var o=t.insertAt;if(e&&"undefined"!=typeof document){var n=document.head||document.getElementsByTagName("head")[0],i=document.createElement("style");i.type="text/css","top"===o&&n.firstChild?n.insertBefore(i,n.firstChild):n.appendChild(i),i.styleSheet?i.styleSheet.cssText=e:i.appendChild(document.createTextNode(e))}}(".medium-zoom-overlay{position:fixed;top:0;right:0;bottom:0;left:0;opacity:0;transition:opacity .3s;will-change:opacity}.medium-zoom--opened .medium-zoom-overlay{cursor:pointer;cursor:zoom-out;opacity:1}.medium-zoom-image{cursor:pointer;cursor:zoom-in;transition:transform .3s cubic-bezier(.2,0,.2,1)!important}.medium-zoom-image--hidden{visibility:hidden}.medium-zoom-image--opened{position:relative;cursor:pointer;cursor:zoom-out;will-change:transform}"),function t(m){var l=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{},c=window.Promise||function(e){function t(){}e(t,t)},u=function(e){var t=e.target;t!==N?-1!==x.indexOf(t)&&w({target:t}):E()},s=function(){if(!A&&k.original){var e=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0;Math.abs(S-e)>T.scrollOffset&&setTimeout(E,150)}},f=function(e){var t=e.key||e.keyCode;"Escape"!==t&&"Esc"!==t&&27!==t||E()},p=function(){var t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=t;if(t.background&&(N.style.background=t.background),t.container&&t.container instanceof Object&&(n.container=e({},T.container,t.container)),t.template){var i=o(t.template)?t.template:document.querySelector(t.template);n.template=i}return T=e({},T,n),x.forEach((function(e){e.dispatchEvent(a("medium-zoom:update",{detail:{zoom:j}}))})),j},g=function(){var o=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{};return t(e({},T,o))},v=function(){for(var e=arguments.length,t=Array(e),o=0;o<e;o++)t[o]=arguments[o];var n=t.reduce((function(e,t){return[].concat(e,i(t))}),[]);return n.filter((function(e){return-1===x.indexOf(e)})).forEach((function(e){x.push(e),e.classList.add("medium-zoom-image")})),O.forEach((function(e){var t=e.type,o=e.listener,i=e.options;n.forEach((function(e){e.addEventListener(t,o,i)}))})),j},h=function(){for(var e=arguments.length,t=Array(e),o=0;o<e;o++)t[o]=arguments[o];k.zoomed&&E();var n=t.length>0?t.reduce((function(e,t){return[].concat(e,i(t))}),[]):x;return n.forEach((function(e){e.classList.remove("medium-zoom-image"),e.dispatchEvent(a("medium-zoom:detach",{detail:{zoom:j}}))})),x=x.filter((function(e){return-1===n.indexOf(e)})),j},z=function(e,t){var o=arguments.length>2&&void 0!==arguments[2]?arguments[2]:{};return x.forEach((function(n){n.addEventListener("medium-zoom:"+e,t,o)})),O.push({type:"medium-zoom:"+e,listener:t,options:o}),j},y=function(e,t){var o=arguments.length>2&&void 0!==arguments[2]?arguments[2]:{};return x.forEach((function(n){n.removeEventListener("medium-zoom:"+e,t,o)})),O=O.filter((function(o){return!(o.type==="medium-zoom:"+e&&o.listener.toString()===t.toString())})),j},b=function(){var t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},i=t.target,r=function(){var t={width:document.documentElement.clientWidth,height:document.documentElement.clientHeight,left:0,top:0,right:0,bottom:0},i=void 0,r=void 0;if(T.container)if(T.container instanceof Object)i=(t=e({},t,T.container)).width-t.left-t.right-2*T.margin,r=t.height-t.top-t.bottom-2*T.margin;else{var d=(o(T.container)?T.container:document.querySelector(T.container)).getBoundingClientRect(),a=d.width,m=d.height,l=d.left,c=d.top;t=e({},t,{width:a,height:m,left:l,top:c})}i=i||t.width-2*T.margin,r=r||t.height-2*T.margin;var u=k.zoomedHd||k.original,s=n(u)?i:u.naturalWidth||i,f=n(u)?r:u.naturalHeight||r,p=u.getBoundingClientRect(),g=p.top,v=p.left,h=p.width,z=p.height,y=Math.min(Math.max(h,s),i)/h,b=Math.min(Math.max(z,f),r)/z,E=Math.min(y,b),w="scale("+E+") translate3d("+((i-h)/2-v+T.margin+t.left)/E+"px, "+((r-z)/2-g+T.margin+t.top)/E+"px, 0)";k.zoomed.style.transform=w,k.zoomedHd&&(k.zoomedHd.style.transform=w)};return new c((function(e){if(i&&-1===x.indexOf(i))e(j);else{if(k.zoomed)e(j);else{if(i)k.original=i;else{if(!(x.length>0))return void e(j);var t=x;k.original=t[0]}if(k.original.dispatchEvent(a("medium-zoom:open",{detail:{zoom:j}})),S=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0,A=!0,k.zoomed=d(k.original),document.body.appendChild(N),T.template){var n=o(T.template)?T.template:document.querySelector(T.template);k.template=document.createElement("div"),k.template.appendChild(n.content.cloneNode(!0)),document.body.appendChild(k.template)}if(k.original.parentElement&&"PICTURE"===k.original.parentElement.tagName&&k.original.currentSrc&&(k.zoomed.src=k.original.currentSrc),document.body.appendChild(k.zoomed),window.requestAnimationFrame((function(){document.body.classList.add("medium-zoom--opened")})),k.original.classList.add("medium-zoom-image--hidden"),k.zoomed.classList.add("medium-zoom-image--opened"),k.zoomed.addEventListener("click",E),k.zoomed.addEventListener("transitionend",(function t(){A=!1,k.zoomed.removeEventListener("transitionend",t),k.original.dispatchEvent(a("medium-zoom:opened",{detail:{zoom:j}})),e(j)})),k.original.getAttribute("data-zoom-src")){k.zoomedHd=k.zoomed.cloneNode(),k.zoomedHd.removeAttribute("srcset"),k.zoomedHd.removeAttribute("sizes"),k.zoomedHd.removeAttribute("loading"),k.zoomedHd.src=k.zoomed.getAttribute("data-zoom-src"),k.zoomedHd.onerror=function(){clearInterval(m),console.warn("Unable to reach the zoom image target "+k.zoomedHd.src),k.zoomedHd=null,r()};var m=setInterval((function(){k.zoomedHd.complete&&(clearInterval(m),k.zoomedHd.classList.add("medium-zoom-image--opened"),k.zoomedHd.addEventListener("click",E),document.body.appendChild(k.zoomedHd),r())}),10)}else if(k.original.hasAttribute("srcset")){k.zoomedHd=k.zoomed.cloneNode(),k.zoomedHd.removeAttribute("sizes"),k.zoomedHd.removeAttribute("loading");var l=k.zoomedHd.addEventListener("load",(function(){k.zoomedHd.removeEventListener("load",l),k.zoomedHd.classList.add("medium-zoom-image--opened"),k.zoomedHd.addEventListener("click",E),document.body.appendChild(k.zoomedHd),r()}))}else r()}}}))},E=function(){return new c((function(e){if(!A&&k.original){A=!0,document.body.classList.remove("medium-zoom--opened"),k.zoomed.style.transform="",k.zoomedHd&&(k.zoomedHd.style.transform=""),k.template&&(k.template.style.transition="opacity 150ms",k.template.style.opacity=0),k.original.dispatchEvent(a("medium-zoom:close",{detail:{zoom:j}})),k.zoomed.addEventListener("transitionend",(function t(){k.original.classList.remove("medium-zoom-image--hidden"),document.body.removeChild(k.zoomed),k.zoomedHd&&document.body.removeChild(k.zoomedHd),document.body.removeChild(N),k.zoomed.classList.remove("medium-zoom-image--opened"),k.template&&document.body.removeChild(k.template),A=!1,k.zoomed.removeEventListener("transitionend",t),k.original.dispatchEvent(a("medium-zoom:closed",{detail:{zoom:j}})),k.original=null,k.zoomed=null,k.zoomedHd=null,k.template=null,e(j)}))}else e(j)}))},w=function(){var e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},t=e.target;return k.original?E():b({target:t})},L=function(){return T},H=function(){return x},C=function(){return k.original},x=[],O=[],A=!1,S=0,T=l,k={original:null,zoomed:null,zoomedHd:null,template:null};"[object Object]"===Object.prototype.toString.call(m)?T=m:(m||"string"==typeof m)&&v(m),T=e({margin:0,background:"#fff",scrollOffset:40,container:null,template:null},T);var N=r(T.background);document.addEventListener("click",u),document.addEventListener("keyup",f),document.addEventListener("scroll",s),window.addEventListener("resize",E);var j={open:b,close:E,toggle:w,update:p,clone:g,attach:v,detach:h,on:z,off:y,getOptions:L,getImages:H,getZoomedImage:C};return j}}));
+
+</script>
+  <script>const localDB = new Promise((resolve,reject)=>{
+ const request=indexedDB.open("OwnNoted-Offline",1)
+ request.onupgradeneeded=()=>request.result.createObjectStore("workspace")
+ request.onsuccess=()=>resolve(request.result)
+ request.onerror=()=>reject(request.error)
+})
+async function offlineRequest(path,options){
+ if(path!=="/api/state")throw Error("此版本仅支持离线笔记")
+ const db=await localDB
+ return new Promise((resolve,reject)=>{
+   const tx=db.transaction("workspace",options?"readwrite":"readonly")
+   const store=tx.objectStore("workspace")
+   const get=store.get("state")
+   let response
+   get.onsuccess=()=>{
+     const previous=get.result||{rev:0,items:[],timer:null}
+     if(!options){response=Response.json(previous);return}
+     const {uploads={},...next}=JSON.parse(options.body)
+     if(next.rev!==previous.rev){response=new Response(null,{status:409});return}
+     for(const [id,raw] of Object.entries(uploads))store.put(raw,"image:"+id)
+     const keep=new Set(next.items.flatMap(i=>i.photos||[]))
+     for(const id of previous.items.flatMap(i=>i.photos||[])){
+       if(!keep.has(id))store.delete("image:"+id)
+     }
+     next.rev++
+     store.put(next,"state")
+     response=Response.json({rev:next.rev})
+   }
+   tx.oncomplete=()=>resolve(response)
+   tx.onabort=()=>reject(Error("未保存，请检查浏览器储存空间"))
+ })
+}
+async function loadImage(img,id){
+ const db=await localDB
+ const get=db.transaction("workspace").objectStore("workspace").get("image:"+id)
+ get.onsuccess=()=>{if(get.result)img.src="data:image/jpeg;base64,"+get.result}
+}
+const backupBtn=document.getElementById("backup")
+backupBtn.onclick=async()=>{
+ try{
+  const db=await localDB
+  const store=db.transaction("workspace").objectStore("workspace")
+  const keys=store.getAllKeys(), values=store.getAll()
+  values.onsuccess=()=>{
+   const snapshot=Object.fromEntries(keys.result.map((key,i)=>[key,values.result[i]]))
+   if(!snapshot.state)return alert("还没有记录")
+   const a=document.createElement("a")
+   a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot)],{type:"application/json"}))
+   a.download="OwnNoted-"+iso()+".json"
+   a.click()
+   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  }
+ }catch{alert("无法生成备份")}
+}
+document.getElementById("restore").onclick=()=>document.getElementById("archive").click()
+document.getElementById("archive").onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ e.target.value=""
+ try{
+  const backup=JSON.parse(await file.text()),data=backup.state
+  if(!Array.isArray(data.items)||!data.items.every(i=>typeof i.title==='string'&&typeof i.body==='string'&&Number.isInteger(i.kind)&&(i.photos||[]).every(id=>typeof backup["image:"+id]==="string")))throw Error()
+  if(!confirm("将用备份替换浏览器中当前的全部记录并停止计时。请确认已备份当前数据，且文件由你本人导出。"))return
+  const saved=await change(s=>{
+    const rev=s.rev
+    for(const k of Object.keys(s))delete s[k]
+    Object.assign(s,data,{rev,timer:null,uploads:{}})
+    for(const id of data.items.flatMap(i=>i.photos||[]))s.uploads[id]=backup["image:"+id]
+  })
+  if(saved)location.reload()
+ }catch{alert("无法读取备份，请选择 OwnNoted 导出的 JSON 文件。")}
+}
+
+// Project journals use the same item IDs as the planner. No model calls here.
+const zoom = mediumZoom({ background: "#102923eb", margin: 20 });
+let agentId, projectId;
+const drafts = new Map();
+function draft() {
+  if (!drafts.has(projectId)) drafts.set(projectId, { pics: [], text: "" });
+  return drafts.get(projectId);
+}
+function projects() {
+  return (state.agents || []).flatMap((a) =>
+    a.projects.map((p) => ({
+      ...p,
+      label: a.name + " / " + p.name,
+      agent: a.id,
+    })),
+  );
+}
+function selectProject(id) {
+  projectId = id;
+  agentId = projects().find((p) => p.id === id)?.agent;
+  $("filterLog").value = "";
+}
+function projectLabel(x) {
+  const label = projects().find((p) => p.id === x.project)?.label;
+  if (!label) return "";
+  const when = x.created
+    ? new Date(x.created).toLocaleString("zh-CN", {
+        dateStyle: "short",
+        timeStyle: "short",
+      })
+    : "";
+  return esc(label) + " · " + when + " · ";
+}
+function gallery(x) {
+  return (
+    '<div class="gallery">' +
+    (x.photos || [])
+      .map(
+        (id) =>
+          `<img loading="lazy" alt="笔记图片" data-picture="${encodeURIComponent(id)}">`,
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function uploads(context) {
+  return Object.fromEntries(
+    context.pics.filter((p) => p.raw).map((p) => [p.id, p.raw]),
+  );
+}
+function preview(context, box) {
+  box.replaceChildren();
+  for (const pic of context.pics) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.title = "移除图片";
+    const img = new Image();
+    if(pic.raw) img.src="data:image/jpeg;base64,"+pic.raw
+    else loadImage(img,pic.id)
+    b.append(img, " ×");
+    b.onclick = () => {
+      context.pics = context.pics.filter((p) => p !== pic);
+      preview(context, box);
+    };
+    box.append(b);
+  }
+}
+function initPictures(x) {
+  $("project").replaceChildren(
+    new Option("个人笔记", ""),
+    ...projects().map((p) => new Option(p.label, p.id)),
+  );
+  $("project").value = x ? x.project || "" : view === 6 ? projectId || "" : "";
+  editing.pics = (x?.photos || []).map((id) => ({ id }));
+  preview(editing, $("editPics"));
+  $("photoStatus").textContent = "";
+}
+async function addImages(files, modal) {
+  const context = modal ? editing : draft();
+  const status = $(modal ? "photoStatus" : "feedback");
+  if (context.busy) return;
+  context.busy = true;
+  status.textContent = "正在处理图片…";
+  try {
+    for (const file of files) {
+      if (context.pics.length >= 6) throw Error("每条最多 6 张图片");
+      if (
+        !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+        file.size > 20e6
+      )
+        throw Error("请选择 20 MB 以内的 JPEG、PNG 或 WebP 图片");
+      const blob = await new Promise(
+        (success, error) =>
+          new Compressor(file, {
+            strict: false,
+            maxWidth: 1920,
+            maxHeight: 1920,
+            mimeType: "image/jpeg",
+            quality: 0.84,
+            success,
+            error,
+          }),
+      );
+      if (blob.size > 2e6) throw Error("压缩后超过 2 MB，请缩小图片");
+      const raw = await new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result.split(",")[1]);
+        r.onerror = reject;
+        r.readAsDataURL(blob);
+      });
+      context.pics.push({ id: crypto.randomUUID(), raw });
+    }
+    status.textContent = "";
+  } catch (e) {
+    status.textContent = e.message || "图片无法读取";
+  } finally {
+    context.busy = false;
+    if (context === (modal ? editing : draft()))
+      preview(context, $(modal ? "editPics" : "entryPics"));
+  }
+}
+function connectImages(button, input, area, modal) {
+  $(button).onclick = () => $(input).click();
+  $(input).onchange = (e) => {
+    addImages([...e.target.files], modal);
+    e.target.value = "";
+  };
+  $(area).onpaste = (e) => {
+    if (e.clipboardData.files.length) {
+      e.preventDefault();
+      addImages([...e.clipboardData.files], modal);
+    }
+  };
+  $(area).ondragover = (e) => e.preventDefault();
+  $(area).ondrop = (e) => {
+    e.preventDefault();
+    if (e.dataTransfer.files.length)
+      addImages([...e.dataTransfer.files], modal);
+  };
+}
+function renderRoom() {
+  const agents = state.agents || [];
+  const agent = agents.find((a) => a.id === agentId) || agents[0];
+  agentId = agent?.id;
+  const project =
+    agent?.projects.find((p) => p.id === projectId) || agent?.projects[0];
+  projectId = project?.id;
+  function tabs(box, rows, current, title, select, create) {
+    box.replaceChildren();
+    for (const row of rows) {
+      const b = document.createElement("button");
+      b.textContent = row.name;
+      b.classList.toggle("active", row.id === current);
+      b.onclick = () => {
+        select(row.id);
+        $("filterLog").value = "";
+        render();
+      };
+      box.append(b);
+    }
+    const plus = document.createElement("button");
+    plus.textContent = "＋ 新建" + title;
+    plus.onclick = async () => {
+      const name = prompt(title + "名称")?.trim();
+      if (!name) return;
+      if (name.length > 50 || rows.some((r) => r.name === name))
+        return alert("请使用不重复的名称，最多 50 字");
+      const id = crypto.randomUUID();
+      if (await change((s) => create(s, { id, name }))) {
+        select(id);
+        $("filterLog").value = "";
+        render();
+      }
+    };
+    box.append(plus);
+  }
+  tabs(
+    $("agents"),
+    agents,
+    agentId,
+    "Agent",
+    (id) => {
+      agentId = id;
+      projectId = null;
+    },
+    (s, a) => (s.agents ||= []).push({ ...a, projects: [] }),
+  );
+  $("room").hidden = !agent;
+  $("compose").hidden = $("filterLog").hidden = !project;
+  if (!agent)
+    return '<div class="empty">新建一个 Agent，例如「客户跟进」或「内容创作」。<br>这里由你记录，不会调用 AI。</div>';
+  tabs(
+    $("projects"),
+    agent.projects,
+    projectId,
+    "项目",
+    selectProject,
+    (s, p) => s.agents.find((a) => a.id === agent.id).projects.push(p),
+  );
+  if (!project)
+    return '<div class="empty">为这个 Agent 新建项目，分别记录进展和图片。</div>';
+  const logs = state.items
+    .filter((x) => x.project === projectId)
+    .sort((a, b) => b.created - a.created);
+  $("summary").textContent =
+    logs.length +
+    " 条记录 · " +
+    logs.filter((x) => x.kind === 1 || x.kind === 2).length +
+    " 项待完成 · 无 AI";
+  if ($("entry").value !== draft().text) $("entry").value = draft().text;
+  preview(draft(), $("entryPics"));
+  const q = $("filterLog").value.toLowerCase();
+  return (
+    logs
+      .filter((x) => (x.title + " " + x.body).toLowerCase().includes(q))
+      .map(card)
+      .join("") ||
+    '<div class="empty">' +
+      (q ? "没有匹配记录" : "发送第一条项目记录，支持拖入图片") +
+      "</div>"
+  );
+}
+function setupAgents() {
+  connectImages("attach", "files", "compose", false);
+  connectImages("addPics", "editFiles", "form", true);
+  $("filterLog").oninput = render;
+  $("entry").oninput = (e) => (draft().text = e.target.value);
+  $("entry").onkeydown = (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") $("send").click();
+  };
+  $("send").onclick = async () => {
+    const d = draft(),
+      project = projectId;
+    if (d.busy || !project) return;
+    const todo = /^\/todo\s+/.test(d.text);
+    const text = d.text.replace(/^\/todo\s+/, "").trim();
+    if (!text && !d.pics.length) return;
+    const [first, ...rest] = text.split("\n");
+    const item = {
+      id: crypto.randomUUID(),
+      project,
+      created: Date.now(),
+      title: first.slice(0, 250) || "图片笔记",
+      body: [first.slice(250), ...rest].join("\n").trim(),
+      kind: todo ? 1 : 0,
+      date: "",
+      time: "",
+      done: "",
+      photos: d.pics.map((p) => p.id),
+    };
+    $("send").disabled = $("entry").disabled = true;
+    if (
+      await change((s) => {
+        s.items.unshift(item);
+        s.uploads = uploads(d);
+      })
+    ) {
+      drafts.delete(project);
+      $("filterLog").value = "";
+      $("feedback").textContent = todo ? "已添加到任务看板" : "已保存到项目";
+      render();
+    } else $("feedback").textContent = "未保存，请稍后重试";
+    $("send").disabled = $("entry").disabled = false;
+  };
+}
+
+</script>
+  <script>const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, "0");
+const iso = (d = new Date()) =>
+  [d.getFullYear(), pad(d.getMonth() + 1), pad(d.getDate())].join("-");
+const mins = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+const hhmm = (n) => pad(Math.floor(n / 60)) + ":" + pad(n % 60);
+const esc = (s) =>
+  String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+let state,
+  view = 0,
+  editing,
+  saving = false,
+  question = "",
+  answer = "",
+  thinking = false;
+const day = $("day"),
+  editor = $("editor");
+day.value = iso();
+
+async function load() {
+  try {
+    const data = await (await offlineRequest("/api/state")).json();
+    if (!saving && (!state || data.rev > state.rev)) {
+      state = data;
+      render();
+    }
+    $("sync").textContent = "● 本机储存";
+  } catch {
+    $("sync").textContent = "无法储存，请使用 Chrome 普通窗口";
+  }
+}
+async function change(fn) {
+  if (saving || !state) return false;
+  saving = true;
+  const data = structuredClone(state);
+  try {
+    fn(data);
+    const res = await offlineRequest("/api/state", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (res.status === 409) throw Error("其他窗口有更新，请检查后重试");
+    if (!res.ok) throw Error("保存失败，请重试");
+    delete data.uploads;
+    data.rev = (await res.json()).rev;
+    state = data;
+    render();
+    return true;
+  } catch (e) {
+    $("sync").textContent = e.message;
+    return false;
+  } finally {
+    saving = false;
+  }
+}
+function show(v) {
+  view = v;
+  render();
+}
+document
+  .querySelectorAll("nav button")
+  .forEach((b) => (b.onclick = () => show(+b.dataset.view)));
+function move(n) {
+  day.stepUp(n);
+  render();
+}
+$("prev").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+$("today").onclick = () => {
+  day.value = iso();
+  render();
+};
+day.onchange = () => {
+  day.value ||= iso();
+  render();
+};
+$("query").oninput = render;
+function card(x) {
+  const time = x.time
+    ? x.date + " · " + x.time + " – " + hhmm(mins(x.time) + 25)
+    : ["笔记", "待办", "", "已完成"][x.kind];
+  return `<div class="row card ${x.kind === 3 ? "done" : ""}" data-id="${state.items.indexOf(x)}">
+    <div class="record"><button class="edit"><small>${projectLabel(x)}${esc(time)} · ${x.rounds || 0} 次专注</small><br>${esc(x.title)}<p>${esc(view === 6 ? x.body : x.body.slice(0, 120))}</p></button>${gallery(x)}</div>
+    ${x.kind !== 3 ? '<button class="go">▶ 专注</button><button class="check">完成</button>' : ""}</div>`;
+}
+function render() {
+  if (!state) return;
+  document
+    .querySelectorAll("nav button")
+    .forEach((b) => b.classList.toggle("active", +b.dataset.view === view));
+  $("heading").textContent = [
+    day.value === iso() ? "今日计划" : "每日计划",
+    "全部笔记",
+    "任务看板",
+    "每日回顾",
+    "本地 AI 助手",
+    "灵感白板",
+    "Agent 工作区",
+  ][view];
+  $("dates").hidden = ![0, 3].includes(view);
+  $("query").hidden = view !== 1;
+  const items = state.items;
+  const scheduled = items
+    .filter((x) => x.date === day.value)
+    .sort((a, b) => a.time.localeCompare(b.time));
+  const empty = (msg) =>
+    `<div class="empty">${msg}<button class="primary" id="create">＋ 新建记录</button></div>`;
+  const list = (xs) => xs.map(card).join("");
+  $("workspace").hidden = view !== 6;
+  let html = view === 6 ? renderRoom() : "";
+  if (view === 0) {
+    html = `<h2>时间表　<small>${scheduled.length * 25} 分钟 · 已完成 ${scheduled.filter((x) => x.kind === 3).length} / ${scheduled.length}</small></h2>`;
+    html += list(scheduled) || empty("先安排一件 25 分钟能做完的小事");
+    const backlog = items.filter((x) => x.kind === 1);
+    if (backlog.length) html += "<h2>待安排</h2>" + list(backlog);
+  }
+  if (view === 1) {
+    const q = $("query").value.toLowerCase();
+    html =
+      list(
+        items.filter((x) => (x.title + " " + x.body).toLowerCase().includes(q)),
+      ) || empty("没有匹配的记录");
+  }
+  if (view === 2) {
+    html =
+      '<div class="board">' +
+      ["待办", "已安排", "已完成"]
+        .map(
+          (name, i) =>
+            `<div><h2>${name}</h2>${list(items.filter((x) => x.kind === i + 1)) || "<small>暂无任务</small>"}</div>`,
+        )
+        .join("") +
+      "</div>";
+  }
+  if (view === 3) {
+    const rounds = (state.history || []).filter((h) => h.date === day.value);
+    html =
+      `<article>专注 ${rounds.length * 25} 分钟　·　获得奖励 ${rounds.reduce((sum, h) => sum + (h.earned ?? 15), 0)} 分钟</article><h2>完成的任务</h2>` +
+      (list(items.filter((x) => x.done === day.value)) ||
+        "<small>暂无完成记录</small>");
+  }
+  if (view === 4) {
+    html = `<article><p>根据最近 20 条记录整理想法。模型在本机运行，建议请自行核对。</p><textarea rows="3" id="question" placeholder="今天先做什么？">${esc(question)}</textarea><button class="primary" id="ask" ${thinking ? "disabled" : ""}>${thinking ? "正在整理…" : "提问"}</button><div id="answer">${esc(answer)}</div></article>`;
+  }
+  if (view === 5) {
+    html = items.length
+      ? '<p>拖动卡片顶部调整位置，点正文编辑。</p><div id="canvas"><div id="surface">' +
+        items
+          .map(
+            (x, i) =>
+              `<div class="sticky" style="left:${Number(x.x ?? 16 + (i % 3) * 205)}px;top:${Number(x.y ?? 16 + Math.floor(i / 3) * 150)}px"><span class="grip">⠿　${["笔记", "待办", "已安排", "已完成"][x.kind]}</span><button><b>${esc(x.title)}</b><br>${esc(x.body.slice(0, 50))}</button></div>`,
+          )
+          .join("") +
+        "</div></div>"
+      : empty("新建一条笔记放在白板上");
+  }
+  const scroll = [$("canvas")?.scrollLeft || 0, $("canvas")?.scrollTop || 0];
+  $("content").innerHTML = html;
+  document.querySelectorAll("img[data-picture]").forEach(img=>loadImage(img,decodeURIComponent(img.dataset.picture)));zoom.detach();
+  zoom.attach(document.querySelectorAll(".gallery img"));
+  $("canvas")?.scrollTo(...scroll);
+  document.querySelectorAll(".sticky").forEach((card, i) => {
+    const grip = card.firstElementChild;
+    card.lastElementChild.onclick = () => edit(items[i]);
+    grip.onpointerdown = (e) => {
+      grip.setPointerCapture(e.pointerId);
+      const dx = e.clientX - card.offsetLeft,
+        dy = e.clientY - card.offsetTop;
+      card.style.zIndex = 2;
+      grip.onpointermove = (ev) => {
+        card.style.left = Math.max(0, Math.min(1410, ev.clientX - dx)) + "px";
+        card.style.top = Math.max(0, ev.clientY - dy) + "px";
+      };
+      grip.onpointerup = () => {
+        grip.onpointermove = null;
+        change((s) =>
+          Object.assign(s.items[i], { x: card.offsetLeft, y: card.offsetTop }),
+        );
+      };
+    };
+  });
+  if ($("ask")) {
+    $("question").oninput = (e) => (question = e.target.value);
+    $("ask").onclick = ask;
+  }
+  if ($("create")) $("create").onclick = () => $("add").click();
+  document.querySelectorAll("[data-id]").forEach((el) => {
+    const x = items[el.dataset.id];
+    el.querySelector(".edit").onclick = () => edit(x);
+    if (x.kind !== 3) {
+      el.querySelector(".go").onclick = () => begin("focus", 25, x);
+      el.querySelector(".check").onclick = () =>
+        change((s) =>
+          Object.assign(s.items[el.dataset.id], { kind: 3, done: iso() }),
+        );
+    }
+  });
+  $("wallet").textContent = "自由时间 · " + (state.credit || 0) + " 分钟";
+  $("settings").textContent = "每轮 +" + (state.earn ?? 15) + " 分钟 · 设置";
+  $("reward").textContent = "使用 " + (state.spend ?? 15) + " 分钟";
+  $("reward").disabled = (state.credit || 0) < (state.spend ?? 15);
+  display();
+}
+async function ask() {
+  thinking = true;
+  answer = "";
+  render();
+  try {
+    const r = await fetch("/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: question || "今天先做什么？" }),
+    });
+    answer = (await r.json()).answer || "请检查本地模型服务";
+  } catch {
+    answer = "连接失败，请重试";
+  }
+  thinking = false;
+  render();
+}
+function fields() {
+  $("slot").hidden = $("kind").selectedIndex !== 2;
+  $("date").required = $("time").required = !$("slot").hidden;
+}
+$("kind").onchange = fields;
+function edit(x, kind, quick = false) {
+  editing = { x, quick };
+  initPictures(x);
+  const [title, ...body] = (quick ? $("draft").value.trim() : "").split("\n");
+  $("title").value = x?.title || title;
+  $("body").value = x?.body || body.join("\n");
+  $("kind").selectedIndex = x?.kind ?? kind;
+  $("date").value = x?.date || day.value;
+  const now = new Date();
+  let n =
+    day.value === iso()
+      ? Math.max(
+          540,
+          Math.ceil((now.getHours() * 60 + now.getMinutes()) / 5) * 5,
+        )
+      : 540;
+  while (n <= 1415 && clash(n, day.value, x?.id)) n += 5;
+  $("time").value = x?.time || (n <= 1415 ? hhmm(n) : "");
+  $("remove").hidden = !x;
+  fields();
+  editor.showModal();
+}
+function clash(n, date, id) {
+  return state.items.some(
+    (x) => x.id !== id && x.date === date && Math.abs(mins(x.time) - n) < 25,
+  );
+}
+$("close").onclick = () => editor.close();
+$("add").onclick = () => edit(null, [2, 0, 1, 0, 0, 0, 0][view]);
+$("plan").onclick = () => edit(null, 2, true);
+$("note").onclick = () => edit(null, 0, true);
+$("remove").onclick = async () => {
+  if (
+    confirm("删除这条记录？") &&
+    (await change(
+      (s) => (s.items = s.items.filter((x) => x.id !== editing.x.id)),
+    ))
+  )
+    editor.close();
+};
+$("form").onsubmit = async (e) => {
+  e.preventDefault();
+  const { x, quick } = editing;
+  if (editing.busy) return;
+  const title =
+      $("title").value.trim() || (editing.pics.length ? "图片笔记" : ""),
+    kind = $("kind").selectedIndex;
+  if (!title) return alert("请输入标题");
+  const date = kind === 2 ? $("date").value : kind === 3 ? x?.date || "" : "";
+  const time = kind === 2 ? $("time").value : kind === 3 ? x?.time || "" : "";
+  if (date && clash(mins(time), date, x?.id))
+    return alert("这个时段已有安排，请换个时间");
+  if (
+    x &&
+    state.items.find((i) => i.id === x.id) !== x &&
+    JSON.stringify(state.items.find((i) => i.id === x.id)) !== JSON.stringify(x)
+  )
+    return alert("记录已更新，请重新打开");
+  const item = {
+    ...x,
+    id: x?.id || crypto.randomUUID(),
+    title,
+    project: $("project").value,
+    created: x?.created || Date.now(),
+    photos: editing.pics.map((p) => p.id),
+    body: $("body").value,
+    kind,
+    date,
+    time,
+    done: kind === 3 ? x?.done || iso() : "",
+  };
+  if (
+    await change((s) => {
+      s.uploads = uploads(editing);
+      s.items = [item, ...s.items.filter((i) => i.id !== item.id)];
+    })
+  ) {
+    editor.close();
+    if (quick) $("draft").value = "";
+    if (date) day.value = date;
+    $("query").value = "";
+    if (view === 6 && item.project) {
+      selectProject(item.project);
+      show(6);
+    } else show([1, 2, 0, 2][kind]);
+  } else {
+    $("photoStatus").textContent = $("sync").textContent;
+  }
+};
+
+let mutedEnd,
+  audio,
+  ringing,
+  wake,
+  retryAfter = 0;
+function unlock() {
+  try {
+    audio ||= new AudioContext();
+    audio.resume();
+    if (!wake && navigator.wakeLock)
+      navigator.wakeLock
+        .request("screen")
+        .then((w) => {
+          wake = w;
+          w.onrelease = () => (wake = null);
+        })
+        .catch(() => {});
+  } catch {
+    $("warning").textContent = "声音不可用，请设置系统闹钟";
+  }
+}
+function beep() {
+  if (!audio) return;
+  for (let i = 0; i < 3; i++) {
+    const o = audio.createOscillator(),
+      g = audio.createGain(),
+      at = audio.currentTime + i * 0.27;
+    o.frequency.value = [740, 930, 1100][i];
+    g.gain.setValueAtTime(0.001, at);
+    g.gain.exponentialRampToValueAtTime(0.24, at + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, at + 0.24);
+    o.connect(g).connect(audio.destination);
+    o.start(at);
+    o.stop(at + 0.25);
+  }
+}
+$("sound").onclick = () => {
+  unlock();
+  beep();
+};
+function begin(mode, n, x) {
+  if (state.timer) return alert("请先结束当前计时");
+  unlock();
+  change((s) => {
+    if (mode === "reward") s.credit -= n;
+    s.timer = {
+      mode,
+      earned: s.earn ?? 15,
+      id: x?.id,
+      title: x?.title,
+      end: Date.now() + n * 60000,
+    };
+  });
+}
+$("reward").onclick = () => begin("reward", state.spend ?? 15);
+$("alarm").onclick = () => {
+  const n = Number(prompt("几分钟后叫醒你？输入 1 到 25 的整数", "15"));
+  if (!n) return;
+  if (!Number.isInteger(n) || n < 1 || n > 25)
+    return alert("请输入 1 到 25 的整数");
+  begin("alarm", n);
+};
+$("start").onclick = () => {
+  const t = state.timer;
+  if (!t) return begin("focus", 25);
+  unlock();
+  if (t.fired || (t.end && t.end <= Date.now())) return;
+  change((s) => {
+    if (t.end) {
+      s.timer.left = t.end - Date.now();
+      s.timer.end = null;
+    } else s.timer.end = Date.now() + t.left;
+  });
+};
+$("reset").onclick = () => {
+  if (
+    state.timer &&
+    confirm("结束计时？未完成的专注没有奖励，已使用的自由时间不退回。")
+  )
+    change((s) => (s.timer = null));
+};
+function finish() {
+  change((s) => {
+    const t = s.timer;
+    t.fired = true;
+    if (t.mode === "focus") {
+      s.credit = (s.credit || 0) + (t.earned ?? 15);
+      (s.history ||= []).push({
+        date: iso(new Date(t.end)),
+        id: t.id,
+        earned: t.earned ?? 15,
+      });
+      const x = s.items.find((x) => x.id === t.id);
+      if (x) x.rounds = (x.rounds || 0) + 1;
+    }
+  });
+}
+$("dismiss").onclick = () => {
+  if (ringing) {
+    clearInterval(ringing);
+    ringing = null;
+  }
+  $("ring").close();
+  mutedEnd = state.timer?.end;
+  if (state.timer?.fired) change((s) => (s.timer = null));
+  else {
+    mutedEnd = state.timer?.end;
+    $("sync").textContent = "等待保存闹钟状态";
+  }
+};
+$("ring").oncancel = (e) => {
+  e.preventDefault();
+  $("dismiss").click();
+};
+function display() {
+  if (!state) return;
+  const t = state.timer;
+  const secs = t?.fired
+    ? 0
+    : t
+      ? Math.max(0, Math.ceil((t.end ? t.end - Date.now() : t.left) / 1000))
+      : 1500;
+  $("clock").textContent = pad(Math.floor(secs / 60)) + ":" + pad(secs % 60);
+  $("target").textContent =
+    t?.title ||
+    { focus: "自由专注", reward: "自由时间 · 休息一下", alarm: "小睡闹钟" }[
+      t?.mode
+    ] ||
+    "选择一件事，专心做完它";
+  $("start").textContent = !t ? "开始专注" : t.end ? "暂停" : "继续";
+  document.querySelector(".focus small").textContent = t
+    ? { focus: "专注", reward: "休息", alarm: "闹钟" }[t.mode]
+    : "25 分钟";
+  $("warning").textContent =
+    t && audio?.state !== "running"
+      ? "请点击试听启用声音，保持页面开启"
+      : "请保持页面开启，锁屏可能延迟响铃";
+  if (t?.fired && t.end === mutedEnd && !saving && Date.now() > retryAfter) {
+    retryAfter = Date.now() + 3000;
+    change((s) => (s.timer = null));
+    return;
+  }
+  if (t && !secs && !ringing && t.end !== mutedEnd) {
+    $("message").textContent =
+      t.mode === "focus"
+        ? `专注完成！获得 ${t.earned ?? 15} 分钟自由时间`
+        : "时间到，该起来啦！";
+    $("ring").showModal();
+    beep();
+    ringing = setInterval(beep, 1600);
+  }
+  if ((!t || secs > 0) && ringing) {
+    clearInterval(ringing);
+    ringing = null;
+    $("ring").close();
+  }
+  if (!t && wake) wake.release();
+  if (t && !secs && !t.fired && !saving && Date.now() > retryAfter) {
+    retryAfter = Date.now() + 3000;
+    finish();
+  }
+}
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    display();
+    if (state?.timer) unlock();
+  }
+});
+load();
+setInterval(load, 5000);
+setInterval(display, 250);
+setupAgents();
+$("settings").onclick = () => {
+  $("earn").value = state.earn ?? 15;
+  $("spend").value = state.spend ?? 15;
+  $("rewards").showModal();
+};
+$("cancelPref").onclick = () => $("rewards").close();
+$("preferences").onsubmit = async (e) => {
+  e.preventDefault();
+  if (
+    await change((s) => {
+      s.earn = $("earn").valueAsNumber;
+      s.spend = $("spend").valueAsNumber;
+    })
+  )
+    $("rewards").close();
+};
+
+</script>
+  
+</html>
+
+<!--MIT License
+
+Copyright © 2012 Sebastian Tschan, https://blueimp.net
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+The MIT License (MIT)
+
+Copyright 2018-present Chen Fengyuan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+The MIT License (MIT)
+
+Copyright (c) 2016-present François Chalifour
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
