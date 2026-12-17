@@ -732,7 +732,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
       </div>
       <div class="row">
         <button type="button" id="remove">删除</button><button type="button" id="focusItem">专注</button><button type="button" id="finishItem">完成</button
-        ><button class="primary">保存</button>
+        >
+        <button type="button" id="cancelEdit">取消</button>
+        <button class="primary">保存</button>
       </div>
     </form>
   </dialog>
@@ -1536,6 +1538,7 @@ function clash(n, date, id, duration=25) {
   );
 }
 $("close").onclick = () => editor.close();
+$("cancelEdit").onclick = () => editor.close();
 $("add").onclick = () => edit(null, [2, 0, 1, 0, 0, 0, 0][view]);
 $("plan").onclick = () => edit(null, 2, true);
 $("note").onclick = () => edit(null, 0, true);

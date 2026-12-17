@@ -15,5 +15,6 @@ jobs:
         run: |
           set -eu
           gh api "repos/profunction/OwnNoted/contents/OwnNoted.html?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw+json" > OwnNoted.html
-          echo '00959e7310fc49bd1460a40e8ac0a0ac177ca0be575fce40a722f68572831a09  OwnNoted.html' | sha256sum -c -
-          gh release upload v0.3.0 OwnNoted.html -R profunction/OwnNoted
+          echo '579880bac77e910a67a651179dc2e2294ecd2700717735154b424164527a5d66  OwnNoted.html' | sha256sum -c -
+          cp OwnNoted.html OwnNoted-Cancel.html
+          gh release upload v0.3.0 OwnNoted-Cancel.html -R profunction/OwnNoted
