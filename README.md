@@ -1,4 +1,16 @@
-# OwnNoted for macOS
+# OwnNoted
+
+[下载日历网页版 v0.3.0](https://github.com/profunction/OwnNoted/releases/download/v0.3.0/OwnNoted-Calendar.zip) · [版本说明](https://github.com/profunction/OwnNoted/releases/tag/v0.3.0)
+
+解压后用 Chrome 普通窗口打开 **OwnNoted.html**。无需安装应用。点月历里的日期查看当天，拖动周历里的安排改期，拉动底边调整时长。3D 时钟使用 Three.js，日历使用 FullCalendar。
+
+以下是示例周历。首次打开的日历为空。
+
+![OwnNoted 示例周历](calendar-preview.png)
+
+数据保存在当前浏览器。升级前请导出备份，再在新版的「备份与恢复」里恢复。闹钟需要保持页面打开、电脑唤醒并允许播放声音。
+
+## 旧版 macOS 应用
 
 [下载 0.2.1 测试版](https://github.com/profunction/OwnNoted/releases/tag/v0.2.1)
 
