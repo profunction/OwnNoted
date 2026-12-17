@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   offline:
-    runs-on: macos-26
+    runs-on: macos-15-intel
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -31,4 +31,6 @@ jobs:
       - name: Add offline fallback to the existing release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload v0.2.1 OwnNoted-Offline.zip
+        run: |
+          if gh release view v0.2.1 --json assets --jq ".assets[].name" | grep -qx OwnNoted-Offline.zip; then exit 0; fi
+          gh release upload v0.2.1 OwnNoted-Offline.zip

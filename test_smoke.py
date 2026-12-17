@@ -38,6 +38,7 @@ with sync_playwright() as p:
         "window.offset=0; const original=Date.now;Date.now=()=>original()+window.offset; window.offset=1500000"
     )
     page.wait_for_selector("#ring[open]")
+    wait("state.timer?.fired")
     assert page.evaluate(
         'state.credit===15 && audio.state==="running" && state.items[0].rounds===1'
     )
