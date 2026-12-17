@@ -33,4 +33,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp OwnNoted.html OwnNoted-Daily-Goals.html
-          gh release upload v0.3.0 OwnNoted-Daily-Goals.html
+          gh release upload v0.3.0 OwnNoted-Daily-Goals.html --clobber

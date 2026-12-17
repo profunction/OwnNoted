@@ -631,8 +631,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   white-space: nowrap;
   max-width: 100%;
 }
-.fc .fc-daygrid-day-top { min-width: 0; }
-.fc .fc-daygrid-day-number { min-width: 0; max-width: 100%; }
+.fc .has-calendar-goal { flex-direction: column; }
+.fc .has-calendar-goal .fc-daygrid-day-number { align-self: flex-end; }
+.fc .has-calendar-goal .calendar-goal { margin: 0 4px 3px; }
 .fc .dayHead { max-width: 100%; }
 </style>
   <header>
@@ -1319,9 +1320,15 @@ function bindCalendar(oldScroll){
      button.onclick=()=>goDay(arg.date)
      return {domNodes:[button]}
    },
-   dayCellContent:arg=>({
-     domNodes:[document.createTextNode(String(arg.date.getDate())), ...(month ? calendarGoal(arg.date) : [])]
-   }),
+   dayCellContent:arg=>String(arg.date.getDate()),
+   dayCellDidMount:arg=>{
+     if (!month) return
+     const top = arg.el.querySelector(".fc-daygrid-day-top")
+     const goals = calendarGoal(arg.date)
+     if (!top || !goals.length) return
+     top.classList.add("has-calendar-goal")
+     top.append(...goals)
+   },
    eventTimeFormat:{hour:"2-digit",minute:"2-digit",hour12:false},
    displayEventEnd:!month,eventMinHeight:21,
    eventDidMount:arg=>{
