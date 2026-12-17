@@ -1,12 +1,21 @@
 # OwnNoted for macOS
 
-[下载 OwnNoted 0.2.0 测试版](https://github.com/profunction/OwnNoted/releases/tag/v0.2.0)
+[下载 0.2.1 测试版](https://github.com/profunction/OwnNoted/releases/tag/v0.2.1)
 
-适用于 macOS 13 及以上。在苹果菜单的「关于本机」查看芯片型号。
+旧版 0.2.0 未通过 macOS 资源完整性检查，请改用新版。
 
-- Apple 芯片（M 系列）请选择 `OwnNoted-arm64.zip`。
-- Intel 处理器请选择 `OwnNoted-x64.zip`。
+适用于 macOS 13 及以上。使用 Apple 自带的 codesign 和 ditto 重新签名、打包，解压后在 macOS 上检查签名、启动应用并检查工作台。
 
-解压后把 OwnNoted.app 拖到「应用程序」。首次录音时请允许麦克风访问。应用使用本机 SQLite 数据库，支持图文笔记、Whisper 离线语音转写、项目记录、日程、专注计时和自定义奖励。
+- Apple M 系列芯片请选择 OwnNoted-arm64.zip。
+- Intel 处理器请选择 OwnNoted-x64.zip。
 
-本版本仅做了临时签名，未经 Apple Developer ID 签名、公证或 Mac 真机测试。macOS 可能会阻止启动。语音转写可能有误，请核对后再保存。电脑休眠或应用关闭会影响闹钟，请勿将它作为唯一叫醒方式。
+请先将旧的 OwnNoted.app 移出下载目录，再解压新版，将应用拖入「应用程序」。不需要删除个人数据。
+
+此测试版采用临时签名，未经 Apple Developer ID 签名或公证。自动化测试不能保证 macOS 会允许浏览器下载的应用首次启动。如果出现「已损坏」警告，请勿绕过安全检查。若仅提示无法验证开发者，请在确认来源可信后参阅 [Apple 打开应用的说明](https://support.apple.com/zh-cn/102445)。
+
+### SHA-256
+
+```
+1371efb66578e22a02218d23d3437617c198f04efff401a908beea0313fbe9d1  OwnNoted-arm64.zip
+7da324af13ca92a0ed200c408e95de10a4294611cc84c9b6790bf4faa475df34  OwnNoted-x64.zip
+```
