@@ -24,6 +24,7 @@ with sync_playwright() as p:
     page.fill("#time", "09:00")
     click("#form .primary")
     page.wait_for_selector(".go")
+    wait("state.items[0]?.kind===2")
     assert "09:25" in page.inner_text("#content")
     click(".go")
     wait("state.timer?.end>0")
