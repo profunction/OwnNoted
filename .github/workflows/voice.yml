@@ -1,0 +1,41 @@
+name: Verify local Whisper with macOS Chrome
+on:
+  push:
+    branches: [ownnoted-voice-030]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: macos-15-intel
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble model and run offline audio test
+        env:
+          CHROME: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+        run: |
+          set -eu
+          mkdir -p .mac/wasm
+          cd .mac
+          curl -fsSL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.tar.bz2 -o model.tar.bz2
+          curl -fsSL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-wasm-2.0.4-vad-asr-whisper-tiny-en-silero-vad.tar.bz2 -o wasm.tar.bz2
+          echo '911b2083efd7c0dca2ac3b358b75222660dc09fb716d64fbfc417ba6c99ff3de  model.tar.bz2' | shasum -a 256 -c -
+          echo '5f47e0259837a031dbd19d4b6e160f11f0df3dd485b635975795fc1ef295ec94  wasm.tar.bz2' | shasum -a 256 -c -
+          tar xf model.tar.bz2
+          tar xf wasm.tar.bz2 -C wasm
+          cd ..
+          python3 offline/voice_build.py
+          zip -1 -j OwnNoted-Voice.zip dist/OwnNoted-Voice.html dist/Whisper.js desktop/notices/*.txt
+          python3 -m venv .venv
+          .venv/bin/python -m pip install playwright==1.56.0
+          if ! .venv/bin/python offline/test_voice.py >report 2>&1; then
+            echo "::error::$(tail -c 1400 report | tr '\n' ' ')"
+            exit 1
+          fi
+          cat report
+      - name: Add verified download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v0.3.0 OwnNoted-Voice.zip
