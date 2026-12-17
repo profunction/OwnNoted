@@ -3,22 +3,36 @@ on:
   push:
     branches: [mac-verify-021]
 permissions:
-  contents: read
+  contents: write
 jobs:
   verify:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-15
+            sha: 68c92d942a1db9e85755a0b6176e02fa6cc7b0a2a59ec04e93e9d881954f4524
+          - arch: x64
+            runner: macos-15-intel
+            sha: b6c5f6d05a59434e1ffd068a36c5db2c6654c90e2a5f818e117078185b4be875
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     steps:
       - name: Verify original archive and inspect signatures
         run: |
           set -eu
           uname -m
-          curl -fsSL --retry 3 https://github.com/profunction/OwnNoted/releases/download/v0.2.0/OwnNoted-arm64.zip -o original.zip
-          echo '68c92d942a1db9e85755a0b6176e02fa6cc7b0a2a59ec04e93e9d881954f4524  original.zip' | shasum -a 256 -c -
+          curl -fsSL --retry 3 https://github.com/profunction/OwnNoted/releases/download/v0.2.0/OwnNoted-${{ matrix.arch }}.zip -o original.zip
+          echo '${{ matrix.sha }}  original.zip' | shasum -a 256 -c -
           ditto -xk original.zip .
           codesign -dv --verbose=4 OwnNoted.app
-          codesign --verify --deep --strict --verbose=2 OwnNoted.app || echo "Original signature check failed"
-          spctl --assess --type execute --verbose=4 OwnNoted.app || echo "Original assessment rejected"
+          if codesign --verify --deep --strict --verbose=1 OwnNoted.app 2>orig.txt; then
+            echo "::notice::Original signature valid"
+          else
+            echo "::warning::Original signature failed $(head -c 500 orig.txt | tr '\n' ' ')"
+          fi
+          spctl --assess --type execute --verbose=4 OwnNoted.app 2>assessment || echo "::notice::Original gatekeeper $(head -c 400 assessment | tr '\n' ' ')"
           find OwnNoted.app -name '*.node' -exec codesign --verify --verbose=2 {} \;
       - name: Repackage with native Apple tools
         run: |
@@ -30,11 +44,11 @@ jobs:
           find "$app/Contents/Resources/app" \( -name '*.node' -o -name '*.dylib' \) -exec codesign --force --sign - {} \;
           codesign --force --deep --sign - "$app"
           codesign --verify --deep --strict --verbose=2 "$app"
-          ditto -c -k --keepParent "$app" OwnNoted-arm64.zip
+          ditto -c -k --keepParent "$app" OwnNoted-${{ matrix.arch }}.zip
           mkdir check
-          ditto -xk OwnNoted-arm64.zip check
+          ditto -xk OwnNoted-${{ matrix.arch }}.zip check
           codesign --verify --deep --strict --verbose=1 check/OwnNoted.app
-          spctl --assess --type execute -vv check/OwnNoted.app || echo "Not notarized"
+          spctl --assess --type execute -vv check/OwnNoted.app 2>assessment || echo "::notice::New gatekeeper $(head -c 400 assessment | tr '\n' ' ')"
       - name: Launch app and check the rendered workspace
         run: |
           set -eu
@@ -57,3 +71,10 @@ jobs:
             process.exit(text.includes('已同步') && text.includes('录音转文字') ? 0:1)
           }
           JS
+
+      - name: Attach only tested package to prerelease draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release upload v0.2.1 OwnNoted-${{ matrix.arch }}.zip --repo profunction/OwnNoted
