@@ -1,0 +1,28 @@
+name: Upload verified OwnNoted 0.2.0 archives
+on:
+  push:
+    branches: [mac-release-v0.2.0]
+    paths: [publish-ready]
+permissions:
+  contents: write
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify both ZIP files and attach them to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cat arm64/part-* > OwnNoted-arm64.zip
+          cat x64/part-* > OwnNoted-x64.zip
+          cat > SHA256SUMS <<'HASHES'
+          68c92d942a1db9e85755a0b6176e02fa6cc7b0a2a59ec04e93e9d881954f4524  OwnNoted-arm64.zip
+          b6c5f6d05a59434e1ffd068a36c5db2c6654c90e2a5f818e117078185b4be875  OwnNoted-x64.zip
+          HASHES
+          sha256sum -c SHA256SUMS
+          gh release upload v0.2.0 OwnNoted-arm64.zip OwnNoted-x64.zip SHA256SUMS
