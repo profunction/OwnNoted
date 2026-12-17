@@ -1,0 +1,59 @@
+name: Test Mac package on Apple Silicon
+on:
+  push:
+    branches: [mac-verify-021]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - name: Verify original archive and inspect signatures
+        run: |
+          set -eu
+          uname -m
+          curl -fsSL --retry 3 https://github.com/profunction/OwnNoted/releases/download/v0.2.0/OwnNoted-arm64.zip -o original.zip
+          echo '68c92d942a1db9e85755a0b6176e02fa6cc7b0a2a59ec04e93e9d881954f4524  original.zip' | shasum -a 256 -c -
+          ditto -xk original.zip .
+          codesign -dv --verbose=4 OwnNoted.app
+          codesign --verify --deep --strict --verbose=2 OwnNoted.app || echo "Original signature check failed"
+          spctl --assess --type execute --verbose=4 OwnNoted.app || echo "Original assessment rejected"
+          find OwnNoted.app -name '*.node' -exec codesign --verify --verbose=2 {} \;
+      - name: Repackage with native Apple tools
+        run: |
+          set -eu
+          app=OwnNoted.app
+          plutil -replace CFBundleShortVersionString -string 0.2.1 "$app/Contents/Info.plist"
+          plutil -replace CFBundleVersion -string 3 "$app/Contents/Info.plist"
+          sed -i '' 's/"version":"0.2.0"/"version":"0.2.1"/' "$app/Contents/Resources/app/package.json"
+          find "$app/Contents/Resources/app" \( -name '*.node' -o -name '*.dylib' \) -exec codesign --force --sign - {} \;
+          codesign --force --deep --sign - "$app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          ditto -c -k --keepParent "$app" OwnNoted-arm64.zip
+          mkdir check
+          ditto -xk OwnNoted-arm64.zip check
+          codesign --verify --deep --strict --verbose=1 check/OwnNoted.app
+          spctl --assess --type execute -vv check/OwnNoted.app || echo "Not notarized"
+      - name: Launch app and check the rendered workspace
+        run: |
+          set -eu
+          check/OwnNoted.app/Contents/MacOS/Electron --remote-debugging-port=9322 >app.log 2>&1 &
+          pid=$!
+          trap 'cat app.log; kill "$pid" || true' EXIT
+          sleep 8
+          curl -fsS http://127.0.0.1:9322/json/list >pages.json
+          cat pages.json
+          node - <<'JS'
+          const pages=require('./pages.json')
+          const page=pages.find(p=>p.url==='ownnoted://local/index.html')
+          if (!page) throw Error('App did not load')
+          const ws=new WebSocket(page.webSocketDebuggerUrl)
+          setTimeout(()=>process.exit(1),15000)
+          ws.onopen=()=>ws.send(JSON.stringify({id:1,method:'Runtime.evaluate',params:{expression:'document.body.innerText',returnByValue:true}}))
+          ws.onmessage=e=>{
+            const text=JSON.parse(e.data).result.result.value
+            console.log(text)
+            process.exit(text.includes('已同步') && text.includes('录音转文字') ? 0:1)
+          }
+          JS
