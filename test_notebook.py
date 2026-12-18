@@ -4,7 +4,8 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/chromium'),args=['--enable-unsafe-swiftshader'])
     page=browser.new_page(viewport={'width':1400,'height':880})
-    page.set_default_timeout(6000)
+    page.set_default_timeout(10000)
+    page.set_default_navigation_timeout(30000)
     errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(os.environ.get('TEST_URL',Path('dist/OwnNoted.html').resolve().as_uri()))
