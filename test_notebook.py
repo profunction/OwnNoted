@@ -36,10 +36,16 @@ with sync_playwright() as p:
     assert box['width'] >= 250 and box['height'] >= 210, box
     assert page.locator('#notebookStickyText').evaluate(
         'el => el.clientHeight >= 6 * parseFloat(getComputedStyle(el).lineHeight)')
+    name = page.locator('#notebookStickyName')
+    assert name.input_value() == ''
+    name.fill('灵感')
+    name.fill('提案提醒')
+    name.press('Enter')
+    assert page.evaluate("document.activeElement.id === 'notebookStickyText'")
     page.fill('#notebookStickyText','先发草稿给自己看。')
     target=page.locator('#notebookStickyHandle')
     initial=target.bounding_box()
-    page.mouse.move(initial['x']+48,initial['y']+12)
+    page.mouse.move(initial['x']+initial['width']/2,initial['y']+12)
     page.mouse.down()
     page.mouse.move(initial['x']-155,initial['y']+160,steps=12)
     page.mouse.up()
@@ -49,6 +55,7 @@ with sync_playwright() as p:
     page.reload()
     page.get_by_role('button',name='笔记',exact=True).click()
     assert page.input_value('#notebookStickyText')=='先发草稿给自己看。'
+    assert name.input_value() == '提案提醒'
     restored=target.bounding_box()
     assert abs(restored['x']-final['x'])<3 and abs(restored['y']-final['y'])<3,(restored,final)
     page.get_by_role('button',name='当天目标',exact=True).click()

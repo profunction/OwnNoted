@@ -929,22 +929,33 @@ main.goals-view { max-width: 860px; }
   padding-inline-end: 8px;
 }
 #notebookStickyColor {
-  max-width: min(104px, 48%);
+  width: auto;
+  max-width: 40%;
   padding: 4px 6px;
   font-size: 13px;
   background: #ffffffb5;
 }
-#notebookStickyHandle {
-  display: block;
+#notebookStickyName {
   flex: 1;
   min-width: 0;
+  margin-right: 6px;
+  padding: 5px 4px;
   border: 0;
-  border-radius: 10px 0 0 0;
-  padding: 10px 12px;
-  text-align: left;
+  border-radius: 5px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+}
+#notebookStickyName:hover, #notebookStickyName:focus { background: #ffffffa6; }
+#notebookStickyName:focus { text-overflow: clip; }
+#notebookStickyHandle {
+  flex: 0 0 34px;
+  height: 40px;
+  padding: 0;
   background: transparent;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 18px;
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -1133,7 +1144,8 @@ main.goals-view { max-width: 860px; }
             </div>
             <div id="notebookSticky" hidden>
               <div class="notebook-sticky-bar">
-                <button type="button" id="notebookStickyHandle" aria-label="移动便签，可使用方向键">⠿ 便签</button>
+                <button type="button" id="notebookStickyHandle" aria-label="移动便签，可使用方向键">⠿</button>
+                <input id="notebookStickyName" aria-label="名字" placeholder="输入名字" autocomplete="off" />
                 <select id="notebookStickyColor" aria-label="便签颜色">
                   <option value="blue">蓝色</option>
                   <option value="yellow">黄色</option>
@@ -1844,7 +1856,8 @@ function bindCalendar(oldScroll){
   ["请选择", "Choose a style", "Pilih gaya"],
   ["自由笔记", "Freeform note", "Nota bebas"],
   ["区块编辑", "Block editor", "Editor blok"],
-  ["⠿ 便签", "⠿ Sticky note", "⠿ Nota lekat"],
+  ["名字", "Name", "Nama"],
+  ["输入名字", "Enter name", "Masukkan nama"],
   ["移动便签，可使用方向键", "Move sticky note with arrow keys", "Alih nota lekat dengan kekunci arah"],
   ["便签颜色", "Sticky note colour", "Warna nota lekat"],
   ["便签内容", "Sticky note text", "Kandungan nota lekat"],
@@ -52626,6 +52639,8 @@ ${r?`${l("light")}{${r}}`:""}`}function Lg({theme:e,color:n,colorScheme:a,name:t
 const notebookBody = $("notebookBody");
 const notebookMemo = $("notebookSticky");
 const notebookHandle = $("notebookStickyHandle");
+const notebookStickyName = $("notebookStickyName");
+const notebookStickyText = $("notebookStickyText");
 const notebookStickyColor = $("notebookStickyColor");
 const notebookWriting = $("notebookWriting");
 const notebookPatches = new Map();
@@ -52816,10 +52831,12 @@ function renderNotes() {
   notebookStickyColor.value = item.memoColor || "blue";
   if (!notebookStickyColor.value) notebookStickyColor.value = "blue";
   notebookMemo.dataset.color = notebookStickyColor.value;
-  if ($("notebookStickyText") !== document.activeElement || $("notebookStickyText").dataset.noteId !== item.id) {
-    $("notebookStickyText").value = item.memoText || "";
+  for (const [input, value] of [[notebookStickyName, item.memoName], [notebookStickyText, item.memoText]]) {
+    if (input !== document.activeElement || input.dataset.noteId !== item.id) {
+      input.value = value || "";
+      input.dataset.noteId = item.id;
+    }
   }
-  $("notebookStickyText").dataset.noteId = item.id;
   if (!notebookDrag) positionNotebookMemo(item.memoPosition);
   renderNotebookPictures(item);
   updateBook(item.id, items);
@@ -52919,13 +52936,21 @@ $("notebookStickyToggle").onclick = () => {
   $("notebookActions").open = false;
   queueNotebookSave(item.id, { title: item.title || "无标题", memoOpen: !item.memoOpen });
   renderNotes();
-  if (!notebookMemo.hidden) $("notebookStickyText").focus();
+  if (!notebookMemo.hidden) notebookStickyText.focus();
 };
 notebookStickyColor.onchange = () => {
   notebookMemo.dataset.color = notebookStickyColor.value;
   queueNotebookSave(notebookSelection, { memoColor: notebookStickyColor.value });
 };
-$("notebookStickyText").oninput = event =>
+notebookStickyName.oninput = event =>
+  queueNotebookSave(notebookSelection, { memoName: event.target.value });
+notebookStickyName.onkeydown = event => {
+  if (event.key === "Enter" && !event.isComposing) {
+    event.preventDefault();
+    notebookStickyText.focus();
+  }
+};
+notebookStickyText.oninput = event =>
   queueNotebookSave(notebookSelection, { memoText: event.target.value });
 
 let notebookDrag;
