@@ -21,7 +21,7 @@ jobs:
           ditto -xk OwnNoted-Calendar.zip dist
           python3 -m venv .venv
           .venv/bin/python -m pip install playwright==1.56.0
-          for test in test_goals.py test_calendar.py test_notebook.py test_note_styles.py; do
+          for test in test_book.py test_goals.py test_notebook.py test_photo_removal.py test_note_styles.py; do
             if ! .venv/bin/python "$test" >report 2>&1; then
               echo "::error::$(tail -c 1200 report | tr '\n' ' ')"
               exit 1
@@ -32,5 +32,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp OwnNoted.html OwnNoted-Daily-Planner.html
-          gh release upload v0.3.0 OwnNoted-Daily-Planner.html
+          cp OwnNoted.html OwnNoted-Notebook.html
+          gh release upload v0.3.0 OwnNoted-Notebook.html
