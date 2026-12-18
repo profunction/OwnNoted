@@ -31,6 +31,11 @@ with sync_playwright() as p:
     else: raise AssertionError("Pasted image did not load")
     page.click('#notebookActions summary')
     page.click('#notebookStickyToggle')
+    memo = page.locator('#notebookSticky')
+    box = memo.bounding_box()
+    assert box['width'] >= 250 and box['height'] >= 210, box
+    assert page.locator('#notebookStickyText').evaluate(
+        'el => el.clientHeight >= 6 * parseFloat(getComputedStyle(el).lineHeight)')
     page.fill('#notebookStickyText','先发草稿给自己看。')
     target=page.locator('#notebookStickyHandle')
     initial=target.bounding_box()
@@ -56,6 +61,12 @@ with sync_playwright() as p:
     page.get_by_text('目标 · 完成客户提案',exact=True).wait_for()
     page.get_by_role('button',name='笔记',exact=True).click()
     page.set_viewport_size({'width':375,'height':760})
+    page.wait_for_function("""() => {
+        const area = document.getElementById('notebookWriting').getBoundingClientRect();
+        const memo = document.getElementById('notebookSticky').getBoundingClientRect();
+        return memo.width > 0 && memo.left >= area.left && memo.right <= area.right + 1 &&
+               memo.top >= area.top && memo.bottom <= area.bottom + 1;
+    }""")
     for _ in range(20):
         if page.evaluate('document.documentElement.scrollWidth <= 375'):
             break

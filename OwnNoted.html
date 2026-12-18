@@ -911,7 +911,7 @@ main.goals-view { max-width: 860px; }
   --memo-paper: #edf1ff;
   --memo-bar: #dce5ff;
   --memo-border: #d8e0fb;
-  width: min(180px, 100%);
+  width: min(260px, 80%);
   border: 1px solid var(--memo-border);
   border-radius: 11px;
   background: var(--memo-paper);
@@ -926,12 +926,12 @@ main.goals-view { max-width: 860px; }
   align-items: center;
   background: var(--memo-bar);
   border-radius: 10px 10px 0 0;
-  padding-inline-end: 5px;
+  padding-inline-end: 8px;
 }
 #notebookStickyColor {
-  max-width: 88px;
-  padding: 3px 1px;
-  font-size: 11px;
+  max-width: min(104px, 48%);
+  padding: 4px 6px;
+  font-size: 13px;
   background: #ffffffb5;
 }
 #notebookStickyHandle {
@@ -940,11 +940,11 @@ main.goals-view { max-width: 860px; }
   min-width: 0;
   border: 0;
   border-radius: 10px 0 0 0;
-  padding: 7px 8px;
+  padding: 10px 12px;
   text-align: left;
   background: transparent;
   color: var(--ink);
-  font-size: 13px;
+  font-size: 14px;
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -953,7 +953,9 @@ main.goals-view { max-width: 860px; }
 #notebookStickyText {
   display: block;
   width: 100%;
-  padding: 9px 12px;
+  padding: 12px 15px;
+  font-size: 16px;
+  line-height: 1.6;
   border: 0;
   background: transparent;
   resize: none;
@@ -1140,7 +1142,7 @@ main.goals-view { max-width: 860px; }
                   <option value="purple">紫色</option>
                 </select>
               </div>
-              <textarea id="notebookStickyText" rows="4" aria-label="便签内容" placeholder="先记一句…"></textarea>
+              <textarea id="notebookStickyText" rows="6" aria-label="便签内容" placeholder="先记一句…"></textarea>
             </div>
           </div>
         </div>
