@@ -55,6 +55,14 @@ with sync_playwright() as p:
     page.get_by_text('目标 · 完成客户提案',exact=True).wait_for()
     page.get_by_role('button',name='笔记',exact=True).click()
     page.set_viewport_size({'width':375,'height':760})
-    assert page.evaluate('document.documentElement.scrollWidth<=375')
+    for _ in range(20):
+        if page.evaluate('document.documentElement.scrollWidth <= 375'):
+            break
+        page.wait_for_timeout(50)
+    else:
+        overflow = page.evaluate('''[...document.querySelectorAll('body *')]
+          .filter(el => el.getBoundingClientRect().right > 376)
+          .slice(0, 8).map(el => [el.tagName, el.id, el.getBoundingClientRect().right])''')
+        raise AssertionError(overflow)
     assert not errors,errors
     print('Verified shared goals, pasted image, notebook save, sticky dragging and reload, and mobile layout')
