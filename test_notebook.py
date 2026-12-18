@@ -48,7 +48,7 @@ with sync_playwright() as p:
     assert abs(restored['x']-final['x'])<3 and abs(restored['y']-final['y'])<3,(restored,final)
     page.get_by_role('button',name='当天目标',exact=True).click()
     page.fill('#goalText','完成客户提案')
-    page.click('#dailyGoal button')
+    page.click("#saveGoals")
     page.locator("#goalStatus").get_by_text("已保存",exact=True).wait_for()
     page.click('nav [data-view="0"]')
     assert page.input_value('#goalText')=='完成客户提案'

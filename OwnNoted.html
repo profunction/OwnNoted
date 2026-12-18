@@ -602,21 +602,75 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .fc .fc-timegrid-event:hover .fc-event-resizer-end:after{content:"";display:block;background:currentColor;opacity:.55;width:22px;height:3px;border-radius:2px;margin:2px auto}
 
 #dailyGoal {
-  padding: 16px;
+  padding: 0;
+  overflow: hidden;
   margin-bottom: 14px;
   border: 1px solid var(--border);
   border-radius: 16px;
   background: #fff;
 }
-#goalDate, #goalStatus { color: #526282; font-size: .8rem; }
-#goalDate { margin-inline-start: .4rem; }
-#goalText { width: 100%; margin-top: 8px; resize: vertical; }
-.goal-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-top: 8px;
+.goal-head, .goal-actions { display: flex; align-items: center; gap: 12px; padding: 15px 20px; }
+.goal-head h2 { font-size: 16px; margin: 0; }
+#goalCount { font-size: 13px; font-weight: 650; color: var(--accent); white-space: nowrap; }
+#goalProgress { width: min(170px, 24%); height: 7px; border: 0; border-radius: 6px; overflow: hidden; }
+#goalProgress::-webkit-progress-bar { background: #e8ecf8; }
+#goalProgress::-webkit-progress-value { background: var(--accent); border-radius: 6px; }
+#openGoals { margin-left: auto; color: #4159c4; font-size: 13px; text-decoration: none; }
+#goalTable { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+#goalTable th { color: #53668b; background: #f5f7fd; font-size: 12px; text-align: left; font-weight: 600; padding: 10px 12px; }
+#goalTable td { padding: 8px 5px; }
+#goalTable tr { border-block: 1px solid #e7ecf7; }
+#goalTable .goal-done { width: 66px; text-align: center; }
+#goalTable .goal-time { width: 137px; }
+#goalTable .goal-tools { width: 169px; text-align: right; padding-right: 14px; }
+#goalTable button { padding: 6px; background: transparent; color: #4258ba; font-size: 12px; }
+#goalTable button:hover { background: #edf1ff; }
+#goalTable .delete-goal { font-size: 18px; color: #7886a0; vertical-align: middle; }
+#goalTable .delete-goal:hover { background: #fff2f4; color: #973447; }
+#goalTable button:disabled { opacity: .38; cursor: default; }
+.goal-name { display: flex; align-items: center; }
+#goalTable .goal-star { color: #7f90b6; font-size: 20px; line-height: 1; }
+#goalTable .goal-star[aria-pressed="true"] { color: #d78a02; }
+#goalTable input, #goalTable textarea {
+  background: transparent;
+  padding: 8px 6px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  min-width: 0;
+  line-height: 1.5;
+}
+#goalTable textarea { resize: none; field-sizing: content; flex: 1; min-height: 39px; font-weight: 550; }
+#goalTable input:not([type=checkbox]):hover, #goalTable textarea:hover { border-color: var(--border); }
+#goalTable input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; vertical-align: middle; }
+#goalTable .goal-finished textarea { text-decoration: line-through; color: #637493; }
+#goalTable .goal-finished { background: #fafbfe; }
+#goalTable .goal-step input { color: #50607b; }
+.goal-actions { flex-wrap: wrap; }
+#goalStatus { color: #526282; font-size: 13px; }
+#addGoal { order: -1; color: #4359c1; background: #f0f3ff; }
+#saveGoals { order: 1; margin-left: auto; }
+.goal-compact .goal-tools, .goal-compact .goal-step, .goal-compact thead { display: none; }
+.goal-compact #goalTable td { padding-block: 3px; }
+.goal-compact #goalTable .goal-done { width: 44px; }
+.goal-compact .goal-head, .goal-compact .goal-actions { padding: 10px 14px; }
+.goal-compact #goalTable .goal-time { padding-right: 10px; }
+@media(max-width: 800px) {
+  #dailyGoal:not(.goal-compact) thead { display: none; }
+  #dailyGoal:not(.goal-compact) tr { display: grid; grid-template-columns: 35px 1fr auto; align-items: center; padding: 5px; }
+  #dailyGoal:not(.goal-compact) td { padding: 2px; width: auto; }
+  #dailyGoal:not(.goal-compact) td:nth-child(2), #dailyGoal:not(.goal-compact) .goal-step { grid-column: 2 / -1; }
+  #dailyGoal:not(.goal-compact) .goal-time { grid-column: 2; max-width: 135px; }
+  #goalTable .goal-tools button { padding-inline: 3px; }
+}
+@media(max-width: 500px) {
+  .goal-head, .goal-actions { padding: 11px; gap: 6px; }
+  #goalStatus { order: 2; width: 100%; }
+  #goalStatus:empty { display: none; }
+  #goalTable .goal-time { width: 108px; }
+  #goalTable input[type=time] { font-size: 12px; padding-inline: 1px; }
+  #goalTable .goal-star { padding-inline: 2px; }
+  .goal-compact #goalTable .goal-done { width: 32px; }
+  #goalProgress { width: 15%; }
 }
 .calendar-goal {
   display: block;
@@ -893,11 +947,26 @@ main.notes-view { grid-template-columns: minmax(0, 1fr); }
         <input id="filterLog" placeholder="搜索当前项目记录" />
       </div>
       <form id="dailyGoal" hidden>
-        <label for="goalText"><strong>当天目标</strong> <span id="goalDate"></span></label>
-        <textarea id="goalText" rows="2" maxlength="1000" placeholder="今天想完成什么？每行可以写一个目标。"></textarea>
+        <div class="goal-head">
+          <h2 id="goalTitle">当天目标</h2>
+          <span id="goalCount"></span>
+          <progress id="goalProgress" aria-label="完成进度" max="1" value="0"></progress>
+          <a id="openGoals" href="#dailyGoal">查看表格</a>
+        </div>
+        <table id="goalTable" aria-label="当天目标">
+          <thead><tr>
+            <th scope="col" class="goal-done">完成</th>
+            <th scope="col">目标</th>
+            <th scope="col" class="goal-step">第一步</th>
+            <th scope="col" class="goal-time">计划时间</th>
+            <th scope="col" class="goal-tools">操作</th>
+          </tr></thead>
+          <tbody id="goalRows"></tbody>
+        </table>
         <div class="goal-actions">
+          <button type="submit" class="primary" id="saveGoals">保存目标</button>
+          <button type="button" id="addGoal">＋ 添加目标</button>
           <small id="goalStatus" role="status"></small>
-          <button class="primary">保存目标</button>
         </div>
       </form>
       <section id="notebook" hidden aria-label="笔记工作区">
@@ -1424,53 +1493,6 @@ var FullCalendar=function(e){"use strict";var t,n,r,i,s,o,a,l,c,d={},u=[],h=/aci
 const calendarTypes={day:"timeGridDay",week:"timeGridWeek",month:"dayGridMonth"}
 let layout="day"
 let calendar,targetMinute=null
-const goalDrafts = new Map()
-const goalForm = document.getElementById("dailyGoal")
-const goalText = document.getElementById("goalText")
-
-goalText.oninput = () => {
-  goalDrafts.set(goalForm.dataset.date, goalText.value)
-  $("goalStatus").textContent = tr("有未保存的修改")
-}
-goalForm.onsubmit = async (event) => {
-  event.preventDefault()
-  const date = goalForm.dataset.date
-  const draft = goalText.value
-  const goal = draft.trim()
-  const saved = await change(s => {
-    s.goals ||= {}
-    if (goal) s.goals[date] = goal
-    else delete s.goals[date]
-  })
-  const unchanged = goalDrafts.get(date) === draft
-  if (saved && unchanged) goalDrafts.delete(date)
-  if (goalForm.dataset.date !== date) return
-  if (saved && unchanged) goalText.value = goal
-  $("goalStatus").textContent = saved
-    ? goalDrafts.has(date) ? tr("有未保存的修改") : tr("已保存")
-    : tr("未保存，请重试")
-}
-
-function renderDailyGoal() {
-  goalForm.hidden = view !== 7 && (view !== 0 || layout !== "day")
-  if (goalForm.hidden) return
-  const date = day.value
-  const text = goalDrafts.get(date) ?? state.goals?.[date] ?? ""
-  goalForm.dataset.date = date
-  $("goalDate").textContent = shortDate(dayStart(date))
-  if (goalText.value !== text) goalText.value = text
-  $("goalStatus").textContent = goalDrafts.has(date) ? tr("有未保存的修改") : ""
-}
-
-function calendarGoal(date) {
-  const text = state.goals?.[iso(date)]
-  if (!text) return []
-  const label = document.createElement("span")
-  label.className = "calendar-goal"
-  label.textContent = tr("目标") + " · " + text.split("\n")[0]
-  label.title = text
-  return [label]
-}
 const nowMinutes=()=>new Date().getHours()*60+new Date().getMinutes()
 const durationOf=x=>Number.isInteger(x.duration)&&x.duration>0?x.duration:25
 const shortDate = date => new Intl.DateTimeFormat(appLocale(), { month: "short", day: "numeric" }).format(date)
@@ -1630,6 +1652,23 @@ function bindCalendar(oldScroll){
     <form method="dialog"><button class="primary">知道了</button></form>
   </dialog>
   <script>const translations = new Map([
+  ["完成进度", "Progress", "Kemajuan"],
+  ["查看表格", "Open table", "Buka jadual"],
+  ["第一步", "First step", "Langkah pertama"],
+  ["计划时间", "Planned time", "Masa dirancang"],
+  ["操作", "Actions", "Tindakan"],
+  ["＋ 添加目标", "＋ Add goal", "＋ Tambah matlamat"],
+  ["今日进度", "Progress", "Kemajuan"],
+  ["选为当天重点", "Make this the main goal", "Jadikan matlamat utama"],
+  ["取消重点", "Unstar", "Buang bintang"],
+  ["想完成什么？", "What do you want to finish?", "Apa yang ingin disiapkan?"],
+  ["从哪一步开始？", "Where will you start?", "Mula dari mana?"],
+  ["请先填写目标", "Enter a goal first", "Isi matlamat dahulu"],
+  ["移到明天", "Move to tomorrow", "Alih ke esok"],
+  ["移到次日", "Move to next day", "Alih ke hari berikutnya"],
+  ["已移至", "Moved to", "Dialih ke"],
+  ["删除这个目标？", "Delete this goal?", "Padam matlamat ini?"],
+  ["已全部完成", "All done", "Semua selesai"],
   ["OwnNoted · 我的工作台", "OwnNoted · Workspace", "OwnNoted · Ruang kerja"],
   ["时间表", "Calendar", "Kalendar"],
   ["笔记", "Notes", "Nota"],
@@ -1869,11 +1908,12 @@ async function change(fn) {
 }
 function show(v) {
   if (v === 0 && view !== 0) {
+    const date = view === 7 ? dayStart(day.value) : new Date();
     view = 0;
-    goDay(new Date());
+    goDay(date);
     return;
   }
-  if (v === 7) day.value = iso();
+  if (v === 7 && view !== 0) day.value = iso();
   view = v;
   render();
 }
@@ -2348,6 +2388,236 @@ $("preferences").onsubmit = async (e) => {
   )
     $("rewards").close();
 };
+
+</script>
+  <script>// Legacy backups hold one newline-separated string per date.
+function readGoals(data, date) {
+  const value = data.goals?.[date];
+  if (typeof value === "string") {
+    return value.split("\n").map(line => line.trim()).filter(Boolean)
+      .map(title => ({ title, step: "", time: "", done: false, star: false }));
+  }
+  if (!Array.isArray(value)) return [];
+  return value.filter(row => typeof row?.title === "string").map(row => ({
+    title: row.title,
+    step: typeof row.step === "string" ? row.step : "",
+    time: typeof row.time === "string" ? row.time : "",
+    done: row.done === true,
+    star: row.star === true,
+  }));
+}
+
+const dailyGoals = document.getElementById("dailyGoal");
+const goalDrafts = new Map();
+let renderedGoalsKey;
+let goalBusy = false;
+
+function blankGoal() {
+  return { title: "", step: "", time: "", done: false, star: false };
+}
+
+function calendarGoal(date) {
+  const rows = readGoals(state, iso(date));
+  if (!rows.length) return [];
+  const goal = rows.find(row => row.star && !row.done) || rows.find(row => !row.done);
+  const label = document.createElement("span");
+  label.className = "calendar-goal";
+  label.textContent = goal ? (goal.star ? "★ " : tr("目标") + " · ") + goal.title
+    : "✓ " + tr("已全部完成");
+  label.title = rows.map(row => (row.done ? "✓ " : "") + (row.time ? row.time + " " : "") + row.title).join("\n");
+  return [label];
+}
+
+function goalProgress(rows) {
+  const filled = rows.filter(row => row.title.trim());
+  const done = filled.filter(row => row.done).length;
+  $("goalCount").textContent = done + " / " + filled.length;
+  $("goalProgress").max = filled.length || 1;
+  $("goalProgress").value = done;
+}
+
+function renderDailyGoal() {
+  dailyGoals.hidden = view !== 7 && (view !== 0 || layout !== "day");
+  if (dailyGoals.hidden) return;
+  const date = day.value;
+  const draft = goalDrafts.get(date);
+  const rows = draft?.rows || readGoals(state, date);
+  if (view === 7) $("range").textContent = new Intl.DateTimeFormat(appLocale(), {
+    year: "numeric", month: "short", day: "numeric", weekday: "short",
+  }).format(dayStart(date));
+  const key = JSON.stringify([date, view, appLanguage, rows, Boolean(draft)]);
+  if (renderedGoalsKey === key) return;
+  renderedGoalsKey = key;
+  dailyGoals.dataset.date = date;
+  dailyGoals.classList.toggle("goal-compact", view === 0);
+  $("openGoals").hidden = view !== 0;
+  $("goalTitle").textContent = tr(view === 7 ? "今日进度" : "当天目标");
+  $("goalStatus").textContent = draft ? tr("有未保存的修改") : "";
+  goalProgress(rows);
+  const visible = rows.length ? rows : [blankGoal()];
+  $("goalRows").replaceChildren(...visible.map((row, index) => goalRow(row, index, date)));
+}
+
+function goalRow(row, index, date) {
+  const trNode = document.createElement("tr");
+  trNode.innerHTML = `
+    <td class="goal-done"><input type="checkbox" aria-label="${tr("完成")}"></td>
+    <td><div class="goal-name">
+      <button type="button" class="goal-star"></button>
+      <textarea rows="1" class="goal-name-input" aria-label="${tr("目标")}" placeholder="${tr("想完成什么？")}"></textarea>
+    </div></td>
+    <td class="goal-step"><input aria-label="${tr("第一步")}" placeholder="${tr("从哪一步开始？")}"></td>
+    <td class="goal-time"><input aria-label="${tr("计划时间")}" type="time"></td>
+    <td class="goal-tools">
+      <button type="button" class="move-goal">${tr(date === iso() ? "移到明天" : "移到次日")} ↗</button>
+      <button type="button" class="delete-goal" aria-label="${tr("删除")}" title="${tr("删除")}">×</button>
+    </td>`;
+  const title = trNode.querySelector("textarea");
+  if (index === 0) title.id = "goalText";
+  title.value = row.title;
+  trNode.querySelector(".goal-step input").value = row.step;
+  trNode.querySelector(".goal-time input").value = row.time;
+  trNode.querySelector("[type=checkbox]").checked = row.done;
+  trNode.classList.toggle("goal-finished", row.done);
+  trNode.querySelector(".move-goal").disabled = row.done || !row.title.trim();
+  const star = trNode.querySelector(".goal-star");
+  star.setAttribute("aria-pressed", String(row.star));
+  star.title = tr(row.star ? "取消重点" : "选为当天重点");
+  star.setAttribute("aria-label", star.title);
+  star.textContent = row.star ? "★" : "☆";
+  return trNode;
+}
+
+function captureGoals() {
+  const date = dailyGoals.dataset.date;
+  const rows = Array.from($("goalRows").rows, row => ({
+    title: row.querySelector("textarea").value,
+    step: row.querySelector(".goal-step input").value,
+    time: row.querySelector(".goal-time input").value,
+    done: row.querySelector("[type=checkbox]").checked,
+    star: row.querySelector(".goal-star").getAttribute("aria-pressed") === "true",
+  }));
+  const base = goalDrafts.get(date)?.base ?? JSON.stringify(readGoals(state, date));
+  goalDrafts.set(date, { rows, base });
+  goalProgress(rows);
+  $("goalStatus").textContent = tr("有未保存的修改");
+  return rows;
+}
+
+dailyGoals.oninput = event => {
+  if (event.target.type === "checkbox") return;
+  const row = event.target.closest("tr");
+  const rows = captureGoals();
+  const current = rows[row.sectionRowIndex];
+  row.querySelector(".move-goal").disabled = current.done || !current.title.trim();
+};
+dailyGoals.onchange = event => {
+  if (event.target.type === "checkbox") saveGoalTable();
+};
+$("openGoals").onclick = event => {
+  event.preventDefault();
+  show(7);
+};
+$("addGoal").onclick = () => {
+  const empty = Array.from($("goalRows").querySelectorAll("textarea")).find(field => !field.value.trim());
+  if (empty) {
+    empty.focus();
+    return;
+  }
+  const rows = captureGoals();
+  rows.push(blankGoal());
+  renderDailyGoal();
+  $("goalRows").lastElementChild.querySelector("textarea").focus();
+};
+$("goalRows").onclick = event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const index = button.closest("tr").sectionRowIndex;
+  if (button.classList.contains("delete-goal")) {
+    if (confirm(tr("删除这个目标？"))) saveGoalTable("delete", index);
+  } else if (button.classList.contains("goal-star")) {
+    saveGoalTable("star", index);
+  } else saveGoalTable("move", index);
+};
+
+dailyGoals.onsubmit = event => {
+  event.preventDefault();
+  saveGoalTable();
+};
+
+async function saveGoalTable(action, index) {
+  if (goalBusy) return;
+  const date = dailyGoals.dataset.date;
+  const rows = captureGoals();
+  const prepared = [];
+  let moved, destination;
+  for (const [i, row] of rows.entries()) {
+    if (action === "delete" && i === index) continue;
+    const lines = row.title.split("\n").map(value => value.trim()).filter(Boolean);
+    if (!lines.length) {
+      if (row.step || row.time || row.done || row.star || i === index) {
+        $("goalStatus").textContent = tr("请先填写目标");
+        $("goalRows").rows[i].querySelector("textarea").focus();
+        return;
+      }
+      continue;
+    }
+    const goal = { ...row, title: lines[0], step: row.step.trim() };
+    if (action === "star") goal.star = i === index && !row.star;
+    if (action === "move" && i === index) {
+      const next = dayStart(date);
+      next.setDate(next.getDate() + 1);
+      destination = iso(next);
+      moved = { ...goal, star: false };
+    } else prepared.push(goal);
+    for (const title of lines.slice(1)) prepared.push({ ...blankGoal(), title });
+  }
+  const draft = goalDrafts.get(date);
+  const tomorrowDraft = goalDrafts.get(destination);
+  if (tomorrowDraft && tomorrowDraft.base !== JSON.stringify(readGoals(state, destination))) {
+    $("goalStatus").textContent = tr("其他窗口有更新，请检查后重试");
+    return;
+  }
+  if (draft.base !== JSON.stringify(readGoals(state, date))) {
+    if (confirm(copyForLanguage(
+      "其他窗口更新了目标。放弃本页未保存的修改，加载最新目标？",
+      "Goals changed elsewhere. Discard local edits and load the latest goals?",
+      "Matlamat berubah di tempat lain. Buang suntingan tempatan dan muat semula?"
+    ))) {
+      goalDrafts.delete(date);
+      renderedGoalsKey = null;
+      renderDailyGoal();
+    }
+    return;
+  }
+  goalBusy = true;
+  dailyGoals.inert = true;
+  const saved = await change(data => {
+    data.goals ||= {};
+    if (prepared.length) data.goals[date] = prepared;
+    else delete data.goals[date];
+    if (moved) data.goals[destination] = [...readGoals(data, destination), moved];
+  });
+  dailyGoals.inert = false;
+  goalBusy = false;
+  if (saved) {
+    goalDrafts.delete(date);
+    if (moved && tomorrowDraft) {
+      tomorrowDraft.rows.push(moved);
+      tomorrowDraft.base = JSON.stringify(readGoals(state, destination));
+    }
+  } else {
+    // Revert a failed checkbox toggle while retaining typed changes for a retry.
+    const original = JSON.parse(draft.base);
+    if (!action) rows.forEach((row, i) => { row.done = original[i]?.done || false; });
+  }
+  renderedGoalsKey = null;
+  renderDailyGoal();
+  if (dailyGoals.dataset.date === date) {
+    $("goalStatus").textContent = !saved ? tr("未保存，请重试") :
+      moved ? tr("已移至") + " " + shortDate(dayStart(destination)) : tr("已保存");
+  }
+}
 
 </script>
   <script>(()=>{var u9=Object.create;var Xw=Object.defineProperty;var d9=Object.getOwnPropertyDescriptor;var m9=Object.getOwnPropertyNames;var p9=Object.getPrototypeOf,h9=Object.prototype.hasOwnProperty;var Cn=(e,n,a)=>()=>{if(a)throw a[0];try{return e&&(n=e(e=0)),n}catch(t){throw a=[t],t}};var lt=(e,n)=>()=>{try{return n||e((n={exports:{}}).exports,n),n.exports}catch(a){throw n=0,a}},Mn=(e,n)=>{for(var a in n)Xw(e,a,{get:n[a],enumerable:!0})},g9=(e,n,a,t)=>{if(n&&typeof n=="object"||typeof n=="function")for(let i of m9(n))!h9.call(e,i)&&i!==a&&Xw(e,i,{get:()=>n[i],enumerable:!(t=d9(n,i))||t.enumerable});return e};var B=(e,n,a)=>(a=e!=null?u9(p9(e)):{},g9(n||!e||!e.__esModule?Xw(a,"default",{value:e,enumerable:!0}):a,e));var IB=lt(ze=>{"use strict";/**
