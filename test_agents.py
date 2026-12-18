@@ -1,3 +1,4 @@
+import base64
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -59,15 +60,16 @@ with sync_playwright() as p:
     wait("state.items[0].photos.length===0")
     click('[data-view="1"]')
     click("#add")
-    page.set_input_files(
-        "#editFiles", dict(name="shot.png", mimeType="image/png", buffer=png)
-    )
-    page.wait_for_selector("#editPics img")
-    click("#form .primary")
+    page.locator("#notebookBody").evaluate("""(node, encoded) => {
+      const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+      const data = new DataTransfer();
+      data.items.add(new File([bytes], "shot.png", {type:"image/png"}));
+      node.dispatchEvent(new ClipboardEvent("paste", {bubbles:true, cancelable:true, clipboardData:data}));
+    }""", base64.b64encode(png).decode())
     wait('document.querySelector(".gallery img")?.naturalWidth>0')
     assert page.evaluate('state.items[0].title==="图片笔记"')
     print("agents + photos passed")
-    click("summary")
+    click("details:has(#backup) > summary")
     with page.expect_download() as download:
         click("#backup")
     archive=download.value.path()
