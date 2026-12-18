@@ -31,8 +31,17 @@ with sync_playwright() as p:
         page.screenshot(path="../shared/downloads/OwnNoted-Compact-Goals.png")
     page.click('nav [data-view="1"]')
     expect(page.locator("#bookCounter")).to_have_text("1 / 3")
+    sheet = page.locator("#paperViewport").bounding_box()
+    assert sheet["width"] >= 960 and sheet["height"] >= 512, sheet
+    assert sheet["height"] % 32 == 0, sheet
+    page.set_viewport_size({"width": 1440, "height": 1024})
+    taller = page.locator("#paperViewport").bounding_box()
+    assert taller["height"] > sheet["height"] and taller["width"] > sheet["width"], taller
+    page.set_viewport_size({"width": 1350, "height": 840})
+    lines = 2 * int(sheet["height"] / 32) + 3
     if os.getenv("CAPTURE"):
-        page.screenshot(path="../shared/downloads/OwnNoted-Lined-Preview.png")
+        page.mouse.move(0,0)
+        page.screenshot(path="../shared/downloads/OwnNoted-Large-Preview.png")
     page.click("#bookNext")
     expect(page.locator("#notebookBody")).to_have_value("客户提案\n列出三个最重要的问题。")
     page.select_option("#turnDirection", "vertical")
@@ -46,7 +55,7 @@ with sync_playwright() as p:
     page.mouse.up()
     expect(page.locator("#bookCounter")).to_have_text("3 / 3")
     page.click("#bookPrev")
-    page.fill("#notebookBody", "\n".join(str(i) for i in range(35)))
+    page.fill("#notebookBody", "\n".join(str(i) for i in range(lines)))
     expect(page.locator("#notebookStatus")).to_have_text("已保存")
     page.evaluate("document.getElementById('paperViewport').scrollTop = 0")
     page.click("#bookNext")
@@ -68,8 +77,9 @@ with sync_playwright() as p:
     page.select_option("#turnDirection", "horizontal")
     page.locator("#paperViewport").hover()
     page.mouse.wheel(150,0)
-    expect(page.locator("#notebookBody")).to_have_value("\n".join(str(i) for i in range(35)))
+    expect(page.locator("#notebookBody")).to_have_value("\n".join(str(i) for i in range(lines)))
     page.set_viewport_size({"width":375,"height":750})
     assert page.evaluate("document.documentElement.scrollWidth <= 375")
+    assert page.locator("#paperViewport").bounding_box()["height"] >= 448
     assert not errors, errors
     print("Verified goal width, book navigation, long notes, trackpad, and saved direction")

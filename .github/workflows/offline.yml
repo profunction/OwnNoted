@@ -32,5 +32,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp OwnNoted.html OwnNoted-Notebook.html
-          gh release upload v0.3.0 OwnNoted-Notebook.html
+          cp OwnNoted.html OwnNoted-Large-Notebook.html
+          gh release upload v0.3.0 OwnNoted-Large-Notebook.html

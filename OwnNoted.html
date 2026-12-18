@@ -244,7 +244,9 @@ label > * {
   margin: 18px auto 0;
 }
 #query {
-  margin: 20px 0;
+  width: min(46%, 520px);
+  padding-block: 9px;
+  font-size: 14px;
 }
 .board {
   display: grid;
@@ -692,6 +694,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
 /* The notebook uses the same blue palette and record store as the planner. */
 main.notes-view { grid-template-columns: minmax(0, 1fr); }
+main.notes-view:not(.goals-view) {
+  max-width: 1680px;
+  margin-block: 12px;
+}
+@media (max-width: 680px) {
+  .notes-view:not(.goals-view) .row:has(#query) { flex-wrap: wrap; }
+  #query { order: 1; width: 100%; }
+}
 main.goals-view { max-width: 860px; }
 .goals-view .goal-head, .goals-view .goal-actions { padding: 11px 15px; }
 .goals-view #goalTable td { padding-block: 4px; }
@@ -707,7 +717,7 @@ main.goals-view { max-width: 860px; }
   display: grid;
   grid-template-columns: clamp(146px, 16vw, 208px) minmax(0, 1fr);
   min-height: 550px;
-  margin-top: 16px;
+  margin-top: 12px;
   border: 1px solid var(--border);
   border-radius: 20px;
   background: white;
@@ -744,17 +754,17 @@ main.goals-view { max-width: 860px; }
 }
 #notebookList strong { font-size: inherit; font-weight: 650; letter-spacing: 0; }
 #notebookList small { margin-top: 2px; font-size: 11px; font-weight: 450; }
-#notebookPage { min-width: 0; padding: 20px clamp(14px, 3vw, 44px); }
+#notebookPage { min-width: 0; padding: 10px clamp(10px, 1.5vw, 26px); }
 #notebookToolbar {
   display: flex;
   gap: 12px;
   align-items: center;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  margin-bottom: 4px;
   color: #536688;
   font-size: 13px;
 }
-#notebookActions { margin-inline-start: auto; position: relative; }
+#notebookActions { position: relative; }
 #notebookActions summary { cursor: pointer; padding: 6px 9px; }
 #notebookActions div {
   display: grid;
@@ -770,18 +780,16 @@ main.goals-view { max-width: 860px; }
   box-shadow: 0 6px 18px #23366520;
 }
 #notebookWriting {
+  display: flow-root;
   position: relative;
   overflow: clip;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(135px, 185px);
-  gap: 20px;
-  align-items: start;
-  min-height: 445px;
+  min-width: 0;
 }
 /* Use a whole number of ruled lines per page. */
 .book {
   --line: 32px;
-  --sheet-height: calc(var(--line) * 12);
+  --min-lines: 16;
+  --sheet-height: calc(var(--line) * var(--min-lines));
   --margin: 46px;
   position: relative;
   min-width: 0;
@@ -792,6 +800,11 @@ main.goals-view { max-width: 860px; }
   border-radius: 5px 14px 14px 5px;
   background: linear-gradient(90deg, #edf0f9, #fffefa 24px);
   box-shadow: 1px 3px #eff2fb, 1px 4px #c9d4ed, 2px 7px white, 2px 8px #c4d0ee, 2px 10px 12px #364d8314;
+}
+@supports (height: round(down, 100vh, 32px)) {
+  .book {
+    --sheet-height: max(calc(var(--line) * var(--min-lines)), round(down, 100svh - 288px, var(--line)));
+  }
 }
 .book::before {
   content: "";
@@ -860,8 +873,6 @@ main.goals-view { max-width: 860px; }
 }
 #bookTurn button { background: #edf1ff; color: #334fbd; font-size: 18px; padding: 3px 12px; }
 #bookTurn button:disabled { color: #acb7cd; background: transparent; cursor: default; }
-#notebookExtras label[for=turnDirection] { margin-top: 16px; }
-#turnDirection { width: 100%; padding: 7px; }
 #paperContent #notebookBlocks { margin-left: -27px; }
 #paperContent .bn-editor { background: transparent; padding-block: 0; }
 #paperContent .bn-editor .bn-block-content[data-content-type=paragraph] {
@@ -869,25 +880,31 @@ main.goals-view { max-width: 860px; }
   padding-block: 0;
 }
 #paperContent .bn-editor .bn-inline-content { line-height: var(--line); }
-@media(max-width: 760px) {
-  .book { --margin: 26px; --sheet-height: calc(var(--line) * 10); }
-  #notebookWriting #notebookExtras {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px 10px;
-  }
-  #notebookExtras label[for=turnDirection] { margin: 0; }
-  #notebookExtras label { grid-row: 1; }
-  #notebookExtras select { min-width: 0; font-size: 13px; }
-}
 #notebookExtras {
-  padding: 12px;
-  background: #f1f4ff;
-  border: 1px solid #e0e7fc;
-  border-radius: 12px;
+  margin-inline-start: auto;
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  align-items: center;
+  gap: 8px;
 }
-#notebookExtras label { display: block; font-weight: 650; font-size: 13px; margin-bottom: 7px; }
-#notebookChoice { width: 100%; padding: 7px; }
+#notebookExtras label { margin: 0; font-weight: 600; color: var(--ink); }
+#notebookExtras select { min-width: 0; padding: 6px 8px; font-size: 13px; }
+#notebookExtras label[for=turnDirection] { margin-inline-start: 10px; }
+@media (max-width: 1050px) {
+  #notebookActions { margin-inline-start: auto; }
+  #notebookExtras {
+    order: 1;
+    width: 100%;
+    grid-template-columns: auto 1fr auto 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .book { --margin: 26px; --min-lines: 14; margin-right: 1px; }
+  #notebookToolbar { gap: 6px; }
+  #notebookExtras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; }
+  #notebookExtras label { grid-row: 1; }
+  #notebookExtras label[for=turnDirection] { margin: 0; }
+}
 #notebookSticky {
   position: absolute;
   z-index: 2;
@@ -952,8 +969,6 @@ main.goals-view { max-width: 860px; }
     border-radius: 19px 19px 0 0;
   }
   #notebookList button { flex: 0 0 135px; min-width: 0; min-height: 44px; }
-  #notebookWriting { grid-template-columns: minmax(0, 1fr); }
-  #notebookExtras { grid-row: 1; }
 }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 #appLanguage { width: auto; max-width: 142px; padding: 7px; font-size: 12px; }
@@ -1009,6 +1024,7 @@ main.goals-view { max-width: 860px; }
     <section>
       <div class="row">
         <h1 id="heading"></h1>
+        <input id="query" placeholder="搜索标题、正文或 #标签" hidden />
         <small id="sync">连接中</small>
       </div>
       <div id="dates" class="row">
@@ -1017,7 +1033,6 @@ main.goals-view { max-width: 860px; }
         ><button id="today">今天</button>
         <div id="layout"><button data-layout="day">日</button><button data-layout="week">周</button><button data-layout="month">月</button></div>
       </div>
-      <input id="query" placeholder="搜索标题、正文或 #标签" hidden />
       <div id="workspace" hidden>
         <div id="agents"></div>
         <article id="room">
@@ -1076,6 +1091,19 @@ main.goals-view { max-width: 860px; }
           <div id="notebookToolbar">
             <time id="notebookDate"></time>
             <small id="notebookStatus" role="status"></small>
+            <div id="notebookExtras">
+              <label for="notebookChoice">笔记选择</label>
+              <select id="notebookChoice">
+                <option value="">请选择</option>
+                <option value="free">自由笔记</option>
+                <option value="brainstorm">Brainstorm</option>
+              </select>
+              <label for="turnDirection">翻页方向</label>
+              <select id="turnDirection">
+                <option value="horizontal">左右翻页</option>
+                <option value="vertical">上下翻页</option>
+              </select>
+            </div>
             <details id="notebookActions">
               <summary>更多</summary>
               <div>
@@ -1100,19 +1128,6 @@ main.goals-view { max-width: 860px; }
                 <span id="bookCounter" aria-live="polite"></span>
                 <button type="button" id="bookNext" aria-label="下一页">→</button>
               </div>
-            </div>
-            <div id="notebookExtras">
-              <label for="notebookChoice">笔记选择</label>
-              <select id="notebookChoice">
-                <option value="">请选择</option>
-                <option value="free">自由笔记</option>
-                <option value="brainstorm">Brainstorm</option>
-              </select>
-              <label for="turnDirection">翻页方向</label>
-              <select id="turnDirection">
-                <option value="horizontal">左右翻页</option>
-                <option value="vertical">上下翻页</option>
-              </select>
             </div>
             <div id="notebookSticky" hidden>
               <div class="notebook-sticky-bar">
