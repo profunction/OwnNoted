@@ -1,3 +1,6 @@
+const windowsDesktop = /^win/i.test(navigator.userAgentData?.platform || navigator.platform);
+if (windowsDesktop) $("globalFind").querySelector("kbd").textContent = "Ctrl+K";
+
 const libraryDialog = $("libraryDialog");
 let selectedNoteFolder = "";
 let reviewCardId;

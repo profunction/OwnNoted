@@ -1,6 +1,7 @@
 const {
   app,
   BrowserWindow,
+  Menu,
   dialog,
   globalShortcut,
   protocol,
@@ -156,6 +157,7 @@ async function route(req) {
 }
 function createWindow(options) {
   const browser = new BrowserWindow({
+    ...(process.platform === "win32" ? { icon: path.join(__dirname, "ownnoted.ico") } : {}),
     ...options,
     webPreferences: {
       sandbox: true,
@@ -173,6 +175,10 @@ function open(capture = false) {
   window.loadURL(origin + "index.html" + (capture ? "?capture" : ""));
 }
 app.whenReady().then(() => {
+  if (process.platform === "win32") {
+    app.setAppUserModelId("com.profunction.ownnoted");
+    Menu.setApplicationMenu(null);
+  }
   db = new DatabaseSync(path.join(app.getPath("userData"), "ownnoted.sqlite"));
   db.exec(`CREATE TABLE IF NOT EXISTS workspace(id INTEGER PRIMARY KEY,rev INTEGER,data TEXT);
  INSERT OR IGNORE INTO workspace VALUES(1,0,'{"items":[],"timer":null}');

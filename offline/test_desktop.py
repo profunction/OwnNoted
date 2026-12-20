@@ -1,5 +1,6 @@
 """Smoke test the packaged app while it is listening on test-only CDP."""
 import os
+import re
 from playwright.sync_api import expect, sync_playwright
 
 with sync_playwright() as p:
@@ -27,6 +28,24 @@ with sync_playwright() as p:
     expect(sticky.locator("#floatingNote input")).to_have_value("Pinned")
     sticky.locator("#floatingNote textarea").fill("Desktop sticky edits")
     expect(page.locator("#notebookStickyText")).to_have_value("Desktop sticky edits", timeout=10000)
+    voice_sample = os.getenv("OWNNOTED_TEST_AUDIO")
+    if voice_sample:
+        expect(page.locator("#globalFind kbd")).to_have_text("Ctrl+K")
+        page.keyboard.press("Control+k")
+        expect(page.locator("#libraryDialog")).to_be_visible()
+        page.keyboard.press("Escape")
+        page.click("#notebookActions summary")
+        page.click("#notebookBlocksToggle")
+        blocks = page.locator("#notebookBlocks .bn-editor")
+        expect(blocks).to_contain_text("Local notes")
+        page.locator("#notebookPage > .voice input[type=file]").set_input_files(voice_sample)
+        expect(blocks).to_contain_text(re.compile(r"yellow lamps", re.I), timeout=120000)
+        expect(page.locator("#notebookStatus")).to_have_text("已保存")
+        page.reload()
+        page.locator(".fc").wait_for()
+        page.click('nav [data-view="1"]')
+        expect(blocks).to_contain_text(re.compile(r"yellow lamps", re.I))
+        print("Windows shortcut, bundled offline speech recognition and transcription persistence passed")
     page.click('nav [data-view="8"]')
     expect(page.locator("#content")).to_contain_text("今日复习")
     print("Packaged desktop, notebook voice controls, native snapshots, floating sticky and learning passed")

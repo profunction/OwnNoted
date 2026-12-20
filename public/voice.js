@@ -97,8 +97,9 @@ if (location.protocol === "ownnoted:") {
         timeout = setTimeout(() => recorder.stop(), 178000);
       } catch {
         mic?.getTracks().forEach((t) => t.stop());
-        status.textContent =
-          "请在系统设置 → 隐私与安全性 → 麦克风中允许 OwnNoted";
+        status.textContent = windowsDesktop
+          ? "请在 Windows 设置 → 隐私和安全性 → 麦克风中允许桌面应用访问麦克风"
+          : "请在系统设置 → 隐私与安全性 → 麦克风中允许 OwnNoted";
         lock(false);
       }
     };

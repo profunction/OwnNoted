@@ -1,0 +1,79 @@
+name: Build and test OwnNoted for Windows
+on:
+  push:
+    branches: [ownnoted-windows-041]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the Windows bundle and installer
+        shell: pwsh
+        run: |
+          python -m pip install Pillow==11.3.0 playwright==1.56.0
+          python desktop/build_windows.py
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) {
+            choco install innosetup --version 6.5.4 --yes --no-progress
+          }
+          if (!(Test-Path $iscc)) { throw "Inno Setup compiler not found" }
+          & $iscc "/Qp" "desktop/windows.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Installer compilation failed" }
+      - name: Verify the installed application and portable bundle
+        shell: pwsh
+        run: |
+          $install = Join-Path $env:RUNNER_TEMP 'OwnNoted Installed'
+          $setup = Resolve-Path 'dist/OwnNoted-0.4.1-Windows-x64-Setup.exe'
+          $result = Start-Process $setup -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$install`"" -PassThru -Wait
+          if ($result.ExitCode -ne 0) { throw "Installation failed with exit code $($result.ExitCode)" }
+
+          $exe = Join-Path $install 'OwnNoted.exe'
+          $profile = Join-Path $env:RUNNER_TEMP 'ownnoted-windows-ci'
+          $app = Start-Process $exe -ArgumentList "--user-data-dir=`"$profile`" --remote-debugging-port=9322 --disable-gpu" -PassThru -RedirectStandardOutput desktop-stdout.log -RedirectStandardError desktop-stderr.log
+          try {
+            $ready = $false
+            for ($attempt = 1; $attempt -le 75; $attempt++) {
+              if ($app.HasExited) { throw "OwnNoted exited during startup" }
+              try {
+                $pages = Invoke-RestMethod 'http://127.0.0.1:9322/json/list' -TimeoutSec 2
+                if ($pages.url -contains 'ownnoted://local/index.html') { $ready = $true; break }
+              } catch {}
+              Start-Sleep -Seconds 1
+            }
+            if (!$ready) { throw "OwnNoted did not open its workspace" }
+            $env:OWNNOTED_TEST_AUDIO = (Resolve-Path '.windows/test-speech.wav').Path
+            python offline/test_desktop.py *> desktop-report.log
+            if ($LASTEXITCODE -ne 0) {
+              $detail = (Get-Content desktop-report.log -Tail 15) -join ' '
+              Write-Host "::error::$detail"
+              throw "Desktop smoke test failed"
+            }
+            Get-Content desktop-report.log
+          } finally {
+            if (!$app.HasExited) { Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue }
+            if (Test-Path desktop-stderr.log) { Get-Content desktop-stderr.log -Tail 35 }
+          }
+
+          $portable = Join-Path $env:RUNNER_TEMP 'portable'
+          Expand-Archive 'dist/OwnNoted-0.4.1-Windows-x64-Portable.zip' $portable
+          foreach ($relative in @('OwnNoted.exe', 'resources/app/main.cjs', 'resources/app/model/base-encoder.int8.onnx', 'resources/app/node_modules/sherpa-onnx-win-x64/onnxruntime.dll')) {
+            $installedHash = (Get-FileHash (Join-Path $install $relative)).Hash
+            $portableHash = (Get-FileHash (Join-Path "$portable/OwnNoted" $relative)).Hash
+            if ($installedHash -ne $portableHash) { throw "Portable bundle differs at $relative" }
+          }
+      - name: Publish the verified Windows downloads
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload v0.3.0 dist/OwnNoted-0.4.1-Windows-x64-Setup.exe dist/OwnNoted-0.4.1-Windows-x64-Portable.zip

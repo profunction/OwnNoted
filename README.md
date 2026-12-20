@@ -55,3 +55,11 @@ bash start.sh
 - **数据**。齿轮菜单提供备份、回收站、快速记录和深色模式。「更多 → 历史版本」恢复已保存的标题和正文版本。离线 HTML 将自动备份留在同一浏览器的 IndexedDB，另外可下载 JSON 完整备份。Mac 桌面版将自动副本保存在应用资料目录的 Backups 文件夹。
 - **Mac**。Command + Shift + N 唤出快速记录。笔记的「更多」可以打开置顶便签。录音和导入音频由本机 Whisper 转写。
 - **跨设备**。两台 Mac 可选择同一个同步盘目录，再点「同步工作区」。首次连接请先在有资料的一台发布，再在空白工作区拉取。两台设备同时改动会提示选择版本。采用同步文件前会自动备份这台 Mac。发布这台 Mac 的版本时，同步文件夹的 Versions 子目录会保留之前发布过的版本。离线 HTML 可用导出和恢复在设备之间搬移资料。
+
+## Windows 桌面版
+
+在 64 位 Windows 上运行安装程序，或完整解压便携 ZIP 后打开其中的 OwnNoted.exe。安装程序为当前用户安装并创建开始菜单快捷方式。两个版本默认都使用 Windows 应用数据目录，卸载应用后笔记仍保存在用户资料中。请通过「备份与回收站」导出和恢复 JSON，以便从 Mac 或 HTML 迁移资料。
+
+使用 Ctrl+K 搜索。OwnNoted 运行时可用 Ctrl+Shift+N 打开快速记录。离线语音转写随安装包提供，录音需要 Windows 麦克风权限。使用 AI 助手时需运行 Ollama for Windows 并下载 `qwen2.5:3b`。在两台电脑上选择同一个共享目录后，可手动同步工作区。
+
+在 Windows 上安装 Python、Pillow、Node.js、npm 和 Inno Setup 6，运行 `python desktop/build_windows.py` 生成便携 ZIP，再用 Inno Setup 编译 `desktop/windows.iss` 生成安装程序。发布流程在 Windows 上实际安装并启动应用，验证保存、桌面便签和离线语音文件转写。安装程序未使用发布者证书签名。
