@@ -85,6 +85,15 @@ def check_daybook(page):
     expect(row.locator(".goal-end")).to_have_value("10:00")
     expect(page.locator("#dayJournal")).to_have_value("先把三句话写下来。\n下午试录一遍，记录哪里需要改。")
     expect(page.locator("#dayEventRows tr")).to_have_count(4)
+    page.evaluate("""() => {
+      const field = document.querySelector('#dayJournal');
+      field.value += '\\n写好后再确认。';
+      field.dispatchEvent(new Event('input'));
+      document.querySelector('#openDayNote').click();
+    }""")
+    expect(page.locator("#notebookStatus")).to_have_text("已保存")
+    page.click('nav [data-view="7"]')
+    expect(page.locator("#dayJournalStatus")).to_have_text("已保存")
 
 
 if __name__ == "__main__":

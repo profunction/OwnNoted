@@ -59,8 +59,9 @@ dailyJournal.oninput = () => {
 };
 
 function updateDayJournalStatus(ids, saved) {
-  if (view !== 7) return;
-  const journal = journalFor(dailyJournal.dataset.date);
+  const date = dailyJournal.dataset.date;
+  if (!date) return;
+  const journal = journalFor(date);
   if (!journal || !ids.includes(journal.id)) return;
   const message = !saved ? "未保存，请重试" : notebookPatches.has(journal.id) ? "正在保存…" : "已保存";
   journalStatus.textContent = tr(message);
