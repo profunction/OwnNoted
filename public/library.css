@@ -156,8 +156,10 @@ main.goals-view { width: 94%; max-width: 1280px; }
 #goalTable .goal-time-range { display: flex; align-items: center; gap: 3px; }
 #goalTable .goal-time-range input { min-width: 0; }
 .goals-view #goalTable .goal-done { width: 40px; }
+.goals-view #goalTable th.goal-done { padding-inline: 4px; white-space: nowrap; }
 .goals-view #goalTable .goal-category { width: 77px; }
-.goals-view #goalTable .goal-time { width: 186px; }
+.goals-view #goalTable .goal-time { width: 224px; }
+.goals-view #goalTable .goal-time-range input { font-size: 12px; padding-inline: 2px; }
 .goals-view #goalTable .goal-tools { width: 104px; padding-inline-end: 5px; }
 .goals-view #goalTable .goal-tools button { padding-inline: 4px; }
 .goal-compact #goalTable :is(.goal-category, .goal-end, .goal-time-separator) { display: none; }
@@ -206,15 +208,19 @@ main.goals-view { width: 94%; max-width: 1280px; }
 .dark-theme .goals-view #goalTable th, .dark-theme #dayEvents th,
 .dark-theme .daybook-heading button { background: var(--soft-sheet); color: var(--ink); }
 .dark-theme :is(.daybook-time,.daybook-empty) { color: var(--muted); }
-@container day-goals (max-width: 625px) {
-  #dailyGoal #goalTable thead { display: none; }
+@container day-goals (max-width: 704px) {
+  #dailyGoal #goalTable thead { display: table-header-group; }
   #dailyGoal #goalTable tr {
     display: grid;
-    grid-template-columns: 26px minmax(0, 1fr) 86px;
+    grid-template-columns: 38px minmax(0, 1fr) 86px;
     align-items: center;
     column-gap: 6px;
     padding-block: 6px;
   }
+  #dailyGoal #goalTable thead tr { background: #eef2fb; padding-block: 2px; }
+  .dark-theme #dailyGoal #goalTable thead tr { background: var(--soft-sheet); }
+  #dailyGoal #goalTable thead th { width: auto; padding: 5px; }
+  #dailyGoal #goalTable thead :is(.goal-step, .goal-time, .goal-tools) { display: none; }
   #dailyGoal #goalTable td { width: auto; max-width: none; padding: 2px 0; }
   #dailyGoal #goalTable .goal-done { grid-area: 1 / 1; }
   #dailyGoal #goalTable td:nth-child(2) { grid-area: 1 / 2; min-width: 0; }
