@@ -1,5 +1,6 @@
 @echo off
 setlocal
+set "OLLAMA_HOST=127.0.0.1:11434"
 set "OWNNOTED_MODEL=qwen2.5:3b"
 echo OwnNoted local AI setup
 echo This installs Ollama if needed and downloads the %OWNNOTED_MODEL% model.

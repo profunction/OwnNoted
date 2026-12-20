@@ -27,6 +27,7 @@ jobs:
           '@ | Set-Content -Encoding ascii (Join-Path $stubs 'winget.cmd')
           @'
           @echo off
+          if not "%OLLAMA_HOST%"=="127.0.0.1:11434" exit /b 1
           echo ollama %*>>"%OWNNOTED_HELPER_LOG%"
           exit /b 0
           '@ | Set-Content -Encoding ascii (Join-Path $stubs 'fake-ollama.txt')
@@ -46,4 +47,6 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload v0.3.0 desktop/Install-Ollama-for-OwnNoted.cmd
+        run: |
+          Copy-Item desktop/Install-Ollama-for-OwnNoted.cmd Install-Ollama-for-OwnNoted-Windows.cmd
+          gh release upload v0.3.0 Install-Ollama-for-OwnNoted-Windows.cmd
