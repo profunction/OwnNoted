@@ -32,7 +32,6 @@ const json = (body, status = 200) =>
 function save(state) {
   const { uploads = {}, rev, ...data } = state;
   const needed = storage.photoKeys(data);
-  storage.checkpoint();
   db.exec("BEGIN IMMEDIATE");
   try {
     const update = db
@@ -53,11 +52,16 @@ function save(state) {
       db.prepare("INSERT INTO photos VALUES(?,?)").run(id, jpeg);
     }
     db.exec("COMMIT");
-    return json({ rev: rev + 1 });
   } catch (e) {
     db.exec("ROLLBACK");
     throw e;
   }
+  checkpoint();
+  return json({ rev: rev + 1 });
+}
+function checkpoint() {
+  try { storage.checkpoint(); }
+  catch (error) { console.error("Backup failed:", error.message); }
 }
 async function route(req) {
   if (!req.url.startsWith(origin)) return json({}, 403);
@@ -174,6 +178,7 @@ app.whenReady().then(() => {
  INSERT OR IGNORE INTO workspace VALUES(1,0,'{"items":[],"timer":null}');
  CREATE TABLE IF NOT EXISTS photos(id TEXT PRIMARY KEY,jpeg BLOB NOT NULL);`);
   storage = createStorage(db, app.getPath("userData"));
+  setInterval(checkpoint, 5 * 60 * 1000).unref();
   globalShortcut.register("CommandOrControl+Shift+N", () => {
     if (!window) return open(true);
     if (window.isMinimized()) window.restore();

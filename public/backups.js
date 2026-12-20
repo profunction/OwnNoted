@@ -15,7 +15,11 @@ async function workspaceSaved(force = false) {
   backupRunning = true;
   try {
     if (force || Date.now() - Number(await latestOfflineBackup()) >= 1800000) {
-      await saveOfflineSnapshot(await workspaceSnapshot());
+      const latest = await latestOfflineBackup();
+      const snapshot = await workspaceSnapshot();
+      if (force || !latest || (await loadOfflineBackup(latest))?.state?.rev !== snapshot.state?.rev) {
+        await saveOfflineSnapshot(snapshot);
+      }
     }
   } catch (error) {
     console.error(error);
@@ -138,6 +142,9 @@ async function manageWorkspaceData() {
   } catch { backupStatus("无法读取备份"); }
 }
 $("manageData").onclick = manageWorkspaceData;
+if (typeof saveOfflineSnapshot === "function") {
+  setInterval(() => { if (state?.rev) workspaceSaved(); }, 300000);
+}
 if ($("backup")) $("backup").onclick = async () => {
   try { if (await flushNotebook()) exportSnapshot(await workspaceSnapshot()); }
   catch { alert(tr("无法生成备份")); }

@@ -67,6 +67,7 @@ with sync_playwright() as p:
     assert page.evaluate("state.credit===0 && state.history.length===1")
     click(".check")
     wait("state.items[0].kind===3")
+    click('[data-view="7"]')
     click('[data-view="2"]')
     assert "找客户" in page.inner_text("#content")
     click('[data-view="3"]')
@@ -74,6 +75,7 @@ with sync_playwright() as p:
     page.dispatch_event("#day","change")
     assert "25 分钟" in page.inner_text("#content")
     page.set_viewport_size(dict(width=375, height=820))
+    click('[data-view="1"]')
     click('[data-view="5"]')
     page.locator(".grip").drag_to(
         page.locator("#canvas"), target_position={"x": 140, "y": 170}

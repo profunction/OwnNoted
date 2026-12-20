@@ -290,10 +290,10 @@ function showCardEditor(note, card, draftQuestion, draftAnswer) {
   dialogContent(card ? "编辑复习卡" : "制作复习卡", q, a, save);
 }
 function selectedNoteText(note) {
-  const text = document.activeElement === notebookBody
-    ? notebookBody.value.slice(notebookBody.selectionStart, notebookBody.selectionEnd)
-    : getSelection()?.toString();
-  return text || note?.body || "";
+  if (!note) return "";
+  const text = notebookBody.dataset.noteId === note.id
+    ? notebookBody.value.slice(notebookBody.selectionStart, notebookBody.selectionEnd) : "";
+  return text || note.body || "";
 }
 $("noteLearn").onclick = async () => {
   if (await flushNotebook()) showCardEditor(notebookItem(notebookSelection));

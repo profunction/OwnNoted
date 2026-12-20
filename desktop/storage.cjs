@@ -33,8 +33,10 @@ function createStorage(db, userData) {
   function checkpoint(force = false) {
     const entries = backups();
     if (!force && Date.now() - Number(entries[0] || 0) < 1800000) return;
+    const current = snapshot();
+    if (!force && entries.length && readBackup(entries[0]).state.rev === current.state.rev) return;
     fs.mkdirSync(backupDirectory, { recursive: true, mode: 0o700 });
-    atomicWrite(path.join(backupDirectory, Date.now() + ".json"), JSON.stringify(snapshot()));
+    atomicWrite(path.join(backupDirectory, Date.now() + ".json"), JSON.stringify(current));
     for (const timestamp of backups().slice(10)) {
       fs.unlinkSync(path.join(backupDirectory, timestamp + ".json"));
     }

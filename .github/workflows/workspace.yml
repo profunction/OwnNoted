@@ -1,4 +1,4 @@
-name: Verify OwnNoted workspace
+name: Verify OwnNoted workspace 0.4
 on:
   push:
     branches: [ownnoted-workspace-040]
@@ -20,7 +20,7 @@ jobs:
           python3 offline/build.py
           python3 -m venv .venv
           .venv/bin/python -m pip install playwright==1.56.0
-          for test in test_library.py test_book.py test_goals.py test_notebook.py test_photo_removal.py test_note_styles.py; do
+          for test in test_library.py test_book.py test_goals.py test_notebook.py test_photo_removal.py test_note_styles.py test_agents.py test_smoke.py; do
             if ! .venv/bin/python "offline/$test" >report 2>&1; then
               echo "::error::$(tail -c 1400 report | tr '\n' ' ')"
               exit 1
@@ -31,8 +31,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp dist/OwnNoted.html OwnNoted-Workspace.html
-          gh release upload v0.3.0 OwnNoted-Workspace.html
+          cp dist/OwnNoted.html OwnNoted-0.4.html
+          gh release upload v0.3.0 OwnNoted-0.4.html
   desktop:
     strategy:
       fail-fast: false
@@ -70,5 +70,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mv dist/OwnNoted-${{ matrix.arch }}.zip OwnNoted-Workspace-${{ matrix.arch }}.zip
-          gh release upload v0.3.0 OwnNoted-Workspace-${{ matrix.arch }}.zip
+          mv dist/OwnNoted-${{ matrix.arch }}.zip OwnNoted-0.4-${{ matrix.arch }}.zip
+          gh release upload v0.3.0 OwnNoted-0.4-${{ matrix.arch }}.zip

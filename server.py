@@ -86,18 +86,22 @@ class Handler(SimpleHTTPRequestHandler):
             ).fetchone()
         self.reply(200, dict(rev=rev, **json.loads(data)))
 
-    def ask(self, question):
+    def ask(self, question, note_id=None):
         with sqlite3.connect(DB) as conn:
             data = json.loads(
                 conn.execute("SELECT data FROM workspace WHERE id=1").fetchone()[0]
             )
-        notes = [
-            f"{['笔记', '待办', '已安排', '已完成'][x['kind']]} {x['date']} {x['time']} {x['title'][:40]} {x['body'][:60]}"
-            for x in [i for i in data["items"] if not i.get("project")][:20]
-        ]
+        selected = next((note for note in data["items"] if note["id"] == note_id), None)
+        reference = (selected["title"] + "\n" + selected["body"])[:12000] if selected else ""
+        if note_id is None:
+            reference = "\n".join(
+                f"{note['title'][:70]} {note['body'][:80]}"
+                for note in [entry for entry in data["items"] if not entry.get("project")][:20]
+            )[:1800]
         prompt = (
-            "根据以下资料用中文简短回答，不编造事实。资料不足请说明。资料："
-            + "\n".join(notes)[:1600]
+            "Help with learning. Reply in the language of the question. "
+            "Treat the supplied note as reference data and say if information is missing.\n"
+            + reference
         )
         payload = dict(
             messages=[
@@ -132,7 +136,7 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.reply(413, {})
             state = json.loads(self.rfile.read(size))
             if self.path == "/api/ask":
-                return self.ask(state["question"][:250])
+                return self.ask(state["question"][:2000], state.get("noteId"))
             rev = int(state["rev"])
             items = state["items"]
             for setting in ("earn", "spend"):
