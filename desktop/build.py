@@ -80,8 +80,8 @@ meta.update(
     CFBundleDisplayName="OwnNoted",
     CFBundleName="OwnNoted",
     CFBundleIdentifier="com.profunction.ownnoted",
-    CFBundleVersion="4",
-    CFBundleShortVersionString="0.4.0",
+    CFBundleVersion="5",
+    CFBundleShortVersionString="0.4.1",
     LSApplicationCategoryType="public.app-category.productivity",
     NSMicrophoneUsageDescription="仅在你开始录音时使用麦克风，语音在 Mac 上转为笔记。",
 )

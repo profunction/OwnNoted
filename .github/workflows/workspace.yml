@@ -72,5 +72,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mv dist/OwnNoted-${{ matrix.arch }}.zip OwnNoted-0.4-Mac-${{ matrix.arch }}.zip
-          gh release upload v0.3.0 OwnNoted-0.4-Mac-${{ matrix.arch }}.zip
+          mv dist/OwnNoted-${{ matrix.arch }}.zip OwnNoted-0.4.1-Mac-${{ matrix.arch }}.zip
+          gh release upload v0.3.0 OwnNoted-0.4.1-Mac-${{ matrix.arch }}.zip

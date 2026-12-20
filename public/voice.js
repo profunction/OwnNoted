@@ -47,8 +47,12 @@ if (location.protocol === "ownnoted:") {
           prompt("原来的记录已切换，请复制转写内容", text);
           return;
         }
-        field.value += (field.value ? "\n" : "") + text;
-        field.dispatchEvent(new Event("input"));
+        if (target === "notebookBody" && notebookBlockEditor) {
+          notebookBlockEditor.append(noteParagraphs(text));
+        } else {
+          field.value += (field.value ? "\n" : "") + text;
+          field.dispatchEvent(new Event("input"));
+        }
         if (target === "body" && !$("title").value)
           $("title").value = text.slice(0, 24);
         status.textContent = "转写完成，请核对后保存";
