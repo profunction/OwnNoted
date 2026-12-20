@@ -105,6 +105,9 @@ async function flushNotebook() {
       let item = next.items.find(entry => entry.id === id);
       if (!item && blankPages.has(id)) {
         item = { ...blankPages.get(id) };
+        if (item.journalDate && next.items.some(note => note.journalDate === item.journalDate)) {
+          throw Error(tr("记录已更新，请重新打开"));
+        }
         next.items.unshift(item);
       }
       if (!item) throw Error(tr("记录已更新，请重新打开"));
@@ -138,6 +141,7 @@ async function flushNotebook() {
       button.disabled = false;
     });
   }
+  updateDayJournalStatus(batch.map(([id]) => id), result);
   return result;
 }
 

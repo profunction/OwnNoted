@@ -26,7 +26,7 @@ with sync_playwright() as p:
       });
     }""")
     page.click('nav [data-view="7"]')
-    assert page.locator("#dailyGoal").bounding_box()["width"] <= 860
+    assert page.locator("#dailyGoal").bounding_box()["width"] >= 1120
     if os.getenv("CAPTURE"):
         page.screenshot(path="../shared/downloads/OwnNoted-Compact-Goals.png")
     page.click('nav [data-view="1"]')

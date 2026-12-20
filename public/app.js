@@ -63,7 +63,6 @@ function show(v) {
     goDay(date);
     return;
   }
-  if (v === 7 && view !== 0) day.value = iso();
   view = v;
   render();
 }
@@ -168,6 +167,7 @@ function render() {
   $("content").innerHTML = html;
   renderNotes();
   renderDailyGoal();
+  renderDaybook();
   renderLibrary();
   if(view===0)bindCalendar(oldScroll);
   zoom.detach();
@@ -225,7 +225,7 @@ function fields() {
 }
 $("kind").onchange = fields;
 function edit(x, kind, quick = false) {
-  editing = { x, quick };
+  editing = { x, quick, fromDaybook: view === 7 };
   initPictures(x);
   const [title, ...body] = (quick ? $("draft").value.trim() : "").split("\n");
   $("title").value = x?.title || title;
@@ -271,7 +271,7 @@ $("remove").onclick = async () => {
 };
 $("form").onsubmit = async (e) => {
   e.preventDefault();
-  const { x, quick } = editing;
+  const { x, quick, fromDaybook } = editing;
   if (editing.busy) return;
   const title =
       $("title").value.trim() || (editing.pics.length ? "图片笔记" : ""),
@@ -317,6 +317,8 @@ $("form").onsubmit = async (e) => {
     if (view === 6 && item.project) {
       selectProject(item.project);
       show(6);
+    } else if (fromDaybook) {
+      show(7);
     } else {
       if (kind === 0) notebookSelection = item.id;
       show([1, 2, 0, 2][kind]);

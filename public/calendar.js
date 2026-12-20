@@ -21,8 +21,12 @@ function goDay(date){
   targetMinute=earliest.length?Math.min(...earliest):day.value===iso()?nowMinutes():540
   render()
 }
+function eventsForDay(items, date) {
+  return items.filter(item => item.date === date && item.time)
+    .sort((a, b) => a.time.localeCompare(b.time));
+}
 function timetable(items){
- const selected=items.filter(x=>x.date===day.value&&x.time).sort((a,b)=>a.time.localeCompare(b.time))
+ const selected=eventsForDay(items, day.value)
  return '<div class="schedule"><div id="agenda"></div></div>'+
   (selected.length?'<h2>'+shortDate(dayStart(day.value))+' · '+tr('当日安排')+'</h2>'+selected.map(card).join(""):"")
 }

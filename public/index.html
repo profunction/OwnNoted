@@ -83,6 +83,7 @@
         </article>
         <input id="filterLog" placeholder="搜索当前项目记录" />
       </div>
+      <section id="dailyBook" hidden aria-label="当天日记本">
       <form id="dailyGoal" hidden>
         <div class="goal-head">
           <h2 id="goalTitle">当天目标</h2>
@@ -94,8 +95,9 @@
           <thead><tr>
             <th scope="col" class="goal-done">完成</th>
             <th scope="col">目标</th>
+            <th scope="col" class="goal-category">类型</th>
             <th scope="col" class="goal-step">第一步</th>
-            <th scope="col" class="goal-time">计划时间</th>
+            <th scope="col" class="goal-time">计划时段</th>
             <th scope="col" class="goal-tools">操作</th>
           </tr></thead>
           <tbody id="goalRows"></tbody>
@@ -106,6 +108,30 @@
           <small id="goalStatus" role="status"></small>
         </div>
       </form>
+      <div id="dailyBookDetails" hidden>
+        <section class="daybook-notes">
+          <div class="daybook-heading">
+            <h2><label for="dayJournal">当天笔记</label></h2>
+            <button id="openDayNote" type="button" hidden>在笔记中打开</button>
+          </div>
+          <textarea id="dayJournal" rows="5" placeholder="写下今天的想法或记录…"></textarea>
+          <small id="dayJournalStatus" role="status"></small>
+        </section>
+        <section class="daybook-schedule">
+          <div class="daybook-heading">
+            <h2>当天日程</h2>
+            <button id="newDayEvent" type="button" aria-label="新增安排" title="新增安排">＋</button>
+            <button id="dayTemplates" type="button">选择模板</button>
+            <button id="calendarFromDay" type="button">打开时间表</button>
+          </div>
+          <table id="dayEvents" aria-label="当天日程">
+            <thead><tr><th scope="col">时间</th><th scope="col">安排</th></tr></thead>
+            <tbody id="dayEventRows"></tbody>
+          </table>
+          <p class="daybook-empty" id="noDayEvents" hidden>当天暂无安排</p>
+        </section>
+      </div>
+      </section>
       <section id="notebook" hidden aria-label="笔记工作区">
         <div class="notebook-sidebar">
           <select id="noteFolder" aria-label="文件夹"></select>
@@ -319,6 +345,7 @@
   <script src="language.js"></script>
   <script src="app.js"></script>
   <script src="goals.js"></script>
+  <script src="daybook.js"></script>
   <script src="vendor/block-editor.js"></script>
   <script src="notes.js"></script>
   <script src="book.js"></script>

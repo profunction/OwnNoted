@@ -2,6 +2,7 @@
 import os
 import re
 from playwright.sync_api import expect, sync_playwright
+from test_daybook import check_daybook
 
 with sync_playwright() as p:
     browser = p.chromium.connect_over_cdp(os.environ.get("CDP_URL", "http://127.0.0.1:9322"))
@@ -49,3 +50,6 @@ with sync_playwright() as p:
     page.click('nav [data-view="8"]')
     expect(page.locator("#content")).to_contain_text("今日复习")
     print("Packaged desktop, notebook voice controls, native snapshots, floating sticky and learning passed")
+    if voice_sample:
+        check_daybook(page)
+        print("Windows daily notebook, time ranges, schedule templates and same-day calendar passed")

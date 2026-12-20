@@ -63,3 +63,9 @@ bash start.sh
 使用 Ctrl+K 搜索。OwnNoted 运行时可用 Ctrl+Shift+N 打开快速记录。离线语音转写随安装包提供，录音需要 Windows 麦克风权限。使用 AI 助手时需运行 Ollama for Windows 并下载 `qwen2.5:3b`。在两台电脑上选择同一个共享目录后，可手动同步工作区。
 
 在 Windows 上安装 Python、Pillow、Node.js、npm 和 Inno Setup 6，运行 `python desktop/build_windows.py` 生成便携 ZIP，再用 Inno Setup 编译 `desktop/windows.iss` 生成安装程序。发布流程在 Windows 上实际安装并启动应用，验证保存、桌面便签和离线语音文件转写。安装程序未使用发布者证书签名。
+
+### 当天日记本
+
+「当天目标」为选中的日期显示整页目标表、当天日程和横线笔记。目标可选择类型和起止时间，日程可编辑实际安排。日期切换和「打开时间表」会使用同一天。当天笔记自动保存在笔记库。
+
+「选择模板」可预览富兰克林的早晚回顾、卡尔·纽波特的时间分块或弗朗切斯科·西里洛的番茄工作法示例。应用模板会添加到选中日期，并跳过与已有日程重叠的时段。示例时间可以在日程中修改。

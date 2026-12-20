@@ -1,15 +1,24 @@
+const goalCategories = {
+  work: "工作",
+  study: "学习",
+  personal: "生活",
+  other: "其他",
+};
+
 // Legacy backups hold one newline-separated string per date.
 function readGoals(data, date) {
   const value = data.goals?.[date];
   if (typeof value === "string") {
     return value.split("\n").map(line => line.trim()).filter(Boolean)
-      .map(title => ({ title, step: "", time: "", done: false, star: false }));
+      .map(title => ({ ...blankGoal(), title }));
   }
   if (!Array.isArray(value)) return [];
   return value.filter(row => typeof row?.title === "string").map(row => ({
     title: row.title,
+    category: Object.hasOwn(goalCategories, row.category) ? row.category : "",
     step: typeof row.step === "string" ? row.step : "",
     time: typeof row.time === "string" ? row.time : "",
+    endTime: typeof row.endTime === "string" ? row.endTime : "",
     done: row.done === true,
     star: row.star === true,
   }));
@@ -21,7 +30,7 @@ let renderedGoalsKey;
 let goalBusy = false;
 
 function blankGoal() {
-  return { title: "", step: "", time: "", done: false, star: false };
+  return { title: "", category: "", step: "", time: "", endTime: "", done: false, star: false };
 }
 
 function calendarGoal(date) {
@@ -32,7 +41,7 @@ function calendarGoal(date) {
   label.className = "calendar-goal";
   label.textContent = goal ? (goal.star ? "★ " : tr("目标") + " · ") + goal.title
     : "✓ " + tr("已全部完成");
-  label.title = rows.map(row => (row.done ? "✓ " : "") + (row.time ? row.time + " " : "") + row.title).join("\n");
+  label.title = rows.map(row => (row.done ? "✓ " : "") + (row.time ? row.time + (row.endTime ? "–" + row.endTime : "") + " " : "") + row.title).join("\n");
   return [label];
 }
 
@@ -59,7 +68,7 @@ function renderDailyGoal() {
   dailyGoals.dataset.date = date;
   dailyGoals.classList.toggle("goal-compact", view === 0);
   $("openGoals").hidden = view !== 0;
-  $("goalTitle").textContent = tr(view === 7 ? "今日进度" : "当天目标");
+  $("goalTitle").textContent = tr(view === 7 ? "目标表" : "当天目标");
   $("goalStatus").textContent = draft ? tr("有未保存的修改") : "";
   goalProgress(rows);
   const visible = rows.length ? rows : [blankGoal()];
@@ -74,8 +83,13 @@ function goalRow(row, index, date) {
       <button type="button" class="goal-star"></button>
       <textarea rows="1" class="goal-name-input" aria-label="${tr("目标")}" placeholder="${tr("想完成什么？")}"></textarea>
     </div></td>
+    <td class="goal-category"><select aria-label="${tr("类型")}"></select></td>
     <td class="goal-step"><input aria-label="${tr("第一步")}" placeholder="${tr("从哪一步开始？")}"></td>
-    <td class="goal-time"><input aria-label="${tr("计划时间")}" type="time"></td>
+    <td class="goal-time"><div class="goal-time-range">
+      <input aria-label="${tr("开始时间")}" type="time">
+      <span class="goal-time-separator" aria-hidden="true">–</span>
+      <input class="goal-end" aria-label="${tr("结束时间")}" type="time">
+    </div></td>
     <td class="goal-tools">
       <button type="button" class="move-goal">${tr(date === iso() ? "移到明天" : "移到次日")} ↗</button>
       <button type="button" class="delete-goal" aria-label="${tr("删除")}" title="${tr("删除")}">×</button>
@@ -83,8 +97,13 @@ function goalRow(row, index, date) {
   const title = trNode.querySelector("textarea");
   if (index === 0) title.id = "goalText";
   title.value = row.title;
+  const category = trNode.querySelector(".goal-category select");
+  category.add(new Option("—", ""));
+  for (const [value, label] of Object.entries(goalCategories)) category.add(new Option(tr(label), value));
+  category.value = row.category;
   trNode.querySelector(".goal-step input").value = row.step;
   trNode.querySelector(".goal-time input").value = row.time;
+  trNode.querySelector(".goal-end").value = row.endTime;
   trNode.querySelector("[type=checkbox]").checked = row.done;
   trNode.classList.toggle("goal-finished", row.done);
   trNode.querySelector(".move-goal").disabled = row.done || !row.title.trim();
@@ -100,8 +119,10 @@ function captureGoals() {
   const date = dailyGoals.dataset.date;
   const rows = Array.from($("goalRows").rows, row => ({
     title: row.querySelector("textarea").value,
+    category: row.querySelector(".goal-category select").value,
     step: row.querySelector(".goal-step input").value,
     time: row.querySelector(".goal-time input").value,
+    endTime: row.querySelector(".goal-end").value,
     done: row.querySelector("[type=checkbox]").checked,
     star: row.querySelector(".goal-star").getAttribute("aria-pressed") === "true",
   }));
@@ -163,12 +184,17 @@ async function saveGoalTable(action, index) {
     if (action === "delete" && i === index) continue;
     const lines = row.title.split("\n").map(value => value.trim()).filter(Boolean);
     if (!lines.length) {
-      if (row.step || row.time || row.done || row.star || i === index) {
+      if (row.category || row.step || row.time || row.endTime || row.done || row.star || i === index) {
         $("goalStatus").textContent = tr("请先填写目标");
         $("goalRows").rows[i].querySelector("textarea").focus();
         return;
       }
       continue;
+    }
+    if (row.endTime && (!row.time || row.endTime <= row.time)) {
+      $("goalStatus").textContent = tr("结束时间必须晚于开始时间");
+      $("goalRows").rows[i].querySelector(".goal-end").focus();
+      return;
     }
     const goal = { ...row, title: lines[0], step: row.step.trim() };
     if (action === "star") goal.star = i === index && !row.star;

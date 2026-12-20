@@ -30,9 +30,15 @@ def valid_daily_goals(goals):
         isinstance(row, dict)
         and isinstance(row.get("title"), str)
         and row["title"].strip()
+        and row.get("category", "") in ("", "work", "study", "personal", "other")
         and isinstance(row.get("step"), str)
         and isinstance(row.get("time"), str)
         and (not row["time"] or re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", row["time"]))
+        and isinstance(row.get("endTime", ""), str)
+        and (not row.get("endTime") or (
+            re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", row["endTime"])
+            and row["time"] and row["time"] < row["endTime"]
+        ))
         and isinstance(row.get("done"), bool)
         and isinstance(row.get("star"), bool)
         for row in goals
