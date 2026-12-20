@@ -10,6 +10,10 @@ def check_daybook(page):
     page.dispatch_event("#day", "change")
     page.click('nav [data-view="7"]')
     expect(page.locator("#day")).to_have_value("2031-05-12")
+    goals = page.locator("#dailyGoal").bounding_box()
+    details = page.locator("#dailyBookDetails").bounding_box()
+    assert goals["x"] + goals["width"] < details["x"]
+    assert abs(goals["y"] - details["y"]) <= 1
 
     row = page.locator("#goalRows tr").first
     row.locator("textarea").fill("写好英文教学视频脚本")
@@ -93,8 +97,11 @@ if __name__ == "__main__":
         page.locator(".fc").wait_for()
         check_daybook(page)
         page.set_viewport_size({"width": 375, "height": 780})
+        goals = page.locator("#dailyGoal").bounding_box()
+        details = page.locator("#dailyBookDetails").bounding_box()
+        assert goals["y"] + goals["height"] < details["y"]
         for lang in ["zh-CN", "ms", "en"]:
             page.select_option("#appLanguage", lang)
             assert page.evaluate("document.documentElement.scrollWidth <= 375"), lang
         assert not errors, errors
-        print("Verified full-page goals, time ranges, dated notes, template conflicts, and same-day calendar")
+        print("Verified side-by-side notebooks, time ranges, dated notes, template conflicts, and same-day calendar")

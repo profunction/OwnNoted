@@ -109,37 +109,41 @@ kbd { font: inherit; font-size: .8em; }
 .assistant-panel { display: grid; gap: 8px; }
 .assistant-panel > button { justify-self: start; }
 
-/* The selected day is one ruled page with full-width tables. */
+/* Two compact notebooks share the selected date. */
+main.goals-view { width: 94%; max-width: 1280px; }
+.goals-view #dates { flex-wrap: wrap; }
 .goals-view #dailyBook {
   --daybook-paper: #fffefa;
   --daybook-rule: #dce5f3;
-  position: relative;
-  padding: 5px 22px 20px 34px;
-  background: var(--daybook-paper);
-  border: 1px solid var(--border);
-  border-inline-start: 5px solid #7789d4;
-  border-radius: 6px 16px 16px 6px;
-  box-shadow: 0 3px #f7f9ff, 0 4px #d8e2f3, 0 7px #fff, 0 8px #d8e2f3, 0 12px 24px #40538a12;
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 2vw, 28px);
+  margin-bottom: 18px;
 }
-.goals-view #dailyBook::before {
+.goals-view :is(#dailyGoal, #dailyBookDetails) {
+  position: relative;
+  min-width: 0;
+  padding: 4px 15px 14px 23px;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid #7789d4;
+  border-radius: 6px 12px 12px 6px;
+  background: var(--daybook-paper);
+  box-shadow: 0 3px #f7f9ff, 0 4px #d8e2f3, 0 8px 18px #40538a12;
+}
+.goals-view :is(#dailyGoal, #dailyBookDetails)::before {
   content: "";
   pointer-events: none;
   position: absolute;
-  inset-block: 10px;
-  inset-inline-start: -11px;
-  width: 29px;
+  inset-block: 9px;
+  inset-inline-start: -10px;
+  width: 21px;
   background: repeating-linear-gradient(
-    transparent 0 22px, #6479b1 22px 24px, #dfe6ff 24px 26px, #5b6e9c 26px 27px, transparent 27px 49px
+    transparent 0 21px, #6378af 21px 23px, #dfe6ff 23px 25px, #5d71a1 25px 26px, transparent 26px 43px
   );
 }
-main.goals-view { width: 94%; max-width: none; }
-.goals-view #dates { flex-wrap: wrap; }
-.goals-view #dailyGoal {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  margin: 0;
-}
+.goals-view #dailyGoal { container: day-goals / inline-size; overflow: visible; }
 .goals-view .goal-head, .goals-view .goal-actions { padding-inline: 0; }
 .goals-view #goalTable th { background: #eef2fb; }
 #goalTable .goal-category { width: 94px; }
@@ -151,18 +155,23 @@ main.goals-view { width: 94%; max-width: none; }
 }
 #goalTable .goal-time-range { display: flex; align-items: center; gap: 3px; }
 #goalTable .goal-time-range input { min-width: 0; }
-.goals-view #goalTable .goal-time { width: 224px; }
+.goals-view #goalTable .goal-done { width: 40px; }
+.goals-view #goalTable .goal-category { width: 77px; }
+.goals-view #goalTable .goal-time { width: 186px; }
+.goals-view #goalTable .goal-tools { width: 104px; padding-inline-end: 5px; }
+.goals-view #goalTable .goal-tools button { padding-inline: 4px; }
 .goal-compact #goalTable :is(.goal-category, .goal-end, .goal-time-separator) { display: none; }
-#dailyBookDetails { display: flex; flex-direction: column; gap: 16px; }
-.daybook-schedule, .daybook-notes { border-top: 1px solid var(--daybook-rule); min-width: 0; }
-.daybook-heading { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-block: 13px 8px; }
+#dailyBookDetails { display: grid; gap: 11px; }
+.daybook-schedule, .daybook-notes { min-width: 0; }
+.daybook-notes { border-top: 1px solid var(--daybook-rule); }
+.daybook-heading { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-block: 10px 8px; }
 .daybook-heading h2 { margin: 0 auto 0 0; font-size: 16px; }
 .daybook-heading h2 label { margin: 0; }
 .daybook-heading button { padding: 7px 11px; background: #eef2ff; color: #3b51ad; font-size: 13px; }
 #dayEvents, .template-schedule { width: 100%; border-collapse: collapse; font-size: 14px; }
 #dayEvents th { font-weight: 600; text-align: left; color: #53668b; background: #eef2fb; }
 #dayEvents :is(th,td), .template-schedule td { padding: 8px 12px; border-bottom: 1px solid var(--daybook-rule, var(--border)); }
-#dayEvents th:first-child { width: 145px; }
+#dayEvents th:first-child { width: 116px; }
 #dayEvents button {
   background: transparent;
   padding: 3px 0;
@@ -190,23 +199,42 @@ main.goals-view { width: 94%; max-width: none; }
 .dark-theme .goals-view #dailyBook {
   --daybook-paper: #202d43;
   --daybook-rule: #394663;
+}
+.dark-theme .goals-view :is(#dailyGoal, #dailyBookDetails) {
   box-shadow: 0 3px #354668, 0 6px #273650;
 }
 .dark-theme .goals-view #goalTable th, .dark-theme #dayEvents th,
 .dark-theme .daybook-heading button { background: var(--soft-sheet); color: var(--ink); }
 .dark-theme :is(.daybook-time,.daybook-empty) { color: var(--muted); }
-@media (max-width: 900px) {
-  .goals-view #goalTable .goal-time { width: 194px; }
-  #goalTable .goal-category { width: 77px; }
+@container day-goals (max-width: 625px) {
+  #dailyGoal #goalTable thead { display: none; }
+  #dailyGoal #goalTable tr {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) 86px;
+    align-items: center;
+    column-gap: 6px;
+    padding-block: 6px;
+  }
+  #dailyGoal #goalTable td { width: auto; max-width: none; padding: 2px 0; }
+  #dailyGoal #goalTable .goal-done { grid-area: 1 / 1; }
+  #dailyGoal #goalTable td:nth-child(2) { grid-area: 1 / 2; min-width: 0; }
+  #dailyGoal #goalTable .goal-category { grid-area: 1 / 3; min-width: 0; }
+  #dailyGoal #goalTable .goal-step { grid-column: 2 / -1; }
+  #dailyGoal #goalTable .goal-time { grid-column: 2; min-width: 0; }
+  #dailyGoal #goalTable .goal-tools { grid-column: 3; padding-inline-end: 0; }
+  #dailyGoal #goalTable .goal-tools button { padding-inline: 2px; }
+  #dailyGoal #goalTable .goal-time-range { max-width: 220px; }
+  #dailyGoal #goalTable .goal-time-range input { font-size: 12px; padding-inline: 0; }
+  #dailyGoal #goalTable .goal-name-input { min-height: 32px; }
 }
-@media (max-width: 800px) {
-  .goals-view #dailyBook { padding-inline: 17px 10px; }
-  .goals-view #dailyBook::before { width: 19px; }
-  .goals-view #dailyGoal #goalTable .goal-time,
-  .goals-view #dailyGoal #goalTable .goal-category { grid-column: 2 / -1; width: auto; max-width: none; }
-  .goals-view #dailyGoal #goalTable .goal-tools { grid-column: 2 / -1; }
-  #goalTable .goal-category select { width: auto; }
-  #goalTable .goal-time-range { max-width: 240px; }
+@container day-goals (max-width: 335px) {
+  #dailyGoal #goalTable .goal-time { grid-column: 2 / -1; }
+  #dailyGoal #goalTable .goal-tools { grid-column: 2 / -1; }
+}
+@media (max-width: 760px) {
+  .goals-view #dailyBook { grid-template-columns: minmax(0, 1fr); }
+  .goals-view :is(#dailyGoal, #dailyBookDetails) { padding-inline: 16px 10px; }
+  .goals-view :is(#dailyGoal, #dailyBookDetails)::before { width: 16px; }
 }
 @media (max-width: 480px) {
   .daybook-heading h2 { flex-basis: 100%; }

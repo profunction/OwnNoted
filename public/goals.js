@@ -98,7 +98,7 @@ function goalRow(row, index, date) {
   if (index === 0) title.id = "goalText";
   title.value = row.title;
   const category = trNode.querySelector(".goal-category select");
-  category.add(new Option("—", ""));
+  category.add(new Option(tr("类型"), ""));
   for (const [value, label] of Object.entries(goalCategories)) category.add(new Option(tr(label), value));
   category.value = row.category;
   trNode.querySelector(".goal-step input").value = row.step;
