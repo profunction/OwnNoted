@@ -1,0 +1,49 @@
+name: Verify OwnNoted Ollama setup helper
+on:
+  push:
+    branches: [ownnoted-ollama-setup]
+permissions:
+  contents: write
+jobs:
+  helper:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise installation and model setup with local stubs
+        shell: pwsh
+        run: |
+          $stubs = Join-Path $env:RUNNER_TEMP 'ollama-helper-test'
+          New-Item -ItemType Directory $stubs | Out-Null
+          $env:OWNNOTED_HELPER_LOG = Join-Path $stubs 'calls.log'
+          $env:PATH = "$stubs;${env:SystemRoot}\System32"
+          @'
+          @echo off
+          echo winget %*>>"%OWNNOTED_HELPER_LOG%"
+          copy /y "%~dp0fake-ollama.txt" "%~dp0ollama.cmd" >nul
+          exit /b 0
+          '@ | Set-Content -Encoding ascii (Join-Path $stubs 'winget.cmd')
+          @'
+          @echo off
+          echo ollama %*>>"%OWNNOTED_HELPER_LOG%"
+          exit /b 0
+          '@ | Set-Content -Encoding ascii (Join-Path $stubs 'fake-ollama.txt')
+          cmd.exe /d /c desktop\Install-Ollama-for-OwnNoted.cmd --no-pause
+          if ($LASTEXITCODE -ne 0) { throw 'Setup helper failed' }
+          cmd.exe /d /c desktop\Install-Ollama-for-OwnNoted.cmd --no-pause
+          if ($LASTEXITCODE -ne 0) { throw 'Setup helper failed with Ollama present' }
+          $log = Get-Content $env:OWNNOTED_HELPER_LOG
+          if (@($log | Where-Object { $_ -match '^winget install --exact --id Ollama.Ollama --source winget' }).Count -ne 1) {
+            throw 'Expected one official package install'
+          }
+          if (@($log | Where-Object { $_ -eq 'ollama pull "qwen2.5:3b"' }).Count -ne 2) {
+            throw 'Expected model setup on both runs'
+          }
+          Get-Content $env:OWNNOTED_HELPER_LOG
+      - name: Publish the setup helper
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v0.3.0 desktop/Install-Ollama-for-OwnNoted.cmd
