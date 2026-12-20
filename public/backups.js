@@ -159,6 +159,8 @@ if ($("archive")) $("archive").onchange = async event => {
 };
 
 async function nativeSync(action) {
+  if (action === "pull" && !confirm(tr("先备份这台 Mac，再采用同步文件里的版本？"))) return;
+  if (action === "push" && !confirm(tr("将这台 Mac 的版本发布到同步文件夹？"))) return;
   if (!(await flushNotebook())) return;
   try {
     const response = await fetch("/api/sync", {
@@ -167,6 +169,12 @@ async function nativeSync(action) {
     });
     const result = await response.json();
     backupStatus(result.message);
+    if (result.conflict) {
+      const actions = element("span", "", "feature-links");
+      actions.append(button("采用同步文件", () => nativeSync("pull")),
+        button("保留这台 Mac 的版本", () => nativeSync("push")));
+      $("libraryStatus").append(actions);
+    }
     if (result.changed) await load();
   } catch { backupStatus("同步失败"); }
 }

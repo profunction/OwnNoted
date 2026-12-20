@@ -55,7 +55,7 @@ function createStorage(db, userData) {
     atomicWrite(configPath, JSON.stringify({ directory }));
   }
 
-  function sync(save) {
+  function sync(save, action = 'sync') {
     const config = configuration();
     if (!config.directory) return { message: "请先选择同步文件夹" };
     const location = path.join(config.directory, "OwnNoted-Sync");
@@ -65,8 +65,11 @@ function createStorage(db, userData) {
     const currentText = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
     const currentHash = currentText && hash(currentText);
     const modified = config.rev !== undefined ? config.rev !== local.state.rev : local.state.rev > 0;
-    if (currentHash && currentHash !== config.hash) {
-      if (modified) return { message: "两台设备均有修改，请先导出各自的备份，再决定保留哪份" };
+    if (action === "pull" && !currentHash) return { message: "同步文件已移动或移除，请检查文件夹" };
+    if (currentHash && action !== "push" && (action === "pull" || currentHash !== config.hash)) {
+      if (modified && action !== "pull") return {
+        conflict: true, message: "两台设备均有修改，请选择要保留的版本",
+      };
       const remote = JSON.parse(currentText);
       const data = remote.state;
       if (!Array.isArray(data?.items) || !data.items.every(item =>

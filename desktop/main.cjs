@@ -99,7 +99,7 @@ async function route(req) {
       storage.configure(result.filePaths[0]);
       return json({ message: "已选择同步文件夹" });
     }
-    if (action === "sync") return json(storage.sync(save));
+    if (["sync", "pull", "push"].includes(action)) return json(storage.sync(save, action));
     return json({}, 400);
   }
   if (p === "/api/float" && req.method === "POST") {

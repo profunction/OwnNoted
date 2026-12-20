@@ -222,6 +222,11 @@ const translations = new Map([
   ["出一道题", "Make a question", "Cipta soalan"],
   ["请检查本地模型服务", "Check the local model service", "Semak perkhidmatan model setempat"],
   ["关闭", "Close", "Tutup"],
+  ["两台设备均有修改，请选择要保留的版本", "Both devices have changes. Choose the version to keep.", "Kedua-dua peranti berubah. Pilih versi untuk disimpan."],
+  ["先备份这台 Mac，再采用同步文件里的版本？", "Back up this Mac and use the shared version?", "Sandarkan Mac ini dan guna versi kongsi?"],
+  ["将这台 Mac 的版本发布到同步文件夹？", "Publish this Mac’s version to the sync folder?", "Terbitkan versi Mac ini ke folder segerak?"],
+  ["采用同步文件", "Use shared version", "Guna versi kongsi"],
+  ["保留这台 Mac 的版本", "Keep this Mac’s version", "Simpan versi Mac ini"],
 ].map(([source, en, ms]) => [source, { en, ms }]));
 
 const supportedLanguages = { "zh-CN": "zh-CN", en: "en-GB", ms: "ms-MY" };
