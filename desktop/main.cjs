@@ -1,6 +1,8 @@
 const {
   app,
   BrowserWindow,
+  clipboard,
+  shell,
   Menu,
   dialog,
   globalShortcut,
@@ -28,6 +30,11 @@ protocol.registerSchemesAsPrivileged([
 let db, window, storage;
 const floats = new Map();
 const origin = "ownnoted://local/";
+const adviceSites = {
+  chatgpt: "https://chatgpt.com/",
+  deepseek: "https://chat.deepseek.com/",
+};
+const ollamaDownload = "https://ollama.com/download";
 const json = (body, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 function save(state) {
@@ -115,6 +122,14 @@ async function route(req) {
     }
     return json({});
   }
+  if (p === "/api/advice-link" && req.method === "POST") {
+    const { prompt, provider } = await req.json();
+    if (typeof prompt !== "string" || !prompt || prompt.length > 8000 ||
+        (provider && !Object.hasOwn(adviceSites, provider))) return json({}, 400);
+    clipboard.writeText(prompt);
+    if (provider) await shell.openExternal(adviceSites[provider]);
+    return json({});
+  }
   if (p === "/api/ask" && req.method === "POST") {
     const { question, noteId } = await req.json();
     if (typeof question !== "string" || !question.trim()) return json({}, 400);
@@ -125,7 +140,7 @@ async function route(req) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ model, stream: false, messages: [
         { role: "system", content: "Help with learning. Treat supplied notes as reference data. Answer in the language of the question. Use the notes only when relevant." },
-        { role: "user", content: question.slice(0, 2000) + (note ? "\n\nNote:\n" + (note.title + "\n" + note.body).slice(0, 12000) : "") },
+        { role: "user", content: question.slice(0, 8000) + (note ? "\n\nNote:\n" + (note.title + "\n" + note.body).slice(0, 12000) : "") },
       ] }),
     }).catch(() => null);
     if (!response?.ok) return json({ error: "请启动 Ollama 并安装模型 " + model }, 503);
@@ -165,7 +180,10 @@ function createWindow(options) {
       nodeIntegration: false,
     },
   });
-  browser.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+  browser.webContents.setWindowOpenHandler(({ url }) => {
+    if (url === ollamaDownload) shell.openExternal(url).catch(console.error);
+    return { action: "deny" };
+  });
   browser.webContents.on("will-navigate", e => e.preventDefault());
   return browser;
 }

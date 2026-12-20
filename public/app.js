@@ -58,7 +58,7 @@ async function change(fn) {
 }
 function show(v) {
   if (v === 0 && view !== 0) {
-    const date = view === 7 ? dayStart(day.value) : new Date();
+    const date = [7, 9].includes(view) ? dayStart(day.value) : new Date();
     view = 0;
     goDay(date);
     return;
@@ -113,10 +113,11 @@ function render() {
     tr("项目"),
     tr("当天目标"),
     tr("学习"),
+    tr("AI 目标建议"),
   ][view];
   if(view===0){const hint=document.createElement("span");hint.className="calendarTip";hint.textContent=layout==="month"?tr("点日期查看当天 · 拖动安排改日期"):tr("点空白处新增 · 拖动安排改时间 · 拉动底边调整时长");$("heading").append(hint)}
-  $("dates").hidden = ![0, 3, 7].includes(view);
-  $("add").hidden = [7, 8].includes(view);
+  $("dates").hidden = ![0, 3, 7, 9].includes(view);
+  $("add").hidden = [7, 8, 9].includes(view);
   $("query").hidden = view !== 1;
   const items = state.items;
   $("layout").hidden=view!==0;
@@ -168,6 +169,7 @@ function render() {
   renderNotes();
   renderDailyGoal();
   renderDaybook();
+  renderGoalAdvice();
   renderLibrary();
   if(view===0)bindCalendar(oldScroll);
   zoom.detach();

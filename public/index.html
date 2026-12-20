@@ -50,10 +50,42 @@
       </div>
       <div class="feature-links" id="featureLinks" hidden>
         <button type="button" data-view="2">看板</button>
+        <button type="button" data-view="9">AI 目标建议</button>
         <button type="button" data-view="5">白板</button>
         <button type="button" data-view="6">项目</button>
         <button type="button" data-view="4">AI 助手</button>
       </div>
+      <section id="goalAdvice" hidden aria-label="AI 目标建议">
+        <article class="advice-panel">
+          <p id="adviceSummary"></p>
+          <label for="adviceExtra">可用时间或特别要求</label>
+          <textarea id="adviceExtra" rows="3" placeholder="今天只有 2 小时，客户提案要先完成。"></textarea>
+          <div class="feature-links">
+            <label for="adviceProvider">网页版 AI</label>
+            <select id="adviceProvider">
+              <option value="chatgpt">ChatGPT</option>
+              <option value="deepseek">DeepSeek</option>
+            </select>
+            <button id="adviceOpen" type="button" class="primary">复制并打开 AI</button>
+            <button id="adviceCopy" type="button">只复制提示词</button>
+          </div>
+          <p class="advice-hint">在打开的网页粘贴提示词，再发送给 AI。</p>
+          <details id="advicePreview">
+            <summary>查看提示词和资料</summary>
+            <textarea id="advicePrompt" rows="9" aria-label="AI 提示词" readonly></textarea>
+          </details>
+          <p id="adviceStatus" role="status"></p>
+        </article>
+        <details id="adviceLocal" class="advice-panel" hidden>
+          <summary>本机 AI（可选）</summary>
+          <p>安装 Ollama，运行 <code>ollama pull qwen2.5:3b</code> 下载模型。</p>
+          <div class="feature-links">
+            <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">下载 Ollama</a>
+            <button id="adviceRunLocal" type="button">生成本机建议</button>
+          </div>
+          <p id="adviceAnswer" class="library-answer" role="status" hidden></p>
+        </details>
+      </section>
       <div id="workspace" hidden>
         <div id="agents"></div>
         <article id="room">
@@ -352,6 +384,7 @@
   <script src="scrolling.js"></script>
   <script src="vendor/fsrs.js"></script>
   <script src="library.js"></script>
+  <script src="goal-advice.js"></script>
   <script src="drawing.js"></script>
   <script src="backups.js"></script>
   <script src="voice.js"></script><script src="clock3d.js"></script>

@@ -425,7 +425,8 @@ function renderLibrary() {
   const links = $("featureLinks");
   for (const control of links.children) {
     const section = Number(control.dataset.view);
-    control.hidden = section === 2 ? ![7,2].includes(view) :
+    control.hidden = section === 9 ? ![7,9].includes(view) :
+      section === 2 ? ![7,2].includes(view) :
       section === 4 ? location.protocol === "file:" || ![1,4,5,6,8].includes(view) :
       ![1,4,5,6].includes(view);
   }

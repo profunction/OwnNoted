@@ -156,8 +156,8 @@ function notebookCandidates() {
 function renderNotes() {
   notebook.hidden = view !== 1;
   notebook.closest("main").classList.toggle("goals-view", view === 7);
-  $("plannerAside").hidden = view === 1 || view === 7;
-  notebook.closest("main").classList.toggle("notes-view", view === 1 || view === 7);
+  $("plannerAside").hidden = [1,7,9].includes(view);
+  notebook.closest("main").classList.toggle("notes-view", [1,7,9].includes(view));
   if (notebook.hidden) { renderNotebookBlocks(); return; }
   renderFolders();
   if (!state.items.length && !blankPages.size) makeBlankPage();
