@@ -33,9 +33,9 @@ function renderDaybook() {
     const title = row.insertCell();
     time.textContent = event.time + "–" + hhmm(mins(event.time) + durationOf(event));
     time.className = "daybook-time";
-    const open = button(event.title, () => edit(event));
-    // The title is user content.
-    open.textContent = event.title;
+    const open = element("button", event.title);
+    open.type = "button";
+    open.onclick = () => edit(event);
     title.append(open);
     row.classList.toggle("daybook-event-done", event.kind === 3);
     return row;

@@ -109,14 +109,6 @@
         </div>
       </form>
       <div id="dailyBookDetails" hidden>
-        <section class="daybook-notes">
-          <div class="daybook-heading">
-            <h2><label for="dayJournal">当天笔记</label></h2>
-            <button id="openDayNote" type="button" hidden>在笔记中打开</button>
-          </div>
-          <textarea id="dayJournal" rows="5" placeholder="写下今天的想法或记录…"></textarea>
-          <small id="dayJournalStatus" role="status"></small>
-        </section>
         <section class="daybook-schedule">
           <div class="daybook-heading">
             <h2>当天日程</h2>
@@ -129,6 +121,14 @@
             <tbody id="dayEventRows"></tbody>
           </table>
           <p class="daybook-empty" id="noDayEvents" hidden>当天暂无安排</p>
+        </section>
+        <section class="daybook-notes">
+          <div class="daybook-heading">
+            <h2><label for="dayJournal">当天笔记</label></h2>
+            <button id="openDayNote" type="button" hidden>在笔记中打开</button>
+          </div>
+          <textarea id="dayJournal" rows="5" placeholder="写下今天的想法或记录…"></textarea>
+          <small id="dayJournalStatus" role="status"></small>
         </section>
       </div>
       </section>
