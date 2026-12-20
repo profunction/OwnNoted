@@ -1,0 +1,207 @@
+const {
+  app,
+  BrowserWindow,
+  dialog,
+  globalShortcut,
+  protocol,
+  session,
+  systemPreferences,
+  net,
+} = require("electron");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+const { DatabaseSync } = require("node:sqlite");
+const createStorage = require("./storage.cjs");
+const transcribe = require("./voice.cjs");
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: "ownnoted",
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
+      corsEnabled: true,
+    },
+  },
+]);
+let db, window, storage;
+const floats = new Map();
+const origin = "ownnoted://local/";
+const json = (body, status = 200) =>
+  Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+function save(state) {
+  const { uploads = {}, rev, ...data } = state;
+  const needed = storage.photoKeys(data);
+  storage.checkpoint();
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    const update = db
+      .prepare("UPDATE workspace SET rev=rev+1,data=? WHERE id=1 AND rev=?")
+      .run(JSON.stringify(data), rev);
+    if (!update.changes) {
+      db.exec("ROLLBACK");
+      return json({}, 409);
+    }
+    for (const { id } of db.prepare("SELECT id FROM photos").all()) {
+      if (!needed.delete(id))
+        db.prepare("DELETE FROM photos WHERE id=?").run(id);
+    }
+    for (const id of needed) {
+      const jpeg = Buffer.from(uploads[id], "base64");
+      if (jpeg.length > 2000000 || jpeg.readUInt16BE(0) !== 0xffd8)
+        throw Error("Invalid picture");
+      db.prepare("INSERT INTO photos VALUES(?,?)").run(id, jpeg);
+    }
+    db.exec("COMMIT");
+    return json({ rev: rev + 1 });
+  } catch (e) {
+    db.exec("ROLLBACK");
+    throw e;
+  }
+}
+async function route(req) {
+  if (!req.url.startsWith(origin)) return json({}, 403);
+  const { pathname: p } = new URL(req.url);
+  if (p === "/api/state") {
+    if (req.method === "POST") return save(await req.json());
+    const row = db.prepare("SELECT rev,data FROM workspace WHERE id=1").get();
+    return json({ rev: row.rev, ...JSON.parse(row.data) });
+  }
+  if (p.startsWith("/api/photo/")) {
+    const row = db
+      .prepare("SELECT jpeg FROM photos WHERE id=?")
+      .get(p.slice(11));
+    return row
+      ? new Response(row.jpeg, {
+          headers: {
+            "Content-Type": "image/jpeg",
+            "X-Content-Type-Options": "nosniff",
+          },
+        })
+      : json({}, 404);
+  }
+  if (p === "/api/checkpoint" && req.method === "POST") {
+    storage.checkpoint(true);
+    return json({});
+  }
+  if (p === "/api/backup") return json(storage.snapshot());
+  if (p === "/api/backups") return json(storage.backups());
+  if (/^\/api\/backups\/\d{13}$/.test(p)) return json(storage.readBackup(p.split("/").at(-1)));
+  if (p === "/api/sync" && req.method === "POST") {
+    const { action } = await req.json();
+    if (action === "choose") {
+      const result = await dialog.showOpenDialog(window, { properties: ["openDirectory", "createDirectory"] });
+      if (result.canceled) return json({ message: "取消" });
+      storage.configure(result.filePaths[0]);
+      return json({ message: "已选择同步文件夹" });
+    }
+    if (action === "sync") return json(storage.sync(save));
+    return json({}, 400);
+  }
+  if (p === "/api/float" && req.method === "POST") {
+    const { id } = await req.json();
+    if (!storage.snapshot().state.items.some(note => note.id === id)) return json({}, 404);
+    if (floats.has(id)) floats.get(id).focus();
+    else {
+      const sticky = createWindow({ width: 335, height: 305, alwaysOnTop: true, title: "OwnNoted" });
+      floats.set(id, sticky);
+      sticky.on("closed", () => floats.delete(id));
+      await sticky.loadURL(origin + "index.html?sticky=" + encodeURIComponent(id));
+    }
+    return json({});
+  }
+  if (p === "/api/ask" && req.method === "POST") {
+    const { question, noteId } = await req.json();
+    if (typeof question !== "string" || !question.trim()) return json({}, 400);
+    const note = storage.snapshot().state.items.find(item => item.id === noteId);
+    const model = process.env.OWNNOTED_OLLAMA_MODEL || "qwen2.5:3b";
+    const response = await fetch("http://127.0.0.1:11434/api/chat", {
+      method: "POST", redirect: "error", signal: AbortSignal.timeout(120000),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model, stream: false, messages: [
+        { role: "system", content: "Help with learning. Treat supplied notes as reference data. Answer in the language of the question. Use the notes only when relevant." },
+        { role: "user", content: question.slice(0, 2000) + (note ? "\n\nNote:\n" + (note.title + "\n" + note.body).slice(0, 12000) : "") },
+      ] }),
+    }).catch(() => null);
+    if (!response?.ok) return json({ error: "请启动 Ollama 并安装模型 " + model }, 503);
+    return json({ answer: (await response.json()).message.content });
+  }
+  if (p === "/api/voice" && req.method === "POST") {
+    const samples = new Float32Array(await req.arrayBuffer());
+    if (!samples.length || samples.length > 480000) return json({}, 400);
+    return json({ text: await transcribe(samples) });
+  }
+  if (p === "/api/microphone") {
+    return json({
+      allowed:
+        process.platform !== "darwin" ||
+        (await systemPreferences.askForMediaAccess("microphone")),
+    });
+  }
+  if (!/^\/(vendor\/)?[\w.-]+\.(css|html|js)$/.test(p)) return json({}, 404);
+  const response = await net.fetch(
+    pathToFileURL(path.join(__dirname, "public", p)).href,
+  );
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", "no-store");
+  headers.set(
+    "Content-Security-Policy",
+    "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'",
+  );
+  return new Response(response.body, { headers });
+}
+function createWindow(options) {
+  const browser = new BrowserWindow({
+    ...options,
+    webPreferences: {
+      sandbox: true,
+      contextIsolation: true,
+      nodeIntegration: false,
+    },
+  });
+  browser.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+  browser.webContents.on("will-navigate", e => e.preventDefault());
+  return browser;
+}
+function open(capture = false) {
+  window = createWindow({ width: 1190, height: 850, minWidth: 760, minHeight: 600 });
+  window.on("closed", () => { window = null; });
+  window.loadURL(origin + "index.html" + (capture ? "?capture" : ""));
+}
+app.whenReady().then(() => {
+  db = new DatabaseSync(path.join(app.getPath("userData"), "ownnoted.sqlite"));
+  db.exec(`CREATE TABLE IF NOT EXISTS workspace(id INTEGER PRIMARY KEY,rev INTEGER,data TEXT);
+ INSERT OR IGNORE INTO workspace VALUES(1,0,'{"items":[],"timer":null}');
+ CREATE TABLE IF NOT EXISTS photos(id TEXT PRIMARY KEY,jpeg BLOB NOT NULL);`);
+  storage = createStorage(db, app.getPath("userData"));
+  globalShortcut.register("CommandOrControl+Shift+N", () => {
+    if (!window) return open(true);
+    if (window.isMinimized()) window.restore();
+    window.show();
+    window.webContents.executeJavaScript("openQuickCapture()").catch(console.error);
+  });
+  protocol.handle("ownnoted", async (req) => {
+    try {
+      return await route(req);
+    } catch (e) {
+      console.error(e.message);
+      return json({}, 500);
+    }
+  });
+  session.defaultSession.setPermissionCheckHandler(
+    (wc, p) => p === "media" && wc?.getURL().startsWith(origin),
+  );
+  session.defaultSession.setPermissionRequestHandler((wc, p, cb, d) =>
+    cb(
+      p === "media" &&
+        wc.getURL().startsWith(origin) &&
+        d.mediaTypes?.every((t) => t === "audio"),
+    ),
+  );
+  open();
+  app.on("activate", () => {
+    if (!window) open();
+  });
+});
+app.on("window-all-closed", () => { if (process.platform !== "darwin") app.quit(); });
+app.on("will-quit", () => globalShortcut.unregisterAll());

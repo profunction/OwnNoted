@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>OwnNoted · 我的工作台</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="vendor/block-editor.css" />
+  <link rel="stylesheet" href="library.css" />
+  <header>
+    <strong><i></i>OwnNoted</strong>
+    <nav>
+      <button data-view="0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>时间表</button>
+      <button data-view="1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg>笔记</button>
+      <button data-view="7">当天目标</button>
+      <button data-view="8">学习</button>
+      <button data-view="3">回顾</button>
+    </nav>
+    <div class="header-actions">
+      <button id="globalFind" aria-label="全局搜索">⌕ <kbd>⌘K</kbd></button>
+      <details id="librarySettings">
+        <summary aria-label="设置">⚙</summary>
+        <div>
+          <button id="themeToggle">切换深色模式</button>
+          <button id="manageData">备份与回收站</button>
+          <button id="quickCapture">快速记录</button>
+        </div>
+      </details>
+      <select id="appLanguage" aria-label="Language / 语言 / Bahasa">
+        <option value="zh-CN">简体中文</option>
+        <option value="en">English</option>
+        <option value="ms">Bahasa Melayu</option>
+      </select>
+      <button id="add" class="primary">＋ 新建记录</button>
+    </div>
+  </header>
+  <main>
+    <section>
+      <div class="row">
+        <h1 id="heading"></h1>
+        <input id="query" placeholder="搜索标题、正文或 #标签" hidden />
+        <small id="sync">连接中</small>
+      </div>
+      <div id="dates" class="row">
+        <button id="prev" aria-label="上一页">‹</button
+        ><div class="jump"><span id="range"></span><input type="date" id="day" required aria-label="选择日期"/></div><button id="next" aria-label="下一页">›</button
+        ><button id="today">今天</button>
+        <div id="layout"><button data-layout="day">日</button><button data-layout="week">周</button><button data-layout="month">月</button></div>
+      </div>
+      <div class="feature-links" id="featureLinks" hidden>
+        <button type="button" data-view="2">看板</button>
+        <button type="button" data-view="5">白板</button>
+        <button type="button" data-view="6">项目</button>
+        <button type="button" data-view="4">AI 助手</button>
+      </div>
+      <div id="workspace" hidden>
+        <div id="agents"></div>
+        <article id="room">
+          <div id="projects"></div>
+          <div id="compose" hidden>
+            <p id="summary"></p>
+            <textarea
+              id="entry"
+              rows="3"
+              placeholder="写项目进展，粘贴截图，或输入 /todo 跟进事项"
+            ></textarea>
+            <div id="entryPics"></div>
+            <div class="row">
+              <button id="attach">＋ 图片</button>
+              <input
+                type="file"
+                id="files"
+                hidden
+                multiple
+                accept="image/jpeg,image/png,image/webp"
+              />
+              <small>Ctrl + Enter</small>
+              <button class="primary" id="send">发送</button>
+            </div>
+            <small id="feedback" role="status"></small>
+          </div>
+        </article>
+        <input id="filterLog" placeholder="搜索当前项目记录" />
+      </div>
+      <form id="dailyGoal" hidden>
+        <div class="goal-head">
+          <h2 id="goalTitle">当天目标</h2>
+          <span id="goalCount"></span>
+          <progress id="goalProgress" aria-label="完成进度" max="1" value="0"></progress>
+          <a id="openGoals" href="#dailyGoal">查看表格</a>
+        </div>
+        <table id="goalTable" aria-label="当天目标">
+          <thead><tr>
+            <th scope="col" class="goal-done">完成</th>
+            <th scope="col">目标</th>
+            <th scope="col" class="goal-step">第一步</th>
+            <th scope="col" class="goal-time">计划时间</th>
+            <th scope="col" class="goal-tools">操作</th>
+          </tr></thead>
+          <tbody id="goalRows"></tbody>
+        </table>
+        <div class="goal-actions">
+          <button type="submit" class="primary" id="saveGoals">保存目标</button>
+          <button type="button" id="addGoal">＋ 添加目标</button>
+          <small id="goalStatus" role="status"></small>
+        </div>
+      </form>
+      <section id="notebook" hidden aria-label="笔记工作区">
+        <div class="notebook-sidebar">
+          <select id="noteFolder" aria-label="文件夹"></select>
+          <button id="newNoteFolder" type="button" aria-label="新建文件夹">＋</button>
+          <div id="notebookList" aria-label="笔记列表"></div>
+        </div>
+        <div id="notebookPage">
+          <div id="notebookToolbar">
+            <time id="notebookDate"></time>
+            <small id="notebookStatus" role="status"></small>
+            <div id="notebookExtras">
+              <label for="notebookChoice">笔记选择</label>
+              <select id="notebookChoice">
+                <option value="">请选择</option>
+                <option value="free">自由笔记</option>
+                <option value="brainstorm">Brainstorm</option>
+                <option value="whiteboard">白板</option>
+              </select>
+              <label for="turnDirection">翻页方向</label>
+              <select id="turnDirection">
+                <option value="horizontal">左右翻页</option>
+                <option value="vertical">上下翻页</option>
+              </select>
+            </div>
+            <details id="notebookActions">
+              <summary>更多</summary>
+              <div>
+                <button type="button" id="notebookDetail">记录详情</button>
+                <button type="button" id="noteOrganize">整理笔记</button>
+                <button type="button" id="noteLearn">制作复习卡</button>
+                <button type="button" id="noteMap">思维导图</button>
+                <button type="button" id="noteHistory">历史版本</button>
+                <button type="button" id="noteTrash">移到回收站</button>
+                <button type="button" id="floatSticky" hidden>在桌面显示便签</button>
+                <button type="button" id="notebookBlocksToggle">区块编辑</button>
+                <button type="button" id="notebookAlarm">设闹钟</button>
+                <button type="button" id="notebookStickyToggle">展开便签</button>
+              </div>
+            </details>
+          </div>
+          <div id="noteConnections" class="feature-links" hidden></div>
+          <div id="notebookWriting">
+            <div class="book">
+              <div id="paperViewport">
+                <div id="paperContent">
+              <textarea id="notebookBody" aria-label="笔记正文" placeholder="现在就写。复制图片后，按 ⌘V 或 Ctrl+V 贴进来。"></textarea>
+              <div id="notebookBlocks" hidden></div>
+              <div id="notebookPictures"></div>
+                </div>
+              </div>
+              <div id="bookTurn">
+                <button type="button" id="bookPrev" aria-label="上一页">←</button>
+                <span id="bookCounter" aria-live="polite"></span>
+                <button type="button" id="bookNext" aria-label="下一页">→</button>
+              </div>
+            </div>
+            <div id="notebookSticky" hidden>
+              <div class="notebook-sticky-bar">
+                <button type="button" id="notebookStickyHandle" aria-label="移动便签，可使用方向键">⠿</button>
+                <input id="notebookStickyName" aria-label="名字" placeholder="输入名字" autocomplete="off" />
+                <select id="notebookStickyColor" aria-label="便签颜色">
+                  <option value="blue">蓝色</option>
+                  <option value="yellow">黄色</option>
+                  <option value="green">绿色</option>
+                  <option value="pink">粉色</option>
+                  <option value="purple">紫色</option>
+                </select>
+              </div>
+              <textarea id="notebookStickyText" rows="6" aria-label="便签内容" placeholder="先记一句…"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div id="content"></div>
+    </section>
+    <aside id="plannerAside">
+      <article class="focus">
+        <div class="row"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"></line><line x1="12" x2="15" y1="14" y2="11"></line><circle cx="12" cy="14" r="8"></circle></svg>专注时钟</b><small>25 分钟</small></div>
+        <div id="miniClock" role="img" aria-label="3D 时钟"></div><div id="clock">25:00</div>
+        <div id="target"></div>
+        <div class="controls">
+          <button id="start">开始专注</button><button id="reset">重置</button>
+        </div>
+        <div id="wallet"></div>
+        <button id="settings">奖励设置</button>
+        <div class="row">
+          <button id="reward">使用 15 分钟</button
+          ><button id="alarm">设闹钟</button><button id="sound">试听</button>
+        </div>
+        <p id="warning">请保持页面开启，锁屏可能延迟响铃</p>
+      </article>
+      <article class="quick">
+        <b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"></path><path d="m15 5 3 3"></path></svg>随手记</b>
+        <textarea
+          id="draft"
+          placeholder="想到什么就记下来…&#10;第一行作为标题，支持 #标签"
+        ></textarea>
+        <div class="row">
+          <button id="plan">加入日程</button><button id="note">保存笔记</button>
+        </div>
+      </article>
+    </aside>
+  </main>
+  <dialog id="editor">
+    <form id="form">
+      <div class="row">
+        <h2>记录详情</h2>
+        <button type="button" id="close">✕</button>
+      </div>
+      <label>所属项目<select id="project"></select></label>
+      <label>标题<input id="title" maxlength="250" /></label>
+      <label
+        >笔记<textarea
+          id="body"
+          rows="5"
+          placeholder="补充细节或 #标签"
+        ></textarea>
+      </label>
+      <label
+        >类型<select id="kind">
+          <option>笔记</option>
+          <option>待办</option>
+          <option>定时任务</option>
+          <option>已完成</option>
+        </select></label
+      >
+      <div id="editPics"></div>
+      <button id="addPics" type="button">＋ 添加图片或粘贴截图</button>
+      <input
+        type="file"
+        hidden
+        id="editFiles"
+        multiple
+        accept="image/jpeg,image/png,image/webp"
+      />
+      <p id="photoStatus" role="status"></p>
+      <div id="slot">
+      <label>时长（分钟）<input id="duration" type="number" min="1" max="1440" value="25" required></label>
+      <label>日程颜色<select id="tone"><option>蓝色</option><option>薰衣草紫</option><option>薄荷绿</option><option>杏橙色</option></select></label>
+        <label>日期<input type="date" id="date" /></label
+        ><label
+          >开始时间<input type="time" id="time"
+        /></label>
+      </div>
+      <div class="row">
+        <button type="button" id="remove">删除</button><button type="button" id="focusItem">专注</button><button type="button" id="finishItem">完成</button
+        >
+        <button type="button" id="cancelEdit">取消</button>
+        <button class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="rewards">
+    <form id="preferences">
+      <h2>奖励设置</h2>
+      <label
+        >每专注 25 分钟，奖励几分钟<input
+          type="number"
+          id="earn"
+          min="1"
+          max="180"
+          required
+      /></label>
+      <label
+        >每次使用几分钟自由时间<input
+          type="number"
+          id="spend"
+          min="1"
+          max="180"
+          required
+      /></label>
+      <p>下次开始专注时生效，已有余额不变。</p>
+      <div class="row">
+        <button type="button" id="cancelPref">取消</button
+        ><button class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="ring">
+    <h2 id="message"></h2>
+    <button class="primary" id="dismiss">关闭闹钟</button>
+  </dialog>
+  <script src="vendor/compressor.min.js"></script>
+  <script src="vendor/medium-zoom.min.js"></script>
+  <script src="agents.js"></script>
+  <script src="vendor/fullcalendar.js"></script>
+  <script src="calendar.js"></script>
+  <dialog id="notebookAlarmDialog">
+    <form id="notebookAlarmForm">
+      <h2>笔记闹钟</h2>
+      <label>提醒时间<input type="datetime-local" id="notebookAlarmTime" required></label>
+      <p>响铃时需要保持页面打开、电脑唤醒。</p>
+      <small id="notebookAlarmError" role="status"></small>
+      <div class="row">
+        <button id="notebookAlarmClear" type="button">关闭闹钟</button>
+        <button type="button" id="notebookAlarmCancel">取消</button>
+        <button class="primary">保存闹钟</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="notebookRing">
+    <h2>笔记提醒</h2>
+    <p id="notebookRingText"></p>
+    <form method="dialog"><button class="primary">知道了</button></form>
+  </dialog>
+  <dialog id="libraryDialog">
+    <div class="row"><h2 id="libraryDialogTitle"></h2><form method="dialog"><button aria-label="关闭">×</button></form></div>
+    <div id="libraryDialogBody"></div>
+    <p id="libraryStatus" role="status"></p>
+  </dialog>
+  <script src="language.js"></script>
+  <script src="app.js"></script>
+  <script src="goals.js"></script>
+  <script src="vendor/block-editor.js"></script>
+  <script src="notes.js"></script>
+  <script src="book.js"></script>
+  <script src="vendor/fsrs.js"></script>
+  <script src="library.js"></script>
+  <script src="drawing.js"></script>
+  <script src="backups.js"></script>
+  <script src="voice.js"></script><script src="clock3d.js"></script>
+</html>

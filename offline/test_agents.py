@@ -23,6 +23,7 @@ with sync_playwright() as p:
         click(selector + " button:last-child")
         page.locator(selector + " .active", has_text=name).wait_for()
 
+    click('[data-view="1"]')
     click('[data-view="6"]')
     create("#agents", "客户")
     create("#projects", "项目A")
@@ -48,10 +49,12 @@ with sync_playwright() as p:
     assert "跟进" not in page.inner_text("#content")
     page.reload()
     wait("!!state")
+    click('[data-view="1"]')
     click('[data-view="6"]')
     wait('document.querySelector(".gallery img")?.naturalWidth>0')
     page.set_viewport_size(dict(width=375, height=820))
     assert page.evaluate("document.documentElement.scrollWidth<=375")
+    click('[data-view="7"]')
     click('[data-view="2"]')
     click(".edit")
     assert page.input_value("#title") == "跟进"
