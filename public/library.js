@@ -268,7 +268,7 @@ $("noteHistory").onclick = async () => {
   dialogContent("历史版本", list);
 };
 
-function showCardEditor(note, card, draftQuestion, draftAnswer) {
+function showCardEditor(note, card, draftQuestion, draftAnswer, lessonId) {
   const q = document.createElement("input");
   q.placeholder = tr("问题");
   q.value = card?.question || draftQuestion || "";
@@ -286,6 +286,7 @@ function showCardEditor(note, card, draftQuestion, draftAnswer) {
       if (card) Object.assign(data.cards.find(entry => entry.id === card.id), { question, answer });
       else (data.cards ||= []).push({
         id: crypto.randomUUID(), noteId: note?.id || "", question, answer,
+        ...(lessonId ? { lessonId } : {}),
         schedule: FSRS.createEmptyCard(),
       });
     })) libraryDialog.close();
@@ -306,11 +307,13 @@ const dueCards = () => (state.cards || []).filter(card =>
     new Date(a.schedule.due) - new Date(b.schedule.due));
 
 function renderLearning() {
+  renderLearningShelf();
   const due = dueCards();
   const cards = state.cards || [];
   const card = cards.find(entry => entry.id === reviewCardId) || due[0];
   const layout = element("div", "", "library-grid");
   const review = element("article", "", "library-panel");
+  review.id = "learningReview";
   review.append(element("h2", tr("今日复习") + " · " + due.length),
     button("制作复习卡", () => showCardEditor(), "primary"));
   if (card) {

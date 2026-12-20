@@ -1,0 +1,93 @@
+"""Verify the pictured lessons, chart, manual classes, and review handoff."""
+import base64
+import os
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+HERE = Path(__file__).resolve().parent
+PREVIEWS = Path(os.environ["LEARNING_PREVIEWS"]) if os.getenv("LEARNING_PREVIEWS") else None
+PIXEL = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMC/axIph0AAAAASUVORK5CYII="
+)
+
+
+def check_learning_shelf(page):
+    page.set_viewport_size({"width": 1380, "height": 1080})
+    page.click('nav [data-view="8"]')
+    tiles = page.locator(".lesson-tile")
+    expect(tiles).to_have_count(12)
+    page.wait_for_function("""() => [...document.querySelectorAll('.lesson-tile img')]
+       .every(image => image.complete && image.naturalWidth > 0)""")
+    expect(tiles.first).to_contain_text("用英文点一杯咖啡")
+    if PREVIEWS:
+        page.evaluate("window.scrollTo(0, 0)")
+        page.mouse.move(0, 0)
+        page.screenshot(path=PREVIEWS / "OwnNoted-Learning-Bookshelf.png", full_page=True)
+
+    tiles.filter(has_text="看懂一根 K 线").click()
+    modal = page.locator("#libraryDialog")
+    expect(modal.get_by_text("示例数据", exact=True)).to_be_visible()
+    expect(modal.locator(".lesson-chart canvas").first).to_be_visible()
+    modal.get_by_role("button", name="开盘价", exact=True).click()
+    expect(modal.locator(".lesson-feedback")).to_contain_text("看一下解答")
+    modal.get_by_role("button", name="最高价", exact=True).click()
+    expect(modal.locator(".lesson-feedback")).to_contain_text("答对了")
+    if PREVIEWS:
+        page.mouse.move(0, 0)
+        page.screenshot(path=PREVIEWS / "OwnNoted-Learning-Candlesticks.png")
+    modal.get_by_role("button", name="加入复习卡").click()
+    expect(modal.get_by_placeholder("问题", exact=True)).to_have_value("K 线上影线的最顶端表示什么？")
+    modal.get_by_role("button", name="保存复习卡").click()
+    expect(modal).to_be_hidden()
+    expect(tiles.filter(has_text="看懂一根 K 线")).to_contain_text("已加入复习")
+
+    page.get_by_role("button", name="新增图文课").click()
+    modal.get_by_label("学习主题").fill("摄影")
+    modal.get_by_label("课程名称").fill("练习逆光人像")
+    modal.get_by_label("课程内容").fill("把光源放到人物后方。")
+    modal.get_by_label("复习问题（选填）").fill("光源放在哪里？")
+    modal.get_by_label("答案（选填）").fill("人物后方。")
+    modal.locator("input[type=file]").set_input_files({
+        "name": "cover.png", "mimeType": "image/png", "buffer": PIXEL,
+    })
+    expect(modal.get_by_alt_text("封面预览")).to_be_visible()
+    modal.get_by_role("button", name="保存图文课").click()
+    expect(modal.get_by_role("heading", name="练习逆光人像")).to_be_visible()
+    expect(modal.locator(".lesson-upload")).to_be_visible()
+    modal.get_by_role("button", name="显示答案").click()
+    expect(modal.locator(".lesson-feedback")).to_have_text("人物后方。")
+    page.keyboard.press("Escape")
+    page.get_by_label("筛选学习主题").select_option(label="摄影")
+    expect(tiles).to_have_count(1)
+    expect(tiles.first).to_contain_text("练习逆光人像")
+    page.reload()
+    page.locator(".fc").wait_for()
+    page.click('nav [data-view="8"]')
+    page.get_by_label("筛选学习主题").select_option(label="摄影")
+    expect(tiles.first).to_contain_text("练习逆光人像")
+    tiles.first.click()
+    modal.get_by_role("button", name="编辑图文课").click()
+    modal.get_by_label("课程名称").fill("试拍逆光人像")
+    modal.get_by_role("button", name="保存图文课").click()
+    expect(modal.get_by_role("heading", name="试拍逆光人像")).to_be_visible()
+    page.keyboard.press("Escape")
+    page.get_by_label("筛选学习主题").select_option("")
+    expect(tiles).to_have_count(13)
+    page.set_viewport_size({"width": 375, "height": 760})
+    for language in ("zh-CN", "en", "ms"):
+        page.select_option("#appLanguage", language)
+        assert page.evaluate("document.documentElement.scrollWidth <= 375")
+
+
+if __name__ == "__main__":
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=os.getenv("CHROME", "/usr/bin/chromium"))
+        page = browser.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(os.getenv("TEST_URL", (HERE.parent / "dist/OwnNoted.html").as_uri()))
+        page.locator(".fc").wait_for()
+        check_learning_shelf(page)
+        assert not errors, errors
+        print("Verified 12 illustrated lessons, interactive sample OHLC chart, quiz, FSRS card, custom subject, image and reload.")

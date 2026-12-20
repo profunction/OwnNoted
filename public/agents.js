@@ -76,7 +76,7 @@ function initPictures(x) {
   preview(editing, $("editPics"));
   $("photoStatus").textContent = "";
 }
-async function encodeNotePhoto(file) {
+async function encodeNotePhoto(file, maxDimension = 1920) {
   if (
     !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
     file.size > 20e6
@@ -86,8 +86,8 @@ async function encodeNotePhoto(file) {
     (success, error) =>
       new Compressor(file, {
         strict: false,
-        maxWidth: 1920,
-        maxHeight: 1920,
+        maxWidth: maxDimension,
+        maxHeight: maxDimension,
         mimeType: "image/jpeg",
         quality: 0.84,
         success,

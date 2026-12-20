@@ -5,6 +5,7 @@ from playwright.sync_api import expect, sync_playwright
 from test_daybook import check_daybook
 from test_scrolling import check_scrolling
 from test_goal_advice import check_goal_advice
+from test_learning_shelf import check_learning_shelf
 
 with sync_playwright() as p:
     browser = p.chromium.connect_over_cdp(os.environ.get("CDP_URL", "http://127.0.0.1:9322"))
@@ -59,3 +60,5 @@ with sync_playwright() as p:
         print("Windows vertical scrolling passed across all sections and at nested edges")
         check_goal_advice(page, desktop=True)
         print("Windows goal advice prepared the selected day and copied it without Ollama")
+        check_learning_shelf(page)
+        print("Windows illustrated lessons and custom course persistence passed")
