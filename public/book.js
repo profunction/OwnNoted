@@ -113,40 +113,31 @@ bookTurn.onpointerup = event => {
 };
 bookTurn.onpointercancel = () => { swipe = null; };
 
-// Keep native scrolling within a long note. Only a new gesture at an edge
-// may move on to another note, so trackpad momentum never skips notes.
-function atEdge(step, top) {
-  return step < 0 ? top <= 1 : top + paper.clientHeight >= paper.scrollHeight - 1;
-}
+// Vertical gestures scroll the note or the surrounding page.
 let touchStart;
 paper.ontouchstart = event => {
-  touchStart = event.touches.length === 1 ? { point: event.touches[0], top: paper.scrollTop } : null;
+  touchStart = event.touches.length === 1 ? event.touches[0] : null;
 };
 paper.ontouchcancel = () => { touchStart = null; };
 paper.ontouchend = event => {
-  if (!touchStart) return;
   const last = event.changedTouches[0];
-  const dy = last.clientY - touchStart.point.clientY;
-  if (direction.value === "horizontal" || atEdge(-dy, touchStart.top)) {
-    finishSwipe(last.clientX - touchStart.point.clientX, dy);
+  if (touchStart && last && direction.value === "horizontal") {
+    finishSwipe(last.clientX - touchStart.clientX, last.clientY - touchStart.clientY);
   }
   touchStart = null;
 };
 let lastWheel = -Infinity;
 let wheelDistance = 0;
 let wheelTurned = false;
-let nativeScroll = false;
 paper.addEventListener("wheel", event => {
-  const vertical = direction.value === "vertical";
-  const [delta, cross] = vertical ? [event.deltaY, event.deltaX] : [event.deltaX, event.deltaY];
-  if (event.ctrlKey || Math.abs(delta) <= Math.abs(cross)) return;
+  const delta = event.deltaX;
+  if (direction.value !== "horizontal" || event.ctrlKey ||
+      Math.abs(delta) <= Math.abs(event.deltaY)) return;
   if (event.timeStamp - lastWheel > 180) {
     wheelDistance = 0;
     wheelTurned = false;
-    nativeScroll = vertical && (!atEdge(delta, paper.scrollTop) || !bookNotes[bookIndex + Math.sign(delta)]);
   }
   lastWheel = event.timeStamp;
-  if (nativeScroll) return;
   event.preventDefault();
   wheelDistance += delta;
   if (!wheelTurned && Math.abs(wheelDistance) > 38) {

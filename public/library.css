@@ -213,3 +213,18 @@ main.goals-view { width: 94%; max-width: none; }
   #dayEvents th:first-child { width: auto; }
   #dayEvents :is(th,td), .template-schedule td { padding-inline: 6px; }
 }
+
+:root { overflow-y: scroll; scrollbar-gutter: stable; }
+:root:has(dialog[open]) { overflow-y: hidden; }
+dialog {
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+#notebookList { overflow-y: auto; overscroll-behavior-y: auto; }
+@media (min-width: 761px) {
+  #notebookList { max-height: max(260px, calc(100dvh - 235px)); }
+}
+:is(#paperViewport, #canvas, #agenda .fc-scroller, .library-list, #dayJournal) {
+  overscroll-behavior-y: auto;
+}

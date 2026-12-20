@@ -46,6 +46,7 @@ with sync_playwright() as p:
     expect(page.locator("#notebookBody")).to_have_value("客户提案\n列出三个最重要的问题。")
     page.select_option("#turnDirection", "vertical")
     expect(page.locator("#bookPrev")).to_have_text("↑")
+    page.locator("#bookCounter").scroll_into_view_if_needed()
     rect = page.locator("#bookCounter").bounding_box()
     x = rect["x"] + 5
     y = rect["y"] + 5
@@ -72,6 +73,8 @@ with sync_playwright() as p:
     expect(page.locator("#turnDirection")).to_have_value("vertical")
     page.locator("#paperViewport").hover()
     page.mouse.wheel(0,150)
+    expect(page.locator("#bookCounter")).to_have_text("1 / 3")
+    page.click("#bookNext")
     expect(page.locator("#bookCounter")).to_contain_text("2 / 3")
     page.click("#bookPrev")
     page.select_option("#turnDirection", "horizontal")
