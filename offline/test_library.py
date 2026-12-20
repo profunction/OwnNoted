@@ -39,7 +39,7 @@ with sync_playwright() as p:
     page.click('nav [data-view="7"]')
     page.get_by_role("button",name="添加习惯",exact=True).click()
     page.get_by_role("checkbox",name="学习资料").check()
-    page.wait_for_function("state.habits.some(h => h.name === '学习资料' && h.days[iso()])")
+    page.wait_for_function("() => state.habits.some(h => h.name === '学习资料' && h.days[iso()])")
     page.reload()
     page.locator(".fc").wait_for()
     page.click('nav [data-view="7"]')

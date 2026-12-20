@@ -34,6 +34,7 @@ jobs:
           cp dist/OwnNoted.html OwnNoted-0.4.html
           gh release upload v0.3.0 OwnNoted-0.4.html
   desktop:
+    if: "!contains(github.event.head_commit.message, '[offline-only]')"
     strategy:
       fail-fast: false
       matrix:
