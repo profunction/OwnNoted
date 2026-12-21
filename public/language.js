@@ -286,6 +286,7 @@ const translations = new Map([
   ["已加入复习", "Added to review", "Ditambah pada ulang kaji"],
   ["示例数据", "Sample data", "Data contoh"],
   ["K 线图示例", "Candlestick example", "Contoh carta candlestick"],
+  ["打开 TradingAI 项目", "Open the TradingAI project", "Buka projek TradingAI"],
   ["加入复习卡", "Add to review", "Tambah pada ulang kaji"],
   ["答对了", "Correct", "Betul"],
   ["看一下解答", "Review the answer", "Semak jawapan"],

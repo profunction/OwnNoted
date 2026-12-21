@@ -143,6 +143,13 @@ function showLesson(lesson) {
   if (chart) intro.append(chart.wrap);
 
   const lessonTools = element("div", "", "lesson-tools");
+  if (chart) {
+    const tradingAI = element("a", tr("打开 TradingAI 项目"), "lesson-project-link");
+    tradingAI.href = "https://github.com/profunction/TradingAI";
+    tradingAI.target = "_blank";
+    tradingAI.rel = "noopener noreferrer";
+    lessonTools.append(tradingAI);
+  }
   if (lesson.id === "english-coffee") lessonTools.append(button("3D 英文咖啡馆", showCafePractice, "primary"));
   if (lesson.custom) {
     lessonTools.append(button("编辑图文课", () => showLessonEditor(lesson)),

@@ -181,7 +181,9 @@ function createWindow(options) {
     },
   });
   browser.webContents.setWindowOpenHandler(({ url }) => {
-    if (url === ollamaDownload || url === "https://www.tradingview.com/") shell.openExternal(url).catch(console.error);
+    if (url === ollamaDownload || url === "https://www.tradingview.com/" || url === "https://github.com/profunction/TradingAI") {
+      shell.openExternal(url).catch(console.error);
+    }
     return { action: "deny" };
   });
   browser.webContents.on("will-navigate", e => e.preventDefault());
