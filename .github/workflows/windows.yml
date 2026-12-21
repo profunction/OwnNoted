@@ -34,13 +34,13 @@ jobs:
         shell: pwsh
         run: |
           $install = Join-Path $env:RUNNER_TEMP 'OwnNoted Installed'
-          $setup = Resolve-Path 'dist/OwnNoted-0.4.6-Windows-x64-Setup.exe'
+          $setup = Resolve-Path 'dist/OwnNoted-0.4.7-Windows-x64-Setup.exe'
           $result = Start-Process $setup -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$install`"" -PassThru -Wait
           if ($result.ExitCode -ne 0) { throw "Installation failed with exit code $($result.ExitCode)" }
 
           $exe = Join-Path $install 'OwnNoted.exe'
           $profile = Join-Path $env:RUNNER_TEMP 'ownnoted-windows-ci'
-          $app = Start-Process $exe -ArgumentList "--user-data-dir=`"$profile`" --remote-debugging-port=9322 --disable-gpu" -PassThru -RedirectStandardOutput desktop-stdout.log -RedirectStandardError desktop-stderr.log
+          $app = Start-Process $exe -ArgumentList "--user-data-dir=`"$profile`" --remote-debugging-port=9322 --use-angle=swiftshader --enable-unsafe-swiftshader" -PassThru -RedirectStandardOutput desktop-stdout.log -RedirectStandardError desktop-stderr.log
           try {
             $ready = $false
             for ($attempt = 1; $attempt -le 75; $attempt++) {
@@ -66,7 +66,7 @@ jobs:
           }
 
           $portable = Join-Path $env:RUNNER_TEMP 'portable'
-          Expand-Archive 'dist/OwnNoted-0.4.6-Windows-x64-Portable.zip' $portable
+          Expand-Archive 'dist/OwnNoted-0.4.7-Windows-x64-Portable.zip' $portable
           foreach ($relative in @('OwnNoted.exe', 'resources/app/main.cjs', 'resources/app/model/base-encoder.int8.onnx', 'resources/app/node_modules/sherpa-onnx-win-x64/onnxruntime.dll')) {
             $installedHash = (Get-FileHash (Join-Path $install $relative)).Hash
             $portableHash = (Get-FileHash (Join-Path "$portable/OwnNoted" $relative)).Hash
@@ -79,5 +79,13 @@ jobs:
         run: |
           python offline/build.py
           if ($LASTEXITCODE -ne 0) { throw "Offline preview build failed" }
-          Copy-Item dist/OwnNoted.html dist/OwnNoted-0.4.6-Learning.html
-          gh release upload v0.3.0 dist/OwnNoted-0.4.6-Windows-x64-Setup.exe dist/OwnNoted-0.4.6-Windows-x64-Portable.zip dist/OwnNoted-0.4.6-Learning.html
+          $env:CHROME = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+          if (!(Test-Path $env:CHROME)) { $env:CHROME = 'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe' }
+          python offline/test_cafe_practice.py *> cafe-preview-test.log
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host ("::error::" + ((Get-Content cafe-preview-test.log -Tail 13) -join ' '))
+            throw "Offline café preview failed"
+          }
+          Get-Content cafe-preview-test.log
+          Copy-Item dist/OwnNoted.html dist/OwnNoted-0.4.7-Cafe.html
+          gh release upload v0.3.0 dist/OwnNoted-0.4.7-Windows-x64-Setup.exe dist/OwnNoted-0.4.7-Windows-x64-Portable.zip dist/OwnNoted-0.4.7-Cafe.html

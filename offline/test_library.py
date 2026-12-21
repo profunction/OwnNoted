@@ -31,7 +31,7 @@ with sync_playwright() as p:
     page.click('nav [data-view="8"]')
     expect(page.locator("#content")).to_contain_text("今日复习 · 1")
     page.get_by_role("button",name="显示答案").click()
-    expect(page.locator(".library-answer")).to_have_text("利息也会生息。")
+    expect(page.locator("#learningReview .library-answer")).to_have_text("利息也会生息。")
     page.get_by_role("button",name="简单",exact=True).click()
     expect(page.locator("#content")).to_contain_text("今日复习 · 0")
     page.click('nav [data-view="3"]')

@@ -6,6 +6,7 @@ from test_daybook import check_daybook
 from test_scrolling import check_scrolling
 from test_goal_advice import check_goal_advice
 from test_learning_shelf import check_learning_shelf
+from test_cafe_practice import check_cafe_practice
 
 with sync_playwright() as p:
     browser = p.chromium.connect_over_cdp(os.environ.get("CDP_URL", "http://127.0.0.1:9322"))
@@ -62,3 +63,6 @@ with sync_playwright() as p:
         print("Windows goal advice prepared the selected day and copied it without Ollama")
         check_learning_shelf(page)
         print("Windows illustrated lessons and custom course persistence passed")
+        page.select_option("#appLanguage", "zh-CN")
+        check_cafe_practice(page)
+        print("Windows 3D café and three persisted review cards passed")

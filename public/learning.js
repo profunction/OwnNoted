@@ -56,6 +56,7 @@ function renderLearningShelf() {
     render();
   };
   tools.append(filter,
+    button("3D 英文咖啡馆", showCafePractice, "cafe-launch"),
     button("今日复习", () => $("learningReview").scrollIntoView({ block: "start" })),
     button("新增图文课", () => showLessonEditor(null, topics.get(selectedLearningTopic)), "primary"));
   heading.append(element("h2", tr("图文书架")), tools);
@@ -142,6 +143,7 @@ function showLesson(lesson) {
   if (chart) intro.append(chart.wrap);
 
   const lessonTools = element("div", "", "lesson-tools");
+  if (lesson.id === "english-coffee") lessonTools.append(button("3D 英文咖啡馆", showCafePractice, "primary"));
   if (lesson.custom) {
     lessonTools.append(button("编辑图文课", () => showLessonEditor(lesson)),
       button("删除图文课", async () => {
