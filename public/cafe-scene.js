@@ -221,9 +221,14 @@ function buildCafeScene(host) {
 
   let angle = 0.30, targetAngle = 0.30;
   let distance = 9.2, targetDistance = distance;
-  let frame, drag;
+  let frame, drag, tapStart;
+  const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function redraw() {
+    if (frame === undefined) frame = requestAnimationFrame(render);
+  }
   function rotate(amount) {
     targetAngle = Math.max(-0.60, Math.min(0.60, targetAngle + amount));
+    redraw();
   }
   const canvas = renderer.domElement;
   canvas.onpointerdown = event => {
@@ -245,35 +250,40 @@ function buildCafeScene(host) {
     camera.fov = camera.aspect < 1.45 ? 48 : 38;
     camera.updateProjectionMatrix();
     renderer.setSize(host.clientWidth, host.clientHeight, false);
+    redraw();
   }
-  const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   function render(time) {
-    const speed = motion ? 0.1 : 1;
-    angle += (targetAngle - angle) * speed;
-    distance += (targetDistance - distance) * speed;
+    frame = undefined;
+    const easing = motion ? 0.13 : 1;
+    const settle = (value, target) => Math.abs(value - target) < 0.004
+      ? target : value + (target - value) * easing;
+    angle = settle(angle, targetAngle);
+    distance = settle(distance, targetDistance);
     camera.position.set(Math.sin(angle) * distance, 3.9 - (9.2 - distance) * 0.37, Math.cos(angle) * distance);
     camera.lookAt(0, 1.63, -0.65);
-    if (motion && bankCard.visible) bankCard.position.y = 1.68 + Math.sin(time / 400) * 0.025;
+    const tapping = motion && bankCard.visible && tapStart !== undefined;
+    const tap = tapping ? Math.max(0, Math.min(1, (time - tapStart) / 450)) : 1;
+    if (bankCard.visible) bankCard.position.y = 1.72 - 0.22 * (1 - (1 - tap) ** 2);
     renderer.render(scene, camera);
-    frame = requestAnimationFrame(render);
+    if (angle !== targetAngle || distance !== targetDistance || tap < 1) redraw();
   }
   resize();
-  frame = requestAnimationFrame(render);
   return {
     rotate,
     setRound(number) {
       targetDistance = number < 0 ? 9.2 : 6.6;
       tableCup.visible = number < 0 || number === 1;
       takeoutCup.visible = number >= 2;
+      if (number >= 3 && !bankCard.visible) tapStart = performance.now();
       bankCard.visible = number >= 3;
+      redraw();
     },
     dispose() {
-      cancelAnimationFrame(frame);
+      if (frame !== undefined) cancelAnimationFrame(frame);
       observer.disconnect();
       releaseScene();
       renderer.dispose();
       canvas.remove();
     },
   };
-
 }
