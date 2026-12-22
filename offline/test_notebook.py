@@ -9,15 +9,15 @@ with sync_playwright() as p:
     errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(os.environ.get('TEST_URL',Path('dist/OwnNoted.html').resolve().as_uri()))
-    page.locator('.fc-timeGridDay-view').wait_for()
+    page.locator('.fc-dayGridMonth-view').wait_for()
     page.get_by_role('button', name='笔记', exact=True).click()
     assert not page.locator('#plannerAside').is_visible()
     assert page.locator('nav [data-view="1"] + button').inner_text()=="当天目标"
     page.fill('#notebookBody','整理客户提案\n先记下客户需求，再写第一版提案。')
     page.locator("#notebookStatus").get_by_text("已保存",exact=True).wait_for()
-    page.get_by_label('笔记选择').select_option('brainstorm')
-    assert '我想解决什么？' in page.input_value('#notebookBody')
-    page.locator("#notebookStatus").get_by_text("已保存",exact=True).wait_for()
+    page.click('#notebookChoice')
+    page.get_by_role('button', name='头脑风暴', exact=True).wait_for()
+    page.keyboard.press('Escape')
     png=page.screenshot()
     page.locator('#notebookBody').evaluate('''(node, encoded) => {
         const data=new DataTransfer()
@@ -63,6 +63,7 @@ with sync_playwright() as p:
     page.click("#saveGoals")
     page.locator("#goalStatus").get_by_text("已保存",exact=True).wait_for()
     page.click('nav [data-view="0"]')
+    page.locator('.fc-day-today .fc-daygrid-day-number').click()
     assert page.input_value('#goalText')=='完成客户提案'
     page.click('[data-layout="month"]')
     page.get_by_text('目标 · 完成客户提案',exact=True).wait_for()

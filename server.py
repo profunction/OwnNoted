@@ -198,6 +198,7 @@ class Handler(SimpleHTTPRequestHandler):
                     folders=state.get("folders", []),
                     cards=state.get("cards", []),
                     learningLessons=state.get("learningLessons", []),
+                    dailyLearning=state.get("dailyLearning", {}),
                     studyLog=state.get("studyLog", []),
                     habits=state.get("habits", []),
                     drawing=state.get("drawing", []),

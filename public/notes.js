@@ -22,6 +22,9 @@ function blockText(blocks) {
     const inline = content => Array.isArray(content)
       ? content.map(part => part.text ?? inline(part.content)).join("")
       : typeof content === "string" ? content : "";
+    if (block.type === "table") {
+      return (block.content?.rows || []).map(row => row.cells.map(cell => inline(cell.content ?? cell)).join(" · "));
+    }
     return [inline(block.content) || block.props?.caption || "", ...blockText(block.children || [])];
   });
 }
@@ -165,6 +168,7 @@ function renderNotes() {
   const items = notebookCandidates();
   if (!items.some(item => item.id === notebookSelection)) notebookSelection = items[0]?.id;
   const item = notebookItem(notebookSelection);
+  if (!item) setNotebookList(true);
   $("notebookPage").hidden = !item;
   renderNoteLinks(item);
   $("notebookList").replaceChildren(...items.map(entry => {
@@ -195,6 +199,7 @@ function renderNotes() {
   $("notebookDetail").disabled = Boolean(item.richBlocks) || !state.items.some(saved => saved.id === item.id);
   $("notebookBlocksToggle").hidden = Boolean(item.richBlocks);
   renderNotebookBlocks(item);
+  fitNotebookBody();
   $("notebookAlarm").textContent = item.alarmAt ? tr("编辑闹钟") : tr("设闹钟");
   $("notebookStickyToggle").textContent = item.memoOpen ? tr("收起便签") : tr("展开便签");
   notebookMemo.hidden = !item.memoOpen;
@@ -234,7 +239,15 @@ function renderNotebookPictures(item) {
   notebookPhotoKey = photoKey;
 }
 
+function fitNotebookBody() {
+  if (notebookBody.hidden || notebook.hidden || CSS.supports("field-sizing", "content")) return;
+  notebookBody.style.height = "auto";
+  notebookBody.style.height = `${notebookBody.scrollHeight}px`;
+}
+
+window.addEventListener("resize", fitNotebookBody);
 notebookBody.oninput = () => {
+  fitNotebookBody();
   const [first, ...rest] = notebookBody.value.split("\n");
   const title = first.trim().slice(0, 250);
   const body = first.trim().length > 250 ? [first.trim().slice(250), ...rest].join("\n") : rest.join("\n");
@@ -246,23 +259,14 @@ window.addEventListener("beforeunload", event => {
     event.returnValue = "";
   }
 });
-$("notebookChoice").onchange = event => {
-  const choice = event.target.value;
-  event.target.value = "";
-  if (!choice) return;
-  if (choice === "whiteboard") return show(5);
-  if (choice === "brainstorm") {
-    const prompts = tr("我想解决什么？\n\n先把想法写下来\n\n值得试的下一步\n");
-    if (notebookBlockEditor) {
-      notebookBlockEditor.append(noteParagraphs(prompts));
-      return;
-    }
-    const end = notebookBody.value.length;
-    notebookBody.setRangeText((end ? "\n\n" : "") + prompts, end, end, "end");
-    notebookBody.oninput();
-  }
-  notebookBody.focus();
-};
+function setNotebookList(expanded) {
+  $("notebookSidebar").hidden = !expanded;
+  notebook.classList.toggle("notebook-wide", !expanded);
+  $("notebookListToggle").setAttribute("aria-expanded", String(expanded));
+}
+
+$("notebookListToggle").onclick = () => setNotebookList($("notebookSidebar").hidden);
+$("notebookChoice").onclick = () => showNoteTemplates();
 
 $("notebookBlocksToggle").onclick = () => {
   const item = notebookItem(notebookSelection);

@@ -5,6 +5,7 @@ function lessonCard(lesson) {
 }
 
 let selectedLearningTopic = "";
+let learningShelfOpen = false;
 
 function topicKey(lesson) {
   if (!lesson.custom) return lesson.id;
@@ -25,16 +26,70 @@ function lessonProjectLink(label, url) {
   return link;
 }
 
-function renderLessonProject(project) {
+function renderLessonProject(project, lesson) {
   const card = element("section", "", "lesson-project-card");
   const detail = element("div");
   const heading = element("h3", project.name);
   const label = project.license ? `${tr("开源练习")} · ${project.license}` : tr("GitHub 项目");
   detail.append(element("small", label), heading);
-  if (project.exercise) detail.append(element("p", lessonText(project.exercise)));
-  const link = lessonProjectLink(tr("打开 GitHub 项目"), project.url || `https://github.com/${project.repo}`);
-  card.append(detail, link);
+  const task = lessonText(lesson.practice || project.exercise);
+  if (task && !lesson.practice) detail.append(element("p", task));
+  const actions = element("div", "", "lesson-tools");
+  const topicId = lesson.topicId || topicKey(lesson);
+  const tool = project.license ? learningProjectTools[topicId] : undefined;
+  if (tool) {
+    actions.append(lessonProjectLink(tr("工具与教程"), tool.url));
+    const file = tool.file || (topicId === "writing-summary" ? ["OwnNoted-learning.md", "text/markdown", `# ${lessonText(lesson.title)}\n\n${lessonText(lesson.explanation)}\n\n## ${tr("动手练习")}\n\n${task}\n`] : null);
+    if (file) actions.append(button("下载练习文件", () => downloadProjectFile(file)));
+    if (topicId === "stocks-candles") {
+      actions.append(lessonProjectLink(tr("TradingAI Windows 测试包"), tradingAILearningDownload));
+      actions.append(button("导出图表样例", () => downloadProjectFile([
+        "Lightweight-Charts-sample.json", "application/json", JSON.stringify(lessonCandles, null, 2),
+      ])));
+    }
+    if (task) actions.append(button("复制练习", async () => {
+      try {
+        await navigator.clipboard.writeText(task);
+        $("libraryStatus").textContent = tr("练习已复制");
+      } catch {
+        $("libraryStatus").textContent = tr("无法访问剪贴板，请选中文字复制");
+      }
+    }));
+  }
+  actions.append(lessonProjectLink(tr(tool ? "查看源码" : "打开 GitHub 项目"), project.url || `https://github.com/${project.repo}`));
+  card.append(detail, actions);
+  if (tool && topicId === "ai-tokens") card.append(renderTokenizerPractice());
   return card;
+}
+
+function downloadProjectFile([filename, type, contents]) {
+  const link = element("a");
+  link.href = URL.createObjectURL(new Blob([contents], { type: type + ";charset=utf-8" }));
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+
+function renderTokenizerPractice() {
+  const tokenizer = new OwnNotedTokenizers.Tokenizer({
+    added_tokens: [], normalizer: null, post_processor: null,
+    pre_tokenizer: { type: "Whitespace" },
+    decoder: { type: "WordPiece", prefix: "##", cleanup: true },
+    model: { type: "WordPiece", unk_token: "[UNK]", continuing_subword_prefix: "##",
+      vocab: { "[UNK]": 0, coffee: 1, bud: 2, "##get": 3, "预算": 4, "!": 5, hello: 6, world: 7 },
+      max_input_chars_per_word: 100 },
+  }, {});
+  const panel = element("div", "", "lesson-tokenizer");
+  const label = element("label", tr("用示例词表试分词"));
+  const input = document.createElement("input");
+  input.maxLength = 350;
+  input.value = "coffee! budget 预算";
+  const tokens = element("output");
+  input.oninput = () => { tokens.textContent = tokenizer.tokenize(input.value).join("  ·  "); };
+  input.oninput();
+  label.append(input);
+  panel.append(label, tokens);
+  return panel;
 }
 
 function lessonImage(lesson, extraClass = "") {
@@ -64,8 +119,10 @@ function lessonImage(lesson, extraClass = "") {
 function renderLearningShelf() {
   const custom = state.learningLessons || [];
   const lessons = [...learningLessons, ...custom];
-  const shelf = element("section", "", "lesson-shelf");
+  const shelf = element("details", "", "lesson-shelf");
   shelf.setAttribute("aria-label", tr("图文书架"));
+  shelf.open = learningShelfOpen;
+  shelf.ontoggle = () => { if (shelf.isConnected) learningShelfOpen = shelf.open; };
   const heading = element("div", "", "lesson-shelf-heading");
   const tools = element("div", "", "lesson-tools");
   const filter = document.createElement("select");
@@ -80,14 +137,10 @@ function renderLearningShelf() {
     render();
   };
   tools.append(filter,
-    button("3D 英文咖啡馆", showCafePractice, "cafe-launch"),
-    button("今日复习", () => $("learningReview").scrollIntoView({ block: "start" })),
     button("新增图文课", () => showLessonEditor(null, topics.get(selectedLearningTopic)), "primary"));
-  heading.append(element("h2", tr("图文书架")), tools);
-  shelf.append(heading);
+  heading.append(tools);
+  shelf.append(element("summary", tr("图文书架")), heading);
   const visible = lessons.filter(lesson => !selectedLearningTopic || topicKey(lesson) === selectedLearningTopic);
-  const next = visible.find(lesson => !lesson.custom && !lessonCard(lesson));
-  if (next) shelf.append(button(tr("建议先学") + " · " + lessonText(next.title), () => showLesson(next), "lesson-next"));
   const grid = element("div", "", "lesson-grid");
   for (const lesson of visible) {
     const tile = button("", () => showLesson(lesson), "lesson-tile");
@@ -169,7 +222,6 @@ function showLesson(lesson) {
   if (chart) intro.append(chart.wrap);
 
   const lessonTools = element("div", "", "lesson-tools");
-  if (chart) lessonTools.append(lessonProjectLink(tr("打开 TradingAI 项目"), "https://github.com/profunction/TradingAI"));
   if (lesson.id === "english-coffee") lessonTools.append(button("3D 英文咖啡馆", showCafePractice, "primary"));
   if (lesson.custom) {
     lessonTools.append(button("编辑图文课", () => showLessonEditor(lesson)),
@@ -210,7 +262,7 @@ function showLesson(lesson) {
   quiz.append(choices, feedback, review);
   quiz.hidden = !lesson.question;
   const project = lessonProject(lesson);
-  dialogContent(lessonText(lesson.title), lessonTools, intro, ...(project ? [renderLessonProject(project)] : []), quiz);
+  dialogContent(lessonText(lesson.title), lessonTools, intro, ...(project ? [renderLessonProject(project, lesson)] : []), quiz);
   chart?.mount();
   libraryDialog.scrollTop = 0;
 }

@@ -1,6 +1,6 @@
 // FullCalendar handles month boundaries, local time and pointer interactions.
 const calendarTypes={day:"timeGridDay",week:"timeGridWeek",month:"dayGridMonth"}
-let layout="day"
+let layout="month"
 let calendar,targetMinute=null
 const nowMinutes=()=>new Date().getHours()*60+new Date().getMinutes()
 const durationOf=x=>Number.isInteger(x.duration)&&x.duration>0?x.duration:25
@@ -85,7 +85,8 @@ function bindCalendar(oldScroll){
  calendar=new FullCalendar.Calendar($("agenda"),{
    initialView:calendarTypes[layout],initialDate:start,locale:appLanguage.toLowerCase(),firstDay:1,
    headerToolbar:false,nowIndicator:true,allDaySlot:false,events,editable:true,
-   eventOverlap:false,selectOverlap:false,selectable:true,selectMirror:true,
+   eventOverlap:false,selectOverlap:false,selectable:!month,selectMirror:true,
+   navLinks:month,navLinkDayClick:date=>goDay(date),
    dayMaxEvents:3,moreLinkText:n=>copyForLanguage("另 "+n+" 项", "+"+n+" more", "+"+n+" lagi"),fixedWeekCount:false,
    moreLinkClick:arg=>goDay(arg.date),
    height:window.innerWidth<680?540:Math.max(560,Math.min(910,window.innerHeight-224)),
@@ -134,7 +135,7 @@ function bindCalendar(oldScroll){
    eventAllow:(range,ev)=>month||timing(range.start,range.end).duration>0,
    datesSet:info=>{
       const start=info.view.currentStart, end=new Date(info.view.currentEnd.getTime()-1)
-      $("range").textContent=layout==="month"?start.getFullYear()+"年 "+(start.getMonth()+1)+tr("月"):
+      $("range").textContent=layout==="month"?new Intl.DateTimeFormat(appLocale(), {year:"numeric",month:"long"}).format(start):
        layout==="day"?shortDate(start)+" "+weekdayName(start):shortDate(start)+" – "+shortDate(end)
    }
  })

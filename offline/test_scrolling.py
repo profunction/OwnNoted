@@ -52,7 +52,9 @@ def check_scrolling(page):
 
     page.click('nav [data-view="1"]')
     page.locator("#notebookList button").first.click()
+    page.click("#notebookActions summary")
     page.select_option("#turnDirection", "vertical")
+    page.click("#notebookActions summary")
     paper = page.locator("#paperViewport")
     paper.evaluate("node => node.scrollTop = 0")
     paper.hover(position={"x": 160, "y": 140})
@@ -75,6 +77,7 @@ def check_scrolling(page):
     page.wait_for_function("origin => window.scrollY < origin - 15", arg=origin)
 
     page.click('nav [data-view="0"]')
+    page.locator(".fc-day-today .fc-daygrid-day-number").click()
     scroller = page.locator("#agenda .fc-scroller").filter(visible=True).last
     scroller.hover(position={"x": 140, "y": 70})
     scroller.evaluate("node => node.scrollTop = node.scrollHeight")

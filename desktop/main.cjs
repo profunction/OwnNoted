@@ -16,7 +16,7 @@ const { pathToFileURL } = require("node:url");
 const { DatabaseSync } = require("node:sqlite");
 const createStorage = require("./storage.cjs");
 const transcribe = require("./voice.cjs");
-const { learningRepository } = require("./public/learning-projects.js");
+const { learningRepository, learningExternalLinks } = require("./public/learning-projects.js");
 protocol.registerSchemesAsPrivileged([
   {
     scheme: "ownnoted",
@@ -182,7 +182,7 @@ function createWindow(options) {
     },
   });
   browser.webContents.setWindowOpenHandler(({ url }) => {
-    const external = url === ollamaDownload || url === "https://www.tradingview.com/"
+    const external = url === ollamaDownload || url === "https://www.tradingview.com/" || learningExternalLinks.has(url)
       ? url : learningRepository(url)?.url;
     if (external) {
       shell.openExternal(external).catch(console.error);

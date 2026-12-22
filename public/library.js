@@ -307,6 +307,7 @@ const dueCards = () => (state.cards || []).filter(card =>
     new Date(a.schedule.due) - new Date(b.schedule.due));
 
 function renderLearning() {
+  renderDailyStudy();
   renderLearningShelf();
   const due = dueCards();
   const cards = state.cards || [];

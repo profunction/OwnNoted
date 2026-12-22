@@ -21,7 +21,7 @@ with sync_playwright() as playwright:
     expect(page.locator("#notebookStatus")).to_have_text("已保存")
     page.select_option("#appLanguage", "ms")
     expect(page.locator('nav [data-view="7"]')).to_have_text("Matlamat harian")
-    expect(page.locator('label[for="notebookChoice"]')).to_have_text("Gaya nota")
+    expect(page.locator('#notebookChoice')).to_have_text("Gaya nota")
     expect(page.locator("#notebookBody")).to_have_value("提案中文\nMixed English dan Bahasa Melayu")
     page.select_option("#appLanguage", "en")
     expect(page.locator("#notebookStickyColor")).to_have_value("yellow")

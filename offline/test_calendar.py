@@ -17,6 +17,8 @@ with sync_playwright() as p:
             if page.evaluate(expr):return
             page.wait_for_timeout(50)
         raise AssertionError((expr,errors))
+    page.wait_for_selector('.fc-dayGridMonth-view')
+    click('.fc-day-today .fc-daygrid-day-number')
     page.wait_for_selector('.fc-timeGridDay-view')
     page.fill('#goalText','完成客户提案\n联系客户')
     click("#saveGoals")
@@ -63,6 +65,7 @@ with sync_playwright() as p:
     click('#today')
     page.reload()
     wait('state?.items[0]?.time==="10:00"')
+    page.locator('.fc-day-today .fc-daygrid-day-number').click()
     assert page.locator(".goal-name-input").evaluate_all("fields => fields.map(field=>field.value)") == ["完成客户提案", "联系客户"]
     click('#add')
     page.fill('#title','取消这条安排')

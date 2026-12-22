@@ -165,7 +165,7 @@
       </div>
       </section>
       <section id="notebook" hidden aria-label="笔记工作区">
-        <div class="notebook-sidebar">
+        <div id="notebookSidebar" class="notebook-sidebar">
           <select id="noteFolder" aria-label="文件夹"></select>
           <button id="newNoteFolder" type="button" aria-label="新建文件夹">＋</button>
           <div id="notebookList" aria-label="笔记列表"></div>
@@ -174,20 +174,8 @@
           <div id="notebookToolbar">
             <time id="notebookDate"></time>
             <small id="notebookStatus" role="status"></small>
-            <div id="notebookExtras">
-              <label for="notebookChoice">笔记选择</label>
-              <select id="notebookChoice">
-                <option value="">请选择</option>
-                <option value="free">自由笔记</option>
-                <option value="brainstorm">Brainstorm</option>
-                <option value="whiteboard">白板</option>
-              </select>
-              <label for="turnDirection">翻页方向</label>
-              <select id="turnDirection">
-                <option value="horizontal">左右翻页</option>
-                <option value="vertical">上下翻页</option>
-              </select>
-            </div>
+            <button type="button" id="notebookChoice">笔记选择</button>
+            <button type="button" id="notebookListToggle" aria-controls="notebookSidebar" aria-expanded="true">笔记列表</button>
             <details id="notebookActions">
               <summary>更多</summary>
               <div>
@@ -201,6 +189,11 @@
                 <button type="button" id="notebookBlocksToggle">区块编辑</button>
                 <button type="button" id="notebookAlarm">设闹钟</button>
                 <button type="button" id="notebookStickyToggle">展开便签</button>
+                <label for="turnDirection">翻页方向</label>
+                <select id="turnDirection">
+                  <option value="horizontal">左右翻页</option>
+                  <option value="vertical">上下翻页</option>
+                </select>
               </div>
             </details>
           </div>
@@ -385,10 +378,14 @@
   <script src="vendor/fsrs.js"></script>
   <script src="library.js"></script>
   <script src="vendor/lightweight-charts.js"></script>
+  <script src="vendor/huggingface-tokenizers.js"></script>
   <script src="learning-covers.js"></script>
   <script src="learning-lessons.js"></script>
   <script src="learning-projects.js"></script>
+  <script src="daily-lessons.js"></script>
   <script src="learning.js"></script>
+  <script src="daily-study.js"></script>
+  <script src="note-templates.js"></script>
   <script src="vendor/cafe-three.js"></script>
   <script src="cafe-scene.js"></script>
   <script src="cafe-practice.js"></script>

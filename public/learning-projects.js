@@ -97,6 +97,30 @@ const learningProjects = {
   },
 };
 
+const learningProjectTools = {
+  "english-coffee": { url: "https://tatoeba.org/en/sentences/search?from=eng&query=Could+I+have" },
+  "stocks-candles": { url: "https://tradingview.github.io/lightweight-charts/tutorials/" },
+  "ai-tokens": { url: "https://huggingface.co/docs/tokenizers/quicktour" },
+  "news-facts": { url: "https://freshrss.org/", file: ["FreshRSS-news-sample.opml", "application/xml", `<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0"><head><title>OwnNoted news practice</title></head><body>
+<outline text="BBC World" type="rss" xmlUrl="https://feeds.bbci.co.uk/news/world/rss.xml" />
+<outline text="The Guardian World" type="rss" xmlUrl="https://www.theguardian.com/world/rss" />
+</body></opml>`] },
+  "money-budget": { url: "https://actualbudget.org/", file: ["Actual-Budget-sample.csv", "text/csv", "Date,Payee,Notes,Amount\n2026-01-01,Sample rent,Fixed cost,-500\n2026-01-02,Sample lunch,Flexible spending,-15\n2026-01-03,Sample salary,Income,1000\n"] },
+  "clients-message": { url: "https://www.espocrm.com/demo/", file: ["EspoCRM-sample-leads.csv", "text/csv", "First Name,Last Name,Account Name,Description\nJamie,Example,Sample Studio,Fictional lead for training\n"] },
+  "video-opening": { url: "https://www.shotcut.org/tutorials/", file: ["Shotcut-sample-captions.srt", "application/x-subrip", "1\n00:00:00,000 --> 00:00:02,500\nShow the result first.\n\n2\n00:00:02,500 --> 00:00:05,000\nThen show the first step.\n"] },
+  "coding-branches": { url: "https://www.freecodecamp.org/learn/" },
+  "time-next-action": { url: "https://app.super-productivity.com/" },
+  "communication-paraphrase": { url: "https://manual.audacityteam.org/man/importing_and_exporting_labels.html", file: ["Audacity-sample-labels.txt", "text/plain", "0.000000\t3.000000\tContext\n3.000000\t7.000000\tParaphrase\n7.000000\t10.000000\tConfirm\n"] },
+  "habits-cue": { url: "https://habitica.com/" },
+  "writing-summary": { url: "https://joplinapp.org/help/apps/import_export/" },
+};
+
+const tradingAILearningDownload = "https://github.com/profunction/TradingAI/actions/runs/50958248103/artifacts/17504143876";
+const learningExternalLinks = new Set([
+  ...Object.values(learningProjectTools).map(tool => new URL(tool.url).href), tradingAILearningDownload,
+]);
+
 function learningRepository(value) {
   const match = /^https:\/\/github\.com\/([a-z\d][a-z\d-]{0,38})\/([a-z\d_.-]{1,100}?)\/?$/i.exec(
     typeof value === "string" ? value.trim() : "",
@@ -107,4 +131,4 @@ function learningRepository(value) {
   return { name, repo, url: `https://github.com/${repo}` };
 }
 
-if (typeof module !== "undefined") module.exports = { learningRepository };
+if (typeof module !== "undefined") module.exports = { learningRepository, learningExternalLinks };

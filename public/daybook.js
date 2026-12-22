@@ -72,7 +72,10 @@ $("openDayNote").onclick = () => {
   if (journal) goToNote(journal.id);
 };
 $("newDayEvent").onclick = () => edit(null, 2);
-$("calendarFromDay").onclick = () => show(0);
+$("calendarFromDay").onclick = () => {
+  view = 0;
+  goDay(dayStart(day.value));
+};
 
 const dayTemplates = [
   {

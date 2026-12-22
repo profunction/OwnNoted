@@ -58,10 +58,8 @@ async function change(fn) {
 }
 function show(v) {
   if (v === 0 && view !== 0) {
-    const date = [7, 9].includes(view) ? dayStart(day.value) : new Date();
-    view = 0;
-    goDay(date);
-    return;
+    layout = "month";
+    targetMinute = null;
   }
   view = v;
   render();
