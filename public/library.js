@@ -25,7 +25,6 @@ function element(tag, text, className = "") {
 
 function dialogContent(title, ...content) {
   $("notebookActions").open = false;
-  $("librarySettings").open = false;
   $("libraryDialogTitle").textContent = tr(title);
   $("libraryDialogBody").replaceChildren(...content);
   $("libraryStatus").textContent = "";
@@ -149,11 +148,12 @@ $("noteMap").onclick = () => {
   dialogContent("思维导图", map);
 };
 
-function searchWorkspace() {
+function searchWorkspace(initial = "") {
   if (!state || (document.querySelector("dialog[open]") && !libraryDialog.open)) return;
   const query = document.createElement("input");
   query.type = "search";
   query.placeholder = tr("搜索笔记、项目、目标或复习卡");
+  query.value = initial;
   query.setAttribute("aria-label", query.placeholder);
   const list = element("div", "", "library-list");
   const index = state.items.map(item => ({
@@ -191,11 +191,12 @@ function searchWorkspace() {
   update();
   query.focus();
 }
-$("globalFind").onclick = searchWorkspace;
+$("globalFind").onclick = () => searchWorkspace();
 document.addEventListener("keydown", event => {
   if (!(event.metaKey || event.ctrlKey)) return;
   if (event.key.toLowerCase() === "k") {
     event.preventDefault();
+    if ($("workspaceSettings").open) { $("settingsSearch").focus(); return; }
     searchWorkspace();
   }
   if (event.shiftKey && event.key.toLowerCase() === "n" && location.protocol !== "ownnoted:") {
@@ -459,17 +460,6 @@ function openQuickCapture() {
   $("body").placeholder = tr("粘贴截图，或输入文字和网址");
   $("body").focus();
 }
-$("quickCapture").onclick = () => {
-  $("librarySettings").open = false;
-  openQuickCapture();
-};
-
-$("themeToggle").onclick = () => {
-  document.documentElement.classList.toggle("dark-theme");
-  localStorage.setItem("OwnNoted.theme", document.documentElement.classList.contains("dark-theme") ? "dark" : "light");
-};
-document.documentElement.classList.toggle("dark-theme", localStorage.getItem("OwnNoted.theme") === "dark");
-
 $("floatSticky").onclick = () => fetch("/api/float", {
   method: "POST", headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ id: notebookSelection }),

@@ -8,6 +8,7 @@ from test_goal_advice import check_goal_advice
 from test_learning_shelf import check_learning_shelf
 from test_cafe_practice import check_cafe_practice
 from test_daily_study import check_daily_study
+from test_workspace import check_workspace
 
 with sync_playwright() as p:
     browser = p.chromium.connect_over_cdp(os.environ.get("CDP_URL", "http://127.0.0.1:9322"))
@@ -69,3 +70,5 @@ with sync_playwright() as p:
         print("Windows 3D café and three persisted review cards passed")
         check_daily_study(page)
         print("Windows daily lessons, notebook templates and month-to-day navigation passed")
+        check_workspace(page)
+        print("Windows workspace, preferences, resource library and durable chat passed")

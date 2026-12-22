@@ -90,8 +90,16 @@ bash start.sh
 
 从学习页的「3D 英文咖啡馆」或英文点单课进入。转动柜台视角，练习点一杯拿铁、选择外带和刷卡付款。完成后可把三句英文存入 FSRS 复习卡。场景用 Three.js 本机渲染，可离线使用。无 WebGL 时显示照片，练习仍可完成。朗读使用设备上的本机英文语音。
 
+### 首页与资源库
+
+「首页」侧栏可切换总览、对话、会议和资源库。总览用工作区搜索查找笔记、项目和目标，接下来的日程可点到相应日期。会议会新建可编辑的会议笔记，记录决定、行动、负责人和截止时间。
+
+资源库包括发现、模板、助手、顾问、技能和连接。12 个模板可按工作、学习和生活筛选。自建助手保存名称与提问草稿，启动后可以继续修改问题。对话会存进同一份工作区，可以直接帮你找模板。桌面或服务器版的普通问题通过已运行的 Ollama 处理，并可选择关联一篇笔记。单文件 HTML 版可把问题复制到网页 AI 后手动发送。
+
+齿轮打开可搜索的工作区设置，包含外观、语言、启动页、翻页方向、导入备份和桌面同步等选项。初始启动页为月历，可在常规设置里选「首页」。
+
 ### iPad 笔记与时间表
 
 从「时间表」先打开月历，点日期进入当天的时间轴。当天目标里的「打开时间表」直接进入所选日。
 
-「笔记选择」用填好的例子预览版式，选中后建立可编辑的新笔记。康奈尔笔记使用问题、笔记和总结三个区域，其余模板包括课堂笔记、会议、项目、头脑风暴、阅读和每日复盘。笔记使用 BlockNote，Markdown 文件可以作为文本模板导入。模板参考了 [Cornell Note Taking System](https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/) 和 [Joplin Templates](https://github.com/joplin/plugin-templates) 的工作方式。写作时可以收起笔记列表，翻页方向放在「更多」。
+「笔记选择」用填好的例子预览版式，选中后建立可编辑的新笔记。康奈尔笔记使用问题、笔记和总结三个区域。课堂笔记、会议、周计划、记账、短视频计划等模板也可从资源库选择。笔记使用 BlockNote，Markdown 文件可以作为文本模板导入。模板参考了 [Cornell Note Taking System](https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/) 和 [Joplin Templates](https://github.com/joplin/plugin-templates) 的工作方式。写作时可以收起笔记列表。

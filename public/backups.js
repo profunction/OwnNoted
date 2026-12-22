@@ -141,7 +141,6 @@ async function manageWorkspaceData() {
     if (!entries.length) recent.append(element("p", tr("暂无自动备份")));
   } catch { backupStatus("无法读取备份"); }
 }
-$("manageData").onclick = manageWorkspaceData;
 if (typeof saveOfflineSnapshot === "function") {
   setInterval(() => { if (state?.rev) workspaceSaved(); }, 300000);
 }

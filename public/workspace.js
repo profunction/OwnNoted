@@ -1,0 +1,545 @@
+const workspaceSettings = $("workspaceSettings");
+const settingsSearch = $("settingsSearch");
+const settingsStatus = $("settingsStatus");
+const onboardThemes = new Set(["light", "dark", "system"]);
+const systemAppearance = matchMedia("(prefers-color-scheme: dark)");
+let settingsCategory = "general";
+let workspaceMode = "home";
+let resourceCategory = "discover";
+let workspaceDraft = "";
+let assistantNoteId = "";
+let assistantChatId;
+let assistantBusy = false;
+let assistantStatus = "";
+
+const isOfflineWorkspace = () => typeof readOfflineSnapshot === "function";
+const isDesktopWorkspace = () => location.protocol === "ownnoted:";
+
+function workspacePreference(key, fallback) {
+  try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+}
+
+function writeWorkspacePreference(key, value) {
+  try { localStorage.setItem(key, value); return true; } catch { return false; }
+}
+
+function currentAppearance() {
+  const stored = workspacePreference("OwnNoted.theme", "light");
+  return onboardThemes.has(stored) ? stored : "light";
+}
+
+function applyAppearance() {
+  const current = currentAppearance();
+  document.documentElement.classList.toggle("dark-theme",
+    current === "dark" || (current === "system" && systemAppearance.matches));
+}
+
+systemAppearance.addEventListener("change", applyAppearance);
+applyAppearance();
+
+function showWorkspaceCalendar() {
+  layout = "month";
+  show(0);
+}
+
+function showWorkspaceDay(date) {
+  view = 0;
+  goDay(dayStart(date));
+}
+
+function openDayTemplates() {
+  show(7);
+  $("dayTemplates").click();
+}
+
+function openLearningTools() {
+  learningShelfOpen = true;
+  show(8);
+}
+
+async function createWorkspaceMeeting(status) {
+  if (!(await openNoteTemplate(noteTemplates.find(template => template.id === "meeting")))) {
+    status.textContent = tr("保存失败，请重试");
+  }
+}
+
+function settingsChoice(title, options, value, choose) {
+  const control = document.createElement("select");
+  control.setAttribute("aria-label", tr(title));
+  for (const [id, label] of options) control.add(new Option(tr(label), id));
+  control.value = value;
+  control.onchange = () => choose(control.value);
+  return control;
+}
+
+function leaveSettings(action) {
+  workspaceSettings.close();
+  action();
+}
+
+function saveSetting(key, value) {
+  const ok = writeWorkspacePreference(key, value);
+  settingsStatus.textContent = tr(ok ? "已保存" : "保存失败，请重试");
+  return ok;
+}
+
+function settingsGroups() {
+  return [
+    { id: "general", label: "常规", rows: [
+      ["打开应用时", "在这台设备选择启动页。", () => settingsChoice("打开应用时", startupPages,
+        getStartupPage(), value => saveSetting("OwnNoted.startPage", value))],
+      ["外观", "", () => settingsChoice("外观", [["light", "浅色"], ["dark", "深色"], ["system", "跟随系统"]],
+        currentAppearance(), value => { if (saveSetting("OwnNoted.theme", value)) applyAppearance(); })],
+      ["界面语言", "", () => settingsChoice("界面语言", [["zh-CN", "简体中文"], ["en", "English"], ["ms", "Bahasa Melayu"]],
+        appLanguage, value => {
+          languageChoice.value = value;
+          languageChoice.onchange();
+          settingsSearch.value = "";
+          renderWorkspaceSettings();
+        })],
+    ] },
+    { id: "notes", label: "笔记", rows: [
+      ["翻页方向", "", () => settingsChoice("翻页方向", [["horizontal", "左右翻页"], ["vertical", "上下翻页"]],
+        direction.value, value => { direction.value = value; direction.onchange(); updateBookCounter(); })],
+      ["笔记选择", "预览版式后新建笔记。", () => button("打开模板库", () => leaveSettings(() => openWorkspaceMode("resources", "templates")))],
+      ["快速记录", "", () => button("快速记录", () => leaveSettings(openQuickCapture))],
+      ["会议记录", "整理决定、负责人和截止时间。", () => button("打开会议", () => leaveSettings(() => openWorkspaceMode("meetings")))],
+    ] },
+    { id: "planning", label: "学习与时间表", rows: [
+      ["时间表", "打开月历，点日期进入当天。", () => button("打开月历", () => leaveSettings(showWorkspaceCalendar))],
+      ["学习", "查看每日五课和复习卡。", () => button("打开学习", () => leaveSettings(() => show(8)))],
+      ["时间模板", "", () => button("选用时间模板", () => leaveSettings(openDayTemplates))],
+    ] },
+    { id: "storage", label: "导入与备份", rows: [
+      ["Markdown", "从文本文件新建可编辑的笔记。", () => markdownTemplateImport(settingsStatus, () => workspaceSettings.close())],
+      ["备份与回收站", "导出或恢复工作区，找回删除的记录。", () => button("备份与回收站", () => leaveSettings(manageWorkspaceData))],
+    ] },
+    { id: "connections", label: "连接", rows: [
+      ["同步工作区", isDesktopWorkspace() ? "通过同步文件夹交换工作区副本。" : "用工作区备份在设备之间传递记录。",
+        () => button(isDesktopWorkspace() ? "管理同步文件夹" : "备份与回收站", () => leaveSettings(manageWorkspaceData))],
+      ["本机 AI", "Ollama · 在本机处理你选择的笔记。", () => button("打开对话", () => leaveSettings(() => openWorkspaceMode("chat")))],
+      ["开源项目", "GitHub 学习工具、教程和练习文件。", () => button("打开图文书架", () => leaveSettings(openLearningTools))],
+    ] },
+  ];
+}
+
+function renderWorkspaceSettings(focusCategory = false) {
+  const groups = settingsGroups();
+  const terms = settingsSearch.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const categories = $("settingsCategories");
+  categories.replaceChildren(...groups.map(group => {
+    const control = button(group.label, () => {
+      settingsCategory = group.id;
+      settingsSearch.value = "";
+      settingsStatus.textContent = "";
+      renderWorkspaceSettings(true);
+    });
+    control.setAttribute("aria-pressed", String(!terms.length && settingsCategory === group.id));
+    return control;
+  }));
+  if (focusCategory) categories.querySelector('[aria-pressed="true"]')?.focus();
+  const content = $("settingsContent");
+  const results = [];
+  for (const group of groups) {
+    if (!terms.length && group.id !== settingsCategory) continue;
+    const rows = group.rows.filter(([title, detail]) => {
+      const data = [group.label, title, detail, tr(group.label), tr(title), tr(detail)].join(" ").toLowerCase();
+      return terms.every(term => data.includes(term));
+    });
+    if (!rows.length) continue;
+    const section = element("section", "", "settings-group");
+    section.append(element("h3", tr(group.label)));
+    for (const [title, detail, control] of rows) {
+      const row = element("div", "", "settings-row");
+      const copy = element("div");
+      copy.append(element("b", tr(title)));
+      if (detail) copy.append(element("p", tr(detail)));
+      row.append(copy, control());
+      section.append(row);
+    }
+    results.push(section);
+  }
+  content.replaceChildren(...(results.length ? results : [element("p", tr("没有匹配的设置"))]));
+}
+
+function openWorkspaceSettings(section = "general") {
+  if (!state || workspaceSettings.open) return;
+  settingsCategory = section;
+  settingsSearch.value = "";
+  settingsStatus.textContent = "";
+  renderWorkspaceSettings();
+  workspaceSettings.showModal();
+}
+
+settingsSearch.oninput = () => {
+  settingsStatus.textContent = "";
+  renderWorkspaceSettings();
+};
+$("librarySettings").onclick = () => openWorkspaceSettings();
+
+function openWorkspaceMode(mode, category) {
+  workspaceMode = mode;
+  if (category) resourceCategory = category;
+  show(10);
+}
+
+function workspaceStatus() {
+  const status = element("p", "", "workspace-status");
+  status.setAttribute("role", "status");
+  return status;
+}
+
+function workspaceSidebar() {
+  const sidebar = element("section", "", "workspace-sidebar");
+  sidebar.setAttribute("aria-label", tr("工作区导航"));
+  const find = button("全局搜索", () => searchWorkspace(), "workspace-find");
+  sidebar.append(find);
+  const views = element("div", "", "workspace-views");
+  for (const [mode, label] of [["home", "总览"], ["chat", "对话"], ["meetings", "会议"], ["resources", "资源库"]]) {
+    const control = button(label, () => openWorkspaceMode(mode));
+    control.setAttribute("aria-pressed", String(mode === workspaceMode));
+    views.append(control);
+  }
+  sidebar.append(views);
+  if (workspaceMode === "chat") {
+    const history = element("div", "", "workspace-nav-list");
+    const newChat = button("新对话", () => {
+      assistantChatId = "";
+      workspaceDraft = "";
+      assistantNoteId = "";
+      assistantStatus = "";
+      render();
+      $("workspacePrompt")?.focus();
+    }, "primary");
+    newChat.disabled = assistantBusy;
+    history.append(newChat);
+    for (const chat of state.assistantChats || []) {
+      const control = button(chat.title, () => {
+        assistantChatId = chat.id;
+        assistantNoteId = "";
+        assistantStatus = "";
+        workspaceDraft = "";
+        render();
+      });
+      control.disabled = assistantBusy;
+      if (chat.id === assistantChatId) control.setAttribute("aria-current", "true");
+      history.append(control);
+    }
+    sidebar.append(history);
+  }
+  const shortcuts = element("div", "", "workspace-nav-list");
+  shortcuts.append(
+    button("时间表", showWorkspaceCalendar),
+    button("学习", () => show(8)),
+    button("笔记", () => show(1)),
+    button("任务看板", () => show(2)),
+    button("目标与习惯", () => { day.value = iso(); show(7); }),
+    button("设置", () => openWorkspaceSettings()),
+  );
+  sidebar.append(shortcuts);
+  return sidebar;
+}
+
+function workspaceAgenda() {
+  const panel = element("section", "", "workspace-card");
+  panel.append(element("h3", tr("接下来的日程")));
+  const now = iso() + "T" + hhmm(nowMinutes());
+  const events = state.items.filter(item => item.date && item.time &&
+    item.date + "T" + hhmm(mins(item.time) + durationOf(item)) >= now && item.kind !== 3)
+    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 5);
+  const list = element("div", "", "workspace-entry-list");
+  for (const item of events) {
+    const control = button("", () => showWorkspaceDay(item.date), "workspace-entry");
+    control.append(element("b", item.title), element("small", shortDate(dayStart(item.date)) + " · " + item.time));
+    list.append(control);
+  }
+  if (!events.length) list.append(element("p", tr("暂无接下来的安排")));
+  panel.append(list, button("打开月历", showWorkspaceCalendar));
+  return panel;
+}
+
+function workspaceOverview(main, status) {
+  const intro = element("section", "", "workspace-intro");
+  const date = new Intl.DateTimeFormat(appLocale(), { dateStyle: "full" }).format(new Date());
+  const form = element("form", "", "workspace-composer");
+  const prompt = document.createElement("input");
+  prompt.type = "search";
+  prompt.placeholder = tr("搜笔记，或想一个问题");
+  prompt.setAttribute("aria-label", prompt.placeholder);
+  form.onsubmit = event => { event.preventDefault(); searchWorkspace(prompt.value); };
+  const actions = element("div", "", "workspace-actions");
+  const search = button("搜索工作区", null, "primary");
+  search.type = "submit";
+  actions.append(search, button("打开对话", () => {
+    workspaceDraft = prompt.value.trim();
+    openWorkspaceMode("chat");
+    $("workspacePrompt")?.focus();
+  }));
+  form.append(prompt, actions);
+  intro.append(element("p", date, "workspace-date"), element("h2", tr("我的工作台")), form);
+  main.append(intro);
+  const cards = element("div", "", "workspace-grid");
+  const quick = element("section", "", "workspace-card");
+  quick.append(element("h3", tr("常用操作")));
+  const quickActions = element("div", "", "workspace-nav-list");
+  quickActions.append(button("快速记录", openQuickCapture),
+    button("新建会议记录", () => createWorkspaceMeeting(status)),
+    button("打开模板库", () => openWorkspaceMode("resources", "templates")),
+    button("每日 5 个专业知识", () => show(8)));
+  quick.append(quickActions);
+  cards.append(quick, workspaceAgenda());
+  main.append(cards);
+}
+
+function workspaceMeetings(main, status) {
+  const panel = element("section", "", "workspace-card");
+  panel.append(element("h2", tr("会议记录")),
+    button("新建会议记录", () => createWorkspaceMeeting(status), "primary"));
+  const meetings = state.items.filter(note => note.templateId === "meeting");
+  const list = element("div", "", "workspace-entry-list");
+  for (const note of meetings) {
+    const control = button("", () => goToNote(note.id), "workspace-entry");
+    control.append(element("b", note.title), element("small", shortDate(new Date(note.created))));
+    list.append(control);
+  }
+  if (!meetings.length) list.append(element("p", tr("暂无会议记录")));
+  panel.append(list);
+  main.append(panel, workspaceAgenda());
+}
+
+function guideForQuestion(question) {
+  if (/模板|templates?|templat/i.test(question)) return {
+    action: "templates",
+    answer: tr("在资源库可以按名称找模板、预览样式，再点卡片创建笔记。"),
+  };
+  if (/安排今天|排时间|plan today|jadual hari ini/i.test(question)) return {
+    action: "planning",
+    answer: tr("打开当天目标，写下优先事项，再给它安排开始和结束时间。"),
+  };
+  return null;
+}
+
+async function sendWorkspaceQuestion(question, noteId) {
+  if (assistantBusy || !question) return;
+  const input = question.slice(0, 1200);
+  const existing = (state.assistantChats || []).find(chat => chat.id === assistantChatId);
+  const id = existing?.id || crypto.randomUUID();
+  let turn = { question: input, ...guideForQuestion(input) };
+  assistantBusy = true;
+  assistantStatus = "";
+  render();
+  if (!turn.answer && isOfflineWorkspace()) {
+    turn = { question: input, action: "web", answer: tr("可以复制这个问题，到 ChatGPT 网页粘贴并发送。") };
+  } else if (!turn.answer) {
+    const prior = (existing?.turns || []).slice(-2)
+      .map(entry => entry.question + "\n" + entry.answer).join("\n").slice(-650);
+    try {
+      const response = await fetch("/api/ask", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: prior ? prior + "\n\n" + input : input, noteId }),
+      });
+      const data = await response.json();
+      if (!response.ok || typeof data.answer !== "string") throw Error(data.error || tr("请检查本地模型服务"));
+      turn.answer = data.answer.slice(0, 12000);
+    } catch (error) {
+      assistantStatus = error.message === "Failed to fetch" ? tr("请检查本地模型服务") : error.message;
+      assistantBusy = false;
+      render();
+      return;
+    }
+  }
+  assistantChatId = id;
+  const saved = await change(data => {
+    const chats = (data.assistantChats ||= []);
+    const index = chats.findIndex(chat => chat.id === id);
+    const chat = index < 0 ? {id, title: input.slice(0, 52), turns: []} : chats.splice(index, 1)[0];
+    chat.turns.push(turn);
+    chats.unshift(chat);
+  });
+  assistantBusy = false;
+  if (saved) workspaceDraft = "";
+  else {
+    assistantChatId = existing?.id || "";
+    assistantStatus = tr("保存失败，请重试");
+  }
+  render();
+}
+
+async function copyWorkspaceQuestion(question, status) {
+  window.open(adviceSites.chatgpt, "_blank", "noopener,noreferrer");
+  try {
+    await navigator.clipboard.writeText(question);
+    status.textContent = tr("已复制提示词，请在 AI 网页粘贴并发送。");
+  } catch {
+    status.textContent = tr("无法访问剪贴板，请选中文字复制");
+  }
+}
+
+function workspaceChat(main, status) {
+  const chat = (state.assistantChats || []).find(chat => chat.id === assistantChatId);
+  main.append(element("h2", chat?.title || tr("对话")));
+  const transcript = element("div", "", "workspace-transcript");
+  transcript.setAttribute("aria-label", tr("对话记录"));
+  for (const turn of chat?.turns || []) {
+    const question = element("section", "", "workspace-question");
+    question.append(element("b", tr("你")), element("p", turn.question));
+    const answer = element("section", "", "workspace-answer");
+    answer.append(element("b", tr(turn.action ? "工作区向导" : "本机 AI")), element("p", turn.answer));
+    if (turn.action === "templates") {
+      answer.append(button("打开模板库", () => openWorkspaceMode("resources", "templates")),
+        button("选用时间模板", openDayTemplates));
+    }
+    if (turn.action === "planning") answer.append(button("当天目标", () => { day.value = iso(); show(7); }));
+    if (turn.action === "web") answer.append(button("复制问题并打开 ChatGPT", () => copyWorkspaceQuestion(turn.question, status)));
+    transcript.append(question, answer);
+  }
+  const form = element("form", "", "workspace-composer");
+  const text = document.createElement("textarea");
+  text.id = "workspacePrompt";
+  text.rows = 3;
+  text.maxLength = 1200;
+  text.placeholder = tr("问一个问题，或试试「找模板」");
+  text.setAttribute("aria-label", text.placeholder);
+  text.value = workspaceDraft;
+  text.disabled = assistantBusy;
+  text.oninput = () => { workspaceDraft = text.value; };
+  form.onsubmit = event => { event.preventDefault(); sendWorkspaceQuestion(text.value.trim(), assistantNoteId); };
+  const actions = element("div", "", "workspace-actions");
+  if (!isOfflineWorkspace()) {
+    const note = document.createElement("select");
+    note.setAttribute("aria-label", tr("关联笔记"));
+    note.add(new Option(tr("不附带笔记"), ""));
+    for (const item of state.items.filter(item => item.kind === 0)) note.add(new Option(item.title, item.id));
+    note.value = assistantNoteId;
+    note.onchange = () => { assistantNoteId = note.value; };
+    note.disabled = assistantBusy;
+    actions.append(note);
+  }
+  const submit = button(assistantBusy ? "正在整理…" : "发送", null, "primary");
+  submit.type = "submit";
+  submit.disabled = assistantBusy;
+  actions.append(submit);
+  const access = isOfflineWorkspace() ? "HTML 版可找模板，其他问题可以复制到网页 AI。" : "普通问题用 Ollama 处理。你可以选择附上一篇笔记。";
+  form.append(text, actions, element("small", tr(access)));
+  status.textContent = assistantStatus;
+  main.append(transcript, form);
+}
+
+const workspaceResourceCategories = [
+  ["discover", "发现"], ["templates", "模板"], ["agents", "助手"], ["consultants", "顾问"],
+  ["skills", "技能"], ["connections", "连接"],
+];
+
+function editWorkspaceAssistant(assistant) {
+  const form = element("form", "", "workspace-composer");
+  const name = lessonField(form, "助手名称", assistant?.name, { required: true, maxLength: 52 });
+  const prompt = lessonField(form, "提问草稿", assistant?.prompt, { required: true, rows: 4, maxLength: 1200 });
+  const save = button("保存", null, "primary");
+  save.type = "submit";
+  form.append(save);
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (!name.value.trim() || !prompt.value.trim()) return;
+    save.disabled = true;
+    const saved = await change(data => {
+      const list = (data.workspaceAssistants ||= []);
+      const fields = { name: name.value.trim(), prompt: prompt.value.trim() };
+      if (assistant) {
+        const existing = list.find(item => item.id === assistant.id);
+        if (!existing) throw Error(tr("记录已更新，请重新打开"));
+        Object.assign(existing, fields);
+      } else list.push({ id: crypto.randomUUID(), ...fields });
+    });
+    if (saved) libraryDialog.close();
+    else { save.disabled = false; $("libraryStatus").textContent = tr("保存失败，请重试"); }
+  };
+  dialogContent(assistant ? "编辑助手" : "新建助手", form);
+}
+
+function workspaceResourceItems(category, status) {
+  const goStudy = () => show(8);
+  const goPlan = () => { day.value = iso(); show(7); };
+  const promptWith = question => {
+    workspaceDraft = tr(question);
+    openWorkspaceMode("chat");
+    $("workspacePrompt")?.focus();
+  };
+  const actions = {
+    discover: [
+      ["笔记选择", "预览版式后新建笔记。", "浏览模板", () => openWorkspaceMode("resources", "templates")],
+      ["学习", "查看每日五课和复习卡。", "打开学习", goStudy],
+      ["会议记录", "整理决定、负责人和截止时间。", "打开会议", () => openWorkspaceMode("meetings")],
+    ],
+    agents: [
+      ["学习助手", "查看每日五课和复习卡。", "打开学习", goStudy],
+      ["会议助手", "整理决定、负责人和截止时间。", "新建会议记录", () => createWorkspaceMeeting(status)],
+      ["专案助手", "给每个项目留独立的记录。", "打开项目", () => show(6)],
+    ],
+    consultants: [
+      ["学习顾问", "把本周想学的技能拆成每天的小练习。", "编辑问题", () => promptWith("帮我把这周要学的技能拆成每天 15 分钟的练习。")],
+      ["计划顾问", "检查手头任务的优先级和时间。", "编辑问题", () => promptWith("请根据我接下来描述的任务，帮我选择优先级并估算时间。")],
+    ],
+    skills: [
+      ["查找模板", "预览版式后新建笔记。", "编辑问题", () => promptWith("帮我找可用的笔记模板。")],
+      ["安排今天", "打开当天目标，点选适合的时间模板。", "选用时间模板", openDayTemplates],
+      ["目标与习惯", "查看今天的计划和习惯打卡。", "当天目标", goPlan],
+    ],
+    connections: [
+      ["开源项目", "GitHub 学习工具、教程和练习文件。", "打开图文书架", openLearningTools],
+      ["同步工作区", isDesktopWorkspace() ? "通过同步文件夹交换工作区副本。" : "用工作区备份在设备之间传递记录。", "备份与回收站", manageWorkspaceData],
+      ["本机 AI", "Ollama · 在本机处理你选择的笔记。", "打开对话", () => openWorkspaceMode("chat")],
+    ],
+  };
+  return actions[category];
+}
+
+function workspaceResources(main, status) {
+  main.append(element("h2", tr("资源库")));
+  const categories = element("div", "", "resource-categories");
+  for (const [key, label] of workspaceResourceCategories) {
+    const control = button(label, () => openWorkspaceMode("resources", key));
+    control.setAttribute("aria-pressed", String(key === resourceCategory));
+    categories.append(control);
+  }
+  main.append(categories);
+  if (resourceCategory === "templates") {
+    main.append(noteTemplateGallery(status));
+    return;
+  }
+  const grid = element("div", "", "workspace-resource-grid");
+  for (const [title, detail, label, action] of workspaceResourceItems(resourceCategory, status)) {
+    const card = element("article", "", "workspace-resource-card");
+    card.append(element("h3", tr(title)), element("p", tr(detail)), button(label, action));
+    grid.append(card);
+  }
+  main.append(grid);
+  if (resourceCategory === "agents") {
+    const custom = element("section", "", "workspace-card");
+    custom.append(element("h3", tr("我的助手")), button("新建助手", () => editWorkspaceAssistant(), "primary"));
+    const list = element("div", "", "workspace-entry-list");
+    for (const assistant of state.workspaceAssistants || []) {
+      const row = element("div", "", "workspace-assistant-row");
+      row.append(element("b", assistant.name), button("打开对话", () => {
+        workspaceDraft = assistant.prompt;
+        openWorkspaceMode("chat");
+      }), button("编辑", () => editWorkspaceAssistant(assistant)));
+      list.append(row);
+    }
+    custom.append(list);
+    main.append(custom);
+  }
+}
+
+function renderWorkspaceHome() {
+  if (assistantChatId === undefined) assistantChatId = state.assistantChats?.[0]?.id || "";
+  const workspace = element("div", "", "workspace-home");
+  const main = element("section", "", "workspace-home-main");
+  const status = workspaceStatus();
+  if (workspaceMode === "home") workspaceOverview(main, status);
+  else if (workspaceMode === "chat") workspaceChat(main, status);
+  else if (workspaceMode === "meetings") workspaceMeetings(main, status);
+  else workspaceResources(main, status);
+  main.append(status);
+  workspace.append(workspaceSidebar(), main);
+  $("content").append(workspace);
+}

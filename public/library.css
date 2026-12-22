@@ -1,19 +1,5 @@
 .header-actions { gap: 8px; }
-.header-actions > button, #librarySettings > summary { white-space: nowrap; }
-#librarySettings { position: relative; z-index: 10; }
-#librarySettings > summary { cursor: pointer; list-style: none; padding: 8px; }
-#librarySettings > div {
-  position: absolute;
-  inset-inline-end: 0;
-  display: grid;
-  min-width: 175px;
-  gap: 4px;
-  padding: 6px;
-  background: var(--sheet, white);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 10px 30px #25367420;
-}
+.header-actions > button { white-space: nowrap; }
 kbd { font: inherit; font-size: .8em; }
 .feature-links { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0; }
 .feature-links > button { padding: 6px 11px; font-size: 13px; }
