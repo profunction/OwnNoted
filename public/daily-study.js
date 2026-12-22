@@ -70,7 +70,8 @@ function showDailyLesson(lesson, date, startAt = 0) {
   example.append(element("p", exampleText, "lesson-example"));
   if (chart) example.append(chart.wrap);
   const exercise = element("section", "", "daily-study-step");
-  exercise.append(element("p", practice), renderLessonProject(learningProjects[lesson.topicId], lesson, candles));
+  exercise.append(element("p", practice), button("请 AI 辅导这节课", () => openLessonTutor(lesson)),
+    renderLessonProject(learningProjects[lesson.topicId], lesson, candles));
   const activity = element("section", "", "daily-study-practice");
   activity.append(element("p", tr("用自己的话写下结果，或记下一个下次要复习的问题。")));
   const tools = element("div", "", "lesson-tools");

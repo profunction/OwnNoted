@@ -77,6 +77,7 @@ document
   .forEach((b) => (b.onclick = () => {
     const next = +b.dataset.view;
     if (next === 10) openWorkspaceMode("home");
+    else if (next === 4) openNoteAssistant(view === 1 ? notebookSelection : "");
     else show(next);
   }));
 function move(n) {

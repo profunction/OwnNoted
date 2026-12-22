@@ -41,6 +41,8 @@
   width: 100%; min-width: 0; border: 1px solid var(--border); padding: 10px 12px;
 }
 .workspace-composer textarea { resize: vertical; }
+.workspace-composer .workspace-actions:empty { display: none; }
+#libraryDialogBody textarea[readonly] { width: 100%; resize: vertical; }
 .workspace-actions, .template-search-bar, .settings-categories, .resource-categories {
   display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
 }

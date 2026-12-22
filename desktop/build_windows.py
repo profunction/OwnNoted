@@ -79,6 +79,7 @@ def main():
     with zipfile.ZipFile(electron) as archive:
         archive.extractall(bundle)
     (bundle / "electron.exe").rename(bundle / "OwnNoted.exe")
+    shutil.copy2(DESKTOP / "Install-Ollama-for-OwnNoted.cmd", bundle)
     (bundle / "resources" / "default_app.asar").unlink()
     app = bundle / "resources" / "app"
     app.mkdir()

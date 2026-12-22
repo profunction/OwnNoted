@@ -4,6 +4,16 @@ function lessonCard(lesson) {
   return (state.cards || []).find(card => card.lessonId === lesson.id);
 }
 
+function openLessonTutor(lesson) {
+  const request = copyForLanguage(
+    "请用中文辅导我学这节课。先用一个不同的例子解释，再给我一道题。先让我答，等我的回答后再点评。",
+    "Tutor me in English on this lesson. Explain it with a different example and ask one question. Wait for my answer before giving feedback.",
+    "Bimbing saya dalam Bahasa Melayu. Terangkan pelajaran ini dengan contoh lain dan beri satu soalan. Tunggu jawapan saya sebelum menilainya.",
+  );
+  const lessonData = [lessonText(lesson.title), lessonText(lesson.explanation), lessonText(lesson.practice)].filter(Boolean);
+  startAssistantChat("", request + "\n\n" + lessonData.join("\n"));
+}
+
 let selectedLearningTopic = "";
 let learningShelfOpen = false;
 
@@ -235,6 +245,7 @@ function showLesson(lesson) {
   if (chart) intro.append(chart.wrap);
 
   const lessonTools = element("div", "", "lesson-tools");
+  lessonTools.append(button("请 AI 辅导这节课", () => openLessonTutor(lesson)));
   if (lesson.id === "english-coffee") lessonTools.append(button("3D 英文咖啡馆", showCafePractice, "primary"));
   if (lesson.custom) {
     lessonTools.append(button("编辑图文课", () => showLessonEditor(lesson)),

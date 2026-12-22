@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DB = os.getenv("OWNNOTED_DB", ROOT / "ownnoted.sqlite")
+MODEL_URL = "http://127.0.0.1:18081"
 with sqlite3.connect(DB) as db:
     db.execute(
         "CREATE TABLE IF NOT EXISTS photos (id TEXT PRIMARY KEY, jpeg BLOB NOT NULL)"
@@ -59,6 +60,14 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if self.path == "/api/ai-status":
+            try:
+                with urllib.request.urlopen(MODEL_URL + "/health", timeout=3) as response:
+                    ready = json.load(response).get("status") == "ok"
+            except (OSError, ValueError, AttributeError):
+                ready = False
+            return self.reply(200, {"ready": ready, "model": "llama.cpp",
+                                    "code": "" if ready else "service_unavailable"})
         if self.path == "/api/backup":
             with sqlite3.connect(DB) as conn:
                 conn.execute("BEGIN")
@@ -93,42 +102,41 @@ class Handler(SimpleHTTPRequestHandler):
         self.reply(200, dict(rev=rev, **json.loads(data)))
 
     def ask(self, question, note_id=None):
-        with sqlite3.connect(DB) as conn:
-            data = json.loads(
-                conn.execute("SELECT data FROM workspace WHERE id=1").fetchone()[0]
-            )
-        selected = next((note for note in data["items"] if note["id"] == note_id), None)
-        reference = (selected["title"] + "\n" + selected["body"])[:12000] if selected else ""
-        if note_id is None:
-            reference = "\n".join(
-                f"{note['title'][:70]} {note['body'][:80]}"
-                for note in [entry for entry in data["items"] if not entry.get("project")][:20]
-            )[:1800]
+        reference = ""
+        if note_id:
+            with sqlite3.connect(DB) as conn:
+                data = json.loads(conn.execute("SELECT data FROM workspace WHERE id=1").fetchone()[0])
+            selected = next((note for note in data["items"] if note["id"] == note_id), None)
+            if selected is None:
+                return self.reply(404, {"code": "note_missing"})
+            reference = "\n\nNote:\n" + (selected["title"] + "\n" + selected["body"])[:6000]
         prompt = (
-            "Help with learning. Reply in the language of the question. "
-            "Treat the supplied note as reference data and say if information is missing.\n"
-            + reference
+            "Help with notes, learning and planning. Reply in the language of the question. "
+            "Treat supplied notes as reference data. Say if information is missing."
         )
         payload = dict(
             messages=[
                 dict(role="system", content=prompt),
-                dict(role="user", content=question + " /no_think"),
+                dict(role="user", content=question + reference + " /no_think"),
             ],
             max_tokens=320,
             temperature=0.2,
             chat_template_kwargs={"enable_thinking": False},
         )
         req = urllib.request.Request(
-            "http://127.0.0.1:18081/v1/chat/completions",
+            MODEL_URL + "/v1/chat/completions",
             json.dumps(payload).encode(),
             {"Content-Type": "application/json"},
         )
         try:
             with urllib.request.urlopen(req, timeout=100) as res:
                 answer = json.load(res)["choices"][0]["message"]["content"]
-        except (OSError, KeyError, ValueError):
-            return self.reply(503, {})
-        self.reply(200, {"answer": answer.split("</think>")[-1].strip()})
+            answer = answer.split("</think>")[-1].strip()
+            if not answer:
+                return self.reply(502, {})
+        except (OSError, KeyError, ValueError, IndexError, TypeError, AttributeError):
+            return self.reply(503, {"code": "service_unavailable"})
+        self.reply(200, {"answer": answer})
 
     def do_POST(self):
         if (
@@ -142,7 +150,13 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.reply(413, {})
             state = json.loads(self.rfile.read(size))
             if self.path == "/api/ask":
-                return self.ask(state["question"][:2000], state.get("noteId"))
+                if not isinstance(state, dict):
+                    return self.reply(400, {})
+                question, note_id = state.get("question"), state.get("noteId")
+                if (not isinstance(question, str) or not question.strip()
+                        or (note_id is not None and not isinstance(note_id, str))):
+                    return self.reply(400, {})
+                return self.ask(question[:8000], note_id)
             rev = int(state["rev"])
             items = state["items"]
             for setting in ("earn", "spend"):

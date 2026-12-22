@@ -12,7 +12,6 @@ let assistantChatId;
 let assistantBusy = false;
 let assistantStatus = "";
 
-const isOfflineWorkspace = () => typeof readOfflineSnapshot === "function";
 const isDesktopWorkspace = () => location.protocol === "ownnoted:";
 
 function workspacePreference(key, fallback) {
@@ -117,7 +116,8 @@ function settingsGroups() {
     { id: "connections", label: "连接", rows: [
       ["同步工作区", isDesktopWorkspace() ? "通过同步文件夹交换工作区副本。" : "用工作区备份在设备之间传递记录。",
         () => button(isDesktopWorkspace() ? "管理同步文件夹" : "备份与回收站", () => leaveSettings(manageWorkspaceData))],
-      ["本机 AI", "Ollama · 在本机处理你选择的笔记。", () => button("打开对话", () => leaveSettings(() => openWorkspaceMode("chat")))],
+      ["本机 AI", "Windows 用 Ollama 在本机处理你选择的笔记。", () => offlineAI()
+        ? button("打开对话", () => leaveSettings(() => openWorkspaceMode("chat"))) : aiConnectionControls()],
       ["开源项目", "GitHub 学习工具、教程和练习文件。", () => button("打开图文书架", () => leaveSettings(openLearningTools))],
     ] },
   ];
@@ -230,20 +230,13 @@ function workspaceSidebar() {
   sidebar.append(views);
   if (workspaceMode === "chat") {
     const history = element("div", "", "workspace-nav-list");
-    const newChat = button("新对话", () => {
-      assistantChatId = "";
-      workspaceDraft = "";
-      assistantNoteId = "";
-      assistantStatus = "";
-      render();
-      $("workspacePrompt")?.focus();
-    }, "primary");
+    const newChat = button("新对话", () => startAssistantChat(), "primary");
     newChat.disabled = assistantBusy;
     history.append(newChat);
     for (const chat of state.assistantChats || []) {
       const control = button(chat.title, () => {
         assistantChatId = chat.id;
-        assistantNoteId = "";
+        assistantNoteId = chat.turns.at(-1)?.noteId || "";
         assistantStatus = "";
         workspaceDraft = "";
         render();
@@ -320,9 +313,9 @@ function workspaceOverview(main, status) {
   const search = workspaceButton("搜索工作区", null, "search", "primary");
   search.type = "submit";
   actions.append(search, workspaceButton("打开对话", () => {
-    workspaceDraft = prompt.value.trim();
-    openWorkspaceMode("chat");
-    $("workspacePrompt")?.focus();
+    const question = prompt.value.trim();
+    if (question) startAssistantChat("", question);
+    else openWorkspaceMode("chat");
   }, "message-square"));
   form.append(prompt, actions);
   intro.append(element("p", date, "workspace-date"), element("h2", tr("我的工作台")), form);
@@ -367,30 +360,53 @@ function guideForQuestion(question) {
   return null;
 }
 
+function startAssistantChat(noteId = "", question = "") {
+  if (assistantBusy || !state) return;
+  assistantChatId = "";
+  workspaceDraft = question.slice(0, 1200);
+  assistantNoteId = state.items.some(item => item.id === noteId) ? noteId : "";
+  assistantStatus = "";
+  if (libraryDialog.open) libraryDialog.close();
+  openWorkspaceMode("chat");
+  $("workspacePrompt")?.focus();
+}
+
+async function openNoteAssistant(noteId) {
+  if (view === 1 && !(await flushNotebook())) return;
+  startAssistantChat(noteId);
+}
+
+function workspaceModelQuestion(question, chat, noteId) {
+  const previous = (chat?.turns || []).slice(-2)
+    .filter(turn => !turn.action && (turn.noteId || "") === noteId)
+    .map(turn => turn.question + "\n" + turn.answer).join("\n").slice(-650);
+  return previous ? previous + "\n\n" + question : question;
+}
+
+function workspaceWebPrompt(question, noteId, chat) {
+  const input = workspaceModelQuestion(question, chat, noteId);
+  const note = state.items.find(item => item.id === noteId);
+  previewAIPrompt(note ? input + "\n\n" + tr("关联笔记") + "\n" +
+    (note.title + "\n" + note.body).slice(0, 6000) : input);
+}
+
 async function sendWorkspaceQuestion(question, noteId) {
   if (assistantBusy || !question) return;
   const input = question.slice(0, 1200);
   const existing = (state.assistantChats || []).find(chat => chat.id === assistantChatId);
   const id = existing?.id || crypto.randomUUID();
-  let turn = { question: input, ...guideForQuestion(input) };
+  const turn = { question: input, noteId, ...(!noteId && guideForQuestion(input)) };
   assistantBusy = true;
   assistantStatus = "";
   render();
-  if (!turn.answer && isOfflineWorkspace()) {
-    turn = { question: input, action: "web", answer: tr("可以复制这个问题，到 ChatGPT 网页粘贴并发送。") };
+  if (!turn.answer && offlineAI()) {
+    turn.action = "web";
+    turn.answer = tr("先预览问题和资料，再复制到网页 AI。");
   } else if (!turn.answer) {
-    const prior = (existing?.turns || []).slice(-2)
-      .map(entry => entry.question + "\n" + entry.answer).join("\n").slice(-650);
     try {
-      const response = await fetch("/api/ask", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: prior ? prior + "\n\n" + input : input, noteId }),
-      });
-      const data = await response.json();
-      if (!response.ok || typeof data.answer !== "string") throw Error(data.error || tr("请检查本地模型服务"));
-      turn.answer = data.answer.slice(0, 12000);
+      turn.answer = (await askLocalAI(workspaceModelQuestion(input, existing, noteId), noteId)).slice(0, 12000);
     } catch (error) {
-      assistantStatus = error.message === "Failed to fetch" ? tr("请检查本地模型服务") : error.message;
+      assistantStatus = error instanceof TypeError ? tr("请检查本地模型服务") : error.message;
       assistantBusy = false;
       render();
       return;
@@ -413,16 +429,6 @@ async function sendWorkspaceQuestion(question, noteId) {
   render();
 }
 
-async function copyWorkspaceQuestion(question, status) {
-  window.open(adviceSites.chatgpt, "_blank", "noopener,noreferrer");
-  try {
-    await navigator.clipboard.writeText(question);
-    status.textContent = tr("已复制提示词，请在 AI 网页粘贴并发送。");
-  } catch {
-    status.textContent = tr("无法访问剪贴板，请选中文字复制");
-  }
-}
-
 function workspaceChat(main, status) {
   const chat = (state.assistantChats || []).find(chat => chat.id === assistantChatId);
   main.append(element("h2", chat?.title || tr("对话")));
@@ -438,7 +444,14 @@ function workspaceChat(main, status) {
         button("选用时间模板", openDayTemplates));
     }
     if (turn.action === "planning") answer.append(button("当天目标", () => { day.value = iso(); show(7); }));
-    if (turn.action === "web") answer.append(button("复制问题并打开 ChatGPT", () => copyWorkspaceQuestion(turn.question, status)));
+    if (turn.action === "web") answer.append(button("查看提示词和资料", () => workspaceWebPrompt(turn.question, turn.noteId)));
+    if (!turn.action) {
+      answer.append(button("把回答存为笔记", () => saveAIResult(
+        tr("本机 AI") + " · " + turn.question.slice(0, 45), turn.answer, status)));
+      const card = suggestedAICard(turn.answer);
+      if (card) answer.append(button("制作复习卡", () =>
+        showCardEditor(state.items.find(item => item.id === turn.noteId), null, card.question, card.answer)));
+    }
     transcript.append(question, answer);
   }
   const form = element("form", "", "workspace-composer");
@@ -451,24 +464,53 @@ function workspaceChat(main, status) {
   text.value = workspaceDraft;
   text.disabled = assistantBusy;
   text.oninput = () => { workspaceDraft = text.value; };
-  form.onsubmit = event => { event.preventDefault(); sendWorkspaceQuestion(text.value.trim(), assistantNoteId); };
   const actions = element("div", "", "workspace-actions");
-  if (!isOfflineWorkspace()) {
-    const note = document.createElement("select");
-    note.setAttribute("aria-label", tr("关联笔记"));
-    note.add(new Option(tr("不附带笔记"), ""));
-    for (const item of state.items.filter(item => item.kind === 0)) note.add(new Option(item.title, item.id));
-    note.value = assistantNoteId;
-    note.onchange = () => { assistantNoteId = note.value; };
-    note.disabled = assistantBusy;
-    actions.append(note);
+  const note = document.createElement("select");
+  note.setAttribute("aria-label", tr("关联笔记"));
+  note.add(new Option(tr("不附带笔记"), ""));
+  for (const item of state.items.filter(item => item.kind === 0)) note.add(new Option(item.title, item.id));
+  note.value = assistantNoteId;
+  if (note.selectedIndex < 0) note.value = "";
+  note.onchange = () => { assistantNoteId = note.value; render(); };
+  note.disabled = assistantBusy;
+  actions.append(note);
+  const starters = element("div", "", "workspace-actions");
+  if (note.value) {
+    const selected = state.items.find(item => item.id === note.value);
+    const requests = [
+      ["总结", "概括这篇笔记的三个重点。", "Summarize three key points from this note.", "Ringkaskan tiga isi penting nota ini."],
+      ["解释", "用一个具体例子解释这篇笔记。", "Explain this note with a worked example.", "Terangkan nota ini dengan satu contoh."],
+      ["翻译", "把这篇笔记翻译成英文。", "Translate this note into Simplified Chinese.", "Terjemahkan nota ini ke Bahasa Inggeris."],
+      ["出一道题", "根据笔记出一道复习题，返回 JSON，包含 question 和 answer。", "Write a recall question for this note as JSON with question and answer keys.", "Cipta satu soalan ulang kaji sebagai JSON dengan question dan answer."],
+    ];
+    if (selected?.templateId === "meeting") requests.push(
+      ["整理会议纪要", "整理决定与行动。列出负责人和截止日期，缺失的信息标为待确认。",
+        "Summarize decisions and actions. List owners and due dates, and flag missing details.",
+        "Ringkaskan keputusan dan tindakan. Senaraikan pemilik, tarikh akhir dan maklumat yang perlu disahkan."],
+    );
+    for (const [label, zh, en, ms] of requests) {
+      const preset = button(label, () => {
+        text.value = workspaceDraft = copyForLanguage(zh, en, ms);
+        text.focus();
+      });
+      preset.disabled = assistantBusy;
+      starters.append(preset);
+    }
   }
+  form.onsubmit = event => { event.preventDefault(); sendWorkspaceQuestion(text.value.trim(), note.value); };
   const submit = button(assistantBusy ? "正在整理…" : "发送", null, "primary");
   submit.type = "submit";
   submit.disabled = assistantBusy;
   actions.append(submit);
-  const access = isOfflineWorkspace() ? "HTML 版可找模板，其他问题可以复制到网页 AI。" : "普通问题用 Ollama 处理。你可以选择附上一篇笔记。";
-  form.append(text, actions, element("small", tr(access)));
+  const web = button("网页 AI", () => {
+    if (text.value.trim()) workspaceWebPrompt(text.value.trim(), note.value, chat);
+    else text.focus();
+  });
+  web.disabled = assistantBusy;
+  actions.append(web);
+  const access = offlineAI() ? "先预览问题和资料，再复制到网页 AI。" : "普通问题用本机模型处理。你可以选择附上一篇笔记。";
+  form.append(text, actions, starters, element("small", tr(access)));
+  if (!offlineAI()) form.append(aiConnectionControls());
   status.textContent = assistantStatus;
   main.append(transcript, form);
 }
@@ -507,11 +549,7 @@ function editWorkspaceAssistant(assistant) {
 function workspaceResourceItems(category, status) {
   const goStudy = () => show(8);
   const goPlan = () => { day.value = iso(); show(7); };
-  const promptWith = question => {
-    workspaceDraft = tr(question);
-    openWorkspaceMode("chat");
-    $("workspacePrompt")?.focus();
-  };
+  const promptWith = question => startAssistantChat("", tr(question));
   const actions = {
     discover: [
       ["笔记选择", "预览版式后新建笔记。", "浏览模板", () => openWorkspaceMode("resources", "templates")],
@@ -535,7 +573,7 @@ function workspaceResourceItems(category, status) {
     connections: [
       ["开源项目", "GitHub 学习工具、教程和练习文件。", "打开图文书架", openLearningTools],
       ["同步工作区", isDesktopWorkspace() ? "通过同步文件夹交换工作区副本。" : "用工作区备份在设备之间传递记录。", "备份与回收站", manageWorkspaceData],
-      ["本机 AI", "Ollama · 在本机处理你选择的笔记。", "打开对话", () => openWorkspaceMode("chat")],
+      ["本机 AI", "在本机处理你选择的笔记。", "打开对话", () => openWorkspaceMode("chat")],
     ],
   };
   return actions[category];
@@ -567,10 +605,8 @@ function workspaceResources(main, status) {
     const list = element("div", "", "workspace-entry-list");
     for (const assistant of state.workspaceAssistants || []) {
       const row = element("div", "", "workspace-assistant-row");
-      row.append(element("b", assistant.name), button("打开对话", () => {
-        workspaceDraft = assistant.prompt;
-        openWorkspaceMode("chat");
-      }), button("编辑", () => editWorkspaceAssistant(assistant)));
+      row.append(element("b", assistant.name), button("打开对话", () => startAssistantChat("", assistant.prompt)),
+        button("编辑", () => editWorkspaceAssistant(assistant)));
       list.append(row);
     }
     custom.append(list);

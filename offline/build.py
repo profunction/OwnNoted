@@ -7,7 +7,6 @@ dist.mkdir(exist_ok=True)
 html=(public/'index.html').read_text()
 html=re.sub(r'<link rel="stylesheet" href="([^"]+)" />',
             lambda m:'<style>'+(public/m[1]).read_text()+'</style>',html)
-html=re.sub(r'<button type="button" data-view="4">AI 助手</button>', '', html)
 html=html.replace('<main>', '''<details style="width:94%;max-width:1480px;margin:10px auto;font-size:12px;color:#617594">
 <summary style="cursor:pointer">离线版 · 备份与恢复</summary>
 <p>仅保存在此浏览器中。请用 Chrome 普通窗口打开，避免清除网站数据或移动文件。重要记录请导出备份。备份含图片和正文，请妥善保管。</p>

@@ -1,15 +1,10 @@
-const adviceSites = {
-  chatgpt: "https://chatgpt.com/",
-  deepseek: "https://chat.deepseek.com/",
-};
 const adviceDays = new Map();
 const adviceExtra = $("adviceExtra");
 const advicePrompt = $("advicePrompt");
 const adviceStatus = $("adviceStatus");
-const desktopAdvice = location.protocol === "ownnoted:";
 
 function adviceFor(date) {
-  if (!adviceDays.has(date)) adviceDays.set(date, { extra: "", answer: "", waiting: false });
+  if (!adviceDays.has(date)) adviceDays.set(date, { extra: "", answer: "", error: "", waiting: false });
   return adviceDays.get(date);
 }
 
@@ -63,10 +58,14 @@ function renderGoalAdvice() {
     `This day has ${payload.goalCount} goals and ${payload.eventCount} scheduled events.`,
     `Hari ini ada ${payload.goalCount} matlamat dan ${payload.eventCount} acara.`
   );
-  $("adviceLocal").hidden = !desktopAdvice;
+  $("adviceLocal").hidden = offlineAI();
+  if (!offlineAI() && !$("adviceConnection").childElementCount) {
+    $("adviceConnection").append(aiConnectionControls());
+  }
   $("adviceRunLocal").disabled = entry.waiting;
-  $("adviceAnswer").textContent = entry.waiting ? tr("正在整理…") : entry.answer;
-  $("adviceAnswer").hidden = !entry.waiting && !entry.answer;
+  $("adviceSave").hidden = entry.waiting || !entry.answer;
+  $("adviceAnswer").textContent = entry.waiting ? tr("正在整理…") : entry.error || entry.answer;
+  $("adviceAnswer").hidden = !entry.waiting && !entry.answer && !entry.error;
 }
 
 adviceExtra.oninput = () => {
@@ -77,17 +76,7 @@ adviceExtra.oninput = () => {
 async function copyAdvice(provider) {
   const prompt = advicePayload(day.value).prompt;
   try {
-    if (desktopAdvice) {
-      const response = await fetch("/api/advice-link", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt, provider }),
-      });
-      if (!response.ok) throw Error();
-    } else {
-      // Open the chosen site in the click handler's user activation.
-      if (provider) window.open(adviceSites[provider], "_blank", "noopener,noreferrer");
-      await navigator.clipboard.writeText(prompt);
-    }
+    await copyAIPrompt(prompt, provider);
     adviceStatus.textContent = tr(provider ? "已复制提示词，请在 AI 网页粘贴并发送。" : "已复制提示词");
   } catch {
     $("advicePreview").open = true;
@@ -103,19 +92,20 @@ $("adviceRunLocal").onclick = async () => {
   const entry = adviceFor(day.value);
   if (entry.waiting) return;
   const question = advicePayload(day.value).prompt;
+  entry.answer = entry.error = "";
   entry.waiting = true;
   renderGoalAdvice();
   try {
-    const response = await fetch("/api/ask", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, noteId: "" }),
-    });
-    const result = await response.json();
-    entry.answer = result.answer || result.error || tr("请检查本地模型服务");
-  } catch {
-    entry.answer = tr("请检查本地模型服务");
+    entry.answer = await askLocalAI(question);
+  } catch (error) {
+    entry.error = error instanceof TypeError ? tr("请检查本地模型服务") : error.message;
   } finally {
     entry.waiting = false;
     renderGoalAdvice();
   }
+};
+$("adviceSave").onclick = () => {
+  const date = day.value;
+  const entry = adviceFor(date);
+  if (entry.answer && !entry.waiting) saveAIResult(tr("AI 目标建议") + " · " + date, entry.answer, adviceStatus);
 };

@@ -34,7 +34,7 @@ jobs:
         shell: pwsh
         run: |
           $install = Join-Path $env:RUNNER_TEMP 'OwnNoted Installed'
-          $setup = Resolve-Path 'dist/OwnNoted-0.5.2-Windows-x64-Setup.exe'
+          $setup = Resolve-Path 'dist/OwnNoted-0.5.3-Windows-x64-Setup.exe'
           $result = Start-Process $setup -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$install`"" -PassThru -Wait
           if ($result.ExitCode -ne 0) { throw "Installation failed with exit code $($result.ExitCode)" }
 
@@ -66,7 +66,7 @@ jobs:
           }
 
           $portable = Join-Path $env:RUNNER_TEMP 'portable'
-          Expand-Archive 'dist/OwnNoted-0.5.2-Windows-x64-Portable.zip' $portable
+          Expand-Archive 'dist/OwnNoted-0.5.3-Windows-x64-Portable.zip' $portable
           foreach ($relative in @('OwnNoted.exe', 'resources/app/main.cjs', 'resources/app/model/base-encoder.int8.onnx', 'resources/app/node_modules/sherpa-onnx-win-x64/onnxruntime.dll')) {
             $installedHash = (Get-FileHash (Join-Path $install $relative)).Hash
             $portableHash = (Get-FileHash (Join-Path "$portable/OwnNoted" $relative)).Hash
@@ -99,5 +99,5 @@ jobs:
             throw "Offline workspace verification failed"
           }
           Get-Content workspace-test.log
-          Copy-Item dist/OwnNoted.html dist/OwnNoted-0.5.2-Cafe.html
-          gh release upload v0.3.0 dist/OwnNoted-0.5.2-Windows-x64-Setup.exe dist/OwnNoted-0.5.2-Windows-x64-Portable.zip dist/OwnNoted-0.5.2-Cafe.html
+          Copy-Item dist/OwnNoted.html dist/OwnNoted-0.5.3-Cafe.html
+          gh release upload v0.3.0 dist/OwnNoted-0.5.3-Windows-x64-Setup.exe dist/OwnNoted-0.5.3-Windows-x64-Portable.zip dist/OwnNoted-0.5.3-Cafe.html

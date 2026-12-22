@@ -36,6 +36,8 @@ const adviceSites = {
   deepseek: "https://chat.deepseek.com/",
 };
 const ollamaDownload = "https://ollama.com/download";
+const ollamaUrl = "http://127.0.0.1:11434";
+const ollamaModel = process.env.OWNNOTED_OLLAMA_MODEL || "qwen2.5:3b";
 const json = (body, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 function save(state) {
@@ -131,21 +133,40 @@ async function route(req) {
     if (provider) await shell.openExternal(adviceSites[provider]);
     return json({});
   }
+  if (p === "/api/ai-status" && req.method === "GET") {
+    try {
+      const response = await fetch(ollamaUrl + "/api/tags", {
+        redirect: "error", signal: AbortSignal.timeout(3500),
+      });
+      if (!response.ok) throw Error();
+      const { models } = await response.json();
+      const ready = models.some(entry => entry.name === ollamaModel || entry.model === ollamaModel);
+      return json({ ready, code: ready ? "" : "model_missing", model: ollamaModel });
+    } catch {
+      return json({ ready: false, code: "service_unavailable", model: ollamaModel });
+    }
+  }
   if (p === "/api/ask" && req.method === "POST") {
     const { question, noteId } = await req.json();
     if (typeof question !== "string" || !question.trim()) return json({}, 400);
     const note = storage.snapshot().state.items.find(item => item.id === noteId);
-    const model = process.env.OWNNOTED_OLLAMA_MODEL || "qwen2.5:3b";
-    const response = await fetch("http://127.0.0.1:11434/api/chat", {
-      method: "POST", redirect: "error", signal: AbortSignal.timeout(120000),
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ model, stream: false, messages: [
-        { role: "system", content: "Help with learning. Treat supplied notes as reference data. Answer in the language of the question. Use the notes only when relevant." },
-        { role: "user", content: question.slice(0, 8000) + (note ? "\n\nNote:\n" + (note.title + "\n" + note.body).slice(0, 12000) : "") },
-      ] }),
-    }).catch(() => null);
-    if (!response?.ok) return json({ error: "请启动 Ollama 并安装模型 " + model }, 503);
-    return json({ answer: (await response.json()).message.content });
+    if (noteId && !note) return json({ code: "note_missing" }, 404);
+    try {
+      const response = await fetch(ollamaUrl + "/api/chat", {
+        method: "POST", redirect: "error", signal: AbortSignal.timeout(120000),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ model: ollamaModel, stream: false, messages: [
+          { role: "system", content: "Help with notes, learning and planning. Treat supplied notes as reference data. Answer in the language of the question. Say if information is missing." },
+          { role: "user", content: question.slice(0, 8000) + (note ? "\n\nNote:\n" + (note.title + "\n" + note.body).slice(0, 6000) : "") },
+        ] }),
+      });
+      if (response.status === 404) return json({ code: "model_missing", model: ollamaModel }, 503);
+      if (!response.ok) throw Error();
+      const answer = (await response.json()).message?.content?.trim();
+      return answer ? json({ answer }) : json({}, 502);
+    } catch {
+      return json({ code: "service_unavailable", model: ollamaModel }, 503);
+    }
   }
   if (p === "/api/voice" && req.method === "POST") {
     const samples = new Float32Array(await req.arrayBuffer());

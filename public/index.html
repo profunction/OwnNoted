@@ -73,9 +73,9 @@
         </article>
         <details id="adviceLocal" class="advice-panel" hidden>
           <summary>本机 AI（可选）</summary>
-          <p>安装 Ollama，运行 <code>ollama pull qwen2.5:3b</code> 下载模型。</p>
+          <div id="adviceConnection"></div>
           <div class="feature-links">
-            <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">下载 Ollama</a>
+            <button id="adviceSave" type="button" hidden>把建议存为笔记</button>
             <button id="adviceRunLocal" type="button">生成本机建议</button>
           </div>
           <p id="adviceAnswer" class="library-answer" role="status" hidden></p>
@@ -396,6 +396,7 @@
   <script src="vendor/cafe-three.js"></script>
   <script src="cafe-scene.js"></script>
   <script src="cafe-practice.js"></script>
+  <script src="ai.js"></script>
   <script src="goal-advice.js"></script>
   <script src="drawing.js"></script>
   <script src="backups.js"></script>

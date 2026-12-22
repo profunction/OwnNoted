@@ -16,9 +16,10 @@ if (location.protocol === "ownnoted:") {
     }
     async function convert(blob, context) {
       lock(true);
-      const audio = new AudioContext({ sampleRate: 16000 });
+      let audio;
       try {
         if (!blob || blob.size > 30e6) throw Error("请选择小于 30 MB 的音频");
+        audio = new AudioContext({ sampleRate: 16000 });
         const buffer = await audio.decodeAudioData(await blob.arrayBuffer());
         if (buffer.duration > 180) throw Error("单条语音最长 3 分钟");
         const samples = buffer.getChannelData(0);
@@ -60,7 +61,7 @@ if (location.protocol === "ownnoted:") {
         status.textContent = e.message;
       } finally {
         lock(false);
-        audio.close();
+        if (audio) await audio.close().catch(() => {});
       }
     }
     const context = () => (target === "entry" ? draft() : target === "notebookBody" ? notebookSelection : editing);

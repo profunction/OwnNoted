@@ -448,7 +448,7 @@ function renderLibrary() {
     const section = Number(control.dataset.view);
     control.hidden = section === 9 ? ![7,9].includes(view) :
       section === 2 ? ![7,2].includes(view) :
-      section === 4 ? location.protocol === "file:" || ![1,4,5,6,8].includes(view) :
+      section === 4 ? ![1,5,6,8].includes(view) :
       ![1,4,5,6].includes(view);
   }
   links.hidden = ![...links.children].some(control => !control.hidden);
@@ -457,7 +457,6 @@ function renderLibrary() {
     const count = dueCards().length;
     if (count) $("content").prepend(button(tr("今日复习") + " · " + count, () => show(8)));
   }
-  if (view === 4) renderLocalAssistant();
   if (view === 5) $("content").prepend(button("手绘白板", openDrawing));
   if (view === 8) renderLearning();
   if (view === 3) renderStudyStats();
@@ -514,60 +513,3 @@ if (new URLSearchParams(location.search).has("capture")) {
   }, 100);
 }
 
-
-const aiFormState = { noteId: undefined, question: "", answer: "", busy: false };
-function renderLocalAssistant() {
-  const panel = element("article", "", "library-panel assistant-panel");
-  const note = document.createElement("select");
-  note.setAttribute("aria-label", tr("关联笔记"));
-  note.add(new Option(tr("不附带笔记"), ""));
-  for (const item of state.items) note.add(new Option(item.title, item.id));
-  note.value = aiFormState.noteId ?? notebookSelection ?? "";
-  note.onchange = () => { aiFormState.noteId = note.value; };
-  const promptBox = document.createElement("textarea");
-  promptBox.rows = 4;
-  promptBox.placeholder = tr("输入你想问的问题");
-  promptBox.value = aiFormState.question;
-  promptBox.oninput = () => { aiFormState.question = promptBox.value; };
-  const actions = element("div", "", "feature-links");
-  for (const [label, en, zh, ms] of [
-    ["总结", "Summarize the key ideas of the note.", "概括这篇笔记的重点。", "Ringkaskan isi penting nota."],
-    ["解释", "Explain the note with a concrete example.", "用一个具体例子解释这篇笔记。", "Terangkan nota dengan contoh."],
-    ["翻译", "Translate this note to English.", "把这篇笔记翻译成中文。", "Terjemahkan nota ini ke Bahasa Melayu."],
-    ["出一道题", "Write one recall question and its answer as JSON with question and answer keys.", "根据笔记出一道复习题，返回 JSON，包含 question 和 answer。", "Cipta satu soalan ingatan sebagai JSON dengan question dan answer."],
-  ]) actions.append(button(label, () => {
-    promptBox.value = aiFormState.question = copyForLanguage(zh, en, ms);
-    promptBox.focus();
-  }));
-  const run = button(aiFormState.busy ? "正在整理…" : "提问", async () => {
-    if (aiFormState.busy || !promptBox.value.trim()) return;
-    aiFormState.busy = true;
-    aiFormState.noteId = note.value;
-    aiFormState.answer = "";
-    const request = { question: promptBox.value, noteId: note.value };
-    render();
-    try {
-      const response = await fetch("/api/ask", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(request),
-      });
-      const result = await response.json();
-      aiFormState.answer = result.answer || result.error || tr("请检查本地模型服务");
-    } catch { aiFormState.answer = tr("请检查本地模型服务"); }
-    aiFormState.busy = false;
-    render();
-  }, "primary");
-  run.disabled = aiFormState.busy;
-  panel.append(note, actions, promptBox, run);
-  if (aiFormState.answer) {
-    panel.append(element("p", aiFormState.answer, "library-answer"));
-    try {
-      const card = JSON.parse(aiFormState.answer.trim().replace(/^```(?:json)?\s*|\s*```$/gi, ""));
-      if (typeof card.question === "string" && typeof card.answer === "string") {
-        panel.append(button("制作复习卡", () =>
-          showCardEditor(state.items.find(item => item.id === aiFormState.noteId), null, card.question, card.answer)));
-      }
-    } catch {}
-  }
-  $("content").append(panel);
-}

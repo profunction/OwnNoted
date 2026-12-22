@@ -1,5 +1,5 @@
 #define AppName "OwnNoted"
-#define AppVersion "0.5.2"
+#define AppVersion "0.5.3"
 #define AppExe "OwnNoted.exe"
 
 [Setup]
@@ -26,6 +26,7 @@ Source: "..\.windows\OwnNoted\*"; DestDir: "{app}"; Flags: ignoreversion recurse
 
 [Icons]
 Name: "{autoprograms}\OwnNoted"; Filename: "{app}\{#AppExe}"; IconFilename: "{app}\resources\app\ownnoted.ico"; WorkingDir: "{app}"
+Name: "{autoprograms}\OwnNoted - Set up local AI"; Filename: "{app}\Install-Ollama-for-OwnNoted.cmd"; WorkingDir: "{app}"
 Name: "{autodesktop}\OwnNoted"; Filename: "{app}\{#AppExe}"; IconFilename: "{app}\resources\app\ownnoted.ico"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Tasks]
