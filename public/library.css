@@ -343,7 +343,16 @@ main.notes-view.learning-view { width: 94%; max-width: 1200px; }
   padding: 7px 11px; border: 1px solid var(--border); border-radius: 10px;
   color: inherit; font-size: 14px; font-weight: 550; text-decoration: none;
 }
-.lesson-project-link:hover { background: var(--soft-sheet); text-decoration: underline; }
+.lesson-project-link:hover { background: var(--soft-sheet, #eef2ff); text-decoration: underline; }
+.lesson-project-name { color: var(--muted, #556989); font-size: 12px; overflow-wrap: anywhere; }
+.lesson-project-card {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--soft-sheet, #f5f7ff);
+}
+.lesson-project-card > div { flex: 1 1 270px; min-width: 0; overflow-wrap: anywhere; }
+.lesson-project-card small { color: var(--muted, #556989); }
+.lesson-project-card h3 { margin: 3px 0 0; font-size: 15px; }
+.lesson-project-card p { margin: 3px 0 0; font-size: 13px; line-height: 1.5; }
 .lesson-next { margin-bottom: 9px; }
 .lesson-editor { display: grid; gap: 9px; }
 .lesson-editor label { margin: 0; font-size: 13px; font-weight: 600; }

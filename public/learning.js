@@ -13,6 +13,30 @@ function topicKey(lesson) {
   return existing?.id || "custom:" + name;
 }
 
+function lessonProject(lesson) {
+  return learningRepository(lesson.projectUrl) || learningProjects[topicKey(lesson)];
+}
+
+function lessonProjectLink(label, url) {
+  const link = element("a", label, "lesson-project-link");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function renderLessonProject(project) {
+  const card = element("section", "", "lesson-project-card");
+  const detail = element("div");
+  const heading = element("h3", project.name);
+  const label = project.license ? `${tr("开源练习")} · ${project.license}` : tr("GitHub 项目");
+  detail.append(element("small", label), heading);
+  if (project.exercise) detail.append(element("p", lessonText(project.exercise)));
+  const link = lessonProjectLink(tr("打开 GitHub 项目"), project.url || `https://github.com/${project.repo}`);
+  card.append(detail, link);
+  return card;
+}
+
 function lessonImage(lesson, extraClass = "") {
   const picture = element("span", "", "lesson-image " + extraClass);
   const image = document.createElement("img");
@@ -70,6 +94,8 @@ function renderLearningShelf() {
     const copy = element("span", "", "lesson-tile-copy");
     copy.append(element("span", lessonText(lesson.topic), "lesson-topic"),
       element("span", lessonText(lesson.title), "lesson-title"));
+    const project = lessonProject(lesson);
+    if (project) copy.append(element("span", project.name, "lesson-project-name"));
     if (lessonCard(lesson)) copy.append(element("span", tr("已加入复习"), "lesson-complete"));
     tile.append(lessonImage(lesson), copy);
     grid.append(tile);
@@ -143,13 +169,7 @@ function showLesson(lesson) {
   if (chart) intro.append(chart.wrap);
 
   const lessonTools = element("div", "", "lesson-tools");
-  if (chart) {
-    const tradingAI = element("a", tr("打开 TradingAI 项目"), "lesson-project-link");
-    tradingAI.href = "https://github.com/profunction/TradingAI";
-    tradingAI.target = "_blank";
-    tradingAI.rel = "noopener noreferrer";
-    lessonTools.append(tradingAI);
-  }
+  if (chart) lessonTools.append(lessonProjectLink(tr("打开 TradingAI 项目"), "https://github.com/profunction/TradingAI"));
   if (lesson.id === "english-coffee") lessonTools.append(button("3D 英文咖啡馆", showCafePractice, "primary"));
   if (lesson.custom) {
     lessonTools.append(button("编辑图文课", () => showLessonEditor(lesson)),
@@ -189,7 +209,8 @@ function showLesson(lesson) {
   }
   quiz.append(choices, feedback, review);
   quiz.hidden = !lesson.question;
-  dialogContent(lessonText(lesson.title), lessonTools, intro, quiz);
+  const project = lessonProject(lesson);
+  dialogContent(lessonText(lesson.title), lessonTools, intro, ...(project ? [renderLessonProject(project)] : []), quiz);
   chart?.mount();
   libraryDialog.scrollTop = 0;
 }
@@ -225,6 +246,7 @@ function showLessonEditor(existing, defaultTopic = "") {
   const explanation = lessonField(form, "课程内容", existing?.explanation, {
     rows: 5, maxLength: 16000, required: true,
   });
+  const projectUrl = lessonField(form, "GitHub 项目链接（选填）", existing?.projectUrl);
   const question = lessonField(form, "复习问题（选填）", existing?.question);
   const answer = lessonField(form, "答案（选填）", existing?.answer, { rows: 2, maxLength: 3000 });
 
@@ -289,6 +311,15 @@ function showLessonEditor(existing, defaultTopic = "") {
     if (Boolean(course.question) !== Boolean(course.answer)) {
       $("libraryStatus").textContent = tr("请同时填写复习问题和答案");
       return;
+    }
+    if (projectUrl.value.trim()) {
+      const project = learningRepository(projectUrl.value);
+      if (!project) {
+        $("libraryStatus").textContent = tr("请填写 GitHub 项目主页链接");
+        projectUrl.focus();
+        return;
+      }
+      course.projectUrl = project.url;
     }
     save.disabled = true;
     const saved = await change(data => {

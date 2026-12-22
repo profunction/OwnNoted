@@ -10,12 +10,27 @@ PREVIEWS = Path(os.environ["LEARNING_PREVIEWS"]) if os.getenv("LEARNING_PREVIEWS
 PIXEL = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMC/axIph0AAAAASUVORK5CYII="
 )
+LEARNING_PROJECTS = [
+    "Tatoeba/tatoeba2",
+    "tradingview/lightweight-charts",
+    "huggingface/tokenizers",
+    "FreshRSS/FreshRSS",
+    "actualbudget/actual",
+    "espocrm/espocrm",
+    "mltframework/shotcut",
+    "freeCodeCamp/freeCodeCamp",
+    "super-productivity/super-productivity",
+    "audacity/audacity",
+    "HabitRPG/habitica",
+    "laurent22/joplin",
+]
 
 
 def check_learning_shelf(page):
     page.set_viewport_size({"width": 1380, "height": 1080})
     page.click('nav [data-view="8"]')
     tiles = page.locator(".lesson-tile")
+    modal = page.locator("#libraryDialog")
     expect(tiles).to_have_count(12)
     page.wait_for_function("""() => [...document.querySelectorAll('.lesson-tile img')]
        .every(image => image.complete && image.naturalWidth > 0)""")
@@ -25,8 +40,15 @@ def check_learning_shelf(page):
         page.mouse.move(0, 0)
         page.screenshot(path=PREVIEWS / "OwnNoted-Learning-Bookshelf.png", full_page=True)
 
+    expect(tiles.locator(".lesson-project-name")).to_have_count(len(LEARNING_PROJECTS))
+    for index, repository in enumerate(LEARNING_PROJECTS):
+        tiles.nth(index).click()
+        expect(modal.locator(".lesson-project-card p")).to_be_visible()
+        link = modal.get_by_role("link", name="打开 GitHub 项目")
+        expect(link).to_have_attribute("href", f"https://github.com/{repository}")
+        page.keyboard.press("Escape")
+
     tiles.filter(has_text="看懂一根 K 线").click()
-    modal = page.locator("#libraryDialog")
     expect(modal.get_by_text("示例数据", exact=True)).to_be_visible()
     expect(modal.locator(".lesson-chart canvas").first).to_be_visible()
     trading_ai = modal.get_by_role("link", name="打开 TradingAI 项目")
@@ -50,6 +72,11 @@ def check_learning_shelf(page):
     modal.get_by_label("学习主题").fill("摄影")
     modal.get_by_label("课程名称").fill("练习逆光人像")
     modal.get_by_label("课程内容").fill("把光源放到人物后方。")
+    project_url = modal.get_by_label("GitHub 项目链接（选填）")
+    project_url.fill("https://github.com.example.org/darktable-org/darktable")
+    modal.get_by_role("button", name="保存图文课").click()
+    expect(modal.get_by_text("请填写 GitHub 项目主页链接")).to_be_visible()
+    project_url.fill("https://github.com/darktable-org/darktable/")
     modal.get_by_label("复习问题（选填）").fill("光源放在哪里？")
     modal.get_by_label("答案（选填）").fill("人物后方。")
     modal.locator("input[type=file]").set_input_files({
@@ -71,6 +98,9 @@ def check_learning_shelf(page):
     page.get_by_label("筛选学习主题").select_option(label="摄影")
     expect(tiles.first).to_contain_text("练习逆光人像")
     tiles.first.click()
+    expect(modal.get_by_role("link", name="打开 GitHub 项目")).to_have_attribute(
+        "href", "https://github.com/darktable-org/darktable"
+    )
     modal.get_by_role("button", name="编辑图文课").click()
     modal.get_by_label("课程名称").fill("试拍逆光人像")
     modal.get_by_role("button", name="保存图文课").click()

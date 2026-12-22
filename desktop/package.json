@@ -1,1 +1,1 @@
-{"name":"ownnoted","productName":"OwnNoted","version":"0.4.8","main":"main.cjs","private":true,"dependencies":{"sherpa-onnx-node":"2.0.4"}}
+{"name":"ownnoted","productName":"OwnNoted","version":"0.4.9","main":"main.cjs","private":true,"dependencies":{"sherpa-onnx-node":"2.0.4"}}
