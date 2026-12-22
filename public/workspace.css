@@ -16,6 +16,9 @@
   min-height: 40px; text-align: start; white-space: normal; overflow-wrap: anywhere;
 }
 .workspace-find { border: 1px solid var(--border); }
+.workspace-control { display: inline-flex; align-items: center; gap: 8px; text-align: start; }
+.workspace-icon { width: 18px; height: 18px; flex: 0 0 18px; }
+.workspace-control:not(.primary) .workspace-icon { color: var(--accent, #435bb5); }
 .workspace-views, .workspace-nav-list { display: grid; gap: 4px; min-width: 0; }
 .workspace-views button, .workspace-nav-list button:not(.primary) { background: transparent; }
 .workspace-views button[aria-pressed=true], .workspace-nav-list button[aria-current=true] {
@@ -48,6 +51,16 @@
   padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--workspace-panel);
 }
 .workspace-card .workspace-nav-list button { padding-inline: 6px; }
+.workspace-learning-heading {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%;
+}
+.workspace-learning-heading span { color: var(--workspace-muted); font-size: .87rem; }
+.workspace-learning .workspace-entry-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+}
+.workspace-learning .workspace-entry-list button {
+  min-height: 42px; white-space: normal; background: var(--workspace-soft);
+}
 .workspace-entry-list { display: grid; width: 100%; gap: 5px; }
 .workspace-entry, .workspace-assistant-row {
   display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0;

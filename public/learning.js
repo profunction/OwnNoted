@@ -26,7 +26,7 @@ function lessonProjectLink(label, url) {
   return link;
 }
 
-function renderLessonProject(project, lesson) {
+function renderLessonProject(project, lesson, candles = lessonCandles) {
   const card = element("section", "", "lesson-project-card");
   const detail = element("div");
   const heading = element("h3", project.name);
@@ -44,7 +44,7 @@ function renderLessonProject(project, lesson) {
     if (topicId === "stocks-candles") {
       actions.append(lessonProjectLink(tr("TradingAI Windows 测试包"), tradingAILearningDownload));
       actions.append(button("导出图表样例", () => downloadProjectFile([
-        "Lightweight-Charts-sample.json", "application/json", JSON.stringify(lessonCandles, null, 2),
+        "Lightweight-Charts-sample.json", "application/json", JSON.stringify(candles, null, 2),
       ])));
     }
     if (task) actions.append(button("复制练习", async () => {
@@ -177,7 +177,7 @@ const lessonCandles = [
   { time: "2025-05-12", open: 47, high: 51, low: 46, close: 50 },
 ];
 
-function candleExample() {
+function candleExample(data = lessonCandles) {
   const dark = document.documentElement.classList.contains("dark-theme");
   const canvas = element("div", "", "lesson-chart");
   canvas.setAttribute("aria-label", tr("K 线图示例"));
@@ -209,7 +209,15 @@ function candleExample() {
         upColor: "#237d68", wickUpColor: "#237d68", borderUpColor: "#237d68",
         downColor: "#bf5249", wickDownColor: "#bf5249", borderDownColor: "#bf5249",
       });
-      candles.setData(lessonCandles);
+      candles.setData(data);
+      if (data[0]?.volume !== undefined) {
+        const volume = lessonChart.addSeries(LightweightCharts.HistogramSeries, {
+          priceScaleId: "", priceFormat: { type: "volume" }, color: "#778dce",
+        });
+        volume.priceScale().applyOptions({ scaleMargins: { top: 0.78, bottom: 0 } });
+        candles.priceScale().applyOptions({ scaleMargins: { top: 0.08, bottom: 0.3 } });
+        volume.setData(data.map(row => ({ time: row.time, value: row.volume })));
+      }
       lessonChart.timeScale().fitContent();
     },
   };

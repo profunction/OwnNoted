@@ -156,30 +156,33 @@ function searchWorkspace(initial = "") {
   query.value = initial;
   query.setAttribute("aria-label", query.placeholder);
   const list = element("div", "", "library-list");
-  const index = state.items.map(item => ({
+  const workspaceProjects = projects();
+  const projectLabels = new Map(workspaceProjects.map(project => [project.id, project.label]));
+  const rows = state.items.map(item => ({
     title: item.title,
-    text: [item.body, item.memoName, item.memoText, folderLabel(item.folder), projects().find(p => p.id === item.project)?.label].join(" "),
+    text: [item.body, item.memoName, item.memoText, folderLabel(item.folder), projectLabels.get(item.project)].join(" "),
     open: () => goToNote(item.id),
   }));
-  for (const project of projects()) index.push({
+  for (const project of workspaceProjects) rows.push({
     title: project.label, text: "",
     open: () => { libraryDialog.close(); selectProject(project.id); show(6); },
   });
   for (const [date, goals] of Object.entries(state.goals || {})) {
-    const rows = typeof goals === "string" ? goals.split("\n").map(title => ({title})) : goals;
-    for (const goal of rows.filter(g => g.title)) index.push({
+    const dayGoals = typeof goals === "string" ? goals.split("\n").map(title => ({title})) : goals;
+    for (const goal of dayGoals.filter(g => g.title)) rows.push({
       title: goal.title, text: date + " " + (goal.step || ""),
       open: () => { libraryDialog.close(); show(7); day.value = date; render(); },
     });
   }
-  for (const card of state.cards || []) index.push({
+  for (const card of state.cards || []) rows.push({
     title: card.question, text: card.answer,
     open: () => { libraryDialog.close(); reviewCardId = card.id; revealed = false; show(8); },
   });
+  const engine = new MiniSearch({ fields: ["title", "text"], searchOptions: { boost: { title: 3 }, prefix: true, combineWith: "AND" } });
+  engine.addAll(rows.map(({title, text}, id) => ({id, title, text})));
   const update = () => {
-    const terms = query.value.trim().toLowerCase().split(/\s+/);
-    const found = index.filter(row => terms.every(term =>
-      (row.title + " " + row.text).toLowerCase().includes(term))).slice(0, 50);
+    const value = query.value.trim();
+    const found = value ? workspaceMatches(rows, engine, value) : rows.slice(0, 50);
     list.replaceChildren(...found.map(row => button(row.title, row.open)));
     if (!found.length) list.append(element("p", tr("没有匹配的记录")));
   };
@@ -190,6 +193,19 @@ function searchWorkspace(initial = "") {
   dialogContent("全局搜索", query, list);
   update();
   query.focus();
+}
+
+function workspaceMatches(rows, engine, query) {
+  const ranked = engine.search(query, { fuzzy: term => term.length >= 5 && /^[a-z]+$/i.test(term) ? 0.2 : false });
+  const ids = new Set(ranked.slice(0, 50).map(result => result.id));
+  // Preserve exact substring matches, including phrases embedded in unsegmented Chinese text.
+  const terms = query.toLowerCase().split(/\s+/);
+  for (let id = 0; id < rows.length && ids.size < 50; id++) {
+    const row = rows[id];
+    const text = (row.title + " " + row.text).toLowerCase();
+    if (terms.every(term => text.includes(term))) ids.add(id);
+  }
+  return Array.from(ids, id => rows[id]);
 }
 $("globalFind").onclick = () => searchWorkspace();
 document.addEventListener("keydown", event => {

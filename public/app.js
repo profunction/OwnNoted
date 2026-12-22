@@ -74,7 +74,11 @@ function show(v) {
 }
 document
   .querySelectorAll("[data-view]")
-  .forEach((b) => (b.onclick = () => show(+b.dataset.view)));
+  .forEach((b) => (b.onclick = () => {
+    const next = +b.dataset.view;
+    if (next === 10) openWorkspaceMode("home");
+    else show(next);
+  }));
 function move(n) {
   if(view===0 && layout==="month"){
   const date=dayStart(day.value)
@@ -106,9 +110,12 @@ function card(x) {
 }
 function render() {
   if (!state) return;
-  document
-    .querySelectorAll("[data-view]")
-    .forEach((b) => b.classList.toggle("active", +b.dataset.view === view));
+  for (const control of document.querySelectorAll("[data-view]")) {
+    const current = +control.dataset.view === view;
+    control.classList.toggle("active", current);
+    if (current) control.setAttribute("aria-current", "page");
+    else control.removeAttribute("aria-current");
+  }
   $("heading").textContent = [
     tr("时间表"),
     tr("全部笔记"),

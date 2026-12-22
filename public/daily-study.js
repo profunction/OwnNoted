@@ -1,5 +1,9 @@
 let selectedStudyDate = "";
 const todayStudy = () => selectedStudyDate || iso();
+const volumeLessonCandles = [
+  { time: "2025-05-06", open: 100.5, high: 102, low: 100, close: 101.5, volume: 1000000 },
+  { time: "2025-05-07", open: 101.5, high: 102, low: 100, close: 100.5, volume: 3000000 },
+];
 
 function renderDailyStudy() {
   const date = todayStudy();
@@ -49,21 +53,26 @@ function renderDailyStudy() {
   $("content").append(schedule);
 }
 
-function showDailyLesson(lesson, date) {
+function showDailyLesson(lesson, date, startAt = 0) {
   disposeLessonChart();
   const record = state.dailyLearning?.[date]?.[lesson.id];
   const existingNote = state.items.find(note => note.id === record?.noteId);
   const subject = learningLessons.find(course => course.id === lesson.topicId);
-  const chart = lesson.topicId === "stocks-candles" ? candleExample() : undefined;
+  const candles = lesson.id === "daily-stocks-candles-1" ? volumeLessonCandles : undefined;
+  const chart = candles ? candleExample(candles) : undefined;
   const title = lessonText(lesson.title);
   const concept = lessonText(lesson.explanation);
+  const exampleText = lessonText(lesson.example);
   const practice = lessonText(lesson.practice);
   const article = element("section", "", "daily-study-detail");
-  article.append(element("p", date + " · " + lessonText(subject.topic), "lesson-topic"), element("p", concept));
-  if (chart) article.append(chart.wrap);
-  const project = renderLessonProject(learningProjects[lesson.topicId], lesson);
+  article.append(element("p", date + " · " + lessonText(subject.topic), "lesson-topic"));
+  const example = element("section", "", "daily-study-step");
+  example.append(element("p", exampleText, "lesson-example"));
+  if (chart) example.append(chart.wrap);
+  const exercise = element("section", "", "daily-study-step");
+  exercise.append(element("p", practice), renderLessonProject(learningProjects[lesson.topicId], lesson, candles));
   const activity = element("section", "", "daily-study-practice");
-  activity.append(element("h3", tr("动手练习")), element("p", practice));
+  activity.append(element("p", tr("用自己的话写下结果，或记下一个下次要复习的问题。")));
   const tools = element("div", "", "lesson-tools");
   const fieldLabel = element("label", tr("学习笔记（选填）"));
   const field = document.createElement("textarea");
@@ -87,7 +96,7 @@ function showDailyLesson(lesson, date) {
       }
     });
     done.disabled = false;
-    if (saved) showDailyLesson(lesson, date);
+    if (saved) showDailyLesson(lesson, date, 3);
     else $("libraryStatus").textContent = tr("保存失败，请重试");
   }, "primary");
   tools.append(done, button("加入复习卡", () => {
@@ -103,9 +112,53 @@ function showDailyLesson(lesson, date) {
   }));
   activity.append(tools);
   if (record?.done) activity.append(element("small", tr("学习记录已保存"), "lesson-complete"));
-  dialogContent(title, article, activity, project);
-  chart?.mount();
-  libraryDialog.scrollTop = 0;
+
+  const stages = [
+    ["理解概念", element("p", concept)],
+    ["看一个示例", example],
+    ["动手练习", exercise],
+    ["记录与完成", activity],
+  ];
+  let activeStep = startAt;
+  const progress = element("div", "", "lesson-steps");
+  progress.setAttribute("role", "group");
+  progress.setAttribute("aria-label", tr("分步教程"));
+  const stepButtons = stages.map(([label], index) => {
+    const control = button("", () => selectStep(index, true));
+    const number = element("span", index + 1, "lesson-step-number");
+    number.setAttribute("aria-hidden", "true");
+    control.append(number, element("span", tr(label)));
+    return control;
+  });
+  progress.append(...stepButtons);
+  const stage = element("section", "", "daily-step-panel");
+  const heading = element("h3");
+  heading.tabIndex = -1;
+  const previous = button("上一步", () => selectStep(activeStep - 1, true));
+  const next = button("下一步", () => selectStep(activeStep + 1, true), "primary");
+  const navigation = element("div", "", "lesson-tools lesson-step-actions");
+  navigation.append(previous, next);
+
+  function selectStep(index, focus) {
+    activeStep = index;
+    disposeLessonChart();
+    for (const [i, control] of stepButtons.entries()) {
+      if (i === index) control.setAttribute("aria-current", "step");
+      else control.removeAttribute("aria-current");
+    }
+    const [label, content] = stages[index];
+    heading.textContent = tr(label);
+    stage.replaceChildren(heading, content);
+    previous.disabled = index === 0;
+    next.hidden = index === stages.length - 1;
+    libraryDialog.scrollTop = 0;
+    if (index === 1) chart?.mount();
+    if (focus) heading.focus({preventScroll: true});
+  }
+
+  article.append(progress, stage, navigation);
+  dialogContent(title, article);
+  selectStep(activeStep, startAt > 0);
 }
 
 setInterval(() => {

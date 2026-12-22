@@ -225,7 +225,10 @@ Object.assign(dailyLessonTopics, {
 const dailyLessonDeck = Array.from({ length: 6 }, (_, index) =>
   Object.keys(dailyLessonTopics).map(topicId => {
     const [title, explanation, practice] = dailyLessonTopics[topicId][index];
-    return { id: `daily-${topicId}-${index + 1}`, topicId, title, explanation, practice };
+    return {
+      id: `daily-${topicId}-${index + 1}`, topicId, title, explanation, practice,
+      example: dailyLessonExamples[topicId][index],
+    };
   })
 ).flat();
 

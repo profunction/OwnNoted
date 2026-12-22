@@ -177,6 +177,30 @@ settingsSearch.oninput = () => {
 };
 $("librarySettings").onclick = () => openWorkspaceSettings();
 
+function workspaceIcon(name) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  for (const [key, value] of Object.entries({
+    viewBox: "0 0 24 24", fill: "none", stroke: "currentColor",
+    "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round",
+    "aria-hidden": "true", focusable: "false", class: "workspace-icon",
+  })) svg.setAttribute(key, value);
+  for (const [tag, attrs] of workspaceIcons[name]) {
+    const node = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    svg.append(node);
+  }
+  return svg;
+}
+
+function workspaceButton(label, action, icon, className = "") {
+  const control = button(label, action, "workspace-control " + className);
+  control.prepend(workspaceIcon(icon));
+  return control;
+}
+
+document.querySelector('nav [data-view="10"]').prepend(workspaceIcon("house"));
+
 function openWorkspaceMode(mode, category) {
   workspaceMode = mode;
   if (category) resourceCategory = category;
@@ -192,11 +216,14 @@ function workspaceStatus() {
 function workspaceSidebar() {
   const sidebar = element("section", "", "workspace-sidebar");
   sidebar.setAttribute("aria-label", tr("工作区导航"));
-  const find = button("全局搜索", () => searchWorkspace(), "workspace-find");
+  const find = workspaceButton("全局搜索", () => searchWorkspace(), "search", "workspace-find");
   sidebar.append(find);
   const views = element("div", "", "workspace-views");
-  for (const [mode, label] of [["home", "总览"], ["chat", "对话"], ["meetings", "会议"], ["resources", "资源库"]]) {
-    const control = button(label, () => openWorkspaceMode(mode));
+  for (const [mode, label, icon] of [
+    ["home", "总览", "house"], ["chat", "对话", "message-square"],
+    ["meetings", "会议", "video"], ["resources", "资源库", "library"],
+  ]) {
+    const control = workspaceButton(label, () => openWorkspaceMode(mode), icon);
     control.setAttribute("aria-pressed", String(mode === workspaceMode));
     views.append(control);
   }
@@ -229,12 +256,12 @@ function workspaceSidebar() {
   }
   const shortcuts = element("div", "", "workspace-nav-list");
   shortcuts.append(
-    button("时间表", showWorkspaceCalendar),
-    button("学习", () => show(8)),
-    button("笔记", () => show(1)),
-    button("任务看板", () => show(2)),
-    button("目标与习惯", () => { day.value = iso(); show(7); }),
-    button("设置", () => openWorkspaceSettings()),
+    workspaceButton("时间表", showWorkspaceCalendar, "calendar-days"),
+    workspaceButton("学习", () => show(8), "graduation-cap"),
+    workspaceButton("笔记", () => show(1), "notebook-pen"),
+    workspaceButton("任务看板", () => show(2), "list-checks"),
+    workspaceButton("目标与习惯", () => { day.value = iso(); show(7); }, "target"),
+    workspaceButton("设置", () => openWorkspaceSettings(), "settings"),
   );
   sidebar.append(shortcuts);
   return sidebar;
@@ -254,7 +281,29 @@ function workspaceAgenda() {
     list.append(control);
   }
   if (!events.length) list.append(element("p", tr("暂无接下来的安排")));
-  panel.append(list, button("打开月历", showWorkspaceCalendar));
+  panel.append(list, workspaceButton("打开月历", showWorkspaceCalendar, "calendar-days"));
+  return panel;
+}
+
+function workspaceLearningToday() {
+  const date = iso();
+  const lessons = lessonsForDate(date);
+  const records = state.dailyLearning?.[date] || {};
+  const completed = lessons.filter(lesson => records[lesson.id]?.done).length;
+  const panel = element("section", "", "workspace-card workspace-learning");
+  const heading = element("div", "", "workspace-learning-heading");
+  const count = copyForLanguage(`已学 ${completed} / 5`, `Completed ${completed} / 5`, `Selesai ${completed} / 5`);
+  heading.append(element("h3", tr("今天学什么")), element("span", count));
+  const list = element("div", "", "workspace-entry-list");
+  const open = () => { selectedStudyDate = ""; show(8); };
+  for (const lesson of lessons) {
+    const control = workspaceButton(lessonText(lesson.title), () => {
+      open();
+      showDailyLesson(lesson, date);
+    }, records[lesson.id]?.done ? "circle-check" : "book-open");
+    list.append(control);
+  }
+  panel.append(heading, list, workspaceButton("每日 5 个专业知识", open, "arrow-right"));
   return panel;
 }
 
@@ -268,13 +317,13 @@ function workspaceOverview(main, status) {
   prompt.setAttribute("aria-label", prompt.placeholder);
   form.onsubmit = event => { event.preventDefault(); searchWorkspace(prompt.value); };
   const actions = element("div", "", "workspace-actions");
-  const search = button("搜索工作区", null, "primary");
+  const search = workspaceButton("搜索工作区", null, "search", "primary");
   search.type = "submit";
-  actions.append(search, button("打开对话", () => {
+  actions.append(search, workspaceButton("打开对话", () => {
     workspaceDraft = prompt.value.trim();
     openWorkspaceMode("chat");
     $("workspacePrompt")?.focus();
-  }));
+  }, "message-square"));
   form.append(prompt, actions);
   intro.append(element("p", date, "workspace-date"), element("h2", tr("我的工作台")), form);
   main.append(intro);
@@ -282,13 +331,12 @@ function workspaceOverview(main, status) {
   const quick = element("section", "", "workspace-card");
   quick.append(element("h3", tr("常用操作")));
   const quickActions = element("div", "", "workspace-nav-list");
-  quickActions.append(button("快速记录", openQuickCapture),
-    button("新建会议记录", () => createWorkspaceMeeting(status)),
-    button("打开模板库", () => openWorkspaceMode("resources", "templates")),
-    button("每日 5 个专业知识", () => show(8)));
+  quickActions.append(workspaceButton("快速记录", openQuickCapture, "notebook-pen"),
+    workspaceButton("新建会议记录", () => createWorkspaceMeeting(status), "video"),
+    workspaceButton("打开模板库", () => openWorkspaceMode("resources", "templates"), "library"));
   quick.append(quickActions);
   cards.append(quick, workspaceAgenda());
-  main.append(cards);
+  main.append(cards, workspaceLearningToday());
 }
 
 function workspaceMeetings(main, status) {

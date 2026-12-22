@@ -26,7 +26,10 @@ def check_daily_study(page, touch=False):
             date.setDate(day.getDate() + offset);
             return lessonsForDate(iso(date)).map(lesson => lesson.id);
         }).flat();
-        return dailyLessonDeck.length === 72 && new Set(ids).size === 70;
+        return dailyLessonDeck.length === 72 && new Set(ids).size === 70 &&
+            dailyLessonDeck.every(lesson => Array.isArray(lesson.example)
+                ? lesson.example.length === 3 && lesson.example.every(Boolean)
+                : !!lesson.example);
     }""")
     activate(page.get_by_role("button", name="下一天", exact=True))
     tomorrow = cards.evaluate_all("cards => cards.map(card => card.dataset.lessonId)")
@@ -35,7 +38,17 @@ def check_daily_study(page, touch=False):
     assert cards.evaluate_all("cards => cards.map(card => card.dataset.lessonId)") == today
     activate(cards.first)
     modal = page.locator("#libraryDialog")
-    expect(modal.get_by_text("动手练习", exact=True)).to_be_visible()
+    expect(modal.get_by_role("heading", name="理解概念")).to_be_visible()
+    activate(modal.get_by_role("button", name="下一步"))
+    expect(modal.get_by_role("heading", name="看一个示例")).to_be_visible()
+    assert modal.locator(".lesson-example").inner_text().strip()
+    activate(modal.get_by_role("button", name="上一步"))
+    expect(modal.get_by_role("heading", name="理解概念")).to_be_visible()
+    activate(modal.get_by_role("button", name="动手练习"))
+    expect(modal.get_by_role("heading", name="动手练习")).to_be_visible()
+    expect(modal.get_by_role("link", name="查看源码")).to_be_visible()
+    activate(modal.get_by_role("button", name="下一步"))
+    expect(modal.get_by_role("heading", name="记录与完成")).to_be_visible()
     modal.get_by_label("学习笔记（选填）").fill("从 iPad 保存的学习笔记")
     activate(modal.get_by_role("button", name="完成这节课"))
     expect(modal.get_by_text("学习记录已保存")).to_be_visible()

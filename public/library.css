@@ -361,8 +361,26 @@ main.notes-view.learning-view { width: 94%; max-width: 1200px; }
 .daily-study-summary { color: var(--muted, #465775); font-weight: 450; line-height: 1.55; }
 .daily-study-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .daily-study-detail, .daily-study-practice { display: grid; gap: 8px; }
-.daily-study-practice { padding: 12px; border-radius: 10px; border: 1px solid var(--border); }
-.daily-study-practice h3 { margin: 0; font-size: 15px; }
+.lesson-steps {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+}
+.lesson-steps button {
+  display: flex; gap: 6px; align-items: center; min-height: 44px; min-width: 0;
+  text-align: start; white-space: normal; padding: 7px; border: 1px solid var(--border);
+}
+.lesson-steps button[aria-current=step] {
+  background: var(--soft-sheet, #edf2ff); color: var(--ink); border-color: var(--accent, #4c67bc);
+}
+.lesson-step-number {
+  display: grid; place-items: center; flex: 0 0 22px; height: 22px;
+  border: 1px solid var(--border); border-radius: 50%;
+}
+.daily-step-panel, .daily-study-step { display: grid; gap: 10px; }
+.daily-step-panel { padding: 13px; border-radius: 10px; border: 1px solid var(--border); }
+.daily-step-panel h3, #libraryDialogBody .daily-step-panel p { margin: 0; }
+.daily-study-step .lesson-example { white-space: pre-wrap; }
+.lesson-step-actions { justify-content: space-between; min-height: 44px; }
+@media (max-width: 580px) { .lesson-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 580px) { .daily-study-list { grid-template-columns: 1fr; } }
 
 #notebook.notebook-wide { grid-template-columns: minmax(0, 1fr); }
