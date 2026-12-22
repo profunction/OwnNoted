@@ -122,7 +122,12 @@ function renderLearningShelf() {
   const shelf = element("details", "", "lesson-shelf");
   shelf.setAttribute("aria-label", tr("图文书架"));
   shelf.open = learningShelfOpen;
-  shelf.ontoggle = () => { if (shelf.isConnected) learningShelfOpen = shelf.open; };
+  const summary = element("summary", tr("图文书架"));
+  summary.onclick = event => {
+    event.preventDefault();
+    learningShelfOpen = !shelf.open;
+    shelf.open = learningShelfOpen;
+  };
   const heading = element("div", "", "lesson-shelf-heading");
   const tools = element("div", "", "lesson-tools");
   const filter = document.createElement("select");
@@ -139,7 +144,7 @@ function renderLearningShelf() {
   tools.append(filter,
     button("新增图文课", () => showLessonEditor(null, topics.get(selectedLearningTopic)), "primary"));
   heading.append(tools);
-  shelf.append(element("summary", tr("图文书架")), heading);
+  shelf.append(summary, heading);
   const visible = lessons.filter(lesson => !selectedLearningTopic || topicKey(lesson) === selectedLearningTopic);
   const grid = element("div", "", "lesson-grid");
   for (const lesson of visible) {

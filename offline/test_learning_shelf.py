@@ -26,10 +26,17 @@ LEARNING_PROJECTS = [
 ]
 
 
+def open_learning_shelf(page):
+    shelf = page.locator(".lesson-shelf")
+    if shelf.get_attribute("open") is None:
+        shelf.locator("summary").click()
+    expect(shelf).to_have_attribute("open", "")
+
+
 def check_learning_shelf(page):
     page.set_viewport_size({"width": 1380, "height": 1080})
     page.click('nav [data-view="8"]')
-    page.locator(".lesson-shelf > summary").click()
+    open_learning_shelf(page)
     tiles = page.locator(".lesson-tile")
     modal = page.locator("#libraryDialog")
     expect(tiles).to_have_count(12)
@@ -96,7 +103,7 @@ def check_learning_shelf(page):
     page.reload()
     page.locator(".fc").wait_for()
     page.click('nav [data-view="8"]')
-    page.locator(".lesson-shelf > summary").click()
+    open_learning_shelf(page)
     page.get_by_label("筛选学习主题").select_option(label="摄影")
     expect(tiles.first).to_contain_text("练习逆光人像")
     tiles.first.click()

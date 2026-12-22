@@ -55,7 +55,7 @@ jobs:
             $env:OWNNOTED_TEST_AUDIO = (Resolve-Path '.windows/test-speech.wav').Path
             python offline/test_desktop.py *> desktop-report.log
             if ($LASTEXITCODE -ne 0) {
-              $detail = (Get-Content desktop-report.log -Tail 15) -join ' '
+              $detail = (Get-Content desktop-report.log -Tail 26) -join ' '
               Write-Host "::error::$detail"
               throw "Desktop smoke test failed"
             }
