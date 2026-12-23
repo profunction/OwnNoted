@@ -157,16 +157,28 @@ main.goals-view { width: 94%; max-width: 1280px; }
 .daybook-heading h2 label { margin: 0; }
 .daybook-heading button { padding: 7px 11px; background: #eef2ff; color: #3b51ad; font-size: 13px; }
 #dayEvents, .template-schedule { width: 100%; border-collapse: collapse; font-size: 14px; }
-#dayEvents th { font-weight: 600; text-align: left; color: #53668b; background: #eef2fb; }
-#dayEvents :is(th,td), .template-schedule td { padding: 8px 12px; border-bottom: 1px solid var(--daybook-rule, var(--border)); }
-#dayEvents th:first-child { width: 116px; }
+#dayEvents { table-layout: fixed; background: var(--daybook-paper); }
+#dayEvents th { font-weight: 700; text-align: start; color: #3f5173; background: #e8effe; }
+#dayEvents th:first-child { width: 28%; background: #dff4f4; }
+#dayEvents th:nth-child(2) { width: 31%; background: #f0e8fa; }
+#dayEvents th:last-child { background: #fff3c9; }
+#dayEvents :is(th,td) { padding: 8px 10px; border: 1px solid var(--daybook-rule); vertical-align: top; }
+.template-schedule td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
 #dayEvents button {
   background: transparent;
   padding: 3px 0;
   text-align: start;
   overflow-wrap: anywhere;
 }
-.daybook-time { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 13px; color: #52668e; }
+.daybook-time { font-variant-numeric: tabular-nums; font-size: 13px; color: #52668e; overflow-wrap: anywhere; }
+.daybook-event-note { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.daybook-entry { display: grid; gap: 8px; margin-block-start: 9px; }
+.daybook-entry-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px; }
+.daybook-entry label { min-width: 0; margin: 0; font-size: 13px; }
+.daybook-entry :is(input, textarea) { display: block; width: 100%; min-width: 0; margin-top: 4px; border: 1px solid var(--border); }
+.daybook-entry-actions { display: flex; justify-content: flex-end; gap: 7px; }
+#dayScheduleStatus { font-size: 13px; }
+#dayScheduleStatus:empty { display: none; }
 .daybook-empty { font-size: 14px; color: #52668e; margin: 5px 0 8px; }
 .daybook-event-done button { text-decoration: line-through; }
 #dayJournal {
@@ -191,7 +203,7 @@ main.goals-view { width: 94%; max-width: 1280px; }
 .dark-theme .goals-view :is(#dailyGoal, #dailyBookDetails) {
   box-shadow: 0 3px #354668, 0 6px #273650;
 }
-.dark-theme .goals-view #goalTable th, .dark-theme #dayEvents th,
+.dark-theme .goals-view #goalTable th, .dark-theme #dayEvents th:nth-child(n),
 .dark-theme .daybook-heading button { background: var(--soft-sheet); color: var(--ink); }
 .dark-theme :is(.daybook-time,.daybook-empty) { color: var(--muted); }
 @container day-goals (max-width: 704px) {
@@ -230,8 +242,9 @@ main.goals-view { width: 94%; max-width: 1280px; }
 }
 @media (max-width: 480px) {
   .daybook-heading h2 { flex-basis: 100%; }
-  #dayEvents th:first-child { width: auto; }
   #dayEvents :is(th,td), .template-schedule td { padding-inline: 6px; }
+  .daybook-entry-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .daybook-entry-fields label:last-child { grid-column: 1 / -1; }
 }
 
 :root { overflow-y: scroll; scrollbar-gutter: stable; }

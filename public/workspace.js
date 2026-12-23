@@ -11,6 +11,7 @@ let assistantNoteId = "";
 let assistantChatId;
 let assistantBusy = false;
 let assistantStatus = "";
+const workspaceQuestionLimit = 5500;
 
 const isDesktopWorkspace = () => location.protocol === "ownnoted:";
 
@@ -349,6 +350,7 @@ function workspaceMeetings(main, status) {
 }
 
 function guideForQuestion(question) {
+  if (question.includes("\n")) return null;
   if (/模板|templates?|templat/i.test(question)) return {
     action: "templates",
     answer: tr("在资源库可以按名称找模板、预览样式，再点卡片创建笔记。"),
@@ -363,7 +365,7 @@ function guideForQuestion(question) {
 function startAssistantChat(noteId = "", question = "") {
   if (assistantBusy || !state) return;
   assistantChatId = "";
-  workspaceDraft = question.slice(0, 1200);
+  workspaceDraft = question.slice(0, workspaceQuestionLimit);
   assistantNoteId = state.items.some(item => item.id === noteId) ? noteId : "";
   assistantStatus = "";
   if (libraryDialog.open) libraryDialog.close();
@@ -386,13 +388,13 @@ function workspaceModelQuestion(question, chat, noteId) {
 function workspaceWebPrompt(question, noteId, chat) {
   const input = workspaceModelQuestion(question, chat, noteId);
   const note = state.items.find(item => item.id === noteId);
-  previewAIPrompt(note ? input + "\n\n" + tr("关联笔记") + "\n" +
-    (note.title + "\n" + note.body).slice(0, 6000) : input);
+  const reference = note ? "\n\n" + tr("关联笔记") + "\n" + note.title + "\n" + note.body : "";
+  previewAIPrompt(input + reference.slice(0, Math.min(6000, 8000 - input.length)));
 }
 
 async function sendWorkspaceQuestion(question, noteId) {
   if (assistantBusy || !question) return;
-  const input = question.slice(0, 1200);
+  const input = question.slice(0, workspaceQuestionLimit);
   const existing = (state.assistantChats || []).find(chat => chat.id === assistantChatId);
   const id = existing?.id || crypto.randomUUID();
   const turn = { question: input, noteId, ...(!noteId && guideForQuestion(input)) };
@@ -458,7 +460,7 @@ function workspaceChat(main, status) {
   const text = document.createElement("textarea");
   text.id = "workspacePrompt";
   text.rows = 3;
-  text.maxLength = 1200;
+  text.maxLength = workspaceQuestionLimit;
   text.placeholder = tr("问一个问题，或试试「找模板」");
   text.setAttribute("aria-label", text.placeholder);
   text.value = workspaceDraft;
@@ -475,6 +477,9 @@ function workspaceChat(main, status) {
   note.disabled = assistantBusy;
   actions.append(note);
   const starters = element("div", "", "workspace-actions");
+  const organize = button("整理资料", openMaterialOrganizer);
+  organize.disabled = assistantBusy;
+  starters.append(organize);
   if (note.value) {
     const selected = state.items.find(item => item.id === note.value);
     const requests = [

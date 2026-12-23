@@ -73,5 +73,5 @@ with sync_playwright() as p:
         print("Windows daily lessons, notebook templates and month-to-day navigation passed")
         check_workspace(page)
         print("Windows workspace, preferences, resource library and durable chat passed")
-        check_ai_workspace(page)
-        print("Windows local AI transport, note scope, reply drafts, daily planning and tutoring passed")
+        check_ai_workspace(page, voice_sample)
+        print("Windows local AI actions, material organization, meeting microphone capture and summary passed")

@@ -163,7 +163,7 @@ function renderNotes() {
   notebook.closest("main").classList.toggle("notes-view", [1,7,8,9,10].includes(view));
   notebook.closest("main").classList.toggle("learning-view", view === 8);
   notebook.closest("main").classList.toggle("workspace-home-view", view === 10);
-  if (notebook.hidden) { renderNotebookBlocks(); return; }
+  if (notebook.hidden) { renderNotebookBlocks(); renderMeetingTools(null); return; }
   renderFolders();
   if (!state.items.length && !blankPages.size) makeBlankPage();
   const items = notebookCandidates();
@@ -171,6 +171,7 @@ function renderNotes() {
   const item = notebookItem(notebookSelection);
   if (!item) setNotebookList(true);
   $("notebookPage").hidden = !item;
+  renderMeetingTools(item);
   renderNoteLinks(item);
   $("notebookList").replaceChildren(...items.map(entry => {
     const button = document.createElement("button");

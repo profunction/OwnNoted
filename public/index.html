@@ -139,15 +139,28 @@
         <section class="daybook-schedule">
           <div class="daybook-heading">
             <h2>当天日程</h2>
-            <button id="newDayEvent" type="button" aria-label="新增安排" title="新增安排">＋</button>
+            <button id="newDayEvent" type="button">＋ 新增安排</button>
             <button id="dayTemplates" type="button">选择模板</button>
             <button id="calendarFromDay" type="button">打开时间表</button>
           </div>
           <table id="dayEvents" aria-label="当天日程">
-            <thead><tr><th scope="col">时间</th><th scope="col">安排</th></tr></thead>
+            <thead><tr><th scope="col">时间段</th><th scope="col">活动</th><th scope="col">备注</th></tr></thead>
             <tbody id="dayEventRows"></tbody>
           </table>
           <p class="daybook-empty" id="noDayEvents" hidden>当天暂无安排</p>
+          <form id="dayScheduleForm" class="daybook-entry" hidden>
+            <div class="daybook-entry-fields">
+              <label>开始时间<input name="start" type="time" required></label>
+              <label>结束时间<input name="end" type="time" required></label>
+              <label>活动<input name="activity" required></label>
+            </div>
+            <label>备注<textarea name="memo" rows="2"></textarea></label>
+            <div class="daybook-entry-actions">
+              <button id="cancelDayEvent" type="button">取消</button>
+              <button id="saveDayEvent" type="submit" class="primary">保存安排</button>
+            </div>
+          </form>
+          <p id="dayScheduleStatus" role="status"></p>
         </section>
         <section class="daybook-notes">
           <div class="daybook-heading">
@@ -192,6 +205,7 @@
               </div>
             </details>
           </div>
+          <section id="meetingTools" class="feature-links" hidden aria-label="会议录音"></section>
           <div id="noteConnections" class="feature-links" hidden></div>
           <div id="notebookWriting">
             <div class="book">
@@ -255,6 +269,7 @@
       </article>
     </aside>
   </main>
+  <section id="meetingCaptureBar" hidden aria-label="会议录音状态"></section>
   <dialog id="editor">
     <form id="form">
       <div class="row">
@@ -397,6 +412,7 @@
   <script src="cafe-scene.js"></script>
   <script src="cafe-practice.js"></script>
   <script src="ai.js"></script>
+  <script src="meeting.js"></script>
   <script src="goal-advice.js"></script>
   <script src="drawing.js"></script>
   <script src="backups.js"></script>

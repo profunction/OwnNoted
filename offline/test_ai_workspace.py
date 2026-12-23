@@ -1,7 +1,9 @@
 """Check desktop routing to an Ollama-compatible fixture and workspace AI actions."""
+import base64
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+from pathlib import Path
 import re
 from threading import Thread
 
@@ -49,7 +51,27 @@ def ollama_fixture():
             thread.join()
 
 
-def check_ai_workspace(page):
+def prepare_meeting_audio(page, voice_sample):
+    page.evaluate("""encoded => {
+      navigator.mediaDevices.getUserMedia = async () => {
+        const context = new AudioContext();
+        const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+        const buffer = await context.decodeAudioData(bytes.buffer);
+        const output = context.createMediaStreamDestination();
+        const source = context.createBufferSource();
+        source.buffer = buffer;
+        source.connect(output);
+        window.playTestMeeting = async () => {
+          await context.resume();
+          await new Promise(resolve => { source.onended = resolve; source.start(); });
+        };
+        window.closeTestMeetingAudio = () => context.close();
+        return output.stream;
+      };
+    }""", base64.b64encode(Path(voice_sample).read_bytes()).decode())
+
+
+def check_ai_workspace(page, voice_sample):
     with ollama_fixture() as requests:
         page.evaluate("""async () => {
           await change(data => data.items.unshift(
@@ -99,3 +121,25 @@ def check_ai_workspace(page):
         modal.get_by_role("button", name="请 AI 辅导这节课").click()
         assert "一道题" in pane.locator("#workspacePrompt").input_value()
         expect(pane.get_by_label("关联笔记")).to_have_value("")
+        pane.get_by_role("button", name="整理资料").click()
+        source = "项目蓝鲸将于周二确认预算，陈美负责整理三份报价。\n" + "补充细节。" * 60
+        modal.get_by_label("打开文本文件").set_input_files({
+            "name": "meeting-material.txt", "mimeType": "text/plain", "buffer": source.encode(),
+        })
+        expect(modal.get_by_label("原始资料")).to_have_value(source)
+        modal.get_by_label("整理方式").select_option("待办清单")
+        modal.get_by_role("button", name="生成对话草稿").click()
+        assert pane.locator("#workspacePrompt").input_value().endswith(source)
+
+        page.evaluate('goToNote("ai-test-note")')
+        prepare_meeting_audio(page, voice_sample)
+        page.get_by_role("button", name="开始会议录音").click()
+        bar = page.locator("#meetingCaptureBar")
+        expect(bar).to_contain_text("会议录音中")
+        page.evaluate("window.playTestMeeting()")
+        bar.get_by_role("button", name="结束录音并生成摘要").click()
+        expect(bar).to_contain_text("逐字稿与会议摘要已保存", timeout=120000)
+        assert "yellow lamps" in requests[-1]["messages"][-1]["content"].lower()
+        page.get_by_role("button", name="打开逐字稿").click()
+        expect(page.locator("#notebookBody")).to_have_value(re.compile("yellow lamps", re.I))
+        page.evaluate("window.closeTestMeetingAudio()")

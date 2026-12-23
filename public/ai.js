@@ -105,3 +105,52 @@ function suggestedAICard(answer) {
   } catch {}
   return null;
 }
+
+function openMaterialOrganizer() {
+  const form = element("form", "", "workspace-composer");
+  const source = lessonField(form, "原始资料", "", { required: true, rows: 8 });
+  source.removeAttribute("maxlength");
+  const file = document.createElement("input");
+  file.type = "file";
+  file.accept = ".txt,.md,.csv,text/plain,text/markdown,text/csv";
+  file.setAttribute("aria-label", tr("打开文本文件"));
+  const limit = 4000;
+  const format = document.createElement("select");
+  format.setAttribute("aria-label", tr("整理方式"));
+  for (const label of ["主题与重点", "待办清单"]) format.add(new Option(tr(label), label));
+  const submit = button("生成对话草稿", null, "primary");
+  submit.type = "submit";
+  const warning = () => { $("libraryStatus").textContent = tr("请把资料分段，每次最多 4,000 字符。"); };
+  file.onchange = async () => {
+    const selected = file.files[0];
+    if (!selected) return;
+    if (!/\.(txt|md|csv)$/i.test(selected.name) || selected.size > limit * 4 + 3) return warning();
+    try {
+      const text = await selected.text();
+      if (text.trim().length > limit) return warning();
+      source.value = text;
+      $("libraryStatus").textContent = "";
+    } catch {
+      $("libraryStatus").textContent = tr("无法读取这个文件");
+    }
+  };
+  form.append(element("small", tr("请把资料分段，每次最多 4,000 字符。")), file, format, submit);
+  form.onsubmit = event => {
+    event.preventDefault();
+    const material = source.value.trim();
+    if (!material) return source.focus();
+    if (material.length > limit) return warning();
+    const instructions = format.value === "待办清单" ? copyForLanguage(
+      "把下面资料整理成行动清单。列出行动、负责人、截止时间和待确认问题。缺失的资料标为待确认。",
+      "Turn the material below into an action list. Include actions, owners, deadlines, and questions to clarify. Mark unknown details.",
+      "Susun bahan di bawah sebagai senarai tindakan. Nyatakan tindakan, pemilik, tarikh akhir dan soalan. Tandakan maklumat yang belum diketahui.",
+    ) : copyForLanguage(
+      "帮我整理以下资料。先用一段话概括，再按主题归类要点，最后列出下一步和待核实的问题。只根据资料整理，保留关键人名、数字和日期。",
+      "Organize the following material. Start with a short overview, group key details by topic, and list next steps and open questions. Keep key names, numbers and dates. Use only the provided material.",
+      "Susun bahan berikut. Mulakan dengan gambaran ringkas, kelompokkan isi mengikut topik, dan senaraikan tindakan seterusnya serta soalan. Kekalkan nama, nombor dan tarikh penting. Gunakan bahan yang diberi sahaja.",
+    );
+    startAssistantChat("", instructions + "\n\n" + tr("原始资料") + "\n" + material);
+  };
+  dialogContent("整理资料", form);
+  source.focus();
+}

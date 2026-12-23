@@ -43,6 +43,15 @@
 .workspace-composer textarea { resize: vertical; }
 .workspace-composer .workspace-actions:empty { display: none; }
 #libraryDialogBody textarea[readonly] { width: 100%; resize: vertical; }
+#meetingTools { margin-block: 6px; }
+#meetingCaptureBar {
+  position: fixed; inset-inline-end: 16px; bottom: 16px; z-index: 20;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  width: max-content; max-width: calc(100vw - 32px);
+  background: var(--sheet, white); border: 1px solid var(--border); border-radius: 11px;
+  padding: 10px 12px; box-shadow: 0 9px 28px #253d6120;
+}
+#meetingCaptureBar span { font-size: 14px; overflow-wrap: anywhere; }
 .workspace-actions, .template-search-bar, .settings-categories, .resource-categories {
   display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
 }

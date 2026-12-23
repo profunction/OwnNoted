@@ -1,5 +1,9 @@
 const dailyJournal = $("dayJournal");
 const journalStatus = $("dayJournalStatus");
+const dayScheduleForm = $("dayScheduleForm");
+const dayScheduleStatus = $("dayScheduleStatus");
+const dayScheduleDrafts = new Map();
+const dayScheduleFields = dayScheduleForm.elements;
 
 function journalFor(date) {
   return state.items.find(item => item.journalDate === date) ||
@@ -25,18 +29,31 @@ function renderDaybook() {
   if (note && notebookPatches.has(note.id)) journalStatus.textContent = tr("正在保存…");
 
   const events = eventsForDay(state.items, date);
-  $("noDayEvents").hidden = events.length > 0;
-  $("dayEvents").hidden = !events.length;
+  const draft = dayScheduleDrafts.get(date);
+  const changed = dayScheduleForm.dataset.date !== date;
+  dayScheduleForm.dataset.date = date;
+  dayScheduleForm.hidden = !draft;
+  $("noDayEvents").hidden = events.length > 0 || Boolean(draft);
+  $("saveDayEvent").disabled = Boolean(draft?.saving);
+  $("cancelDayEvent").disabled = Boolean(draft?.saving);
+  dayScheduleForm.querySelectorAll("input, textarea").forEach(field => { field.readOnly = Boolean(draft?.saving); });
+  if (changed) {
+    dayScheduleStatus.textContent = "";
+    if (draft) loadDayScheduleFields(draft);
+  }
   $("dayEventRows").replaceChildren(...events.map(event => {
     const row = document.createElement("tr");
     const time = row.insertCell();
     const title = row.insertCell();
+    const memo = row.insertCell();
     time.textContent = event.time + "–" + hhmm(mins(event.time) + durationOf(event));
     time.className = "daybook-time";
     const open = element("button", event.title);
     open.type = "button";
     open.onclick = () => edit(event);
     title.append(open);
+    memo.className = "daybook-event-note";
+    memo.textContent = event.body?.trim() || "—";
     row.classList.toggle("daybook-event-done", event.kind === 3);
     return row;
   }));
@@ -71,7 +88,65 @@ $("openDayNote").onclick = () => {
   const journal = journalFor(day.value);
   if (journal) goToNote(journal.id);
 };
-$("newDayEvent").onclick = () => edit(null, 2);
+function loadDayScheduleFields(draft) {
+  for (const name of ["start", "end", "activity", "memo"]) dayScheduleFields[name].value = draft[name];
+}
+
+$("newDayEvent").onclick = () => {
+  const date = day.value;
+  let draft = dayScheduleDrafts.get(date);
+  if (!draft) {
+    draft = { start: "", end: "", activity: "", memo: "", saving: false };
+    dayScheduleDrafts.set(date, draft);
+    loadDayScheduleFields(draft);
+    dayScheduleStatus.textContent = "";
+    renderDaybook();
+  }
+  dayScheduleFields.start.focus();
+};
+
+dayScheduleForm.oninput = event => {
+  const draft = dayScheduleDrafts.get(dayScheduleForm.dataset.date);
+  if (!draft || draft.saving) return;
+  draft[event.target.name] = event.target.value;
+  dayScheduleStatus.textContent = "";
+};
+
+$("cancelDayEvent").onclick = () => {
+  dayScheduleDrafts.delete(dayScheduleForm.dataset.date);
+  dayScheduleStatus.textContent = "";
+  renderDaybook();
+  $("newDayEvent").focus();
+};
+
+dayScheduleForm.onsubmit = async event => {
+  event.preventDefault();
+  const date = dayScheduleForm.dataset.date;
+  const draft = dayScheduleDrafts.get(date);
+  if (!draft || draft.saving || !dayScheduleForm.reportValidity()) return;
+  const title = dayScheduleFields.activity.value.trim();
+  const body = dayScheduleFields.memo.value.trim();
+  const time = dayScheduleFields.start.value;
+  const end = dayScheduleFields.end.value;
+  const endMinute = end === "00:00" && time !== "00:00" ? 1440 : mins(end);
+  const duration = endMinute - mins(time);
+  if (!title || duration <= 0 || clash(mins(time), date, null, duration)) {
+    dayScheduleStatus.textContent = tr(!title ? "请输入活动名称" : duration <= 0
+      ? "结束时间必须晚于开始时间" : "这个时段已有安排，请换个时间");
+    return;
+  }
+  draft.saving = true;
+  renderDaybook();
+  const item = { id: crypto.randomUUID(), kind: 2, date, time, duration, title, body, created: Date.now(), color: 0 };
+  const saved = await change(data => data.items.unshift(item));
+  draft.saving = false;
+  if (saved) dayScheduleDrafts.delete(date);
+  if (dayScheduleForm.dataset.date === date && view === 7) {
+    renderDaybook();
+    dayScheduleStatus.textContent = tr(saved ? "已保存" : "未保存，请重试");
+    if (saved) $("newDayEvent").focus();
+  }
+};
 $("calendarFromDay").onclick = () => {
   view = 0;
   goDay(dayStart(day.value));
