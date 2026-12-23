@@ -5,6 +5,7 @@ const adviceSites = {
 
 const offlineAI = () => typeof readOfflineSnapshot === "function";
 const desktopAI = location.protocol === "ownnoted:";
+const windowsAI = desktopAI && /^win/i.test(navigator.userAgentData?.platform || navigator.platform);
 
 function aiConnectionMessage(result) {
   if (result.ready) return tr("本机模型已就绪") + (result.model ? " · " + result.model : "");
@@ -12,10 +13,10 @@ function aiConnectionMessage(result) {
   return tr("本机模型服务未连接");
 }
 
-async function askLocalAI(question, noteId = "") {
+async function askLocalAI(question, noteId = "", task = "") {
   const result = await fetch("/api/ask", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question, noteId }),
+    body: JSON.stringify({ question, noteId, ...(task && { task }) }),
   });
   const data = await result.json();
   if (result.ok && typeof data.answer === "string" && data.answer.trim()) return data.answer.trim();
@@ -77,7 +78,21 @@ function aiConnectionControls() {
     }
   });
   controls.append(check);
-  if (desktopAI) {
+  if (windowsAI) {
+    const setup = button("安装本机 AI", async () => {
+      setup.disabled = true;
+      try {
+        const response = await fetch("/api/ai-setup", { method: "POST" });
+        if (!response.ok) throw Error();
+        status.textContent = tr("安装程序已打开。完成后可检查本机 AI。");
+      } catch {
+        status.textContent = tr("无法打开安装程序。请从 Windows 开始菜单运行 OwnNoted - Set up local AI。");
+      } finally {
+        setup.disabled = false;
+      }
+    });
+    controls.append(setup);
+  } else if (desktopAI) {
     const download = element("a", tr("下载 Ollama"));
     download.href = "https://ollama.com/download";
     download.target = "_blank";

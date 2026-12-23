@@ -59,6 +59,7 @@ function renderGoalAdvice() {
     `Hari ini ada ${payload.goalCount} matlamat dan ${payload.eventCount} acara.`
   );
   $("adviceLocal").hidden = offlineAI();
+  $("adviceWeb").hidden = $("adviceWebHint").hidden = !offlineAI();
   if (!offlineAI() && !$("adviceConnection").childElementCount) {
     $("adviceConnection").append(aiConnectionControls());
   }

@@ -1,5 +1,4 @@
 """Check date-specific AI prompts and the Windows clipboard handoff."""
-import json
 import os
 import re
 from pathlib import Path
@@ -34,14 +33,9 @@ def check_goal_advice(page, desktop=False):
     assert "第二天的" not in prompt and "私密项目正文" not in prompt
 
     if desktop:
-        # The tested copy-only action does not launch an external browser.
-        with page.expect_response(lambda res: res.url.endswith("/api/advice-link")) as response:
-            page.click("#adviceCopy")
-        assert response.value.ok
-        request = json.loads(response.value.request.post_data)
-        assert request == {"prompt": prompt, "provider": ""}
-        expect(page.locator("#adviceStatus")).to_have_text("已复制提示词")
-        expect(page.locator("#adviceProvider")).to_have_value("chatgpt")
+        expect(page.locator("#adviceWeb")).to_be_hidden()
+        expect(page.locator("#adviceRunLocal")).to_be_visible()
+        expect(page.locator("#adviceConnection").get_by_role("button", name="安装本机 AI")).to_be_visible()
     else:
         assert page.locator("#adviceLocal").is_hidden()
         page.evaluate("""() => {

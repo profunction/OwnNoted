@@ -10,6 +10,7 @@ from test_cafe_practice import check_cafe_practice
 from test_daily_study import check_daily_study
 from test_workspace import check_workspace
 from test_ai_workspace import check_ai_workspace
+from test_databases import check_databases
 
 with sync_playwright() as p:
     browser = p.chromium.connect_over_cdp(os.environ.get("CDP_URL", "http://127.0.0.1:9322"))
@@ -75,3 +76,5 @@ with sync_playwright() as p:
         print("Windows workspace, preferences, resource library and durable chat passed")
         check_ai_workspace(page, voice_sample)
         print("Windows local AI actions, material organization, meeting microphone capture and summary passed")
+        check_databases(page)
+        print("Windows personal databases, linked notes, views and CSV import passed")

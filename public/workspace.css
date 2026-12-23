@@ -72,6 +72,72 @@
 .workspace-learning .workspace-entry-list button {
   min-height: 42px; white-space: normal; background: var(--workspace-soft);
 }
+.database-heading, .database-tools, .database-views, .database-filters, .database-calendar-heading {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0;
+}
+.database-heading h2 { overflow-wrap: anywhere; }
+.database-tools button, .database-views button, .database-filters :is(input, select) { min-height: 38px; }
+.database-views button[aria-pressed=true] { background: var(--workspace-soft); color: var(--ink); font-weight: 750; }
+.database-filters input { min-width: 0; flex: 1 1 175px; }
+.database-filters :is(input, select), .database-form :is(input, textarea, select) {
+  width: auto; min-width: 0; max-width: 100%; border: 1px solid var(--border);
+}
+.database-form :is(input:not([type=checkbox]),textarea,select) { display: block; width: 100%; margin-top: 4px; }
+.database-form input[type=checkbox] { margin: 0 0 0 10px; }
+.database-form label { margin: 0; font-weight: 600; }
+.database-menu summary {
+  width: max-content; max-width: 100%; cursor: pointer; padding: 8px 11px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--workspace-panel);
+}
+.database-menu[open] { flex-basis: 100%; }
+.database-menu > div { margin-top: 7px; }
+.database-results { display: grid; min-width: 0; gap: 9px; }
+.database-table-scroll, .database-board { overflow: auto; max-width: 100%; }
+.database-table, .database-calendar {
+  width: 100%; border-collapse: collapse; background: var(--workspace-panel); font-size: 14px;
+}
+.database-table :is(td, th), .database-calendar :is(td, th) {
+  padding: 7px; text-align: start; vertical-align: top;
+  border: 1px solid var(--border); overflow-wrap: anywhere;
+}
+.database-table td { min-width: 92px; max-width: 310px; white-space: pre-wrap; }
+.database-table :is(th,td):first-child { min-width: 155px; }
+.database-table th, .database-calendar th { background: var(--workspace-soft); color: var(--ink); }
+.database-record-title {
+  background: transparent; padding: 1px 0; text-align: start; min-width: 0;
+  white-space: normal; overflow-wrap: anywhere; font-weight: 750;
+}
+.database-board {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(175px, 1fr);
+  align-items: start; gap: 8px; padding-bottom: 6px;
+}
+.database-board-column {
+  display: grid; gap: 8px; padding: 9px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--workspace-soft);
+}
+.database-board-column h3 { font-size: 14px; overflow-wrap: anywhere; }
+.database-gallery, .database-list { display: grid; gap: 9px; }
+.database-gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); }
+.database-gallery:empty, .database-list:empty { display: none; }
+.database-card {
+  display: grid; justify-items: start; align-content: start; gap: 7px; min-width: 0;
+  padding: 11px; border: 1px solid var(--border); border-radius: 10px; background: var(--workspace-panel);
+}
+.database-card small, .database-empty { color: var(--workspace-muted); overflow-wrap: anywhere; }
+.database-card > button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.database-cover { width: 100%; max-height: 160px; overflow: hidden; border-radius: 8px; }
+.database-cover .gallery img { width: 100%; height: 150px; object-fit: cover; }
+.database-calendar { table-layout: fixed; }
+.database-calendar td { height: clamp(60px, 8vw, 90px); }
+.database-calendar-day { display: block; font-size: 12px; color: var(--workspace-muted); }
+.database-calendar button {
+  display: block; width: 100%; margin-block: 2px; padding: 3px;
+  font-size: 12px; border-radius: 4px; background: var(--workspace-soft);
+}
+@media (max-width: 480px) {
+  .database-calendar :is(td, th) { padding: 3px; font-size: 11px; }
+  .database-calendar button { font-size: 11px; padding: 2px; }
+}
 .workspace-entry-list { display: grid; width: 100%; gap: 5px; }
 .workspace-entry, .workspace-assistant-row {
   display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0;

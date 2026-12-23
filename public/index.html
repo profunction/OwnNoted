@@ -55,7 +55,7 @@
           <p id="adviceSummary"></p>
           <label for="adviceExtra">可用时间或特别要求</label>
           <textarea id="adviceExtra" rows="3" placeholder="今天只有 2 小时，客户提案要先完成。"></textarea>
-          <div class="feature-links">
+          <div class="feature-links" id="adviceWeb">
             <label for="adviceProvider">网页版 AI</label>
             <select id="adviceProvider">
               <option value="chatgpt">ChatGPT</option>
@@ -64,19 +64,19 @@
             <button id="adviceOpen" type="button" class="primary">复制并打开 AI</button>
             <button id="adviceCopy" type="button">只复制提示词</button>
           </div>
-          <p class="advice-hint">在打开的网页粘贴提示词，再发送给 AI。</p>
+          <p class="advice-hint" id="adviceWebHint">在打开的网页粘贴提示词，再发送给 AI。</p>
           <details id="advicePreview">
             <summary>查看提示词和资料</summary>
             <textarea id="advicePrompt" rows="9" aria-label="AI 提示词" readonly></textarea>
           </details>
           <p id="adviceStatus" role="status"></p>
         </article>
-        <details id="adviceLocal" class="advice-panel" hidden>
-          <summary>本机 AI（可选）</summary>
+        <details id="adviceLocal" class="advice-panel" open hidden>
+          <summary>本机 AI</summary>
           <div id="adviceConnection"></div>
           <div class="feature-links">
             <button id="adviceSave" type="button" hidden>把建议存为笔记</button>
-            <button id="adviceRunLocal" type="button">生成本机建议</button>
+            <button id="adviceRunLocal" type="button" class="primary">生成本机建议</button>
           </div>
           <p id="adviceAnswer" class="library-answer" role="status" hidden></p>
         </details>
@@ -116,6 +116,14 @@
           <h2 id="goalTitle">当天目标</h2>
           <span id="goalCount"></span>
           <progress id="goalProgress" aria-label="完成进度" max="1" value="0"></progress>
+          <details class="daybook-help">
+            <summary aria-label="当天记录帮助">?</summary>
+            <div class="daybook-help-content">
+              <p>目标可填写第一步和计划时段。</p>
+              <p>日程填写时间段、活动和备注，保存后会显示在时间表。</p>
+              <p>当天笔记会自动保存到笔记库。</p>
+            </div>
+          </details>
           <a id="openGoals" href="#dailyGoal">查看表格</a>
         </div>
         <table id="goalTable" aria-label="当天目标">
@@ -167,7 +175,7 @@
             <h2><label for="dayJournal">当天笔记</label></h2>
             <button id="openDayNote" type="button" hidden>在笔记中打开</button>
           </div>
-          <textarea id="dayJournal" rows="5" placeholder="写下今天的想法或记录…"></textarea>
+          <textarea id="dayJournal" rows="5"></textarea>
           <small id="dayJournalStatus" role="status"></small>
         </section>
       </div>
@@ -184,6 +192,7 @@
             <small id="notebookStatus" role="status"></small>
             <button type="button" id="notebookChoice">笔记选择</button>
             <button type="button" id="notebookListToggle" aria-controls="notebookSidebar" aria-expanded="true">笔记列表</button>
+            <button type="button" id="notebookDatabase" hidden>返回数据库</button>
             <details id="notebookActions">
               <summary>更多</summary>
               <div>
@@ -413,6 +422,9 @@
   <script src="cafe-practice.js"></script>
   <script src="ai.js"></script>
   <script src="meeting.js"></script>
+  <script src="vendor/papaparse.js"></script>
+  <script src="databases.js"></script>
+  <script src="workspace-actions.js"></script>
   <script src="goal-advice.js"></script>
   <script src="drawing.js"></script>
   <script src="backups.js"></script>

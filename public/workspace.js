@@ -223,6 +223,7 @@ function workspaceSidebar() {
   for (const [mode, label, icon] of [
     ["home", "总览", "house"], ["chat", "对话", "message-square"],
     ["meetings", "会议", "video"], ["resources", "资源库", "library"],
+    ["databases", "数据库", "list-checks"],
   ]) {
     const control = workspaceButton(label, () => openWorkspaceMode(mode), icon);
     control.setAttribute("aria-pressed", String(mode === workspaceMode));
@@ -364,6 +365,7 @@ function guideForQuestion(question) {
 
 function startAssistantChat(noteId = "", question = "") {
   if (assistantBusy || !state) return;
+  proposedWorkspaceAction = null;
   assistantChatId = "";
   workspaceDraft = question.slice(0, workspaceQuestionLimit);
   assistantNoteId = state.items.some(item => item.id === noteId) ? noteId : "";
@@ -507,14 +509,24 @@ function workspaceChat(main, status) {
   submit.type = "submit";
   submit.disabled = assistantBusy;
   actions.append(submit);
+  if (!offlineAI()) {
+    const execute = button("让 AI 执行", () => {
+      if (text.value.trim()) proposeWorkspaceAction(text.value.trim(), chat);
+      else text.focus();
+    });
+    execute.disabled = assistantBusy;
+    actions.append(execute);
+    if (proposedWorkspaceAction) actions.append(button("查看待确认操作", reviewWorkspaceAction));
+  }
   const web = button("网页 AI", () => {
     if (text.value.trim()) workspaceWebPrompt(text.value.trim(), note.value, chat);
     else text.focus();
   });
   web.disabled = assistantBusy;
-  actions.append(web);
-  const access = offlineAI() ? "先预览问题和资料，再复制到网页 AI。" : "普通问题用本机模型处理。你可以选择附上一篇笔记。";
-  form.append(text, actions, starters, element("small", tr(access)));
+  if (offlineAI()) actions.append(web);
+  const access = "HTML 版可先预览资料。要在应用内直接对话，请用 Windows 版。";
+  form.append(text, actions, starters);
+  if (offlineAI()) form.append(element("small", tr(access)));
   if (!offlineAI()) form.append(aiConnectionControls());
   status.textContent = assistantStatus;
   main.append(transcript, form);
@@ -627,6 +639,7 @@ function renderWorkspaceHome() {
   if (workspaceMode === "home") workspaceOverview(main, status);
   else if (workspaceMode === "chat") workspaceChat(main, status);
   else if (workspaceMode === "meetings") workspaceMeetings(main, status);
+  else if (workspaceMode === "databases") workspaceDatabases(main);
   else workspaceResources(main, status);
   main.append(status);
   workspace.append(workspaceSidebar(), main);

@@ -160,9 +160,13 @@ function searchWorkspace(initial = "") {
   const projectLabels = new Map(workspaceProjects.map(project => [project.id, project.label]));
   const rows = state.items.map(item => ({
     title: item.title,
-    text: [item.body, item.memoName, item.memoText, folderLabel(item.folder), projectLabels.get(item.project)].join(" "),
+    text: [item.body, item.memoName, item.memoText, folderLabel(item.folder), projectLabels.get(item.project),
+      databaseById(item.databaseId)?.name, ...Object.values(item.dbValues || {})].join(" "),
     open: () => goToNote(item.id),
   }));
+  for (const db of databasesOf().filter(entry => !entry.archived)) rows.push({
+    title: db.name, text: tr("数据库"), open: () => { libraryDialog.close(); openDatabase(db.id); },
+  });
   for (const project of workspaceProjects) rows.push({
     title: project.label, text: "",
     open: () => { libraryDialog.close(); selectProject(project.id); show(6); },

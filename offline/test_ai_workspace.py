@@ -32,10 +32,14 @@ def ollama_fixture():
             request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             requests.append(request)
             question = request["messages"][-1]["content"]
-            answer = (
-                '{"question":"会议约定了什么？","answer":"周五提交方案。"}'
-                if "返回 JSON" in question else "先做优先项，再留十分钟缓冲。"
-            )
+            if request.get("format") == "json":
+                action = "open_note" if "打开 AI 测试会议" in question else "create_note"
+                answer = json.dumps({"action": action, "id": "ai-test-note", "title": "AI 整理结果", "body": "周五提交。"})
+            else:
+                answer = (
+                    '{"question":"会议约定了什么？","answer":"周五提交方案。"}'
+                    if "返回 JSON" in question else "先做优先项，再留十分钟缓冲。"
+                )
             self.reply({"message": {"content": answer}})
 
         def log_message(self, *_):
@@ -87,12 +91,9 @@ def check_ai_workspace(page, voice_sample):
         pane.get_by_role("button", name="检查本机 AI").click()
         expect(pane.get_by_text("本机模型已就绪 · qwen2.5:3b")).to_be_visible()
         pane.get_by_role("button", name="出一道题").click()
-        pane.get_by_role("button", name="网页 AI", exact=True).click()
         modal = page.locator("#libraryDialog")
-        preview = modal.get_by_label("AI 提示词").input_value()
-        assert "周五提交方案" in preview and "无关笔记专用文字" not in preview
+        expect(pane.get_by_role("button", name="网页 AI", exact=True)).to_have_count(0)
         assert not requests
-        modal.get_by_role("button", name="关闭").click()
         pane.get_by_role("button", name="发送", exact=True).click()
         expect(pane.get_by_role("button", name="制作复习卡")).to_be_visible()
         assert requests[-1]["model"] == "qwen2.5:3b"
@@ -108,7 +109,6 @@ def check_ai_workspace(page, voice_sample):
 
         page.locator('nav [data-view="7"]').click()
         page.locator('#featureLinks [data-view="9"]').click()
-        page.locator("#adviceLocal summary").click()
         page.locator("#adviceRunLocal").click()
         expect(page.locator("#adviceAnswer")).to_contain_text("十分钟缓冲")
         assert "无关笔记专用文字" not in requests[-1]["messages"][-1]["content"]
@@ -143,3 +143,18 @@ def check_ai_workspace(page, voice_sample):
         page.get_by_role("button", name="打开逐字稿").click()
         expect(page.locator("#notebookBody")).to_have_value(re.compile("yellow lamps", re.I))
         page.evaluate("window.closeTestMeetingAudio()")
+        page.locator('nav [data-view="10"]').click()
+        page.locator(".workspace-sidebar").get_by_role("button", name="对话", exact=True).click()
+        pane.locator("#workspacePrompt").fill("把讨论整理成一篇笔记")
+        pane.get_by_role("button", name="让 AI 执行").click()
+        expect(modal.get_by_label("标题")).to_have_value("AI 整理结果")
+        assert not page.evaluate('state.items.some(note => note.title === "AI 整理结果")')
+        modal.get_by_role("button", name="确认执行").click()
+        expect(page.locator("#notebookBody")).to_have_value("AI 整理结果\n周五提交。")
+        page.locator('nav [data-view="10"]').click()
+        page.locator(".workspace-sidebar").get_by_role("button", name="对话", exact=True).click()
+        pane.locator("#workspacePrompt").fill("打开 AI 测试会议")
+        pane.get_by_role("button", name="让 AI 执行").click()
+        expect(modal).to_contain_text("AI 测试会议")
+        modal.get_by_role("button", name="确认执行").click()
+        expect(page.locator("#notebookBody")).to_have_value(re.compile("AI 测试会议"))

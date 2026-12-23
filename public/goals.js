@@ -81,10 +81,10 @@ function goalRow(row, index, date) {
     <td class="goal-done"><input type="checkbox" aria-label="${tr("完成")}"></td>
     <td><div class="goal-name">
       <button type="button" class="goal-star"></button>
-      <textarea rows="1" class="goal-name-input" aria-label="${tr("目标")}" placeholder="${tr("想完成什么？")}"></textarea>
+      <textarea rows="1" class="goal-name-input" aria-label="${tr("目标")}"></textarea>
     </div></td>
     <td class="goal-category"><select aria-label="${tr("类型")}"></select></td>
-    <td class="goal-step"><input aria-label="${tr("第一步")}" placeholder="${tr("从哪一步开始？")}"></td>
+    <td class="goal-step"><input aria-label="${tr("第一步")}"></td>
     <td class="goal-time"><div class="goal-time-range">
       <input aria-label="${tr("开始时间")}" type="time">
       <span class="goal-time-separator" aria-hidden="true">–</span>

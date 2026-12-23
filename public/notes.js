@@ -171,6 +171,10 @@ function renderNotes() {
   const item = notebookItem(notebookSelection);
   if (!item) setNotebookList(true);
   $("notebookPage").hidden = !item;
+  $("notebookDatabase").hidden = !item?.databaseId || !databaseById(item.databaseId);
+  $("notebookDatabase").onclick = async () => {
+    if (await flushNotebook()) openDatabase(item.databaseId);
+  };
   renderMeetingTools(item);
   renderNoteLinks(item);
   $("notebookList").replaceChildren(...items.map(entry => {

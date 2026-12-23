@@ -16,6 +16,14 @@ def check_daybook(page):
     assert abs(goals["y"] - details["y"]) <= 1
 
     row = page.locator("#goalRows tr").first
+    assert not row.locator("textarea").get_attribute("placeholder")
+    assert not row.locator(".goal-step input").get_attribute("placeholder")
+    assert not page.locator("#dayJournal").get_attribute("placeholder")
+    help_button = page.locator('.daybook-help summary')
+    expect(page.locator(".daybook-help-content")).to_be_hidden()
+    help_button.click()
+    expect(page.locator(".daybook-help-content")).to_be_visible()
+    help_button.click()
     row.locator("textarea").fill("写好英文教学视频脚本")
     row.locator(".goal-category select").select_option("work")
     row.locator(".goal-time input").first.fill("09:00")

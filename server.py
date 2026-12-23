@@ -101,7 +101,7 @@ class Handler(SimpleHTTPRequestHandler):
             ).fetchone()
         self.reply(200, dict(rev=rev, **json.loads(data)))
 
-    def ask(self, question, note_id=None):
+    def ask(self, question, note_id=None, task=None):
         reference = ""
         if note_id:
             with sqlite3.connect(DB) as conn:
@@ -123,6 +123,8 @@ class Handler(SimpleHTTPRequestHandler):
             temperature=0.2,
             chat_template_kwargs={"enable_thinking": False},
         )
+        if task == "workspaceAction":
+            payload["response_format"] = {"type": "json_object"}
         req = urllib.request.Request(
             MODEL_URL + "/v1/chat/completions",
             json.dumps(payload).encode(),
@@ -156,7 +158,7 @@ class Handler(SimpleHTTPRequestHandler):
                 if (not isinstance(question, str) or not question.strip()
                         or (note_id is not None and not isinstance(note_id, str))):
                     return self.reply(400, {})
-                return self.ask(question[:8000], note_id)
+                return self.ask(question[:8000], note_id, state.get("task"))
             rev = int(state["rev"])
             items = state["items"]
             for setting in ("earn", "spend"):
@@ -215,6 +217,7 @@ class Handler(SimpleHTTPRequestHandler):
                     dailyLearning=state.get("dailyLearning", {}),
                     assistantChats=state.get("assistantChats", []),
                     workspaceAssistants=state.get("workspaceAssistants", []),
+                    databases=state.get("databases", []),
                     studyLog=state.get("studyLog", []),
                     habits=state.get("habits", []),
                     drawing=state.get("drawing", []),
