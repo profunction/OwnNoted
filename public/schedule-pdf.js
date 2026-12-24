@@ -66,7 +66,7 @@ function timetableTextLines(items) {
 }
 
 const pdfClock = String.raw`(\d{1,2})(?:\s*[:：]\s*(\d{2}))?\s*(am|pm)?`;
-const pdfTimeRange = new RegExp(`^${pdfClock}\\s*(?:[-–—−~～]|至)\\s*${pdfClock}(?=\\s|[|｜]|$)`, "i");
+const pdfTimeRange = new RegExp(`^${pdfClock}\\s*(?:[-‒–—−~〜]|至)\\s*${pdfClock}(?=\\s|[|｜]|$)`, "i");
 function pdfClockMinutes(hour, minute, suffix) {
   const h = Number(hour), m = Number(minute || 0);
   if (m > 59 || h > 24 || (h === 24 && m)) return NaN;
@@ -79,7 +79,7 @@ function timetablePdfRows(lines, date) {
   const rows = [];
   let sectionDate = "", otherDateRows = 0, invalidRows = 0;
   for (const raw of lines) {
-    let line = raw.trim().replace(/\u00a0/g, " ");
+    let line = raw.normalize("NFKC").trim();
     // Common headings and optional date on each timetable row. Numeric slash dates use day/month/year.
     const dated = line.match(/^(?:(?:日期|date|tarikh)\s*[:：]?\s*)?(?:(\d{4})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})日?|(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}))(?=$|\s|[|｜])/i);
     if (dated) {

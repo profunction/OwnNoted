@@ -18,7 +18,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/chromium"))
     undated = pdf_file(browser, """
     <table><tr><th>Time</th><th>Activity</th><th>Notes</th></tr>
-    <tr><td>09:00–10:00</td><td>阅读</td><td>第 3 章</td></tr>
+    <tr><td>09:00‒10:00</td><td>阅读</td><td>第 3 章</td></tr>
     <tr><td>13:30–14:00</td><td>Project review</td><td>Bring the draft</td></tr>
     </table>""")
     dated = pdf_file(browser, """
@@ -66,7 +66,7 @@ with sync_playwright() as p:
     file.set_input_files(undated)
     expect(fields).to_have_count(2)
     fields.nth(1).locator('[data-field="title"]').fill("Updated review")
-    page.locator("#saveSchedulePdf").click()
+    page.locator("#saveSchedulePdf").click(no_wait_after=True)
     expect(dialog).to_be_hidden()
     assert page.evaluate("state.items.map(x => [x.date, x.time, x.duration, x.title, x.body])") == [
         ["2026-12-25", "09:00", 60, "阅读", "第 3 章"],
@@ -77,11 +77,11 @@ with sync_playwright() as p:
     file.set_input_files(dated)
     expect(fields).to_have_count(2)
     expect(page.locator("#schedulePdfStatus")).to_contain_text("其他日期")
-    page.locator("#saveSchedulePdf").click()
+    page.locator("#saveSchedulePdf").click(no_wait_after=True)
     expect(fields.first).to_have_class("has-conflict")
     assert page.evaluate("state.items.length") == 2
     fields.first.get_by_role("checkbox").uncheck()
-    page.locator("#saveSchedulePdf").click()
+    page.locator("#saveSchedulePdf").click(no_wait_after=True)
     expect(dialog).to_be_hidden()
     expect(page.locator("#schedulePdfResult")).to_contain_text("1 条")
     expect(page.locator(".fc-event").filter(has_text="Weekly review")).to_have_count(1)

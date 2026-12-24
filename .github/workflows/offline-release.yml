@@ -1,7 +1,7 @@
 name: Publish OwnNoted offline HTML and PDF sample
 on:
   push:
-    branches: [ownnoted-056-assets]
+    branches: [ownnoted-057]
 permissions:
   contents: write
 jobs:
@@ -18,9 +18,10 @@ jobs:
       - name: Build the offline HTML
         run: |
           python offline/build.py
-          cp dist/OwnNoted.html dist/OwnNoted-0.5.6.html
-          sha256sum dist/OwnNoted-0.5.6.html examples/OwnNoted-Timetable-Sample.pdf
+          cp dist/OwnNoted.html dist/OwnNoted-0.5.7.html
+          cp dist/OwnNoted-Offline.zip dist/OwnNoted-0.5.7-Offline.zip
+          sha256sum dist/OwnNoted-0.5.7-Offline.zip dist/OwnNoted-0.5.7.html examples/OwnNoted-Timetable-Sample.pdf
       - name: Upload the downloads
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload v0.5.6 dist/OwnNoted-0.5.6.html examples/OwnNoted-Timetable-Sample.pdf
+        run: gh release upload v0.5.7 dist/OwnNoted-0.5.7-Offline.zip dist/OwnNoted-0.5.7.html examples/OwnNoted-Timetable-Sample.pdf
