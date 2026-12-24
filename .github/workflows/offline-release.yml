@@ -2,6 +2,7 @@ name: Publish OwnNoted offline HTML and PDF sample
 on:
   push:
     branches: [ownnoted-057]
+    paths-ignore: ['offline/test_*.py', '.github/workflows/offline-release.yml']
 permissions:
   contents: write
 jobs:

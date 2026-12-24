@@ -36,9 +36,18 @@ def check_scrolling(page):
         except Exception as error:
             raise AssertionError(f"Page must scroll up and down in {label}") from error
 
-    for view in (0, 1, 7, 8, 3):
+    for view in (0, 1, 7, 3):
         page.click(f'nav [data-view="{view}"]')
         scroll_page(view)
+
+    page.set_viewport_size({"width": 850, "height": 560})
+    page.click('nav [data-view="11"]')
+    page.get_by_role("button", name="全球职业").click()
+    page.get_by_role("searchbox", name="搜索职业或 ISCO 编号").fill("")
+    scroll_page("occupation directory")
+    page.click("#openLearningArchive")
+    scroll_page("course archive")
+    page.set_viewport_size({"width": 1180, "height": 650})
 
     page.click('nav [data-view="7"]')
     page.click('#featureLinks [data-view="2"]')
