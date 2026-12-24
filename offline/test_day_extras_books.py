@@ -69,7 +69,10 @@ with sync_playwright() as playwright:
         bookVoice.pause = () => { bookVoice.paused = true; };
         bookVoice.resume = () => { bookVoice.paused = false; };
         Object.defineProperty(SpeechSynthesisUtterance.prototype, 'voice', { set: () => {}, configurable: true });
+        listBookVoices();
     }""")
+    # The desktop app starts with its bundled voice, so choose the system one.
+    page.select_option("#bookVoice", "en-GB")
     page.click("#readBookPage")
     assert page.evaluate("spoken[0].language === 'en-GB' && spoken[0].text.length > 0")
     page.click("#pauseBookVoice")
