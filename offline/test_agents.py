@@ -72,7 +72,8 @@ with sync_playwright() as p:
     wait('document.querySelector(".gallery img")?.naturalWidth>0')
     assert page.evaluate('state.items[0].title==="图片笔记"')
     print("agents + photos passed")
-    click("details:has(#backup) > summary")
+    click("#phoneMenuButton")
+    click('#phoneMenu button:has-text("备份与恢复")')
     with page.expect_download() as download:
         click("#backup")
     archive=download.value.path()

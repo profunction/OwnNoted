@@ -121,7 +121,7 @@ def check_learning_shelf(page):
     expect(tiles).to_have_count(13)
     page.set_viewport_size({"width": 375, "height": 760})
     for language in ("zh-CN", "en", "ms"):
-        page.select_option("#appLanguage", language)
+        page.select_option("#appLanguage", language, force=True)
         assert page.evaluate("document.documentElement.scrollWidth <= 375")
 
 

@@ -2,14 +2,16 @@
 <html lang="zh-CN">
   <meta charset="utf-8" /><meta
     name="viewport"
-    content="width=device-width, initial-scale=1"
+    content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
   />
   <title>OwnNoted · 我的工作台</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="vendor/block-editor.css" />
   <link rel="stylesheet" href="library.css" />
   <link rel="stylesheet" href="workspace.css" />
+  <link rel="stylesheet" href="phone.css" />
   <header>
+    <button id="phoneMenuButton" type="button" aria-label="全部功能" aria-haspopup="dialog">☰</button>
     <strong><i></i>OwnNoted</strong>
     <nav>
       <button data-view="10">首页</button>
@@ -304,6 +306,7 @@
       </article>
     </aside>
   </main>
+  <dialog id="phoneMenu" aria-label="全部功能"></dialog>
   <section id="meetingCaptureBar" hidden aria-label="会议录音状态"></section>
   <dialog id="bookshelfReader" aria-labelledby="bookshelfReaderTitle">
     <div class="book-reader-heading">
@@ -470,6 +473,7 @@
     <h2 id="message"></h2>
     <button class="primary" id="dismiss">关闭闹钟</button>
   </dialog>
+  <script src="android.js"></script>
   <script src="vendor/compressor.min.js"></script>
   <script src="vendor/medium-zoom.min.js"></script>
   <script src="agents.js"></script>
@@ -557,4 +561,5 @@
   <script src="voice.js"></script><script src="clock3d.js"></script>
   <script src="vendor/lucide-workspace.js"></script>
   <script src="workspace.js"></script>
+  <script src="phone.js"></script>
 </html>

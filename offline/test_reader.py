@@ -152,7 +152,7 @@ with sync_playwright() as playwright:
     shot(page, "phone")
     assert page.evaluate("document.querySelector('#bookshelfReader').scrollWidth <= document.querySelector('#bookshelfReader').clientWidth + 1")
     page.click("#closeBookReader")
-    page.select_option("#appLanguage", "en")
+    page.select_option("#appLanguage", "en", force=True)
     open_book(page, "Wealth")
     expect(page.locator("#readBookPage")).to_have_text("Read this page aloud")
     assert not errors, errors

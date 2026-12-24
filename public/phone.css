@@ -1,0 +1,79 @@
+/* Phones: one slim bar on top, the five main pages under the thumb, everything else in the menu. */
+#phoneMenuButton, header .phone-icon { display: none; }
+#phoneMenu { width: min(480px, 100vw); padding: 18px 16px; }
+#phoneMenu .phone-menu-head { display: flex; justify-content: space-between; align-items: center; }
+#phoneMenu h2 { margin: 0; font-size: 19px; }
+#phoneMenu h3 { margin: 14px 0 6px; font-size: 13px; color: var(--muted, #4e6190); }
+.phone-menu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.phone-menu-grid button { display: grid; justify-items: center; align-content: start; gap: 7px; min-height: 78px;
+  padding: 11px 3px; font-size: 13px; line-height: 1.25; border: 1px solid var(--border); background: var(--soft-sheet, #f1f4ff);
+  color: var(--ink); white-space: normal; overflow-wrap: anywhere; }
+.phone-menu-grid .workspace-icon { width: 22px; height: 22px; flex-basis: 22px; color: var(--accent, #435bb5); }
+@media (max-width: 680px) {
+  :root { --phone-bar: calc(62px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(var(--phone-bar) + 78px); }
+  body.phone-typing { padding-bottom: 12px; }
+  header { position: sticky; top: 0; z-index: 15; padding: 6px 10px; flex-wrap: nowrap; gap: 6px; background: var(--sheet, #fff); }
+  header > strong { flex: 1; font-size: 18px; gap: 8px; min-width: 0; }
+  header > strong i { transform: scale(.75); margin: -4px; }
+  #phoneMenuButton { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: transparent; }
+  .header-actions { flex-wrap: nowrap; gap: 0; }
+  .header-actions > button:not(#add) { width: 44px; height: 44px; padding: 0; font-size: 21px; background: transparent; border: 0; }
+  #globalFind kbd, #appLanguage { display: none; }
+
+  header nav { position: fixed; inset: auto 0 0; z-index: 16; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
+    padding: 4px 4px env(safe-area-inset-bottom); background: var(--sheet, #fff); border-top: 1px solid var(--border);
+    box-shadow: 0 -5px 18px #253d6114; }
+  header nav button { flex-direction: column; justify-content: center; gap: 3px; min-height: 56px; padding: 4px 1px;
+    font-size: 11.5px; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; background: transparent; }
+  header nav button.active { background: transparent; font-weight: 750; }
+  .header-actions .phone-icon { display: block; width: 22px; height: 22px; margin: auto; }
+  .header-actions > button:not(#add):has(.phone-icon) { font-size: 0; }
+  header nav svg, header nav .workspace-icon { display: block; width: 23px; height: 23px; flex: 0 0 23px; }
+  header nav button.active svg { box-sizing: content-box; padding: 2px 14px; margin: -2px 0; border-radius: 14px; background: #e3e8ff; }
+  .dark-theme header nav button.active svg { background: #34456f; }
+  .dark-theme header nav button.active { color: #c3d0ff; }
+  header nav [data-view="3"] { display: none; }
+
+  /* The new-entry button floats above the page bar. */
+  #add { position: fixed; inset-inline-end: 16px; bottom: calc(var(--phone-bar) + 14px); z-index: 14;
+    min-height: 52px; padding: 0 19px; border-radius: 17px; box-shadow: 0 8px 22px #3447a84d; }
+  #add[hidden] { display: none; }
+  .phone-typing header nav, .phone-typing #add { display: none; }
+  #meetingCaptureBar { inset-inline: 10px; width: auto; max-width: none; bottom: calc(var(--phone-bar) + 10px); }
+  body:has(#meetingCaptureBar:not([hidden])) #add { bottom: calc(var(--phone-bar) + 88px); }
+
+  main { width: auto; margin: 10px 12px; }
+  #offlineBackup:not([open]) { display: none; }
+  main > section > .row:first-child { flex-wrap: wrap; gap: 6px; }
+  #heading { font-size: 21px; margin: 2px 0; flex: 1; }
+  #query { order: 3; flex: 1 1 100%; }
+  #featureLinks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #featureLinks > button { flex: 0 0 auto; min-height: 38px; }
+  #dates { flex-wrap: wrap; }
+  #dates #layout { margin-inline-start: auto; }
+
+  /* The page bar and menu already hold these shortcuts, and the timer has its own place. */
+  .workspace-sidebar { background: transparent; border: 0; padding: 0; gap: 0; }
+  .workspace-sidebar > .workspace-find, .workspace-sidebar > .workspace-nav-list:last-child { display: none; }
+  .workspace-sidebar .workspace-views { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .workspace-views button { flex: 0 0 auto; border: 1px solid var(--border); }
+  body:not([data-view="10"], [data-view="3"]) #plannerAside { display: none; }
+
+  .bookshelf-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  button.bookshelf-cover { min-height: 158px; padding: 14px 10px 12px 14px; gap: 6px; white-space: normal; overflow-wrap: anywhere; }
+  .bookshelf-cover strong { display: block; font-size: 18px; }
+
+  dialog { max-width: calc(100vw - 16px); }
+  #bookshelfReader { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 10px 12px; border-radius: 0; }
+  #bookshelfReader[open] { gap: 6px; }
+  #bookText { max-height: none; }
+  .book-reader-voice { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .book-reader-voice > * { flex: 0 0 auto; }
+  .book-reader-voice select { max-width: 150px; min-height: 42px; }
+  .book-reader-voice small:empty { display: none; }
+  .book-reader-footer button { min-height: 44px; }
+  #phoneMenu { width: 100vw; max-width: none; margin: auto 0 0; border-radius: 22px 22px 0 0;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom)); max-height: 88dvh; overflow: auto; }
+}
+@media (max-width: 350px) { .phone-menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

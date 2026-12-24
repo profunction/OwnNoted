@@ -18,7 +18,7 @@ with sync_playwright() as playwright:
     page.wait_for_function("() => typeof state === 'object'")
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.select_option("#appLanguage", "zh-CN")
+    page.select_option("#appLanguage", "zh-CN", force=True)
     page.locator('nav [data-view="7"]').click()
     page.locator("#day").fill("2028-06-25")
     page.locator("#day").dispatch_event("change")

@@ -70,6 +70,6 @@ if __name__ == "__main__":
         check_goal_advice(page)
         page.set_viewport_size({"width":375,"height":720})
         for lang in ["zh-CN", "en", "ms"]:
-            page.select_option("#appLanguage", lang)
+            page.select_option("#appLanguage", lang, force=True)
             assert page.evaluate("document.documentElement.scrollWidth <= 375")
         print("Goal advice copies a date-specific prompt and opens the selected free web AI.")

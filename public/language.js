@@ -1,4 +1,10 @@
 const translations = new Map([
+  ["笔记只保存在这个应用里。卸载应用或清除应用数据会删除笔记，请定期导出备份。备份含图片和正文，请妥善保管。", "Notes are kept only in this app. Uninstalling it or clearing its data deletes them, so export backups regularly. Backups contain photos and text. Store them safely.", "Nota disimpan dalam aplikasi ini sahaja. Menyahpasang atau mengosongkan datanya akan memadam nota, jadi eksport sandaran dengan kerap. Sandaran mengandungi gambar dan teks. Simpan dengan selamat."],
+  ["全部功能", "All features", "Semua ciri"],
+  ["记录和项目", "Records and projects", "Rekod dan projek"],
+  ["学习和工具", "Learning and tools", "Pembelajaran dan alat"],
+  ["模板", "Templates", "Templat"],
+  ["备份与恢复", "Backup and restore", "Sandaran dan pemulihan"],
   ["开始会议", "Start meeting", "Mula mesyuarat"],
   ["已建立会议记录。录音和自动总结需要桌面版。", "Meeting record created. Recording and automatic summaries need the desktop app.", "Rekod mesyuarat dicipta. Rakaman dan ringkasan automatik memerlukan aplikasi desktop."],
   ["搜索书名或作者", "Search titles or authors", "Cari judul atau pengarang"],

@@ -132,7 +132,7 @@ if __name__ == "__main__":
         details = page.locator("#dailyBookDetails").bounding_box()
         assert goals["y"] + goals["height"] < details["y"]
         for lang in ["zh-CN", "ms", "en"]:
-            page.select_option("#appLanguage", lang)
+            page.select_option("#appLanguage", lang, force=True)
             assert page.evaluate("document.documentElement.scrollWidth <= 375"), lang
         assert not errors, errors
         print("Verified side-by-side notebooks, time ranges, dated notes, template conflicts, and same-day calendar")

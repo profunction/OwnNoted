@@ -79,7 +79,7 @@ with sync_playwright() as p:
         print("Desktop goal advice prepared the selected day for direct local AI")
         check_learning_shelf(page)
         print("Desktop illustrated lessons and custom course persistence passed")
-        page.select_option("#appLanguage", "zh-CN")
+        page.select_option("#appLanguage", "zh-CN", force=True)
         check_cafe_practice(page, require_3d=True if windows else None)
         print("Desktop café practice and three persisted review cards passed")
         check_daily_study(page)

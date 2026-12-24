@@ -55,7 +55,7 @@ with sync_playwright() as p:
     expect(rows.last.locator(".goal-step input")).to_have_value("列出客户遇到的问题")
     page.set_viewport_size({"width": 375, "height": 780})
     for lang in ["zh-CN", "ms", "en"]:
-        page.select_option("#appLanguage",lang)
+        page.select_option("#appLanguage",lang, force=True)
         assert page.evaluate("document.documentElement.scrollWidth<=375"),lang
     assert not errors, errors
     print("Verified goal table, legacy data, priority, rollover, persistence and language layouts")

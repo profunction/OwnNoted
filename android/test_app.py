@@ -1,0 +1,123 @@
+"""Drive the installed debug app on an emulator through its WebView debugging socket."""
+import asyncio
+import json
+import subprocess
+import time
+import urllib.request
+
+import websockets
+
+APP = "com.profunction.ownnoted"
+
+
+def adb(*args, binary=False):
+    result = subprocess.run(["adb", *args], check=True, capture_output=True)
+    return result.stdout if binary else result.stdout.decode()
+
+
+def shot(name):
+    open(f"{name}.png", "wb").write(adb("exec-out", "screencap", "-p", binary=True))
+
+
+def connect():
+    for _ in range(60):
+        pid = subprocess.run(["adb", "shell", "pidof", APP], capture_output=True).stdout.decode().strip()
+        if pid:
+            adb("forward", "tcp:9222", f"localabstract:webview_devtools_remote_{pid}")
+            try:
+                pages = json.load(urllib.request.urlopen("http://127.0.0.1:9222/json", timeout=5))
+                found = [page for page in pages if "index.html" in page["url"]]
+                if found:
+                    return found[0]["webSocketDebuggerUrl"]
+            except OSError:
+                pass
+        time.sleep(2)
+    raise RuntimeError("OwnNoted did not open")
+
+
+async def evaluate(script, timeout=60):
+    async with websockets.connect(connect(), max_size=None) as socket:
+        await socket.send(json.dumps({"id": 1, "method": "Runtime.evaluate", "params": {
+            "expression": script, "awaitPromise": True, "returnByValue": True, "userGesture": True}}))
+        while True:
+            answer = json.loads(await asyncio.wait_for(socket.recv(), timeout))
+            if answer.get("id") == 1:
+                if "exceptionDetails" in answer["result"]:
+                    raise AssertionError(answer["result"]["exceptionDetails"])
+                return answer["result"]["result"].get("value")
+
+
+def js(script, timeout=60):
+    return asyncio.run(evaluate(script, timeout))
+
+
+def wait(script, seconds=60):
+    for _ in range(seconds):
+        if js(script):
+            return
+        time.sleep(1)
+    raise AssertionError(f"Never true: {script}")
+
+
+def start():
+    adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity")
+    wait("typeof state === 'object' && Boolean(state) && typeof phoneBack === 'function'", 90)
+
+
+start()
+assert js("innerWidth <= 680 && getComputedStyle(document.querySelector('header nav')).position === 'fixed'")
+js("openWorkspaceMode('home')")
+time.sleep(2)
+shot("home")
+for view, name in ((0, "calendar"), (1, "notes"), (7, "goals"), (11, "books")):
+    js(f"document.querySelector('nav [data-view=\"{view}\"]').click()")
+    time.sleep(1.5)
+    shot(name)
+js("phoneMenuButton.click()")
+time.sleep(1)
+shot("menu")
+adb("shell", "input", "keyevent", "4")
+wait("!phoneMenu.open", 10)
+adb("shell", "input", "keyevent", "4")
+wait("view === 10", 10)
+print("Layout and Back button OK")
+
+# Notes survive closing the app.
+js("change(data => data.items.unshift({id: 'kept', kind: 0, title: 'Kept note', body: '', created: Date.now(), folder: ''}))")
+time.sleep(1)
+adb("shell", "am", "force-stop", APP)
+start()
+assert js("state.items.some(item => item.id === 'kept')")
+print("Saved notes OK")
+
+js("openShelfBook(bookshelfBooks.find(book => book.id === '3300' || /Wealth/.test(book.title)))")
+wait("bookshelfReader.open")
+js("bookView.value = 'both'; bookView.onchange()")
+try:
+    wait("bookParagraphs.filter(entry => /[\\u4e00-\\u9fff]/.test(entry.translation)).length > 2", 150)
+    print("Translation OK:", js("bookParagraphs.map(entry => entry.translation).filter(Boolean)[1]"))
+finally:
+    print("Translation status:", js("bookTranslationStatus.textContent"))
+    time.sleep(1)
+    shot("reader")
+voices = js("speechSynthesis.getVoices().length")
+print("Voices:", voices, js("speechSynthesis.getVoices().filter(voice => /^(en|zh)/.test(voice.lang)).slice(0, 6).map(voice => voice.name)"))
+if js("Boolean(bestLocalVoice('en'))"):
+    js("bookView.value = 'original'; bookView.onchange(); readBookPage.click()")
+    wait("document.querySelectorAll('.is-read').length === 1", 20)
+    first = js("[...document.querySelectorAll('.book-paragraph')].findIndex(node => node.classList.contains('is-read'))")
+    wait(f"[...document.querySelectorAll('.book-paragraph')].findIndex(node => node.classList.contains('is-read')) > {first}", 40)
+    js("stopBookVoice.click()")
+    print("Reading aloud OK")
+js("bookshelfReader.close()")
+
+# Exporting opens the system save screen.
+js("exportSnapshot({state: {items: []}})")
+for _ in range(20):
+    time.sleep(1)
+    if "documentsui" in adb("shell", "dumpsys", "activity", "activities").split("ResumedActivity", 1)[-1][:400]:
+        break
+else:
+    raise AssertionError("The save screen did not open")
+shot("save")
+print("Backup export OK")

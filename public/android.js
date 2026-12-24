@@ -1,0 +1,68 @@
+// Inside the Android app, use the phone's own voices, translation and file saving.
+if (window.OwnNotedAndroid) {
+  const phone = window.OwnNotedAndroid;
+  const waiting = new Map();
+  let request = 0;
+  window.ownNotedReply = (id, ok, value) => {
+    waiting.get(id)?.[ok ? 0 : 1](ok ? value : Error(value));
+    waiting.delete(id);
+  };
+  const ask = (method, ...values) => new Promise((resolve, reject) => {
+    const id = String(++request);
+    waiting.set(id, [resolve, reject]);
+    phone[method](id, ...values);
+  });
+
+  let current = null;
+  const speech = {
+    paused: false,
+    getVoices: () => JSON.parse(phone.voices()),
+    speak(utterance) {
+      current = utterance;
+      ask("speak", utterance.text, utterance.voice?.voiceURI || "", utterance.lang || "", utterance.rate).then(
+        () => { if (current === utterance && !speech.paused) { current = null; utterance.onend?.(); } },
+        () => { if (current === utterance) { current = null; utterance.onerror?.({ error: "synthesis-failed" }); } },
+      );
+    },
+    cancel() { current = null; speech.paused = false; phone.stopSpeaking(); },
+    // Android cannot pause a sentence, so it starts again from its beginning.
+    pause() { if (current) { speech.paused = true; phone.stopSpeaking(); } },
+    resume() { speech.paused = false; if (current) speech.speak(current); },
+    addEventListener(name, action) { if (name === "voiceschanged") window.ownNotedVoicesChanged = action; },
+  };
+  Object.defineProperty(window, "speechSynthesis", { value: speech, configurable: true });
+  window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; this.rate = 1; } };
+
+  window.Translator = {
+    async create({ sourceLanguage, targetLanguage }) {
+      const from = sourceLanguage.slice(0, 2);
+      await ask("prepareTranslation", from, targetLanguage);
+      return { translate: text => ask("translate", from, targetLanguage, from === "zh" ? toSimplified(text) : text) };
+    },
+  };
+
+  const files = new Map();
+  const createURL = URL.createObjectURL.bind(URL), openLink = HTMLAnchorElement.prototype.click;
+  URL.createObjectURL = blob => {
+    const url = createURL(blob);
+    files.set(url, blob);
+    return url;
+  };
+  const revokeURL = URL.revokeObjectURL.bind(URL);
+  URL.revokeObjectURL = url => { files.delete(url); revokeURL(url); };
+  const saveFile = link => {
+    const reader = new FileReader();
+    reader.onload = () => phone.saveFile(link.download, reader.result.slice(reader.result.indexOf(",") + 1));
+    reader.readAsDataURL(files.get(link.href));
+  };
+  HTMLAnchorElement.prototype.click = function () {
+    if (this.download && files.has(this.href)) saveFile(this);
+    else openLink.call(this);
+  };
+  document.addEventListener("click", event => {
+    const link = event.target.closest?.("a[download]");
+    if (!link || !files.has(link.href)) return;
+    event.preventDefault();
+    saveFile(link);
+  });
+}
