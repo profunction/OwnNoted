@@ -8,7 +8,7 @@ FAULTS = re.compile(rf"FATAL EXCEPTION|ANR in {APP}|Fatal signal|CONSOLE.*Uncaug
 
 
 def adb(*args, check=True):
-    return subprocess.run(["adb", *args], check=check, capture_output=True, timeout=600).stdout.decode(errors="replace")
+    return subprocess.run(["adb", *args], check=check, capture_output=True, timeout=90).stdout.decode(errors="replace")
 
 
 def faults():
@@ -37,7 +37,8 @@ def check(name):
 
 
 def start(*extra):
-    adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity", *extra)
+    # Without -W: that option waits forever when the screen is left again at once.
+    adb("shell", "am", "start", "-n", f"{APP}/.MainActivity", *extra)
 
 
 def monkey(events, seed):
@@ -114,6 +115,7 @@ for _ in range(12):
     start("-a", "android.intent.action.ASSIST")
     adb("shell", "input", "keyevent", "4")
 start()
+wait("typeof state === 'object' && Boolean(state) && innerWidth > 0", 60)
 check("Leaving and returning")
 
 # Android closes the screen as soon as it is left.
