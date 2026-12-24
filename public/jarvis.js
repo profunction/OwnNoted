@@ -1,0 +1,243 @@
+// Jarvis listens, acts on the workspace and answers aloud.
+const jarvisDialog = $("jarvisDialog"), jarvisLog = $("jarvisLog"), jarvisOrb = $("jarvisOrb");
+const jarvisCanListen = Boolean(window.OwnNotedAndroid);
+let jarvisRun = 0, jarvisUndo = null, jarvisLanguage = appLanguage === "zh-CN" ? "zh" : "en";
+const jarvisSay = (zh, en) => jarvisLanguage === "zh" ? zh : en;
+
+function jarvisState(name, text) {
+  jarvisOrb.dataset.state = name;
+  $("jarvisStatus").textContent = text;
+}
+function jarvisLine(who, text) {
+  const line = element("p", text, who);
+  jarvisLog.append(line);
+  line.scrollIntoView({ block: "end" });
+  return line;
+}
+const jarvisDay = date => date === iso() ? jarvisSay("今天", "today") :
+  date === iso(new Date(new Date().setDate(new Date().getDate() + 1))) ? jarvisSay("明天", "tomorrow") :
+    dayStart(date).toLocaleDateString(jarvisLanguage === "zh" ? "zh-CN" : "en-GB", { month: "long", day: "numeric", weekday: "long" });
+const jarvisTime = time => {
+  const total = mins(time), hour = Math.floor(total / 60), minute = total % 60;
+  if (jarvisLanguage !== "zh") return time;
+  const part = hour < 6 ? "凌晨" : hour < 11 ? "上午" : hour < 13 ? "中午" : hour < 18 ? "下午" : "晚上";
+  return `${part}${hour > 12 ? hour - 12 : hour}点${minute === 30 ? "半" : minute ? minute + "分" : ""}`;
+};
+async function jarvisAdd(item) {
+  const id = crypto.randomUUID();
+  const saved = await change(data => data.items.unshift({
+    id, body: "", created: Date.now(), folder: "", date: "", time: "", done: "", photos: [], project: "", ...item,
+  }));
+  if (!saved) throw Error(jarvisSay("保存失败，请再说一次。", "That could not be saved. Please say it again."));
+  jarvisUndo = data => { data.items = data.items.filter(entry => entry.id !== id); };
+  return id;
+}
+function jarvisNoteTitle(text) {
+  return text.length > 40 ? { title: text.slice(0, 40), body: text } : { title: text };
+}
+
+async function actOnJarvis(plan) {
+  const { type } = plan, close = () => jarvisDialog.close();
+  if (type === "hello") return jarvisSay("我在，请说。", "I'm here. Go ahead.");
+  if (type === "help") return jarvisSay(
+    "你可以说：记一下明天要买的东西；明天下午三点跟客户开会；提醒我交电费；今天有什么安排；开始会议；搜索报价；打开书架。",
+    "Try: take a note, buy milk. Meet the client tomorrow at 3 pm. Remind me to pay the bill. What's on today? Start a meeting. Search for quote. Open books.");
+  if (type === "clock") return jarvisSay(`现在${jarvisTime(hhmm(nowMinutes()))}。`, `It is ${hhmm(nowMinutes())}.`);
+  if (type === "date") return new Date().toLocaleDateString(jarvisLanguage === "zh" ? "zh-CN" : "en-GB", { dateStyle: "full" });
+  if (type === "undo") {
+    if (!jarvisUndo) return jarvisSay("没有可以撤销的操作。", "There is nothing to undo.");
+    const undo = jarvisUndo;
+    if (!await change(undo)) return jarvisSay("撤销失败，请再试一次。", "That could not be undone. Please try again.");
+    jarvisUndo = null;
+    return jarvisSay("已撤销。", "Undone.");
+  }
+  if (type === "note") {
+    await jarvisAdd({ kind: 0, ...jarvisNoteTitle(plan.title) });
+    return jarvisSay("记好了。", "Noted.");
+  }
+  if (type === "todo") {
+    await jarvisAdd({ kind: 1, title: plan.title });
+    return jarvisSay(`已加入待办：${plan.title}。`, `Added to your tasks: ${plan.title}.`);
+  }
+  if (type === "goal") {
+    const goal = { ...blankGoal(), title: plan.title };
+    if (!await change(data => { (data.goals ||= {})[plan.date] = [...readGoals(data, plan.date), goal]; })) {
+      return jarvisSay("保存失败，请再说一次。", "That could not be saved. Please say it again.");
+    }
+    jarvisUndo = data => {
+      const goals = readGoals(data, plan.date), index = goals.findLastIndex(entry => entry.title === plan.title);
+      if (index >= 0) goals.splice(index, 1);
+      data.goals[plan.date] = goals;
+    };
+    return jarvisSay(`已写进${jarvisDay(plan.date)}的目标：${plan.title}。想要响铃提醒，请说一个时间。`,
+      `Added to your goals for ${jarvisDay(plan.date)}: ${plan.title}. Say a time if you want an alert.`);
+  }
+  if (type === "whichTime") return jarvisSay("请连时间一起说，例如：明天下午三点开会。", "Please include a time, such as tomorrow at 3 pm.");
+  if (type === "event") {
+    const duration = Math.max(5, Math.min(plan.duration || 30, 1440 - plan.minute)), time = hhmm(plan.minute);
+    const busy = state.items.find(item => item.date === plan.date && item.time && mins(item.time) < plan.minute + duration &&
+      plan.minute < mins(item.time) + durationOf(item));
+    if (busy) return jarvisSay(`${jarvisDay(plan.date)}${jarvisTime(time)}已经有「${busy.title}」，请换个时间。`,
+      `You already have "${busy.title}" ${jarvisDay(plan.date)} at ${time}. Please pick another time.`);
+    if (dayStart(plan.date).getTime() + plan.minute * 60000 < Date.now() - 60000) {
+      return jarvisSay("这个时间已经过了，请换个时间。", "That time has passed. Please pick another.");
+    }
+    await jarvisAdd({ kind: 2, title: plan.title, date: plan.date, time, duration });
+    return jarvisSay(`已安排：${jarvisDay(plan.date)}${jarvisTime(time)}，${plan.title}。`, `Scheduled ${plan.title} ${jarvisDay(plan.date)} at ${time}.`);
+  }
+  if (type === "agenda") {
+    const events = state.items.filter(item => item.date === plan.date && item.time && item.kind === 2)
+      .sort((a, b) => a.time.localeCompare(b.time));
+    const goals = readGoals(state, plan.date).filter(goal => goal.title && !goal.done);
+    if (!events.length && !goals.length) return jarvisSay(`${jarvisDay(plan.date)}没有安排。`, `Nothing is planned ${jarvisDay(plan.date)}.`);
+    const parts = [];
+    if (events.length) parts.push(jarvisSay(`${jarvisDay(plan.date)}有${events.length}个安排：`, `You have ${events.length} ${jarvisDay(plan.date)}: `) +
+      events.slice(0, 6).map(item => jarvisSay(`${jarvisTime(item.time)}，${item.title}`, `${item.time}, ${item.title}`)).join(jarvisSay("；", "; ")));
+    if (goals.length) parts.push(jarvisSay("目标有：", "Goals: ") + goals.slice(0, 5).map(goal => goal.title).join(jarvisSay("、", ", ")));
+    return parts.join(jarvisSay("。", ". ")) + jarvisSay("。", ".");
+  }
+  if (type === "todos") {
+    const todos = state.items.filter(item => item.kind === 1);
+    if (!todos.length) return jarvisSay("没有待办。", "You have no open tasks.");
+    return jarvisSay(`有${todos.length}个待办：`, `You have ${todos.length} tasks: `) + todos.slice(0, 6).map(item => item.title).join(jarvisSay("、", ", ")) + jarvisSay("。", ".");
+  }
+  if (type === "read") {
+    const note = state.items.filter(item => item.kind === 0).sort((a, b) => b.created - a.created)[0];
+    return note ? `${note.title}。${note.body}`.slice(0, 1500) : jarvisSay("还没有笔记。", "There are no notes yet.");
+  }
+  if (type === "project") {
+    const name = plan.project.toLowerCase();
+    const project = projects().find(entry => entry.name.toLowerCase() === name) || projects().find(entry => entry.name.toLowerCase().includes(name));
+    if (!project) return jarvisSay(`找不到「${plan.project}」这个项目。`, `I could not find the project "${plan.project}".`);
+    await jarvisAdd({ kind: 0, project: project.id, ...jarvisNoteTitle(plan.title) });
+    return jarvisSay(`已记到「${project.name}」。`, `Saved to ${project.name}.`);
+  }
+  if (type === "focus") {
+    if (state.timer) return jarvisSay("专注计时已经在进行。", "A timer is already running.");
+    begin("focus", 25);
+    return jarvisSay("开始专注 25 分钟。", "Focus started for 25 minutes.");
+  }
+  if (type === "meeting") {
+    const id = await startMeetingRecord(projectId || "");
+    if (!id) return jarvisSay("保存失败，请再说一次。", "That could not be saved. Please say it again.");
+    close();
+    goToNote(id);
+    return jarvisSay(desktopAI ? "会议开始了。" : "会议记录已打开。手机上还不能录音，请直接写重点。",
+      desktopAI ? "The meeting has started." : "The meeting notes are open. Recording is not available on the phone yet.");
+  }
+  if (type === "open") {
+    close();
+    if (plan.view === 10) openWorkspaceMode("home");
+    else show(plan.view);
+    return jarvisSay("好的。", "Done.");
+  }
+  if (type === "search") {
+    close();
+    searchWorkspace(plan.query);
+    return jarvisSay(`这是「${plan.query}」的搜索结果。`, `Here are the results for ${plan.query}.`);
+  }
+  if (desktopAI) return askLocalAI(plan.text);
+  jarvisOffer(plan.text);
+  return jarvisSay("这个我还不会。你可以交给 ChatGPT 回答，或存成笔记。", "I can't do that yet. You can ask ChatGPT, or keep it as a note.");
+}
+function jarvisOffer(text) {
+  const row = element("div", "", "feature-links");
+  row.append(button("问 ChatGPT", () => copyAIPrompt(text, "chatgpt")),
+    button("存成笔记", async () => { row.remove(); answerJarvis(await actOnJarvis({ type: "note", title: text }).catch(error => error.message)); }));
+  jarvisLog.append(row);
+}
+
+function speakJarvis(text) {
+  return new Promise(resolve => {
+    const voices = rankedVoices(jarvisLanguage).filter(voice => voice.localService);
+    const voice = (jarvisLanguage === "en" && voices.find(entry => /^en[-_]gb/i.test(entry.lang))) || voices[0];
+    if (!voice) { resolve(); return; }
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.voice = voice;
+    speech.lang = voice.lang;
+    speech.onend = speech.onerror = resolve;
+    window.speechSynthesis.speak(speech);
+    // Never wait forever for a voice that does not report back.
+    setTimeout(resolve, 4000 + text.length * 450);
+  });
+}
+async function answerJarvis(text) {
+  const run = ++jarvisRun;
+  jarvisLine("jarvis-reply", text);
+  jarvisState("speaking", jarvisSay("正在回答", "Speaking"));
+  await speakJarvis(text);
+  if (run === jarvisRun) jarvisState("idle", jarvisSay("点圆球说话", "Tap the orb to speak"));
+  return run === jarvisRun;
+}
+async function handleJarvis(text) {
+  jarvisLine("jarvis-heard", text);
+  const plan = understandJarvis(text);
+  if (plan.type === "stop") { jarvisDialog.close(); return false; }
+  jarvisState("thinking", jarvisSay("正在处理", "Working"));
+  let reply;
+  try { reply = await actOnJarvis(plan); } catch (error) { reply = error.message; }
+  return await answerJarvis(reply) && jarvisDialog.open;
+}
+async function listenJarvis() {
+  const run = ++jarvisRun;
+  window.speechSynthesis?.cancel();
+  if (!jarvisCanListen) { $("jarvisText").focus(); return; }
+  jarvisState("listening", jarvisSay("正在听…", "Listening…"));
+  let heard;
+  try { heard = await window.ownNotedListen(jarvisLanguage === "zh" ? "zh-CN" : "en-US", part => {
+    if (run === jarvisRun) $("jarvisStatus").textContent = part;
+  }); } catch (error) {
+    if (run !== jarvisRun) return;
+    jarvisState("idle", {
+      silence: jarvisSay("没听到声音，点圆球再说一次", "I heard nothing. Tap the orb to try again"),
+      permission: jarvisSay("请在手机设置里允许 OwnNoted 使用麦克风", "Allow OwnNoted to use the microphone in the phone's settings"),
+      network: jarvisSay("语音识别需要网络，请检查后再试，也可以打字", "Speech recognition needs a connection. Check it, or type instead"),
+      missing: jarvisSay("这部手机没有可用的语音识别，请打字", "This phone has no speech recognition. Please type"),
+      language: jarvisSay("手机的语音识别不支持这个语言，请换语言或打字", "Speech recognition does not support this language. Switch language or type"),
+    }[error.message] || jarvisSay("没听清楚，点圆球再说一次", "I did not catch that. Tap the orb to try again"));
+    return;
+  }
+  if (run !== jarvisRun) return;
+  // Keep the conversation going until the user is silent or says stop.
+  if (await handleJarvis(heard)) listenJarvis();
+}
+function openJarvis(listen = false) {
+  if (!state) { setTimeout(() => openJarvis(listen), 300); return; }
+  if (!jarvisDialog.open) {
+    for (const dialog of document.querySelectorAll("dialog[open]")) if (dialog !== jarvisDialog) return;
+    jarvisDialog.showModal();
+  }
+  $("jarvisLanguage").value = jarvisLanguage;
+  jarvisState("idle", jarvisCanListen ? jarvisSay("点圆球说话", "Tap the orb to speak") : jarvisSay("请打字告诉我", "Type what you need"));
+  if (!jarvisLog.childElementCount) jarvisExamples();
+  if (listen && jarvisCanListen) listenJarvis();
+}
+function jarvisExamples() {
+  const examples = jarvisLanguage === "zh" ? ["今天有什么安排", "明天下午三点跟客户开会", "提醒我交电费", "记一下买牛奶"]
+    : ["What's on today", "Meet the client tomorrow at 3 pm", "Remind me to pay the bill", "Take a note buy milk"];
+  const row = element("div", "", "jarvis-examples");
+  row.append(...examples.map(text => {
+    const example = element("button", text);
+    example.type = "button";
+    example.onclick = () => handleJarvis(text);
+    return example;
+  }));
+  jarvisLog.replaceChildren(row);
+}
+jarvisOrb.onclick = () => jarvisOrb.dataset.state === "listening" ? (window.ownNotedStopListening(), jarvisState("idle", jarvisSay("点圆球说话", "Tap the orb to speak")), jarvisRun++) : listenJarvis();
+$("jarvisClose").onclick = () => jarvisDialog.close();
+jarvisDialog.onclose = () => { jarvisRun++; window.ownNotedStopListening?.(); window.speechSynthesis?.cancel(); };
+$("jarvisLanguage").onchange = () => { jarvisLanguage = $("jarvisLanguage").value; jarvisExamples(); openJarvis(); };
+$("jarvisForm").onsubmit = event => {
+  event.preventDefault();
+  const text = $("jarvisText").value.trim();
+  if (!text) return;
+  $("jarvisText").value = "";
+  window.ownNotedStopListening?.();
+  jarvisRun++;
+  handleJarvis(text);
+};
+$("jarvisButton").append(workspaceIcon("mic"));
+$("jarvisButton").onclick = () => openJarvis(true);
+// Leaving the app ends the conversation, so the microphone never stays on.
+window.jarvisPaused = () => { if (["listening", "speaking"].includes(jarvisOrb.dataset.state)) { jarvisRun++; window.speechSynthesis?.cancel(); jarvisState("idle", jarvisSay("点圆球说话", "Tap the orb to speak")); } };

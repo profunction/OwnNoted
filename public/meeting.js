@@ -166,25 +166,29 @@ async function startMeetingAudio(item) {
 }
 
 // One press in a project creates the meeting record there and starts listening.
-async function startProjectMeeting() {
-  const project = projectId, control = $("projectMeeting");
-  if (!project || meetingBusy()) return;
-  control.disabled = true;
+async function startMeetingRecord(project) {
+  if (meetingBusy()) return "";
   const template = noteTemplates.find(entry => entry.id === "meeting");
   const blocks = templateBlocks(template), now = new Date();
   const time = `${iso(now)} ${hhmm(now.getHours() * 60 + now.getMinutes())}`;
-  const title = `${tr("会议")} · ${projects().find(entry => entry.id === project).name} · ${time}`;
+  const title = [tr("会议"), projects().find(entry => entry.id === project)?.name, time].filter(Boolean).join(" · ");
   blocks[0].content = title;
   const meeting = {
     id: crypto.randomUUID(), kind: 0, created: Date.now(), folder: "", project, title,
     body: blockText(blocks).slice(1).join("\n"), richBlocks: blocks, templateId: template.id,
   };
-  const saved = await change(data => data.items.unshift(meeting));
-  control.disabled = false;
-  $("feedback").textContent = tr(!saved ? "未保存，请稍后重试" : desktopAI ? "" : "已建立会议记录。录音和自动总结需要桌面版。");
-  if (!saved) return;
-  if (desktopAI) await startMeetingAudio(meeting);
-  else goToNote(meeting.id);
+  if (!await change(data => data.items.unshift(meeting))) return "";
+  if (desktopAI) startMeetingAudio(meeting);
+  return meeting.id;
+}
+async function startProjectMeeting() {
+  const control = $("projectMeeting");
+  if (!projectId || meetingBusy()) return;
+  control.disabled = true;
+  const id = await startMeetingRecord(projectId);
+  control.disabled = Boolean(meetingBusy());
+  $("feedback").textContent = tr(!id ? "未保存，请稍后重试" : desktopAI ? "" : "已建立会议记录。录音和自动总结需要桌面版。");
+  if (id && !desktopAI) goToNote(id);
 }
 $("projectMeeting").onclick = startProjectMeeting;
 

@@ -113,6 +113,7 @@ function card(x) {
 function render() {
   if (!state) return;
   document.body.dataset.view = view;
+  window.ownNotedReminders?.(state.items);
   for (const control of document.querySelectorAll("[data-view]")) {
     const current = +control.dataset.view === (view === 8 ? 11 : view);
     control.classList.toggle("active", current);

@@ -1,5 +1,6 @@
 // SVG nodes from lucide-static 0.468.0. See lucide.LICENSE.
 const workspaceIcons = {
+  "mic": [["path", {"d": "M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"}], ["path", {"d": "M19 10v2a7 7 0 0 1-14 0v-2"}], ["line", {"x1": "12", "x2": "12", "y1": "19", "y2": "22"}]],
   "sticky-note": [["path", {"d": "M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"}], ["path", {"d": "M15 3v4a2 2 0 0 0 2 2h4"}]],
   "database": [["ellipse", {"cx": "12", "cy": "5", "rx": "9", "ry": "3"}], ["path", {"d": "M3 5V19A9 3 0 0 0 21 19V5"}], ["path", {"d": "M3 12A9 3 0 0 0 21 12"}]],
   "timer": [["line", {"x1": "10", "x2": "14", "y1": "2", "y2": "2"}], ["line", {"x1": "12", "x2": "15", "y1": "14", "y2": "11"}], ["circle", {"cx": "12", "cy": "14", "r": "8"}]],

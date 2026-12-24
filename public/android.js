@@ -41,6 +41,23 @@ if (window.OwnNotedAndroid) {
     },
   };
 
+  let onPart = () => {};
+  window.ownNotedHeard = text => onPart(text);
+  window.ownNotedListen = (language, part) => { onPart = part; return ask("listen", language); };
+  window.ownNotedStopListening = () => phone.stopListening();
+
+  // The phone rings for every scheduled entry, even when the app is closed.
+  let sent = "[]";
+  window.ownNotedReminders = items => {
+    const coming = items.filter(item => item.kind === 2 && item.date && item.time)
+      .map(item => ({ id: item.id, title: item.title, at: new Date(`${item.date}T${item.time}:00`).getTime() }))
+      .filter(entry => entry.at > Date.now()).sort((a, b) => a.at - b.at).slice(0, 60);
+    const list = JSON.stringify(coming);
+    if (list === sent) return;
+    sent = list;
+    phone.setReminders(list);
+  };
+
   const files = new Map();
   const createURL = URL.createObjectURL.bind(URL), openLink = HTMLAnchorElement.prototype.click;
   URL.createObjectURL = blob => {

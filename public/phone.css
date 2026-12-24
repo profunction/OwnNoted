@@ -77,3 +77,41 @@
     padding-bottom: calc(20px + env(safe-area-inset-bottom)); max-height: 88dvh; overflow: auto; }
 }
 @media (max-width: 350px) { .phone-menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Jarvis */
+#jarvisButton { display: none; }
+#jarvisDialog { width: min(480px, 100vw); height: min(760px, 100dvh); padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); border: 0;
+  background: radial-gradient(circle at 50% 74%, #17406e, #081427 62%); color: #e4f3ff; }
+#jarvisDialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; gap: 10px; justify-items: center; }
+#jarvisDialog > * { max-width: 100%; }
+.jarvis-head { display: flex; align-items: center; gap: 8px; width: 100%; }
+.jarvis-head strong { flex: 1; letter-spacing: 4px; font-size: 16px; color: #8fdcff; }
+#jarvisDialog :is(select, input) { width: auto; min-height: 44px; color: #e4f3ff; background: #12294a; border: 1px solid #35608f; }
+#jarvisDialog button:not(#jarvisOrb, .primary) { min-height: 44px; color: #cfeaff; background: #14304f; border: 1px solid #2c527c; }
+#jarvisLog { width: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+#jarvisLog p { margin: 0; padding: 10px 13px; border-radius: 15px; max-width: 86%; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.jarvis-heard { align-self: flex-end; background: #2c5cc4; color: #fff; }
+.jarvis-reply { align-self: flex-start; background: #143256; }
+.jarvis-examples { display: grid; gap: 8px; margin: auto 0; }
+#jarvisOrb { width: 118px; height: 118px; border-radius: 50%; border: 2px solid #9be4ff; padding: 0;
+  background: radial-gradient(circle at 42% 36%, #eafaff, #52c3f7 30%, #1763ac 62%, #0a2c56);
+  box-shadow: 0 0 0 9px #59c8ff24, 0 0 0 20px #59c8ff12, 0 0 46px #3fb6ff8a; }
+#jarvisOrb[data-state="listening"] { animation: jarvis-pulse 1.1s ease-in-out infinite; }
+#jarvisOrb[data-state="speaking"] { animation: jarvis-pulse .55s ease-in-out infinite; }
+#jarvisOrb[data-state="thinking"] { opacity: .65; }
+@keyframes jarvis-pulse { 50% { transform: scale(1.1); box-shadow: 0 0 0 14px #59c8ff33, 0 0 0 32px #59c8ff18, 0 0 70px #55c5ff; } }
+@media (prefers-reduced-motion: reduce) { #jarvisOrb[data-state] { animation: none; } }
+#jarvisStatus { margin: 12px 0 0; min-height: 22px; text-align: center; color: #b8dcf5; }
+#jarvisForm { display: flex; gap: 8px; width: 100%; }
+#jarvisForm input { flex: 1; min-width: 0; font-size: 16px; }
+#jarvisText::placeholder { color: #9dbbd6; }
+@media (max-width: 680px) {
+  #jarvisDialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
+  .phone-typing #jarvisOrb { width: 58px; height: 58px; }
+  #jarvisButton { display: grid; place-items: center; position: fixed; inset-inline-start: 16px; bottom: calc(var(--phone-bar) + 14px); z-index: 14;
+    width: 52px; height: 52px; padding: 0; border-radius: 50%; color: #fff; border: 1px solid #9be4ff;
+    background: radial-gradient(circle at 40% 35%, #67cdf8, #1763ac 60%, #0a2c56); box-shadow: 0 7px 20px #0d4a8666; }
+  #jarvisButton .workspace-icon { width: 24px; height: 24px; }
+  .phone-typing #jarvisButton { display: none; }
+  body:has(#meetingCaptureBar:not([hidden])) #jarvisButton { bottom: calc(var(--phone-bar) + 88px); }
+}

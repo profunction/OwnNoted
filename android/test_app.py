@@ -64,60 +64,61 @@ def start():
     wait("typeof state === 'object' && Boolean(state) && typeof phoneBack === 'function'", 90)
 
 
-start()
-assert js("innerWidth <= 680 && getComputedStyle(document.querySelector('header nav')).position === 'fixed'")
-js("openWorkspaceMode('home')")
-time.sleep(2)
-shot("home")
-for view, name in ((0, "calendar"), (1, "notes"), (7, "goals"), (11, "books")):
-    js(f"document.querySelector('nav [data-view=\"{view}\"]').click()")
-    time.sleep(1.5)
-    shot(name)
-js("phoneMenuButton.click()")
-time.sleep(1)
-shot("menu")
-adb("shell", "input", "keyevent", "4")
-wait("!phoneMenu.open", 10)
-adb("shell", "input", "keyevent", "4")
-wait("view === 10", 10)
-print("Layout and Back button OK")
-
-# Notes survive closing the app.
-js("change(data => data.items.unshift({id: 'kept', kind: 0, title: 'Kept note', body: '', created: Date.now(), folder: ''}))")
-time.sleep(1)
-adb("shell", "am", "force-stop", APP)
-start()
-assert js("state.items.some(item => item.id === 'kept')")
-print("Saved notes OK")
-
-js("openShelfBook(bookshelfBooks.find(book => book.id === '3300' || /Wealth/.test(book.title)))")
-wait("bookshelfReader.open")
-js("bookView.value = 'both'; bookView.onchange()")
-try:
-    wait("bookParagraphs.filter(entry => /[\\u4e00-\\u9fff]/.test(entry.translation)).length > 2", 150)
-    print("Translation OK:", js("bookParagraphs.map(entry => entry.translation).filter(Boolean)[1]"))
-finally:
-    print("Translation status:", js("bookTranslationStatus.textContent"))
+if __name__ == "__main__":
+    start()
+    assert js("innerWidth <= 680 && getComputedStyle(document.querySelector('header nav')).position === 'fixed'")
+    js("openWorkspaceMode('home')")
+    time.sleep(2)
+    shot("home")
+    for view, name in ((0, "calendar"), (1, "notes"), (7, "goals"), (11, "books")):
+        js(f"document.querySelector('nav [data-view=\"{view}\"]').click()")
+        time.sleep(1.5)
+        shot(name)
+    js("phoneMenuButton.click()")
     time.sleep(1)
-    shot("reader")
-voices = js("speechSynthesis.getVoices().length")
-print("Voices:", voices, js("speechSynthesis.getVoices().filter(voice => /^(en|zh)/.test(voice.lang)).slice(0, 6).map(voice => voice.name)"))
-if js("Boolean(bestLocalVoice('en'))"):
-    js("bookView.value = 'original'; bookView.onchange(); readBookPage.click()")
-    wait("document.querySelectorAll('.is-read').length === 1", 20)
-    first = js("[...document.querySelectorAll('.book-paragraph')].findIndex(node => node.classList.contains('is-read'))")
-    wait(f"[...document.querySelectorAll('.book-paragraph')].findIndex(node => node.classList.contains('is-read')) > {first}", 40)
-    js("stopBookVoice.click()")
-    print("Reading aloud OK")
-js("bookshelfReader.close()")
+    shot("menu")
+    adb("shell", "input", "keyevent", "4")
+    wait("!phoneMenu.open", 10)
+    adb("shell", "input", "keyevent", "4")
+    wait("view === 10", 10)
+    print("Layout and Back button OK")
 
-# Exporting opens the system save screen.
-js("exportSnapshot({state: {items: []}})")
-for _ in range(20):
+    # Notes survive closing the app.
+    js("change(data => data.items.unshift({id: 'kept', kind: 0, title: 'Kept note', body: '', created: Date.now(), folder: ''}))")
     time.sleep(1)
-    if "documentsui" in adb("shell", "dumpsys", "activity", "activities").split("ResumedActivity", 1)[-1][:400]:
-        break
-else:
-    raise AssertionError("The save screen did not open")
-shot("save")
-print("Backup export OK")
+    adb("shell", "am", "force-stop", APP)
+    start()
+    assert js("state.items.some(item => item.id === 'kept')")
+    print("Saved notes OK")
+
+    js("openShelfBook(bookshelfBooks.find(book => book.id === '3300' || /Wealth/.test(book.title)))")
+    wait("bookshelfReader.open")
+    js("bookView.value = 'both'; bookView.onchange()")
+    try:
+        wait("bookParagraphs.filter(entry => /[\\u4e00-\\u9fff]/.test(entry.translation)).length > 2", 150)
+        print("Translation OK:", js("bookParagraphs.map(entry => entry.translation).filter(Boolean)[1]"))
+    finally:
+        print("Translation status:", js("bookTranslationStatus.textContent"))
+        time.sleep(1)
+        shot("reader")
+    voices = js("speechSynthesis.getVoices().length")
+    print("Voices:", voices, js("speechSynthesis.getVoices().filter(voice => /^(en|zh)/.test(voice.lang)).slice(0, 6).map(voice => voice.name)"))
+    if js("Boolean(bestLocalVoice('en'))"):
+        js("bookView.value = 'original'; bookView.onchange(); readBookPage.click()")
+        wait("document.querySelectorAll('.is-read').length === 1", 20)
+        first = js("[...document.querySelectorAll('.book-paragraph')].findIndex(node => node.classList.contains('is-read'))")
+        wait(f"[...document.querySelectorAll('.book-paragraph')].findIndex(node => node.classList.contains('is-read')) > {first}", 40)
+        js("stopBookVoice.click()")
+        print("Reading aloud OK")
+    js("bookshelfReader.close()")
+
+    # Exporting opens the system save screen.
+    js("exportSnapshot({state: {items: []}})")
+    for _ in range(20):
+        time.sleep(1)
+        if "documentsui" in adb("shell", "dumpsys", "activity", "activities").split("ResumedActivity", 1)[-1][:400]:
+            break
+    else:
+        raise AssertionError("The save screen did not open")
+    shot("save")
+    print("Backup export OK")

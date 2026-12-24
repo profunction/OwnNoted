@@ -1,0 +1,164 @@
+"""Try hard to crash the installed app. Any crash, freeze or page error fails the run."""
+import re
+import subprocess
+import time
+
+APP = "com.profunction.ownnoted"
+FAULTS = re.compile(rf"FATAL EXCEPTION|ANR in {APP}|Fatal signal|CONSOLE.*Uncaught")
+
+
+def adb(*args, check=True):
+    return subprocess.run(["adb", *args], check=check, capture_output=True, timeout=600).stdout.decode(errors="replace")
+
+
+def faults():
+    pids = {}
+    found = []
+    for line in adb("logcat", "-d", "-v", "threadtime").splitlines():
+        started = re.search(rf"Start proc (\d+):{re.escape(APP)}/", line)
+        if started:
+            pids[started[1]] = True
+        if FAULTS.search(line):
+            parts = line.split()
+            if f"ANR in {APP}" in line or (len(parts) > 2 and parts[2] in pids):
+                found.append(line)
+    return found
+
+
+def check(name):
+    time.sleep(3)
+    log = adb("logcat", "-d", "-v", "threadtime")
+    found = faults()
+    if found:
+        open("crash-log.txt", "w").write(log)
+        around = [line for line in log.splitlines() if any(line.split()[2:3] == bad.split()[2:3] for bad in found)]
+        raise AssertionError(f"{name}: " + "\n".join(found[:10]) + "\n" + "\n".join(around[-60:]))
+    print(name, "OK", flush=True)
+
+
+def start(*extra):
+    adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity", *extra)
+
+
+def monkey(events, seed):
+    # Random taps, swipes, typing and rotation inside the app.
+    result = subprocess.run(["adb", "shell", "monkey", "-p", APP, "-s", str(seed), "--throttle", "40",
+                             "--pct-syskeys", "0", "--pct-appswitch", "3", "--pct-rotation", "3", "--pct-anyevent", "0",
+                             "--ignore-security-exceptions", str(events)], capture_output=True, timeout=600)
+    output = result.stdout.decode(errors="replace")
+    assert "Events injected" in output and "CRASH" not in output and "NOT RESPONDING" not in output, output[-3000:]
+
+
+adb("logcat", "-G", "16M")
+adb("logcat", "-c")
+level = int(adb("shell", "getprop", "ro.build.version.sdk"))
+# Start from a fresh process, so that its number is in the log.
+adb("shell", "am", "force-stop", APP)
+start()
+time.sleep(6)
+if level < 34:
+    monkey(1000, 1)
+    check("Random input on an old phone")
+    raise SystemExit
+
+from test_app import js, shot, wait  # noqa: E402
+
+wait("typeof state === 'object' && Boolean(state)", 60)
+adb("shell", "pm", "grant", APP, "android.permission.POST_NOTIFICATIONS")
+
+# Jarvis: a typed request, then the microphone with and without permission.
+js("openJarvis(); handleJarvis('后天下午三点跟客户开会').then(() => 1)")
+wait("state.items.some(item => item.title === '跟客户开会' && item.time === '15:00')", 30)
+adb("shell", "pm", "grant", APP, "android.permission.RECORD_AUDIO")
+js("openJarvis(true)")
+time.sleep(4)
+shot("jarvis")
+for _ in range(15):
+    js("listenJarvis(); listenJarvis(); ownNotedStopListening()")
+js("listenJarvis(); 1")
+wait("jarvisOrb.dataset.state !== 'listening'", 45)
+print("Microphone result:", js("jarvisStatus.textContent"))
+js("jarvisDialog.close()")
+check("Jarvis")
+
+# A scheduled entry rings while the app is closed.
+js("""(() => { const at = new Date(Date.now() + 80000);
+  return change(data => data.items.unshift({id: 'ring', kind: 2, title: 'Ring now', body: '', created: Date.now(), folder: '',
+    date: iso(at), time: String(at.getHours()).padStart(2, '0') + ':' + String(at.getMinutes()).padStart(2, '0'), duration: 5})); })()""")
+time.sleep(2)
+adb("shell", "input", "keyevent", "3")
+adb("shell", "am", "kill", APP)
+for _ in range(100):
+    time.sleep(1)
+    if "Ring now" in adb("shell", "dumpsys", "notification", "--noredact"):
+        break
+else:
+    raise AssertionError("The reminder did not appear")
+check("Reminder while closed")
+
+# Refusing a permission is an answer, not a crash. Revoking one restarts the process.
+adb("shell", "pm", "revoke", APP, "android.permission.RECORD_AUDIO")
+start()
+wait("typeof state === 'object' && Boolean(state)", 60)
+js("openJarvis(true)")
+time.sleep(3)
+adb("shell", "input", "keyevent", "4")
+wait("jarvisOrb.dataset.state !== 'listening'", 45)
+js("jarvisDialog.open && jarvisDialog.close(); 1")
+check("Refused microphone")
+
+# Odd launches, and leaving and returning quickly.
+for _ in range(12):
+    start("-a", f"{APP}.JARVIS")
+    adb("shell", "input", "keyevent", "3")
+    start("-a", "android.intent.action.ASSIST")
+    adb("shell", "input", "keyevent", "4")
+start()
+check("Leaving and returning")
+
+# Android closes the screen as soon as it is left.
+adb("shell", "settings", "put", "global", "always_finish_activities", "1")
+for _ in range(8):
+    start()
+    time.sleep(0.6)
+    adb("shell", "input", "keyevent", "3")
+adb("shell", "settings", "put", "global", "always_finish_activities", "0")
+adb("shell", "am", "force-stop", APP)
+start()
+wait("typeof state === 'object' && Boolean(state)", 60)
+check("Screen reclaimed by Android")
+
+# Losing the page process must bring the page back with its notes.
+adb("root")
+time.sleep(4)
+adb("wait-for-device")
+for _ in range(3):
+    renderer = [line.split()[1] for line in adb("shell", "ps", "-A").splitlines() if "sandboxed_process" in line]
+    assert renderer, "No page process found"
+    for number in renderer:
+        adb("shell", "kill", "-9", number, check=False)
+    time.sleep(5)
+    start()
+    wait("typeof state === 'object' && Boolean(state)", 60)
+    assert js("state.items.some(item => item.id === 'ring')")
+check("Lost page process")
+
+# Large notebook.
+js("""change(data => { for (let i = 0; i < 3000; i++) data.items.push({id: 'many' + i, kind: i % 4 === 2 ? 2 : i % 2, title: 'Entry ' + i,
+  body: 'text '.repeat(40), created: Date.now() - i * 60000, folder: '', date: i % 4 === 2 ? iso(new Date(Date.now() + (i % 200) * 864e5)) : '',
+  time: i % 4 === 2 ? '08:00' : '', duration: 30}); })""", 90)
+for view in (0, 1, 2, 3, 5, 6, 7, 8, 9, 11, 10):
+    js(f"document.querySelector('dialog[open]')?.close(); show({view}); 1")
+    time.sleep(0.7)
+assert js("state.items.length") > 3000
+check("3000 entries")
+
+for seed in (7, 21, 404, 1999):
+    start()
+    monkey(4000, seed)
+    check(f"4000 random actions, round {seed}")
+adb("shell", "am", "force-stop", APP)
+start()
+wait("typeof state === 'object' && Boolean(state)", 90)
+print("Still opens afterwards, entries:", js("state.items.length"))
+check("Final")

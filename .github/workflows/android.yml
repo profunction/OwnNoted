@@ -8,7 +8,11 @@ permissions:
 jobs:
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [26, 34, 35]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,6 +33,7 @@ jobs:
           gradle -p android assembleDebug assembleRelease --no-daemon --console=plain
           ls -l android/app/build/outputs/apk/*/
       - name: Keep the packages with this run
+        if: matrix.api == 34
         uses: actions/upload-artifact@v4
         with:
           name: OwnNoted-Android-unsigned
@@ -44,17 +49,20 @@ jobs:
       - name: Test on an emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_7
           disable-animations: true
           script: |
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-            python android/test_app.py
+            python android/test_${{ matrix.api == 26 && 'old' || 'app' }}.py
+            python android/test_stress.py
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: OwnNoted-Android-screens
-          path: '*.png'
+          name: OwnNoted-Android-screens-${{ matrix.api }}
+          path: |
+            *.png
+            crash-log.txt

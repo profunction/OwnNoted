@@ -1,4 +1,10 @@
 const translations = new Map([
+  ["也可以打字", "Or type here", "Atau taip di sini"],
+  ["说话", "Speak", "Bercakap"],
+  ["问 ChatGPT", "Ask ChatGPT", "Tanya ChatGPT"],
+  ["存成笔记", "Keep as a note", "Simpan sebagai nota"],
+  ["发送", "Send", "Hantar"],
+  ["语言", "Language", "Bahasa"],
   ["笔记只保存在这个应用里。卸载应用或清除应用数据会删除笔记，请定期导出备份。备份含图片和正文，请妥善保管。", "Notes are kept only in this app. Uninstalling it or clearing its data deletes them, so export backups regularly. Backups contain photos and text. Store them safely.", "Nota disimpan dalam aplikasi ini sahaja. Menyahpasang atau mengosongkan datanya akan memadam nota, jadi eksport sandaran dengan kerap. Sandaran mengandungi gambar dan teks. Simpan dengan selamat."],
   ["全部功能", "All features", "Semua ciri"],
   ["记录和项目", "Records and projects", "Rekod dan projek"],

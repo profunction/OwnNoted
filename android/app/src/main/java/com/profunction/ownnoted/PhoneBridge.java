@@ -5,6 +5,7 @@ import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
 import android.util.Base64;
+import android.util.Log;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 
@@ -27,7 +28,7 @@ class PhoneBridge {
     private final WebView page;
     private final TextToSpeech speech;
     private final Map<String, Translator> translators = new HashMap<>();
-    private volatile boolean speechReady;
+    private volatile boolean speechReady, closed;
 
     PhoneBridge(MainActivity app, WebView page) {
         this.app = app;
@@ -43,8 +44,13 @@ class PhoneBridge {
         });
     }
 
+    /** Work that arrives after the screen has closed is dropped. */
+    private void onScreen(Runnable work) {
+        app.runOnUiThread(() -> { if (!closed) work.run(); });
+    }
+
     private void run(String script) {
-        page.post(() -> page.evaluateJavascript(script, null));
+        page.post(() -> { if (!closed) page.evaluateJavascript(script, null); });
     }
 
     private void reply(String id, boolean ok, String value) {
@@ -81,11 +87,35 @@ class PhoneBridge {
     }
 
     @JavascriptInterface
+    public void listen(String id, String language) {
+        onScreen(() -> app.listen(language, new Listener.Result() {
+            @Override public void part(String text) { run("ownNotedHeard(" + JSONObject.quote(text) + ")"); }
+            @Override public void end(boolean ok, String value) { reply(id, ok, value); }
+        }));
+    }
+
+    @JavascriptInterface
+    public void stopListening() {
+        onScreen(app::stopListening);
+    }
+
+    @JavascriptInterface
+    public void setReminders(String list) {
+        try {
+            Reminders.replace(app.getApplicationContext(), list);
+        } catch (JSONException | RuntimeException failed) {
+            Log.w("OwnNoted", "Reminders were not updated", failed);
+        }
+        if (!"[]".equals(list)) onScreen(app::allowNotices);
+    }
+
+    @JavascriptInterface
     public void stopSpeaking() {
         speech.stop();
     }
 
     private synchronized Translator translator(String from, String to) {
+        if (closed) throw new IllegalStateException("Closed");
         return translators.computeIfAbsent(from + to, key -> Translation.getClient(
                 new TranslatorOptions.Builder().setSourceLanguage(from).setTargetLanguage(to).build()));
     }
@@ -107,12 +137,18 @@ class PhoneBridge {
 
     @JavascriptInterface
     public void saveFile(String name, String content) {
-        byte[] bytes = Base64.decode(content, Base64.DEFAULT);
-        app.runOnUiThread(() -> app.saveFile(name, bytes));
+        try {
+            byte[] bytes = Base64.decode(content, Base64.DEFAULT);
+            onScreen(() -> app.saveFile(name, bytes));
+        } catch (IllegalArgumentException | OutOfMemoryError failed) {
+            onScreen(() -> app.say("保存失败 / Could not save"));
+        }
     }
 
     synchronized void close() {
+        closed = true;
         speech.shutdown();
         for (Translator translator : translators.values()) translator.close();
+        translators.clear();
     }
 }
