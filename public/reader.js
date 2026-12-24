@@ -1,0 +1,440 @@
+const bookshelfReader = $("bookshelfReader");
+const bookVoice = window.speechSynthesis;
+const neuralVoice = "ownnoted-neural";
+const readerPreferences = { view: "original", script: "simplified", rate: "1", zh: "", en: "" };
+try { Object.assign(readerPreferences, JSON.parse(localStorage.getItem("OwnNoted.reader"))); } catch {}
+let currentBook, bookPages = [], bookPage = 0, bookParagraphs = [];
+let openingRun = 0, translationRun = 0, readingRun = 0, stopNeural = () => {};
+let chosenWord, chosenPassage = "";
+
+function saveReaderPreference(key, value) {
+  readerPreferences[key] = value;
+  try { localStorage.setItem("OwnNoted.reader", JSON.stringify(readerPreferences)); } catch {}
+}
+async function unpackText(value) {
+  const bytes = Uint8Array.from(atob(value), letter => letter.charCodeAt(0));
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new Response(stream).text();
+}
+const splitParagraphs = page => page.split(/\n\s*\n/);
+const toSimplified = OpenCC.Converter({ from: "t", to: "cn" });
+const showChinese = text => readerPreferences.script === "simplified" ? toSimplified(text) : text;
+const otherLanguage = language => language === "zh" ? "en" : "zh";
+
+async function openShelfBook(book) {
+  const run = ++openingRun;
+  let pages;
+  try { pages = JSON.parse(await unpackText(book.packed)); }
+  catch { $("sync").textContent = tr("无法打开这本书，请更新浏览器后再试。"); return; }
+  if (run !== openingRun) return;
+  currentBook = book;
+  bookPages = pages;
+  try { bookPage = Math.max(0, Math.min(pages.length - 1, Number(localStorage.getItem(`OwnNoted.reading.${book.id}`)) || 0)); }
+  catch { bookPage = 0; }
+  $("bookView").value = readerPreferences.view;
+  $("bookScript").value = readerPreferences.script;
+  $("bookRate").value = readerPreferences.rate;
+  if (!bookshelfReader.open) bookshelfReader.showModal();
+  showBookPage();
+}
+
+function showBookPage() {
+  stopShelfReading();
+  closeWordPanel();
+  $("bookshelfReaderTitle").textContent = bookTitle(currentBook);
+  $("bookAuthor").textContent = currentBook.author;
+  $("bookOriginal").href = gutenbergUrl(currentBook.id);
+  bookParagraphs = splitParagraphs(bookPages[bookPage]).map(source => ({ source, translation: "" }));
+  const content = $("bookText");
+  content.replaceChildren(...bookParagraphs.map(entry => {
+    const block = element("div", "", "book-paragraph");
+    entry.original = element("p", "", "book-source");
+    entry.original.lang = currentBook.lang;
+    entry.translated = element("p", "", "book-translation");
+    entry.translated.lang = otherLanguage(currentBook.lang);
+    block.append(entry.original, entry.translated);
+    entry.block = block;
+    return block;
+  }));
+  content.scrollTop = 0;
+  $("bookPageNumber").textContent = `${bookPage + 1} / ${bookPages.length}`;
+  $("previousBookPage").disabled = bookPage === 0;
+  $("nextBookPage").disabled = bookPage === bookPages.length - 1;
+  try { localStorage.setItem(`OwnNoted.reading.${currentBook.id}`, String(bookPage)); } catch {}
+  drawBookText();
+  listBookVoices();
+  translateBookPage();
+}
+function drawBookText() {
+  const { view } = readerPreferences;
+  for (const entry of bookParagraphs) {
+    const zh = currentBook.lang === "zh";
+    entry.original.textContent = zh ? showChinese(entry.source) : entry.source;
+    entry.translated.textContent = entry.translation;
+    entry.translated.hidden = view === "original" || !entry.translation;
+    // Keep the original in place until its translation arrives.
+    entry.original.hidden = view === "translation" && Boolean(entry.translation);
+  }
+  $("bookScript").hidden = currentBook.lang !== "zh";
+}
+$("previousBookPage").onclick = () => { bookPage--; showBookPage(); };
+$("nextBookPage").onclick = () => { bookPage++; showBookPage(); };
+$("closeBookReader").onclick = () => bookshelfReader.close();
+bookshelfReader.onclose = () => { openingRun++; translationRun++; stopShelfReading(); closeWordPanel(); };
+$("bookView").onchange = () => {
+  saveReaderPreference("view", $("bookView").value);
+  stopShelfReading();
+  drawBookText();
+  listBookVoices();
+  translateBookPage();
+};
+$("bookScript").onchange = () => {
+  saveReaderPreference("script", $("bookScript").value);
+  stopShelfReading();
+  drawBookText();
+};
+
+// Translation: a printed edition if the book has one, otherwise a model on this computer.
+const parallelBooks = new Map();
+async function printedTranslation(id) {
+  if (!bookshelfParallel[id]) return null;
+  if (!parallelBooks.has(id)) parallelBooks.set(id, JSON.parse(await unpackText(bookshelfParallel[id])));
+  return parallelBooks.get(id);
+}
+const translationStore = new Promise(resolve => {
+  try {
+    const request = indexedDB.open("OwnNoted-Reader", 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("translations");
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => resolve(null);
+  } catch { resolve(null); }
+});
+async function savedTranslation(key, value) {
+  const store = await translationStore;
+  if (!store) return "";
+  return new Promise(resolve => {
+    const entries = store.transaction("translations", value ? "readwrite" : "readonly").objectStore("translations");
+    const request = value ? entries.put(value, key) : entries.get(key);
+    request.onsuccess = () => resolve(value || request.result || "");
+    request.onerror = () => resolve(value || "");
+  });
+}
+const browserTranslators = new Map();
+function browserTranslator(from, to, onProgress) {
+  const pair = { sourceLanguage: from === "zh" ? "zh-Hant" : from, targetLanguage: to };
+  if (!browserTranslators.has(from)) {
+    const pending = Translator.create({ ...pair, monitor: watch => watch.addEventListener("downloadprogress", event =>
+      onProgress(Math.round(event.loaded * 100))) });
+    browserTranslators.set(from, pending);
+    pending.catch(() => browserTranslators.delete(from));
+  }
+  return browserTranslators.get(from);
+}
+async function localModelTranslation(text, to) {
+  const answer = await askLocalAI(text, "", to === "zh" ? "translate-zh" : "translate-en");
+  return answer.trim();
+}
+function textChunks(text, language, limit) {
+  const sentences = new Intl.Segmenter(language, { granularity: "sentence" }).segment(text);
+  const chunks = [];
+  for (const { segment } of sentences) {
+    if (chunks.length && chunks.at(-1).length + segment.length <= limit) chunks[chunks.length - 1] += segment;
+    else chunks.push(segment);
+  }
+  return chunks;
+}
+async function translateBookPage() {
+  const run = ++translationRun;
+  const status = $("bookTranslationStatus");
+  status.textContent = "";
+  if (readerPreferences.view === "original") return;
+  const book = currentBook, page = bookPage, entries = bookParagraphs;
+  const from = book.lang, to = otherLanguage(from);
+  const active = () => run === translationRun && bookshelfReader.open;
+  const printed = await printedTranslation(book.id);
+  if (!active()) return;
+  if (printed) {
+    entries.forEach((entry, index) => { entry.translation = printed[page][index]; });
+    drawBookText();
+    status.textContent = tr("英译：James Legge（公版）");
+    return;
+  }
+  const engine = desktopAI ? "local" : "Translator" in self ? "browser" : "";
+  if (!engine) {
+    status.textContent = tr("此浏览器没有本机翻译。请用电脑版 Chrome 138 或以上版本，或用桌面版配合本机模型。");
+    return;
+  }
+  try {
+    let translate;
+    for (const [index, entry] of entries.entries()) {
+      if (!/\p{L}/u.test(entry.source)) continue;
+      const key = `${engine}:${book.id}:${page}:${index}`;
+      let result = await savedTranslation(key);
+      if (!active()) return;
+      if (!result) {
+        if (!translate) {
+          status.textContent = tr("正在准备翻译…");
+          if (engine === "browser") {
+            const translator = await browserTranslator(from, to, percent => {
+              if (active()) status.textContent = `${tr("正在下载翻译模型…")} ${percent}%`;
+            });
+            translate = text => translator.translate(text);
+          } else translate = text => localModelTranslation(text, to);
+        }
+        const plain = from === "en" ? entry.source.replace(/\s*\n\s*/g, " ").trim() : entry.source;
+        const parts = [];
+        for (const chunk of textChunks(plain, from, 1200)) {
+          parts.push(await translate(chunk));
+          if (!active()) return;
+        }
+        result = parts.join(to === "en" ? " " : "");
+        await savedTranslation(key, result);
+        if (!active()) return;
+      }
+      entry.translation = result;
+      drawBookText();
+      status.textContent = `${tr("翻译中")} ${index + 1} / ${entries.length}`;
+    }
+    status.textContent = tr("机器翻译，可能有误，请对照原文。");
+  } catch (error) {
+    if (active()) status.textContent = `${tr("翻译未完成。")} ${engine === "local" ? error.message : tr("请检查网络和可用空间后重新选择「双语对照」。")}`;
+  }
+}
+
+// Word meanings, review cards and passages.
+let dictionaryEntries;
+async function lookUpWord(word) {
+  dictionaryEntries ||= unpackText(bookshelfDictionary).then(text => new Map(text.split("\n").map(line => {
+    const [name, phonetic, meaning] = line.split("\t");
+    return [name, { phonetic, meaning }];
+  })));
+  const entries = await dictionaryEntries;
+  const name = word.toLowerCase().replaceAll("’", "'");
+  return entries.get(name) || entries.get(name.replace(/'s?$/, ""));
+}
+function closeWordPanel() {
+  chosenWord = undefined;
+  chosenPassage = "";
+  $("wordPanel").hidden = true;
+}
+function wordAt(event) {
+  const spot = document.caretPositionFromPoint?.(event.clientX, event.clientY);
+  const range = spot ? null : document.caretRangeFromPoint?.(event.clientX, event.clientY);
+  const node = spot?.offsetNode || range?.startContainer, offset = spot?.offset ?? range?.startOffset;
+  if (node?.nodeType !== Node.TEXT_NODE || node.parentElement.lang !== "en") return null;
+  for (const match of node.data.matchAll(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)) {
+    if (offset < match.index || offset > match.index + match[0].length) continue;
+    const box = document.createRange();
+    box.setStart(node, match.index);
+    box.setEnd(node, match.index + match[0].length);
+    const hit = [...box.getClientRects()].some(rect => event.clientX >= rect.left - 2 && event.clientX <= rect.right + 2 &&
+      event.clientY >= rect.top - 2 && event.clientY <= rect.bottom + 2);
+    if (!hit) return null;
+    const sentence = [...new Intl.Segmenter("en", { granularity: "sentence" }).segment(node.data)]
+      .find(part => match.index < part.index + part.segment.length).segment.replace(/\s+/g, " ").trim();
+    return { word: match[0], sentence };
+  }
+  return null;
+}
+$("bookText").onclick = async event => {
+  if (!getSelection().isCollapsed) return;
+  const picked = wordAt(event);
+  if (!picked) { closeWordPanel(); return; }
+  const entry = await lookUpWord(picked.word);
+  if (!bookshelfReader.open) return;
+  chosenPassage = "";
+  chosenWord = { ...picked, meaning: entry?.meaning || "" };
+  $("wordName").textContent = picked.word;
+  $("wordPhonetic").textContent = entry?.phonetic ? `/${entry.phonetic}/` : "";
+  $("wordMeaning").textContent = entry?.meaning || tr("词典里没有这个词。");
+  $("wordStatus").textContent = "";
+  $("speakWord").hidden = false;
+  $("saveWord").hidden = !entry;
+  $("savePassage").hidden = true;
+  $("wordPanel").hidden = false;
+};
+document.addEventListener("selectionchange", () => {
+  if (!bookshelfReader.open) return;
+  const selection = getSelection(), text = selection.toString().trim();
+  if (!text || text === chosenPassage || !$("bookText").contains(selection.anchorNode) || !$("bookText").contains(selection.focusNode)) return;
+  chosenWord = undefined;
+  chosenPassage = text;
+  $("wordName").textContent = tr("已选文字");
+  $("wordPhonetic").textContent = "";
+  $("wordMeaning").textContent = text.length > 120 ? text.slice(0, 120) + "…" : text;
+  $("wordStatus").textContent = "";
+  $("speakWord").hidden = $("saveWord").hidden = true;
+  $("savePassage").hidden = false;
+  $("wordPanel").hidden = false;
+});
+$("closeWord").onclick = closeWordPanel;
+$("speakWord").onclick = () => {
+  if (!chosenWord) return;
+  stopShelfReading();
+  speakPassages([{ text: chosenWord.word }], "en");
+};
+$("saveWord").onclick = async () => {
+  const picked = chosenWord;
+  if (!picked) return;
+  const lessonId = "word-" + picked.word.toLowerCase();
+  if ((state.cards || []).some(card => card.lessonId === lessonId)) {
+    $("wordStatus").textContent = tr("这个词已在复习卡里");
+    return;
+  }
+  $("saveWord").disabled = true;
+  const saved = await change(data => (data.cards ||= []).push({
+    id: crypto.randomUUID(), noteId: "", lessonId,
+    question: `${picked.word}\n\n${picked.sentence}`, answer: picked.meaning, schedule: FSRS.createEmptyCard(),
+  }));
+  $("saveWord").disabled = false;
+  $("wordStatus").textContent = tr(saved ? "已加入复习卡" : "保存失败，请重试");
+};
+$("savePassage").onmousedown = event => event.preventDefault();
+$("savePassage").onclick = async () => {
+  const passage = chosenPassage, title = bookTitle(currentBook);
+  if (!passage) return;
+  $("savePassage").disabled = true;
+  const place = copyForLanguage(`第 ${bookPage + 1} 页`, `page ${bookPage + 1}`, `halaman ${bookPage + 1}`);
+  const saved = await change(data => data.items.unshift({
+    id: crypto.randomUUID(), title: `${tr("摘录")} · ${title}`, kind: 0, created: Date.now(), folder: "",
+    body: `${passage}\n\n${title} · ${currentBook.author} · ${place}`,
+  }));
+  $("savePassage").disabled = false;
+  $("wordStatus").textContent = tr(saved ? "已存为笔记" : "保存失败，请重试");
+};
+
+// Reading aloud.
+const spokenLanguage = () => readerPreferences.view === "translation" ? otherLanguage(currentBook.lang) : currentBook.lang;
+function listBookVoices() {
+  if (!currentBook) return;
+  const language = spokenLanguage(), select = $("bookVoice");
+  const options = desktopAI ? [new Option(tr("OwnNoted 自然语音（离线）"), neuralVoice)] : [];
+  for (const voice of rankedVoices(language)) {
+    options.push(new Option(`${voice.name || voice.lang}${voice.localService ? "" : ` · ${tr("需联网")}`}`, voice.voiceURI || voice.name || voice.lang));
+  }
+  select.replaceChildren(...options);
+  const chosen = options.find(option => option.value === readerPreferences[language]);
+  if (chosen) select.value = chosen.value;
+  select.disabled = !options.length;
+}
+bookVoice?.addEventListener?.("voiceschanged", listBookVoices);
+$("bookVoice").onchange = () => { saveReaderPreference(spokenLanguage(), $("bookVoice").value); stopShelfReading(); };
+$("bookRate").onchange = () => { saveReaderPreference("rate", $("bookRate").value); stopShelfReading(); };
+
+function stopShelfReading() {
+  readingRun++;
+  bookVoice?.cancel();
+  stopNeural();
+  for (const entry of bookParagraphs) entry.block?.classList.remove("is-read");
+  $("readBookPage").disabled = false;
+  $("pauseBookVoice").disabled = $("stopBookVoice").disabled = true;
+  $("pauseBookVoice").textContent = tr("暂停");
+  $("bookVoiceStatus").textContent = "";
+}
+$("stopBookVoice").onclick = stopShelfReading;
+let neuralAudio;
+$("pauseBookVoice").onclick = async () => {
+  let paused;
+  if (neuralAudio) {
+    paused = neuralAudio.state !== "suspended";
+    await (paused ? neuralAudio.suspend() : neuralAudio.resume());
+  } else {
+    if (bookVoice.paused) bookVoice.resume();
+    else bookVoice.pause();
+    paused = bookVoice.paused;
+  }
+  $("pauseBookVoice").textContent = tr(paused ? "继续" : "暂停");
+};
+$("readBookPage").onclick = () => {
+  stopShelfReading();
+  const translated = readerPreferences.view === "translation";
+  const passages = bookParagraphs.map(entry => ({
+    text: translated ? entry.translation : entry.source, block: entry.block,
+  })).filter(passage => /[\p{L}\p{N}]/u.test(passage.text));
+  if (!passages.length) {
+    $("bookVoiceStatus").textContent = tr("请等这一页翻译完再朗读。");
+    return;
+  }
+  speakPassages(passages, spokenLanguage());
+};
+
+function speakPassages(passages, language) {
+  const wanted = readerPreferences[language];
+  const neural = desktopAI && (!wanted || wanted === neuralVoice);
+  const voices = rankedVoices(language);
+  const voice = voices.find(item => wanted && (item.voiceURI || item.name || item.lang) === wanted) || voices.find(item => item.localService);
+  if (!neural && !voice) {
+    $("bookVoiceStatus").textContent = tr(voices.length ? "请先在声音列表里选一个声音。联网声音会把朗读文字发送给浏览器厂商。"
+      : "找不到此语言的本机声音，请在系统的朗读设置下载声音后再试。");
+    return;
+  }
+  const run = readingRun;
+  const chunks = passages.flatMap(({ text, block }) => {
+    const spoken = (language === "zh" ? toSimplified(text) : text.replace(/_/g, "")).replace(/\s*\n\s*/g, language === "zh" ? "" : " ");
+    const sentences = new Intl.Segmenter(language, { granularity: "sentence" }).segment(spoken);
+    return [...sentences].flatMap(({ segment }) => segment.trim().match(/.{1,210}(?:\s+|$)|.{1,210}/gu) || [])
+      .filter(part => /[\p{L}\p{N}]/u.test(part)).map(part => ({ text: part, block }));
+  });
+  const active = () => run === readingRun && bookshelfReader.open;
+  const mark = block => {
+    if (!block || block.classList.contains("is-read")) return;
+    for (const entry of bookParagraphs) entry.block.classList.toggle("is-read", entry.block === block);
+    block.scrollIntoView({ block: "nearest" });
+  };
+  const fail = () => {
+    if (!active()) return;
+    stopShelfReading();
+    $("bookVoiceStatus").textContent = tr("无法朗读，请检查系统声音设置。");
+  };
+  $("readBookPage").disabled = true;
+  $("pauseBookVoice").disabled = $("stopBookVoice").disabled = false;
+  if (neural) {
+    playNeural(chunks, language, active, mark).then(() => { if (active()) stopShelfReading(); }, fail);
+    return;
+  }
+  const read = index => {
+    if (!active()) return;
+    if (!chunks[index]) { stopShelfReading(); return; }
+    const speech = new SpeechSynthesisUtterance(chunks[index].text);
+    speech.voice = voice;
+    speech.lang = voice.lang;
+    speech.rate = Number(readerPreferences.rate);
+    speech.onend = () => read(index + 1);
+    speech.onerror = fail;
+    mark(chunks[index].block);
+    bookVoice.speak(speech);
+  };
+  read(0);
+}
+async function playNeural(chunks, language, active, mark) {
+  const audio = new AudioContext();
+  neuralAudio = audio;
+  stopNeural = () => { stopNeural = () => {}; neuralAudio = undefined; audio.close(); };
+  $("bookVoiceStatus").textContent = tr("正在准备声音…");
+  const load = async chunk => {
+    const response = await fetch("/api/speak", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: chunk.text, language, rate: Number(readerPreferences.rate) }),
+    });
+    if (!response.ok) throw Error("Speech synthesis failed");
+    const samples = new Float32Array(await response.arrayBuffer());
+    return { samples, rate: Number(response.headers.get("X-Sample-Rate")) };
+  };
+  let next = load(chunks[0]);
+  for (const [index, chunk] of chunks.entries()) {
+    const { samples, rate } = await next;
+    if (!active()) return;
+    // Prepare the following sentence while this one plays.
+    if (chunks[index + 1]) { next = load(chunks[index + 1]); next.catch(() => {}); }
+    $("bookVoiceStatus").textContent = "";
+    mark(chunk.block);
+    if (!samples.length) continue;
+    const buffer = audio.createBuffer(1, samples.length, rate);
+    buffer.copyToChannel(samples, 0);
+    const player = audio.createBufferSource();
+    player.buffer = buffer;
+    player.connect(audio.destination);
+    await new Promise(resolve => { player.onended = resolve; player.start(); });
+    if (!active()) return;
+  }
+}

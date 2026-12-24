@@ -29,6 +29,7 @@ function meetingBusy() {
 
 function refreshMeetingUI() {
   if (!state) return;
+  $("projectMeeting").disabled = Boolean(meetingBusy());
   renderMeetingTools(view === 1 ? notebookItem(notebookSelection) : null);
 }
 
@@ -79,7 +80,7 @@ async function saveMeetingTranscript(session) {
     else data.items.unshift({
       id: session.transcriptId, kind: 0, created: Date.now(), recordingOf: session.meetingId,
       title: session.title + " · " + tr("会议逐字稿"), body: lines.join("\n"),
-      links: [session.meetingId], folder: "",
+      links: [session.meetingId], folder: "", ...(session.project && { project: session.project }),
     });
   });
   if (ok) session.savedCount += lines.length;
@@ -98,6 +99,7 @@ async function createMeetingSummary(session) {
       id: crypto.randomUUID(), kind: 0, created: Date.now(), folder: "",
       title: session.title + " · " + tr("会议摘要"), body: summary,
       links: [session.meetingId, transcript.id], summaryOfTranscript: transcript.id,
+      ...(transcript.project && { project: transcript.project }),
     }));
     session.status = tr(saved ? "逐字稿与会议摘要已保存" : "逐字稿已保存，摘要保存失败");
   } catch (error) {
@@ -128,7 +130,7 @@ function queueMeetingSegment(session, samples) {
 async function startMeetingAudio(item) {
   if (meetingBusy() || !(await flushNotebook()) || meetingBusy()) return;
   const session = {
-    meetingId: item.id, title: item.title, transcriptId: crypto.randomUUID(), phase: "starting",
+    meetingId: item.id, title: item.title, project: item.project, transcriptId: crypto.randomUUID(), phase: "starting",
     status: tr("正在打开麦克风…"), pending: Promise.resolve(), lines: [], savedCount: 0, transcribed: 0,
   };
   meetingSession = session;
@@ -162,6 +164,29 @@ async function startMeetingAudio(item) {
   }
   refreshMeetingUI();
 }
+
+// One press in a project creates the meeting record there and starts listening.
+async function startProjectMeeting() {
+  const project = projectId, control = $("projectMeeting");
+  if (!project || meetingBusy()) return;
+  control.disabled = true;
+  const template = noteTemplates.find(entry => entry.id === "meeting");
+  const blocks = templateBlocks(template), now = new Date();
+  const time = `${iso(now)} ${hhmm(now.getHours() * 60 + now.getMinutes())}`;
+  const title = `${tr("会议")} · ${projects().find(entry => entry.id === project).name} · ${time}`;
+  blocks[0].content = title;
+  const meeting = {
+    id: crypto.randomUUID(), kind: 0, created: Date.now(), folder: "", project, title,
+    body: blockText(blocks).slice(1).join("\n"), richBlocks: blocks, templateId: template.id,
+  };
+  const saved = await change(data => data.items.unshift(meeting));
+  control.disabled = false;
+  $("feedback").textContent = tr(!saved ? "未保存，请稍后重试" : desktopAI ? "" : "已建立会议记录。录音和自动总结需要桌面版。");
+  if (!saved) return;
+  if (desktopAI) await startMeetingAudio(meeting);
+  else goToNote(meeting.id);
+}
+$("projectMeeting").onclick = startProjectMeeting;
 
 async function finishMeetingAudio(session) {
   if (!["recording", "unsaved"].includes(session.phase)) return;

@@ -108,6 +108,7 @@
                 multiple
                 accept="image/jpeg,image/png,image/webp"
               />
+              <button id="projectMeeting" type="button">开始会议</button>
               <small>Ctrl + Enter</small>
               <button class="primary" id="send">发送</button>
             </div>
@@ -310,12 +311,33 @@
       <button id="closeBookReader" type="button" aria-label="关闭">×</button>
     </div>
     <div class="book-reader-voice feature-links">
+      <select id="bookView" aria-label="显示方式">
+        <option value="original">原文</option><option value="both">双语对照</option><option value="translation">译文</option>
+      </select>
+      <select id="bookScript" aria-label="中文字体" hidden>
+        <option value="simplified">简体</option><option value="original">原书字体</option>
+      </select>
       <button id="readBookPage" type="button">朗读本页</button>
       <button id="pauseBookVoice" type="button" disabled>暂停</button>
       <button id="stopBookVoice" type="button" disabled>停止朗读</button>
+      <select id="bookVoice" aria-label="声音"></select>
+      <select id="bookRate" aria-label="语速">
+        <option value="0.8">0.8×</option><option value="1">1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option>
+      </select>
       <small id="bookVoiceStatus" role="status"></small>
+      <small id="bookTranslationStatus" role="status"></small>
     </div>
     <div id="bookText" tabindex="0"></div>
+    <section id="wordPanel" aria-label="单词和摘录" hidden>
+      <div><strong id="wordName"></strong> <span id="wordPhonetic"></span>
+        <p id="wordMeaning"></p><small id="wordStatus" role="status"></small></div>
+      <div class="feature-links">
+        <button id="speakWord" type="button">读单词</button>
+        <button id="saveWord" type="button">加入复习卡</button>
+        <button id="savePassage" type="button">存为笔记</button>
+        <button id="closeWord" type="button" aria-label="关闭">×</button>
+      </div>
+    </section>
     <footer class="book-reader-footer feature-links">
       <button id="previousBookPage" type="button">上一页</button>
       <span id="bookPageNumber" aria-live="polite"></span>
@@ -511,8 +533,13 @@
   <script src="learning.js"></script>
   <script src="bookshelf-resources.js"></script>
   <script src="bookshelf-books.js"></script>
+  <script src="bookshelf-language.js"></script>
   <script src="bookshelf-occupations.js"></script>
+  <script src="career-books.js"></script>
+  <script src="vendor/opencc-t2cn.js"></script>
+  <script src="speech-voices.js"></script>
   <script src="bookshelf.js"></script>
+  <script src="reader.js"></script>
   <script src="daily-study.js"></script>
   <script src="note-templates.js"></script>
   <script src="vendor/cafe-three.js"></script>

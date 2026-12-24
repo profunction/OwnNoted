@@ -107,7 +107,7 @@ function card(x) {
     ? x.date + " · " + x.time + " – " + hhmm(mins(x.time) + durationOf(x))
     : [tr("笔记"), tr("待办"), "", tr("已完成")][x.kind];
   return `<div class="row card ${x.kind === 3 ? "done" : ""}" data-id="${state.items.indexOf(x)}">
-    <div class="record"><button class="edit"><small>${projectLabel(x)}${esc(time)} · ${x.rounds || 0} 次专注</small><br>${esc(x.title)}<p>${esc(view === 6 ? x.body : x.body.slice(0, 120))}</p></button>${gallery(x)}</div>
+    <div class="record"><button class="edit"><small>${projectLabel(x)}${esc(time)} · ${x.rounds || 0} 次专注</small><br>${esc(x.title)}<p>${esc(view === 6 && !x.recordingOf ? x.body : x.body.slice(0, 120))}</p></button>${gallery(x)}</div>
     ${x.kind !== 3 ? '<button class="go">▶ 专注</button><button class="check">完成</button>' : ""}</div>`;
 }
 function render() {
@@ -225,7 +225,7 @@ function render() {
   if ($("create")) $("create").onclick = () => $("add").click();
   $("content").querySelectorAll("[data-id]").forEach((el) => {
     const x = items[el.dataset.id];
-    el.querySelector(".edit").onclick = () => edit(x);
+    el.querySelector(".edit").onclick = () => view === 6 && (x.templateId === "meeting" || x.recordingOf || x.summaryOfTranscript) ? goToNote(x.id) : edit(x);
     if (x.kind !== 3) {
       el.querySelector(".go").onclick = () => begin("focus", 25, x);
       el.querySelector(".check").onclick = () =>

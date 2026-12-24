@@ -76,7 +76,7 @@ function showCafePractice() {
 
   function speak(text, status) {
     const engine = window.speechSynthesis;
-    const voice = engine?.getVoices().find(entry => entry.localService && /^en[-_]/i.test(entry.lang));
+    const voice = engine && bestLocalVoice("en");
     if (!voice) {
       status.textContent = tr("这台设备没有可用的本机英文语音，可以读屏幕上的台词。");
       return;

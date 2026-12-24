@@ -3,6 +3,7 @@
 import sys, json, plistlib, shutil, hashlib, subprocess, tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw
+from speech_files import copy_speech
 
 root = Path(__file__).resolve().parents[1]
 cache = root / ".mac"
@@ -39,6 +40,18 @@ model = download(
     "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.tar.bz2",
     "911b2083efd7c0dca2ac3b358b75222660dc09fb716d64fbfc417ba6c99ff3de",
 )
+chinese_voice = download(
+    "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/matcha-icefall-zh-en.tar.bz2",
+    "271b804af570400d3bcdcb53bf6e53cc9f75180ee763b9f13eb5eaf2b0d086ef",
+)
+english_voice = download(
+    "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-cori-high.tar.bz2",
+    "42922f07738fcde2e49eed4e959635692f73b933de35a6b7c1010162ff566292",
+)
+vocoder = download(
+    "https://github.com/k2-fsa/sherpa-onnx/releases/download/vocoder-models/vocos-16khz-univ.onnx",
+    "b599142a1fb8ff03de3e84ac35ff537c619e56f4267a6fe894851a42844acf9e",
+)
 work = Path(tempfile.mkdtemp(dir=cache))
 run("ditto", "-xk", electron, work)
 app = work / "OwnNoted.app"
@@ -48,7 +61,7 @@ res = contents / "Resources"
 (res / "default_app.asar").unlink()
 data = res / "app"
 data.mkdir()
-for name in ["main.cjs", "storage.cjs", "voice.cjs", "package.json", "package-lock.json"]:
+for name in ["main.cjs", "storage.cjs", "voice.cjs", "speech.cjs", "package.json", "package-lock.json"]:
     shutil.copy(root / "desktop" / name, data / name)
 shutil.copytree(root / "desktop/notices", data / "notices")
 for name in ["LICENSE", "LICENSES.chromium.html"]:
@@ -73,6 +86,7 @@ if not model_dir.exists():
 (data / "model").mkdir()
 for name in ["base-encoder.int8.onnx", "base-decoder.int8.onnx", "base-tokens.txt"]:
     shutil.copy(model_dir / name, data / "model" / name)
+copy_speech(chinese_voice, english_voice, vocoder, data / "speech")
 info = contents / "Info.plist"
 meta = plistlib.load(info.open("rb"))
 version = json.loads((data / "package.json").read_text())["version"]

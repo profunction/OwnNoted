@@ -24,10 +24,20 @@ const bookSubjects = {
   economics: ["经济", "Economics", "Ekonomi"], memoir: ["传记", "Memoir", "Biografi"],
   business: ["商业", "Business", "Perniagaan"], speaking: ["沟通", "Communication", "Komunikasi"],
   fiction: ["文学", "Fiction", "Fiksyen"], philosophy: ["哲学", "Philosophy", "Falsafah"],
+  management: ["管理与公共事务", "Management and public affairs", "Pengurusan dan hal awam"],
+  service: ["服务与销售", "Service and sales", "Perkhidmatan dan jualan"],
+  office: ["办公、法律与新闻", "Office, law and news", "Pejabat, undang-undang dan berita"],
+  care: ["教育与护理", "Teaching and care", "Pendidikan dan penjagaan"],
+  arts: ["表演与摄影", "Stage and photography", "Pentas dan fotografi"],
+  technical: ["工程与技术", "Engineering and technology", "Kejuruteraan dan teknologi"],
+  trades: ["手艺与制造", "Crafts and trades", "Kraf dan tred"], food: ["食品", "Food", "Makanan"],
+  safety: ["安保与军事", "Safety and defence", "Keselamatan dan pertahanan"],
+  nature: ["农林渔牧", "Farming, forestry and fishing", "Pertanian, perhutanan dan perikanan"],
+  transport: ["驾驶与运输", "Driving and transport", "Pemanduan dan pengangkutan"],
 };
 const libraryText = values => copyForLanguage(...values);
 let bookshelfPage = "books", careerQuery = "", careerGroup = "", careerPage = 0;
-let currentBook, bookPage = 0, readingRun = 0;
+let bookQuery = "", bookSubject = "";
 
 function shelfLink(label, url) {
   const link = element("a", tr(label));
@@ -51,21 +61,46 @@ function renderBookshelf() {
   panel.append(tools);
   if (bookshelfPage === "careers") panel.append(careerDirectory());
   else {
+    const form = element("div", "", "career-search");
+    const search = document.createElement("input");
+    search.type = "search";
+    search.placeholder = tr("搜索书名或作者");
+    search.setAttribute("aria-label", search.placeholder);
+    search.value = bookQuery;
+    const filter = document.createElement("select");
+    filter.setAttribute("aria-label", tr("书籍类别"));
+    filter.add(new Option(tr("全部类别"), ""));
+    for (const [key, names] of Object.entries(bookSubjects)) filter.add(new Option(libraryText(names), key));
+    filter.value = bookSubject;
+    form.append(search, filter);
     const books = element("div", "", "bookshelf-books");
-    for (const book of bookshelfBooks) {
-      const control = button("", () => openShelfBook(book), "bookshelf-cover");
-      control.dataset.subject = book.category;
-      const title = appLanguage === "zh-CN" ? book.zh : book.title;
-      control.append(element("span", libraryText(bookSubjects[book.category]), "bookshelf-genre"),
-        element("strong", title), element("span", `${book.author} · ${book.year}`),
-        element("span", tr(book.lang === "zh" ? "中文原文" : "英文原文"), "bookshelf-cover-language"));
-      books.append(control);
-    }
+    const status = element("p", "", "career-status");
+    status.setAttribute("role", "status");
+    const update = () => {
+      const words = bookQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const matches = bookshelfBooks.filter(book => (!bookSubject || book.category === bookSubject) &&
+        words.every(word => `${book.zh} ${book.title} ${book.author}`.toLowerCase().includes(word)));
+      books.replaceChildren(...matches.map(bookCover));
+      status.textContent = copyForLanguage(`${matches.length} 本书`, `${matches.length} books`, `${matches.length} buku`);
+    };
+    search.oninput = () => { bookQuery = search.value; update(); };
+    filter.onchange = () => { bookSubject = filter.value; update(); };
+    update();
     const links = element("p", "", "bookshelf-sources");
     links.append(shelfLink("GITenberg", bookshelfResources.gitBooks), shelfLink("OpenStax 教科书", bookshelfResources.openstax));
-    panel.append(books, links);
+    panel.append(form, status, books, links);
   }
   $("content").replaceChildren(panel);
+}
+
+const bookTitle = book => appLanguage === "zh-CN" ? book.zh : book.title;
+function bookCover(book) {
+  const control = button("", () => openShelfBook(book), "bookshelf-cover");
+  control.dataset.subject = book.category;
+  control.append(element("span", libraryText(bookSubjects[book.category]), "bookshelf-genre"),
+    element("strong", bookTitle(book)), element("span", [book.author, book.year].filter(Boolean).join(" · ")),
+    element("span", tr(book.lang === "zh" ? "中文原文" : "英文原文"), "bookshelf-cover-language"));
+  return control;
 }
 
 function careerDirectory() {
@@ -133,6 +168,24 @@ function showCareer([code, title, tasks]) {
     tasks.forEach(task => list.append(element("li", task)));
     panel.append(element("h3", tr("典型工作内容")), list);
   }
+  const reading = careerReading(code);
+  if (reading.books.length) {
+    const list = element("div", "", "career-books");
+    for (const book of reading.books) {
+      const control = button("", () => openShelfBook(book));
+      control.append(element("strong", bookTitle(book)), element("span", [book.author, book.year].filter(Boolean).join(" · ")));
+      list.append(control);
+    }
+    panel.append(element("h3", tr("可以读的书")), list,
+      element("p", tr("公版书年代较早，适合了解行业和学英文。医疗、安全、法律和技术做法请以现行标准为准。"), "career-status"));
+  }
+  const courses = element("ul", "", "career-links");
+  for (const [label, url] of reading.courses) {
+    const item = element("li", "");
+    item.append(shelfLink(label, url));
+    courses.append(item);
+  }
+  panel.append(element("h3", tr("免费的现代教材")), courses);
   panel.append(element("h3", tr("常见收入方式")), element("p", libraryText(group.slice(3))),
     element("p", tr("收入和资格要求以当地雇主、公开招聘和监管机构为准。")),
     element("h3", tr("求职、培训与薪资资料")));
@@ -149,77 +202,3 @@ function showCareer([code, title, tasks]) {
   panel.append(links);
   dialogContent(title, panel);
 }
-
-const bookshelfReader = $("bookshelfReader");
-const bookVoice = window.speechSynthesis;
-function openShelfBook(book) {
-  currentBook = book;
-  try { bookPage = Math.max(0, Math.min(book.pages.length - 1, Number(localStorage.getItem(`OwnNoted.reading.${book.id}`)) || 0)); }
-  catch { bookPage = 0; }
-  showBookPage();
-  bookshelfReader.showModal();
-}
-function showBookPage() {
-  stopShelfReading();
-  $("bookshelfReaderTitle").textContent = appLanguage === "zh-CN" ? currentBook.zh : currentBook.title;
-  $("bookAuthor").textContent = currentBook.author;
-  $("bookOriginal").href = gutenbergUrl(currentBook.id);
-  const content = $("bookText");
-  content.textContent = currentBook.pages[bookPage];
-  content.lang = currentBook.lang;
-  content.scrollTop = 0;
-  $("bookPageNumber").textContent = `${bookPage + 1} / ${currentBook.pages.length}`;
-  $("previousBookPage").disabled = bookPage === 0;
-  $("nextBookPage").disabled = bookPage === currentBook.pages.length - 1;
-  try { localStorage.setItem(`OwnNoted.reading.${currentBook.id}`, String(bookPage)); } catch {}
-}
-$("previousBookPage").onclick = () => { bookPage--; showBookPage(); };
-$("nextBookPage").onclick = () => { bookPage++; showBookPage(); };
-$("closeBookReader").onclick = () => bookshelfReader.close();
-bookshelfReader.onclose = stopShelfReading;
-
-function stopShelfReading() {
-  readingRun++;
-  bookVoice?.cancel();
-  $("readBookPage").disabled = false;
-  $("pauseBookVoice").disabled = $("stopBookVoice").disabled = true;
-  $("pauseBookVoice").textContent = tr("暂停");
-  $("bookVoiceStatus").textContent = "";
-}
-$("stopBookVoice").onclick = stopShelfReading;
-$("pauseBookVoice").onclick = () => {
-  if (bookVoice.paused) bookVoice.resume();
-  else bookVoice.pause();
-  $("pauseBookVoice").textContent = tr(bookVoice.paused ? "继续" : "暂停");
-};
-$("readBookPage").onclick = () => {
-  stopShelfReading();
-  const voices = bookVoice?.getVoices() || [];
-  const voice = voices.find(item => item.localService && item.lang.toLowerCase().startsWith(currentBook.lang));
-  if (!voice) {
-    $("bookVoiceStatus").textContent = tr("找不到此语言的本机声音，请在系统的朗读设置下载声音后再试。");
-    return;
-  }
-  const run = readingRun;
-  const locale = currentBook.lang === "zh" ? "zh-TW" : "en";
-  const sentences = new Intl.Segmenter(locale, { granularity: "sentence" }).segment(currentBook.pages[bookPage]);
-  const chunks = [...sentences].flatMap(({ segment }) => segment.trim().match(/.{1,210}(?:\s+|$)|.{1,210}/gu) || []);
-  $("readBookPage").disabled = true;
-  $("pauseBookVoice").disabled = $("stopBookVoice").disabled = false;
-  const read = index => {
-    if (run !== readingRun || !bookshelfReader.open) return;
-    if (!chunks[index]) { stopShelfReading(); return; }
-    const speech = new SpeechSynthesisUtterance(chunks[index]);
-    speech.voice = voice;
-    speech.lang = voice.lang;
-    speech.onend = () => read(index + 1);
-    speech.onerror = () => {
-      if (run === readingRun) {
-        stopShelfReading();
-        $("bookVoiceStatus").textContent = tr("无法朗读，请检查系统声音设置。");
-      }
-    };
-    bookVoice.speak(speech);
-  };
-  read(0);
-};

@@ -54,7 +54,7 @@ with sync_playwright() as playwright:
     page.wait_for_function("() => state?.dayExtras?.['2028-06-25']?.stickies.length === 5")
 
     page.locator('nav [data-view="11"]').click()
-    expect(page.locator(".bookshelf-cover")).to_have_count(6)
+    expect(page.locator(".bookshelf-cover")).to_have_count(67)
     page.get_by_role("button", name="国富论", exact=False).click()
     expect(page.locator("#bookText")).to_contain_text("WEALTH OF NATIONS", ignore_case=True)
     page.click("#nextBookPage")

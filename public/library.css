@@ -557,7 +557,7 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 .career-detail li { margin-block: 6px; line-height: 1.45; }
 .dark-theme .career-list button { background: var(--soft-sheet); }
 #bookshelfReader { width: min(850px,94vw); max-height: min(92vh,920px); padding: 20px; }
-#bookshelfReader[open] { display: grid; grid-template-rows: auto auto minmax(0,1fr) auto; gap: 10px; }
+#bookshelfReader[open] { display: grid; grid-template-rows: auto auto minmax(0,1fr) auto auto; gap: 10px; }
 .book-reader-heading { display: flex; gap: 12px; justify-content: space-between; align-items: start; }
 .book-reader-heading h2,.book-reader-heading p { margin: 0; }
 .book-reader-heading p { color: var(--muted); margin-block-start: 4px; }
@@ -565,3 +565,21 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
   white-space: pre-wrap; overflow-wrap: anywhere; font: 17px/1.72 Georgia,"Noto Serif CJK SC",serif; }
 .book-reader-footer { justify-content: center; align-items: center; font-size: 13px; }
 .book-reader-footer a { margin-inline-start: auto; }
+.book-reader-voice { align-items: center; flex-wrap: wrap; }
+.book-reader-voice select { width: auto; padding: 8px 10px; border: 1px solid var(--border); max-width: 210px; }
+#bookText p { margin: 0 0 1em; }
+.book-translation { color: #315966; font-size: 16px; }
+.dark-theme .book-translation { color: #a9cbd6; }
+.book-paragraph.is-read { background: #fff3c9; border-radius: 6px; }
+.dark-theme .book-paragraph.is-read { background: #4a4224; }
+#wordPanel { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap;
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; }
+#wordPanel[hidden] { display: none; }
+#wordPanel > div:first-child { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+#wordPanel strong { display: inline; font-size: 18px; letter-spacing: 0; }
+#wordPanel p { margin: 4px 0; font-size: 14px; }
+#wordPhonetic { color: var(--muted); }
+.career-books { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 8px; }
+.career-books button { display: grid; gap: 4px; text-align: start; border: 1px solid var(--border); background: var(--sheet,white); color: var(--ink); }
+.career-books strong { display: block; font-size: 15px; letter-spacing: 0; }
+.career-books span { font-size: 12px; color: var(--muted); }

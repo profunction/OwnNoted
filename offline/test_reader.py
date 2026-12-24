@@ -1,0 +1,159 @@
+"""Verify translation, voices, word cards, excerpts, scripts and career reading."""
+import os
+from pathlib import Path
+from playwright.sync_api import expect, sync_playwright
+
+SHOTS = os.getenv("READER_SHOTS")
+MOCKS = """() => {
+  window.translated = [];
+  window.Translator = { create: async options => ({ translate: async text => {
+    translated.push([options.sourceLanguage, options.targetLanguage, text]);
+    return '译文' + translated.length + '。';
+  } }) };
+  window.spoken = [];
+  const voice = (name, lang, localService = true) => ({ name, lang, localService, voiceURI: name });
+  speechSynthesis.getVoices = () => [voice('Albert', 'en-US'), voice('Samantha (Enhanced)', 'en-US'),
+    voice('Microsoft Sonia Online (Natural)', 'en-GB', false), voice('Sinji', 'zh-HK'), voice('Tingting', 'zh-CN')];
+  speechSynthesis.speak = speech => { spoken.push({ text: speech.text, rate: speech.rate, voice: speech.chosen }); };
+  speechSynthesis.cancel = () => {};
+  Object.defineProperty(SpeechSynthesisUtterance.prototype, 'voice', { set(value) { this.chosen = value.name; }, configurable: true });
+}"""
+
+
+def shot(page, name):
+    if SHOTS:
+        page.screenshot(path=str(Path(SHOTS) / f"{name}.png"))
+
+
+def open_book(page, name):
+    page.fill(".career-search input", name)
+    page.locator(".bookshelf-cover").first.click()
+    expect(page.locator("#bookshelfReader")).to_be_visible()
+
+
+def click_word(page, word):
+    """Click the middle of a word in the visible book text."""
+    spot = page.evaluate("""word => {
+        const walker = document.createTreeWalker(document.querySelector('#bookText'), NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const at = walker.currentNode.data.search(new RegExp('\\\\b' + word + '\\\\b'));
+            if (at < 0) continue;
+            walker.currentNode.parentElement.scrollIntoView({ block: 'nearest' });
+            const range = document.createRange();
+            range.setStart(walker.currentNode, at);
+            range.setEnd(walker.currentNode, at + word.length);
+            const box = range.getClientRects()[0];
+            return [box.x + box.width / 2, box.y + box.height / 2];
+        }
+    }""", word)
+    page.mouse.click(*spot)
+
+
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch(executable_path=os.getenv("CHROME", "/usr/bin/chromium"))
+    page = browser.new_page(viewport={"width": 1000, "height": 850})
+    url = "http://localhost/OwnNoted.html"
+    page.route(url, lambda route: route.fulfill(path="dist/OwnNoted.html", content_type="text/html"))
+    page.context.set_offline(True)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(url)
+    page.wait_for_function("() => typeof state === 'object'")
+    page.evaluate("delete window.Translator")
+    page.locator('nav [data-view="11"]').click()
+    shot(page, "shelf")
+
+    # The browser may lack a translator; Legge's printed translation still works.
+    open_book(page, "国富论")
+    page.select_option("#bookView", "both")
+    expect(page.locator("#bookTranslationStatus")).to_contain_text("Chrome 138")
+    page.click("#closeBookReader")
+    page.evaluate(MOCKS)
+    open_book(page, "论语")
+    text = page.locator("#bookText")
+    expect(text).to_contain_text("学而时习之")
+    expect(text).to_contain_text("Is it not pleasant to learn")
+    shot(page, "analects")
+    page.select_option("#bookScript", "original")
+    expect(text).to_contain_text("學而時習之")
+    page.select_option("#bookView", "translation")
+    expect(page.locator("#bookVoice option")).to_have_count(3)
+    page.click("#readBookPage")
+    assert page.evaluate("spoken.at(-1).voice") == "Samantha (Enhanced)", page.evaluate("spoken")
+    page.click("#stopBookVoice")
+    page.select_option("#bookView", "original")
+    expect(page.locator("#bookVoice option")).to_have_count(1)
+    page.click("#readBookPage")
+    assert page.evaluate("spoken.at(-1).voice") == "Tingting"
+    page.select_option("#bookRate", "1.2")
+    page.click("#readBookPage")
+    assert page.evaluate("spoken.at(-1).rate") > 1.1
+    page.click("#closeBookReader")
+
+    # Machine translation is stored, so a second visit does not translate again.
+    open_book(page, "国富论")
+    page.select_option("#bookView", "both")
+    expect(page.locator("#bookTranslationStatus")).to_contain_text("机器翻译")
+    expect(page.locator(".book-translation").first).to_contain_text("译文")
+    count = page.evaluate("translated.length")
+    assert count and page.evaluate("translated.every(([from, to, text]) => from === 'en' && to === 'zh' && !text.includes('\\n'))")
+    page.click("#closeBookReader")
+    open_book(page, "国富论")
+    expect(page.locator("#bookTranslationStatus")).to_contain_text("机器翻译")
+    assert page.evaluate("translated.length") == count
+
+    click_word(page, "necessaries")
+    expect(page.locator("#wordName")).to_have_text("necessaries")
+    expect(page.locator("#wordMeaning")).to_contain_text("必需品")
+    shot(page, "word")
+    page.click("#saveWord")
+    expect(page.locator("#wordStatus")).to_have_text("已加入复习卡")
+    page.click("#saveWord")
+    expect(page.locator("#wordStatus")).to_have_text("这个词已在复习卡里")
+    card = page.evaluate("state.cards.find(card => card.lessonId === 'word-necessaries')")
+    assert "necessaries and conveniencies" in card["question"] and "必需品" in card["answer"]
+    page.evaluate("""() => {
+        const node = document.querySelectorAll('.book-source')[4].firstChild;
+        getSelection().setBaseAndExtent(node, 0, node, 30);
+    }""")
+    expect(page.locator("#savePassage")).to_be_visible()
+    page.click("#savePassage")
+    expect(page.locator("#wordStatus")).to_have_text("已存为笔记")
+    assert page.evaluate("state.items[0].title === '摘录 · 国富论' && state.items[0].body.includes('Adam Smith')")
+    page.click("#closeBookReader")
+
+    # Every occupation has books that open from its page.
+    assert page.evaluate("""() => bookshelfOccupations.every(([code]) => {
+        const { books, courses } = careerReading(code);
+        return books.length > 1 && books.every(Boolean) && courses.length && courses.every(([, url]) => url);
+    })""")
+    page.get_by_role("button", name="全球职业").click()
+    page.get_by_role("searchbox", name="搜索职业或 ISCO 编号").fill("7411")
+    page.locator(".career-list button").first.click()
+    shot(page, "career")
+    page.locator(".career-books button").first.click()
+    expect(page.locator("#bookshelfReaderTitle")).to_have_text("霍金斯电工指南 1")
+    page.click("#closeBookReader")
+    page.keyboard.press("Escape")
+
+    # All packed books unpack to the advertised number of pages.
+    broken = page.evaluate("""async () => {
+        const bad = [];
+        for (const book of bookshelfBooks) {
+            const pages = JSON.parse(await unpackText(book.packed));
+            if (pages.length !== book.size || pages.some(text => !text.trim() || text.includes('\\ufffd'))) bad.push(book.title);
+        }
+        return bad;
+    }""")
+    assert not broken, broken
+    page.set_viewport_size({"width": 390, "height": 800})
+    page.get_by_role("button", name="公版书籍").click()
+    open_book(page, "国富论")
+    shot(page, "phone")
+    assert page.evaluate("document.querySelector('#bookshelfReader').scrollWidth <= document.querySelector('#bookshelfReader').clientWidth + 1")
+    page.click("#closeBookReader")
+    page.select_option("#appLanguage", "en")
+    open_book(page, "Wealth")
+    expect(page.locator("#readBookPage")).to_have_text("Read this page aloud")
+    assert not errors, errors
+    print("Bilingual reading, voices, word cards, excerpts and career books OK")

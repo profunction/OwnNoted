@@ -1,0 +1,11 @@
+Offline reading voices
+
+Chinese: matcha-icefall-zh-en, trained by dengcunqin
+https://modelscope.cn/models/dengcunqin/matcha_tts_zh_en_20251010
+English: en_GB-cori-high for Piper, public domain according to its model card
+https://huggingface.co/rhasspy/piper-voices
+Both were converted by the sherpa-onnx project
+https://github.com/k2-fsa/sherpa-onnx
+
+English pronunciation: phonemizer 1.2.1, Apache License 2.0
+https://github.com/xenova/phonemizer.js

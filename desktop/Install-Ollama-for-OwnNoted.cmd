@@ -2,6 +2,8 @@
 setlocal
 set "OLLAMA_HOST=127.0.0.1:11434"
 set "OWNNOTED_MODEL=qwen2.5:3b"
+set "OLLAMA_VERSION=0.32.15"
+set "OLLAMA_SHA256=bb49a9366dacf07e3fc94e87869d1a0ad5df3a8cbd9ee54503d4b6b1c0843cb0"
 echo OwnNoted local AI setup
 echo This installs Ollama if needed and downloads the %OWNNOTED_MODEL% model.
 echo A network connection is needed for the first download.
@@ -10,10 +12,18 @@ echo.
 call :findOllama
 if defined OWNNOTED_OLLAMA goto runOllama
 
-where winget >nul 2>&1
+echo Downloading Ollama %OLLAMA_VERSION% from its official GitHub release, about 1.5 GB...
+set "OLLAMA_SETUP=%TEMP%\OllamaSetup-%OLLAMA_VERSION%.exe"
+curl.exe -fL --retry 3 -o "%OLLAMA_SETUP%" "https://github.com/ollama/ollama/releases/download/v%OLLAMA_VERSION%/OllamaSetup.exe"
 if errorlevel 1 goto installManually
-echo Installing the official Ollama package with Windows Package Manager...
-call winget install --exact --id Ollama.Ollama --source winget --accept-source-agreements --accept-package-agreements
+certutil -hashfile "%OLLAMA_SETUP%" SHA256 | findstr /i /x "%OLLAMA_SHA256%" >nul
+if errorlevel 1 (
+  echo The download did not match the published checksum, so it was not installed.
+  del "%OLLAMA_SETUP%"
+  goto failure
+)
+start "" /wait "%OLLAMA_SETUP%" /SILENT
+del "%OLLAMA_SETUP%"
 call :findOllama
 if not defined OWNNOTED_OLLAMA goto installManually
 
@@ -43,7 +53,7 @@ if not "%~1"=="--no-pause" pause
 exit /b 0
 
 :installManually
-echo Automatic installation could not find Ollama. Install it from the official page, then rerun this file.
+echo Ollama could not be installed automatically. Install it from the official page, then rerun this file.
 start "" "https://ollama.com/download/windows"
 goto failure
 

@@ -60,7 +60,9 @@ OwnNoted 0.5.7 桌面版适用于 macOS 13 及以上。Apple Silicon 选择 arm6
 
 ### 工作、便签和书架
 
-「当天目标」的工作清单按日期单独保存，点「便签」可新增多张便签，给它们命名、换色或拖动。书架收录六本公版全文，包括《国富论》、《论语》和《傲慢与偏见》。从书架可继续打开原课程和复习。书籍来自 [Project Gutenberg](https://www.gutenberg.org/) 的 [GITenberg](https://www.gitenberg.org/) 镜像，阅读器使用 Web Speech API 的本机声音朗读当前页。朗读语言和可用声音取决于系统安装的语音包。
+「当天目标」的工作清单按日期单独保存，点「便签」可新增多张便签，给它们命名、换色或拖动。书架收录 67 本公版全文，可按书名、作者和类别查找，每个职业页都列出相关书籍和免费的现代教材。从书架可继续打开原课程和复习。书籍来自 [Project Gutenberg](https://www.gutenberg.org/) 的 [GITenberg](https://www.gitenberg.org/) 镜像，阅读器会优先选系统里音质较好的本机声音，也可以自选声音和语速。桌面版另带离线自然语音，中文用 Matcha，英文用 Piper 的 Cori 声音。
+
+阅读器可切换原文、双语对照和译文。《论语》和《道德经》内置 James Legge 的公版英译。其他书在桌面版由本机 Ollama 翻译，在电脑版 Chrome 138 或以上由浏览器内置的本机翻译处理，译过的页面会保存。中文书可用 OpenCC 转成简体。点英文单词可查 [ECDICT](https://github.com/skywind3000/ECDICT) 释义并加入复习卡，选中文字可存为笔记。书籍数据由 `offline/books/build_books.py` 生成。
 
 「全球职业」收录 [ISCO-08](https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/) 的 436 个四位编码分类。收入方式按职业大类说明，职业详情链接欧洲、美国和马来西亚的求职、培训和薪资资料。部分英文工作内容摘自 Gmyrek 等人（2025）*Generative AI and Jobs: A Refined Global Index of Occupational Exposure*，ILO Working Paper 140（DOI 10.54394/HETP0387），移除评分后显示。应用内列有来源和改编声明。 [数据与 CC BY 4.0 许可](https://github.com/pgmyrek/2025_GenAI_scores_ISCO08)
 
@@ -99,7 +101,7 @@ OwnNoted 0.5.7 桌面版适用于 macOS 13 及以上。Apple Silicon 选择 arm6
 
 从「当天目标」打开「AI 目标建议」，选择日期，可补充可用时间。点「生成本机建议」后，结果直接显示在应用内。「查看提示词和资料」可以检查所选日期的数据范围。单文件 HTML 提供手动预览和复制提示词。
 
-可以检查模型、生成当天建议，并把建议存成笔记。Windows 默认连接本机的 Ollama 和 `qwen2.5:3b`。在对话或 AI 目标建议点「安装本机 AI」，也可以从 Windows 开始菜单运行 **OwnNoted - Set up local AI**。首次下载需要联网。开发服务器连接由 `start.sh` 启动的 llama.cpp。
+可以检查模型、生成当天建议，并把建议存成笔记。Windows 默认连接本机的 Ollama 和 `qwen2.5:3b`。安装脚本固定使用 Ollama 0.32.15，下载约 1.5 GB，并核对官方校验值。已安装的 Ollama 会直接沿用。在对话或 AI 目标建议点「安装本机 AI」，也可以从 Windows 开始菜单运行 **OwnNoted - Set up local AI**。首次下载需要联网。开发服务器连接由 `start.sh` 启动的 llama.cpp。
 
 ### 图文书架
 
@@ -134,6 +136,8 @@ OwnNoted 0.5.7 桌面版适用于 macOS 13 及以上。Apple Silicon 选择 arm6
 在 Windows 对话里输入「把刚才的建议存成一篇笔记」或「打开我的周计划」，再点「让 AI 执行」。Ollama 会拟出操作，OwnNoted 显示可编辑的新笔记内容或要打开的目标，点「确认执行」才会生效。可以打开笔记库的文件夹，也可以打开 Windows 桌面、文档、下载，或用系统选择器选其他目录。
 
 ### 会议录音与摘要
+
+在「项目」里选好项目，点「开始会议」，桌面版会在该项目新建会议记录并立即录音。逐字稿和摘要也归入同一个项目。
 
 桌面版从「首页 → 会议 → 新建会议记录」打开会议笔记，点「开始会议录音」。录制期间保持 OwnNoted 打开。可以查看其他页面，录音状态和停止按钮会留在页面底部。采集来自麦克风。Sherpa-ONNX 使用应用内置的开源 Whisper 模型持续转写，识别出的文字分段保存为关联逐字稿。
 

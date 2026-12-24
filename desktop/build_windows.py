@@ -8,6 +8,7 @@ import tarfile
 import zipfile
 
 from PIL import Image, ImageDraw
+from speech_files import copy_speech
 
 ROOT = Path(__file__).resolve().parents[1]
 DESKTOP = ROOT / "desktop"
@@ -16,6 +17,12 @@ OUTPUT = ROOT / "dist"
 ELECTRON_VERSION = "45.8.1"
 ELECTRON_SHA256 = "79952d052efe63056a11e868b1261585222a2bad42591d92ee90e7c0e10d1178"
 MODEL_SHA256 = "911b2083efd7c0dca2ac3b358b75222660dc09fb716d64fbfc417ba6c99ff3de"
+SPEECH_URL = "https://github.com/k2-fsa/sherpa-onnx/releases/download/"
+SPEECH_FILES = (
+    ("tts-models/matcha-icefall-zh-en.tar.bz2", "271b804af570400d3bcdcb53bf6e53cc9f75180ee763b9f13eb5eaf2b0d086ef"),
+    ("tts-models/vits-piper-en_GB-cori-high.tar.bz2", "42922f07738fcde2e49eed4e959635692f73b933de35a6b7c1010162ff566292"),
+    ("vocoder-models/vocos-16khz-univ.onnx", "b599142a1fb8ff03de3e84ac35ff537c619e56f4267a6fe894851a42844acf9e"),
+)
 MODEL_NAME = "sherpa-onnx-whisper-base"
 MODEL_FILES = ("base-encoder.int8.onnx", "base-decoder.int8.onnx", "base-tokens.txt")
 
@@ -83,7 +90,7 @@ def main():
     (bundle / "resources" / "default_app.asar").unlink()
     app = bundle / "resources" / "app"
     app.mkdir()
-    for file in ("main.cjs", "storage.cjs", "voice.cjs", "package.json", "package-lock.json"):
+    for file in ("main.cjs", "storage.cjs", "voice.cjs", "speech.cjs", "package.json", "package-lock.json"):
         shutil.copy2(DESKTOP / file, app)
     shutil.copytree(ROOT / "public", app / "public")
     shutil.copytree(DESKTOP / "notices", app / "notices")
@@ -95,6 +102,7 @@ def main():
     if not (native / "sherpa-onnx.node").is_file() or not (native / "onnxruntime.dll").is_file():
         raise RuntimeError("Windows speech runtime was not installed")
     copy_model(model, app / "model")
+    copy_speech(*(download(SPEECH_URL + name, sha) for name, sha in SPEECH_FILES), app / "speech")
     version = json.loads((app / "package.json").read_text())["version"]
     archive_name = f"OwnNoted-{version}-Windows-x64-Portable"
     shutil.make_archive(str(OUTPUT / archive_name), "zip", CACHE, "OwnNoted")
