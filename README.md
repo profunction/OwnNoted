@@ -31,9 +31,11 @@ bash start.sh
 
 ## Mac 桌面版
 
-适用于 macOS 13 及以上。解压与芯片匹配的 zip，将 OwnNoted.app 拖进「应用程序」。这是本地测试版，仅有 ad hoc 签名，未经 Apple Developer ID 签名和公证。macOS 可能阻止启动。
+OwnNoted 0.5.5 桌面版适用于 macOS 13 及以上。Apple Silicon 选择 arm64，Intel 选择 x64。解压后将 OwnNoted.app 拖进「应用程序」。发布包使用 ad hoc 签名，未经 Apple Developer ID 签名和公证，系统的 Gatekeeper 可能阻止启动。
 
-独立版使用 Electron 45.8.1 与本机 SQLite，无须启动 Docker 或 Python。数据位于用户的 Application Support 目录下 OwnNoted/ownnoted.sqlite，不会自动同步到网页。在「笔记 → AI 助手」使用本机 Ollama。安装 Ollama 后运行 `ollama pull qwen2.5:3b`，并保持 Ollama 运行。也可以通过 `OWNNOTED_OLLAMA_MODEL` 指定已经下载的模型。通过 sherpa-onnx 2.0.4 和多语言 Whisper Base 在本机转写，首次录音需授权麦克风。停止录音或选择音频后自动转写。单次最长 3 分钟，文件不超过 30 MB，约每 28 秒分段，可能漏字或断句错误。请核对后点击保存或发送。录音原件不会存进数据库。闹钟需要应用保持运行和电脑保持唤醒。
+独立版使用 Electron 45.8.1 与本机 SQLite。数据位于用户的 Application Support 目录下 OwnNoted/ownnoted.sqlite。从「首页 → 对话」点「下载 Ollama」，安装并打开 Ollama 后回到 OwnNoted 点「下载本机模型」。默认模型为 `qwen2.5:3b`，也可以通过 `OWNNOTED_OLLAMA_MODEL` 指定已经下载的模型。点「发送」可在同一对话中收到本机回答。点「让 AI 执行」可预览并确认新建笔记、打开笔记和在 Finder 中打开文件夹。
+
+应用内含 sherpa-onnx 2.0.4 和多语言 Whisper Base，用于语音笔记和会议转写。首次录音需授权麦克风。普通语音笔记支持最多 3 分钟，文件不超过 30 MB。会议录音可连续转写，停止后将逐字稿和本机 AI 摘要分别保存为关联笔记。
 
 在 macOS 上使用 Node 24、npm、Python 3.12、Pillow、curl、tar、codesign 和 ditto 构建。脚本在打包前和重新解压后验证签名。验证通过不代表通过 Gatekeeper 或取得 Apple 公证。依次运行 `python3 desktop/build.py arm64` 和 `python3 desktop/build.py x64`。产物在 dist，依赖缓存在 .mac。模型来自 k2-fsa/sherpa-onnx 的 asr-models 发布包。软件许可附于应用 Resources/app/notices。
 

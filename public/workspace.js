@@ -117,7 +117,7 @@ function settingsGroups() {
     { id: "connections", label: "连接", rows: [
       ["同步工作区", isDesktopWorkspace() ? "通过同步文件夹交换工作区副本。" : "用工作区备份在设备之间传递记录。",
         () => button(isDesktopWorkspace() ? "管理同步文件夹" : "备份与回收站", () => leaveSettings(manageWorkspaceData))],
-      ["本机 AI", "Windows 用 Ollama 在本机处理你选择的笔记。", () => offlineAI()
+      ["本机 AI", "桌面版用 Ollama 在本机处理你选择的笔记。", () => offlineAI()
         ? button("打开对话", () => leaveSettings(() => openWorkspaceMode("chat"))) : aiConnectionControls()],
       ["开源项目", "GitHub 学习工具、教程和练习文件。", () => button("打开图文书架", () => leaveSettings(openLearningTools))],
     ] },
@@ -524,7 +524,7 @@ function workspaceChat(main, status) {
   });
   web.disabled = assistantBusy;
   if (offlineAI()) actions.append(web);
-  const access = "HTML 版可先预览资料。要在应用内直接对话，请用 Windows 版。";
+  const access = "HTML 版可先预览资料。要在应用内直接对话，请用桌面版。";
   form.append(text, actions, starters);
   if (offlineAI()) form.append(element("small", tr(access)));
   if (!offlineAI()) form.append(aiConnectionControls());

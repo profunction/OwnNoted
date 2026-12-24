@@ -138,7 +138,7 @@ async function route(req) {
     const failure = await shell.openPath(script);
     return json({}, failure ? 503 : 200);
   }
-  if (p === "/api/open-workspace-folder" && req.method === "POST" && process.platform === "win32") {
+  if (p === "/api/open-workspace-folder" && req.method === "POST") {
     const { folder } = await req.json();
     const allowed = new Set(["desktop", "documents", "downloads"]);
     if (allowed.has(folder)) return json({}, await shell.openPath(app.getPath(folder)) ? 503 : 200);
@@ -146,6 +146,19 @@ async function route(req) {
     const pick = await dialog.showOpenDialog({ properties: ["openDirectory"] });
     if (pick.canceled || !pick.filePaths.length) return json({ canceled: true });
     return json({}, await shell.openPath(pick.filePaths[0]) ? 503 : 200);
+  }
+  if (p === "/api/ai-pull" && req.method === "POST" && process.platform === "darwin") {
+    try {
+      const response = await fetch(ollamaUrl + "/api/pull", {
+        method: "POST", redirect: "error", signal: AbortSignal.timeout(30 * 60 * 1000),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ model: ollamaModel, stream: false }),
+      });
+      const ready = response.ok && (await response.json()).status === "success";
+      return json({ ready, model: ollamaModel }, ready ? 200 : 502);
+    } catch {
+      return json({ ready: false, code: "service_unavailable" }, 503);
+    }
   }
   if (p === "/api/ai-status" && req.method === "GET") {
     try {

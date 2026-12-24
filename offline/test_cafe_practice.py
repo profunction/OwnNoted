@@ -1,5 +1,6 @@
 """Exercise the three-round café and its review handoff."""
 import os
+import re
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -12,8 +13,9 @@ def check_cafe_practice(page, capture=None, require_3d=True):
     dialog = page.locator("#libraryDialog")
     expect(dialog).to_be_visible()
     stage = dialog.locator(".cafe-stage")
-    expect(stage).to_have_attribute("data-renderer", "3d" if require_3d else "2d")
-    if require_3d:
+    expected_renderer = re.compile(r"^(2d|3d)$") if require_3d is None else "3d" if require_3d else "2d"
+    expect(stage).to_have_attribute("data-renderer", expected_renderer)
+    if stage.get_attribute("data-renderer") == "3d":
         expect(stage.locator("canvas")).to_be_visible()
         dialog.get_by_role("button", name="向左转").click()
         dialog.get_by_role("button", name="向右转").click()

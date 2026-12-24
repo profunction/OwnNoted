@@ -1,6 +1,6 @@
 """Build Mac zip from pinned Electron, Whisper and npm modules."""
 
-import sys, plistlib, shutil, hashlib, subprocess, tempfile
+import sys, json, plistlib, shutil, hashlib, subprocess, tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -75,13 +75,14 @@ for name in ["base-encoder.int8.onnx", "base-decoder.int8.onnx", "base-tokens.tx
     shutil.copy(model_dir / name, data / "model" / name)
 info = contents / "Info.plist"
 meta = plistlib.load(info.open("rb"))
+version = json.loads((data / "package.json").read_text())["version"]
 meta.pop("ElectronAsarIntegrity", None)
 meta.update(
     CFBundleDisplayName="OwnNoted",
     CFBundleName="OwnNoted",
     CFBundleIdentifier="com.profunction.ownnoted",
-    CFBundleVersion="5",
-    CFBundleShortVersionString="0.4.1",
+    CFBundleVersion=version,
+    CFBundleShortVersionString=version,
     LSApplicationCategoryType="public.app-category.productivity",
     NSMicrophoneUsageDescription="仅在你开始录音时使用麦克风，语音在 Mac 上转为笔记。",
 )
@@ -101,9 +102,9 @@ for binary in (data / "node_modules").rglob("*"):
         run("codesign", "--force", "--sign", "-", binary)
 run("codesign", "--force", "--deep", "--sign", "-", app)
 run("codesign", "--verify", "--deep", "--strict", app)
-dest = out / f"OwnNoted-{arch}.zip"
+dest = out / f"OwnNoted-{version}-Mac-{arch}.zip"
 tmp = work / dest.name
-run("ditto", "-c", "-k", "--keepParent", app, tmp)
+run("ditto", "-c", "-k", "--sequesterRsrc", "--keepParent", app, tmp)
 check = work / "check"
 run("ditto", "-xk", tmp, check)
 run("codesign", "--verify", "--deep", "--strict", check / app.name)

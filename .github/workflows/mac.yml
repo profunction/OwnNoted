@@ -1,0 +1,75 @@
+name: Verify Intel OwnNoted on macOS with Rosetta
+on:
+  push:
+    branches: [ownnoted-mac-intel-055]
+permissions:
+  contents: write
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            machine: x86_64
+            runner: macos-15
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and check the signed ZIP
+        run: |
+          arch -x86_64 /usr/bin/true
+          python -m pip install Pillow==11.3.0 playwright==1.56.0
+          python desktop/build.py ${{ matrix.arch }}
+      - name: Test the extracted Mac app
+        env:
+          ARCH: ${{ matrix.arch }}
+          MACH: ${{ matrix.machine }}
+        run: |
+          set -eu
+          archive="dist/OwnNoted-0.5.5-Mac-${ARCH}.zip"
+          ditto -xk "$archive" verified
+          app="verified/OwnNoted.app"
+          codesign --verify --deep --strict "$app"
+          test "$(lipo -archs "$app/Contents/MacOS/Electron")" = "$MACH"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "0.5.5"
+          arch -x86_64 "$app/Contents/MacOS/Electron" --user-data-dir="$RUNNER_TEMP/ownnoted-mac-055" --remote-debugging-port=9322 --use-angle=swiftshader --enable-unsafe-swiftshader >desktop.log 2>&1 &
+          app_pid=$!
+          trap 'tail -60 desktop.log; kill "$app_pid" || true' EXIT
+          ready=false
+          for try in $(seq 1 45); do
+            if ! kill -0 "$app_pid" 2>/dev/null; then break; fi
+            if curl -fsS http://127.0.0.1:9322/json/list >pages.json && grep -q 'ownnoted://local/index.html' pages.json; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != true ]; then
+            echo "::error::OwnNoted could not open the extracted Mac app"
+            exit 1
+          fi
+          export OWNNOTED_TEST_AUDIO="$PWD/.mac/sherpa-onnx-whisper-base/test_wavs/0.wav"
+          if ! python offline/test_desktop.py >desktop-report.log 2>&1; then
+            echo "::error::$(tail -c 3600 desktop-report.log | tr '\n' ' ')"
+            exit 1
+          fi
+          cat desktop-report.log
+      - name: Publish the verified Mac download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          archive="dist/OwnNoted-0.5.5-Mac-${ARCH}.zip"
+          shasum -a 256 "$archive"
+          if gh release view v0.3.0 --json assets --jq '.assets[].name' | grep -Fxq "OwnNoted-0.5.5-Mac-${ARCH}.zip"; then
+            echo "This Intel download already exists"
+          else
+            gh release upload v0.3.0 "$archive"
+          fi
