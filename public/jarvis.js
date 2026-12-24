@@ -65,7 +65,10 @@ async function actOnJarvis(plan) {
     if (!await flushNotebook()) return jarvisSay("撤销失败，请再试一次。", "That could not be undone. Please try again.");
     if (date) {
       if (!readGoals(state, date).some(goal => JSON.stringify(goal) === added)) return changed;
-      if (!await changeJarvisGoals(date, goals => goals.toSpliced(goals.findLastIndex(goal => JSON.stringify(goal) === added), 1))) {
+      if (!await changeJarvisGoals(date, goals => {
+        const last = goals.findLastIndex(goal => JSON.stringify(goal) === added);
+        return goals.filter((_, index) => index !== last);
+      })) {
         return jarvisSay("撤销失败，请再试一次。", "That could not be undone. Please try again.");
       }
     } else {

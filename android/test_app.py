@@ -19,6 +19,30 @@ def shot(name):
     open(f"{name}.png", "wb").write(adb("exec-out", "screencap", "-p", binary=True))
 
 
+def report():
+    """Say what was on screen, and keep the full log with the run."""
+    log = adb("logcat", "-d", "-v", "threadtime")
+    open("crash-log.txt", "w").write(log)
+    shot("failed")
+    for line in adb("shell", "dumpsys", "window").splitlines():
+        if "mCurrentFocus" in line or "mFocusedApp" in line:
+            print(line.strip())
+    wanted = ("ownnoted", "FATAL", "ANR in", "CONSOLE", "isn't responding", "lowmemorykiller")
+    print("\n".join(line[:300] for line in log.splitlines() if any(word in line for word in wanted))[-9000:])
+
+
+def back():
+    # System messages about other emulator apps can cover the screen, so press only when ours has the focus.
+    for _ in range(20):
+        if any("mCurrentFocus" in line and APP in line for line in adb("shell", "dumpsys", "window").splitlines()):
+            break
+        time.sleep(1)
+    else:
+        report()
+        raise AssertionError("OwnNoted does not have the focus")
+    adb("shell", "input", "keyevent", "4")
+
+
 def connect():
     for _ in range(60):
         pid = subprocess.run(["adb", "shell", "pidof", APP], capture_output=True).stdout.decode().strip()
@@ -32,10 +56,7 @@ def connect():
             except OSError:
                 pass
         time.sleep(2)
-    open("crash-log.txt", "w").write(adb("logcat", "-d", "-v", "threadtime"))
-    shot("not-open")
-    log = open("crash-log.txt").read().splitlines()
-    print("\n".join(line for line in log if "ownnoted" in line.lower() or "FATAL" in line or "chromium" in line)[-9000:])
+    report()
     raise RuntimeError("OwnNoted did not open")
 
 
@@ -60,10 +81,12 @@ def wait(script, seconds=60):
         if js(script):
             return
         time.sleep(1)
+    report()
     raise AssertionError(f"Never true: {script}")
 
 
 def start():
+    adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
     adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity")
     wait("typeof state === 'object' && Boolean(state) && typeof phoneBack === 'function'", 90)
 
@@ -81,9 +104,9 @@ if __name__ == "__main__":
     js("phoneMenuButton.click()")
     time.sleep(1)
     shot("menu")
-    adb("shell", "input", "keyevent", "4")
+    back()
     wait("!phoneMenu.open", 10)
-    adb("shell", "input", "keyevent", "4")
+    back()
     wait("view === 10", 10)
     print("Layout and Back button OK")
 
