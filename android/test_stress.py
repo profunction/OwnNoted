@@ -130,19 +130,41 @@ start()
 wait("typeof state === 'object' && Boolean(state)", 60)
 check("Screen reclaimed by Android")
 
-# Losing the page process must bring the page back with its notes.
+# Losing the page process must bring the page back with its notes. After three losses in a minute the app asks first.
 adb("root")
 time.sleep(4)
 adb("wait-for-device")
-for _ in range(3):
+
+
+def lose_page():
     renderer = [line.split()[1] for line in adb("shell", "ps", "-A").splitlines() if "sandboxed_process" in line]
     assert renderer, "No page process found"
     for number in renderer:
         adb("shell", "kill", "-9", number, check=False)
     time.sleep(5)
-    start()
+
+
+def tap_reopen():
+    for _ in range(15):
+        adb("shell", "uiautomator", "dump", "/sdcard/screen.xml", check=False)
+        found = re.search(r'text="[^"]*Reopen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', adb("shell", "cat", "/sdcard/screen.xml", check=False), re.I)
+        if found:
+            left, top, right, bottom = map(int, found.groups())
+            adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+            return
+        time.sleep(1)
+    shot("no-reopen")
+    raise AssertionError("The app did not offer to reopen the page")
+
+
+for loss in (1, 2, 3):
+    lose_page()
+    if loss == 3:
+        tap_reopen()
+        time.sleep(3)
     wait("typeof state === 'object' && Boolean(state)", 60)
     assert js("state.items.some(item => item.id === 'ring')")
+    print("Page came back after loss", loss, flush=True)
 check("Lost page process")
 
 # Large notebook.

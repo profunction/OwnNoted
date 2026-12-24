@@ -78,8 +78,11 @@ def js(script, timeout=60):
 
 def wait(script, seconds=60):
     for _ in range(seconds):
-        if js(script):
-            return
+        try:
+            if js(script, 20):
+                return
+        except TimeoutError:
+            pass  # The page is being replaced.
         time.sleep(1)
     report()
     raise AssertionError(f"Never true: {script}")
