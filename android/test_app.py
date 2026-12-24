@@ -11,12 +11,17 @@ APP = "com.profunction.ownnoted"
 
 
 def adb(*args, binary=False):
-    result = subprocess.run(["adb", *args], check=True, capture_output=True)
+    result = subprocess.run(["adb", *args], check=True, capture_output=True, timeout=90)
     return result.stdout if binary else result.stdout.decode()
 
 
 def shot(name):
-    open(f"{name}.png", "wb").write(adb("exec-out", "screencap", "-p", binary=True))
+    # Pictures are for people. A slow emulator screen must not stop the checks.
+    try:
+        open(f"{name}.png", "wb").write(adb("exec-out", "screencap", "-p", binary=True))
+        print("Picture:", name)
+    except subprocess.TimeoutExpired:
+        print("No picture of", name)
 
 
 def report():
@@ -45,7 +50,7 @@ def back():
 
 def connect():
     for _ in range(60):
-        pid = subprocess.run(["adb", "shell", "pidof", APP], capture_output=True).stdout.decode().strip()
+        pid = subprocess.run(["adb", "shell", "pidof", APP], capture_output=True, timeout=90).stdout.decode().strip()
         if pid:
             adb("forward", "tcp:9222", f"localabstract:webview_devtools_remote_{pid}")
             try:
