@@ -1,0 +1,26 @@
+name: Publish OwnNoted offline HTML and PDF sample
+on:
+  push:
+    branches: [ownnoted-056-assets]
+permissions:
+  contents: write
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the offline HTML
+        run: |
+          python offline/build.py
+          cp dist/OwnNoted.html dist/OwnNoted-0.5.6.html
+          sha256sum dist/OwnNoted-0.5.6.html examples/OwnNoted-Timetable-Sample.pdf
+      - name: Upload the downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v0.5.6 dist/OwnNoted-0.5.6.html examples/OwnNoted-Timetable-Sample.pdf
