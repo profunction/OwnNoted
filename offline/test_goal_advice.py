@@ -35,7 +35,9 @@ def check_goal_advice(page, desktop=False):
     if desktop:
         expect(page.locator("#adviceWeb")).to_be_hidden()
         expect(page.locator("#adviceRunLocal")).to_be_visible()
-        expect(page.locator("#adviceConnection").get_by_role("button", name="安装本机 AI")).to_be_visible()
+        windows = page.evaluate("/^win/i.test(navigator.userAgentData?.platform || navigator.platform)")
+        expect(page.locator("#adviceConnection").get_by_role(
+            "button", name="安装本机 AI" if windows else "下载本机模型")).to_be_visible()
     else:
         assert page.locator("#adviceLocal").is_hidden()
         page.evaluate("""() => {

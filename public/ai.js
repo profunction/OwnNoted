@@ -97,7 +97,21 @@ function aiConnectionControls() {
     download.href = "https://ollama.com/download";
     download.target = "_blank";
     download.rel = "noopener noreferrer";
-    controls.append(download);
+    const pull = button("下载本机模型", async () => {
+      pull.disabled = true;
+      status.textContent = tr("正在下载本机模型…");
+      try {
+        const response = await fetch("/api/ai-pull", { method: "POST" });
+        const result = await response.json();
+        if (!response.ok || !result.ready) throw Error();
+        status.textContent = aiConnectionMessage(result);
+      } catch {
+        status.textContent = tr("请先打开 Ollama，并检查网络后重试。");
+      } finally {
+        pull.disabled = false;
+      }
+    });
+    controls.append(download, pull);
   }
   controls.append(status);
   return controls;

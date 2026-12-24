@@ -28,9 +28,12 @@ def ollama_fixture():
             self.reply({"models": [{"name": "qwen2.5:3b"}]})
 
         def do_POST(self):
-            assert self.path == "/api/chat"
             request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             requests.append(request)
+            if self.path == "/api/pull":
+                self.reply({"status": "success"})
+                return
+            assert self.path == "/api/chat"
             question = request["messages"][-1]["content"]
             if request.get("format") == "json":
                 action = "open_note" if "打开 AI 测试会议" in question else "create_note"
@@ -57,6 +60,9 @@ def ollama_fixture():
 
 def prepare_meeting_audio(page, voice_sample):
     page.evaluate("""encoded => {
+      const fetchNative = window.fetch.bind(window);
+      window.fetch = (url, options) => url === "/api/microphone"
+        ? Promise.resolve(Response.json({allowed: true})) : fetchNative(url, options);
       navigator.mediaDevices.getUserMedia = async () => {
         const context = new AudioContext();
         const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
@@ -90,6 +96,11 @@ def check_ai_workspace(page, voice_sample):
         expect(pane.get_by_role("button", name="整理会议纪要")).to_be_visible()
         pane.get_by_role("button", name="检查本机 AI").click()
         expect(pane.get_by_text("本机模型已就绪 · qwen2.5:3b")).to_be_visible()
+        pull = pane.get_by_role("button", name="下载本机模型", exact=True)
+        if pull.count():
+            pull.click()
+            expect(pane.get_by_text("本机模型已就绪 · qwen2.5:3b")).to_be_visible()
+            assert requests.pop() == {"model": "qwen2.5:3b", "stream": False}
         pane.get_by_role("button", name="出一道题").click()
         modal = page.locator("#libraryDialog")
         expect(pane.get_by_role("button", name="网页 AI", exact=True)).to_have_count(0)
