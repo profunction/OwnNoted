@@ -49,8 +49,8 @@ def monkey(events, seed):
     assert "Events injected" in output and "CRASH" not in output and "NOT RESPONDING" not in output, output[-3000:]
 
 
-adb("logcat", "-G", "16M")
-adb("logcat", "-c")
+adb("logcat", "-G", "16M", check=False)
+adb("logcat", "-c", check=False)
 level = int(adb("shell", "getprop", "ro.build.version.sdk"))
 # Start from a fresh process, so that its number is in the log.
 adb("shell", "am", "force-stop", APP)

@@ -75,6 +75,11 @@ const templateRows = [
     "这个月的成果|Wins|Kejayaan", "读完两本书。|Finished two books.|Habis dua buku.",
     "没做到的和原因|What slipped and why|Apa yang tertinggal", "运动停了，因为加班。|Exercise stopped because of overtime.|Senaman terhenti kerana kerja lebih masa.",
     "下个月只做三件事|Three things for next month|Tiga perkara bulan depan", "先写最重要的一件。|Start with the most important.|Mulakan dengan yang paling penting."]],
+  ["work", "问 AI 之前|Before asking AI|Sebelum bertanya AI", [
+    "高度：真正要的结果|Height: the result you really want|Tinggi: hasil sebenar", "不只是「改这句话」，而是「让差评变少」。写下目标、它能看的资料，和怎样算做好。|Not \"fix this sentence\" but \"get fewer bad reviews\". Write the goal, the material it may use and how to tell it worked.|Bukan \"betulkan ayat ini\" tetapi \"kurangkan ulasan buruk\". Tulis matlamat, bahan yang boleh digunakan dan cara menilai hasilnya.",
+    "深度：专家会怎么做|Depth: how an expert would work|Mendalam: cara pakar bekerja", "先问：最好的专家会看哪些数据，按什么步骤做？再请它照着做。|First ask which numbers the best expert would check and in what order. Then ask it to work that way.|Mula-mula tanya data yang disemak oleh pakar terbaik dan langkahnya. Kemudian minta ia bekerja begitu.",
+    "广度：换一条路|Breadth: another way|Luas: cara lain", "把「写报告」换成「让忙的人 30 分钟看懂」。别的行业会怎么解决？|Change \"write a report\" to \"help a busy person understand it in 30 minutes\". How would another trade solve this?|Tukar \"tulis laporan\" kepada \"bantu orang sibuk faham dalam 30 minit\". Bagaimana bidang lain menyelesaikannya?",
+    "检查答案|Check the answer|Semak jawapan", "数字和引用要自己核对。它没做到什么？|Check the numbers and quotations yourself. What did it leave out?|Semak sendiri angka dan petikan. Apa yang tertinggal?"]],
 ];
 const templateWords = value => { const parts = value.split("|"); return parts.length === 3 ? parts : [value, value, value]; };
 for (const [category, name, sections, header, sample] of templateRows) {

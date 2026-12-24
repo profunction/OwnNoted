@@ -36,7 +36,9 @@ if (window.OwnNotedAndroid) {
   window.Translator = {
     async create({ sourceLanguage, targetLanguage }) {
       const from = sourceLanguage.slice(0, 2);
-      await ask("prepareTranslation", from, targetLanguage);
+      // Without a connection the phone would wait for the language model forever.
+      await Promise.race([ask("prepareTranslation", from, targetLanguage),
+        new Promise((_, reject) => setTimeout(() => reject(Error("Translation model unavailable")), 180000))]);
       return { translate: text => ask("translate", from, targetLanguage, from === "zh" ? toSimplified(text) : text) };
     },
   };
@@ -44,6 +46,7 @@ if (window.OwnNotedAndroid) {
   let onPart = () => {};
   window.ownNotedHeard = text => onPart(text);
   window.ownNotedListen = (language, part) => { onPart = part; return ask("listen", language); };
+  window.ownNotedVolume = level => document.getElementById("jarvisOrb").style.setProperty("--voice", level);
   window.ownNotedStopListening = () => phone.stopListening();
 
   // The phone rings for every scheduled entry, even when the app is closed.

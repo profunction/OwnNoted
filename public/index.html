@@ -306,14 +306,14 @@
       </article>
     </aside>
   </main>
-  <button id="jarvisButton" type="button" aria-label="Jarvis" aria-haspopup="dialog"></button>
-  <dialog id="jarvisDialog" aria-label="Jarvis">
-    <div class="jarvis-head"><strong>JARVIS</strong>
+  <button id="jarvisButton" type="button" aria-label="语音助手" aria-haspopup="dialog"><img src="jarvis-orb.webp" alt="" /></button>
+  <dialog id="jarvisDialog" aria-label="OwnNoted">
+    <div class="jarvis-head"><strong>OwnNoted</strong>
       <select id="jarvisLanguage" aria-label="语言"><option value="zh">中文</option><option value="en">English</option></select>
       <button id="jarvisClose" type="button">关闭</button></div>
-    <div id="jarvisLog" role="log"></div>
-    <button id="jarvisOrb" type="button" aria-label="说话" data-state="idle"></button>
+    <button id="jarvisOrb" type="button" autofocus aria-label="说话" data-state="idle"><video id="jarvisPicture" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="jarvis-orb.webp" data-src="jarvis-orb.webm"></video></button>
     <p id="jarvisStatus" role="status"></p>
+    <div id="jarvisLog" role="log"></div>
     <form id="jarvisForm"><input id="jarvisText" placeholder="也可以打字" aria-label="也可以打字" autocomplete="off" /><button type="submit" class="primary">发送</button></form>
   </dialog>
   <dialog id="phoneMenu" aria-label="全部功能"></dialog>

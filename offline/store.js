@@ -46,9 +46,14 @@ async function inOfflineStore(mode, action) {
 }
 function readOfflineSnapshot() {
   return inOfflineStore("readonly", store => {
-    const keys = store.getAllKeys(), values = store.getAll();
-    return () => Object.fromEntries(keys.result.flatMap((key, i) =>
-      key === "state" || key.startsWith("image:") ? [[key, values.result[i]]] : []));
+    // Read only what is needed. The daily backups can be large.
+    const snapshot = {}, keys = store.getAllKeys();
+    keys.onsuccess = () => {
+      for (const key of keys.result) if (key === "state" || key.startsWith("image:")) {
+        store.get(key).onsuccess = event => { snapshot[key] = event.target.result; };
+      }
+    };
+    return () => snapshot;
   });
 }
 const backupKeys = keys => keys.filter(key => key.startsWith("backup:")).sort().reverse();

@@ -19,7 +19,7 @@ def check_workspace(page, touch=False):
     resource = workspace.locator(".workspace-home-main")
     expect(resource.locator(".resource-categories button")).to_have_count(6)
     activate(resource.get_by_role("button", name="模板", exact=True))
-    expect(resource.locator(".note-template-tile")).to_have_count(30)
+    expect(resource.locator(".note-template-tile")).to_have_count(31)
     resource.get_by_label("模板分类").select_option("work")
     expect(resource.get_by_role("button", name="短视频发布计划", exact=True)).to_be_visible()
     expect(resource.get_by_role("button", name="康奈尔笔记", exact=True)).to_have_count(0)

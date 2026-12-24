@@ -73,7 +73,7 @@ function renderMeetingTools(item) {
 async function saveMeetingTranscript(session) {
   const lines = session.lines.slice(session.savedCount);
   if (!lines.length) return true;
-  const ok = await change(data => {
+  const ok = await changeSoon(data => {
     const transcript = data.items.find(note => note.id === session.transcriptId);
     if (transcript) transcript.body = [transcript.body, ...lines].filter(Boolean).join("\n");
     else if (session.savedCount) throw Error(tr("记录已更新，请重新打开"));
@@ -95,7 +95,7 @@ async function createMeetingSummary(session) {
   refreshMeetingUI();
   try {
     const summary = await meetingSummary(transcript.body);
-    const saved = await change(data => data.items.unshift({
+    const saved = await changeSoon(data => data.items.unshift({
       id: crypto.randomUUID(), kind: 0, created: Date.now(), folder: "",
       title: session.title + " · " + tr("会议摘要"), body: summary,
       links: [session.meetingId, transcript.id], summaryOfTranscript: transcript.id,
@@ -177,7 +177,7 @@ async function startMeetingRecord(project) {
     id: crypto.randomUUID(), kind: 0, created: Date.now(), folder: "", project, title,
     body: blockText(blocks).slice(1).join("\n"), richBlocks: blocks, templateId: template.id,
   };
-  if (!await change(data => data.items.unshift(meeting))) return "";
+  if (!await changeSoon(data => data.items.unshift(meeting))) return "";
   if (desktopAI) startMeetingAudio(meeting);
   return meeting.id;
 }

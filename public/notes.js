@@ -113,7 +113,9 @@ async function flushNotebook() {
         }
         next.items.unshift(item);
       }
-      if (!item) throw Error(tr("记录已更新，请重新打开"));
+      // A page deleted elsewhere must not block saving the others. Its last words go to the copy in the trash.
+      item ||= next.trash?.find(entry => entry.id === id);
+      if (!item) continue;
       Object.assign(item, patch.fields);
       if (patch.pictures.length || patch.removedPhotos.length) {
         const removed = new Set(patch.removedPhotos);

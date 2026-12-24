@@ -65,11 +65,23 @@ function watchKeyboard() {
 }
 window.visualViewport?.addEventListener("resize", watchKeyboard);
 
+// Back closes the dialog opened last, and asks before it drops typed text.
+const openedDialogs = [], openedValues = new WeakMap();
+const typedFields = dialog => dialog.id === "jarvisDialog" ? [] : dialog.querySelectorAll('textarea:not([readonly]), input[type="text"], input:not([type])');
+const showModalDialog = HTMLDialogElement.prototype.showModal;
+HTMLDialogElement.prototype.showModal = function () {
+  showModalDialog.call(this);
+  if (openedDialogs.includes(this)) openedDialogs.splice(openedDialogs.indexOf(this), 1);
+  openedDialogs.push(this);
+  setTimeout(() => { for (const field of typedFields(this)) openedValues.set(field, field.value); });
+};
+
 // The Android app asks this first. False means there is nothing left to go back to.
 function phoneBack() {
-  const dialogs = [...document.querySelectorAll("dialog[open]")];
-  if (dialogs.length) {
-    const top = dialogs.at(-1);
+  const top = openedDialogs.findLast(dialog => dialog.open);
+  if (top) {
+    const typed = [...typedFields(top)].some(field => field.value.trim() && field.value !== openedValues.get(field));
+    if (typed && !confirm(tr("放弃未保存的修改？"))) return true;
     if (top.requestClose) top.requestClose();
     else top.close();
     return true;

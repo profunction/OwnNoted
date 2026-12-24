@@ -61,7 +61,7 @@ def check_daily_study(page, touch=False):
     expect(page.locator("#notebookSidebar")).to_be_visible()
 
     activate(page.locator("#notebookChoice"))
-    expect(modal.locator(".note-template-tile")).to_have_count(30)
+    expect(modal.locator(".note-template-tile")).to_have_count(31)
     expect(modal.locator(".note-template-preview table").first).to_be_visible()
     activate(modal.get_by_role("button", name="康奈尔笔记", exact=True))
     expect(page.locator("#notebookBlocks .bn-editor table")).to_be_visible()

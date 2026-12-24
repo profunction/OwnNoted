@@ -17,6 +17,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -90,6 +91,7 @@ class PhoneBridge {
     public void listen(String id, String language) {
         onScreen(() -> app.listen(language, new Listener.Result() {
             @Override public void part(String text) { run("ownNotedHeard(" + JSONObject.quote(text) + ")"); }
+            @Override public void volume(float level) { run("ownNotedVolume(" + level + ")"); }
             @Override public void end(boolean ok, String value) { reply(id, ok, value); }
         }));
     }
@@ -139,15 +141,17 @@ class PhoneBridge {
     public void saveFile(String name, String content) {
         try {
             byte[] bytes = Base64.decode(content, Base64.DEFAULT);
-            onScreen(() -> app.saveFile(name, bytes));
-        } catch (IllegalArgumentException | OutOfMemoryError failed) {
+            app.keepPendingFile(bytes);
+            onScreen(() -> app.saveFile(name));
+        } catch (IOException | IllegalArgumentException | OutOfMemoryError failed) {
             onScreen(() -> app.say("保存失败 / Could not save"));
         }
     }
 
     synchronized void close() {
         closed = true;
-        speech.shutdown();
+        // A stuck speech engine must not freeze the screen.
+        new Thread(speech::shutdown).start();
         for (Translator translator : translators.values()) translator.close();
         translators.clear();
     }

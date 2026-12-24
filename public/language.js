@@ -1,4 +1,14 @@
 const translations = new Map([
+  ["次专注", "focus rounds", "pusingan fokus"],
+  ["拖动卡片顶部调整位置，点正文编辑。", "Drag the top of a card to move it. Tap its text to edit.", "Seret bahagian atas kad untuk memindahkannya. Ketik teks untuk menyunting."],
+  ["新建一条笔记放在白板上", "Add a note to place it on the whiteboard", "Tambah nota untuk diletakkan pada papan putih"],
+  ["新建", "New", "Baharu"],
+  [" 条记录", " entries", " rekod"],
+  [" 项待完成", " to do", " belum selesai"],
+  ["为这个 Agent 新建项目，分别记录进展和图片。", "Create a project for this agent to keep its progress and pictures.", "Cipta projek untuk ejen ini bagi menyimpan kemajuan dan gambar."],
+  ["网页 AI", "Web AI", "AI web"],
+  ["放弃未保存的修改？", "Discard unsaved changes?", "Buang perubahan yang belum disimpan?"],
+  ["语音助手","Voice assistant","Pembantu suara"],
   ["也可以打字", "Or type here", "Atau taip di sini"],
   ["说话", "Speak", "Bercakap"],
   ["问 ChatGPT", "Ask ChatGPT", "Tanya ChatGPT"],
@@ -736,5 +746,6 @@ languageChoice.onchange = () => {
   try { localStorage.setItem("OwnNoted.language", appLanguage); } catch {}
   applyLanguage();
   render();
+  window.jarvisLanguageChanged?.();
 };
 applyLanguage();

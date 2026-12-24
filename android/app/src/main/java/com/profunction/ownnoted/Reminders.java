@@ -20,7 +20,10 @@ public class Reminders extends BroadcastReceiver {
 
     static synchronized void replace(Context context, String list) throws JSONException {
         JSONArray wanted = new JSONArray(list);
-        for (JSONObject old : read(context)) alarms(context).cancel(ring(context, old));
+        // An overdue alarm that Android has held back should still ring.
+        for (JSONObject old : read(context)) {
+            if (old.getLong("at") > System.currentTimeMillis()) alarms(context).cancel(ring(context, old));
+        }
         context.getSharedPreferences(STORE, Context.MODE_PRIVATE).edit().putString(LIST, wanted.toString()).apply();
         schedule(context);
     }

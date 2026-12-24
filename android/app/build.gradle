@@ -2,13 +2,13 @@ plugins { id "com.android.application" }
 
 android {
     namespace "com.profunction.ownnoted"
-    compileSdk 35
+    compileSdk 36
     defaultConfig {
         applicationId "com.profunction.ownnoted"
         minSdk 26
-        targetSdk 34
-        versionCode 510
-        versionName "0.6.0"
+        targetSdk 36
+        versionCode 511
+        versionName "0.6.1"
         ndk { abiFilters "arm64-v8a", "armeabi-v7a", "x86_64" }
     }
     compileOptions {

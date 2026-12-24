@@ -1,5 +1,7 @@
 """Verify what Jarvis understands, does and says."""
+import json
 import os
+import re
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
@@ -58,6 +60,22 @@ with sync_playwright() as playwright:
         if any(got.get(key) != value for key, value in wanted.items()):
             wrong.append((text, wanted, got))
     assert not wrong, "\n".join(map(str, wrong))
+    # A larger set of natural Malaysian-style speech. A few sentences may be missed, but almost never misread.
+    sentences = json.loads(Path("offline/jarvis_sentences.json").read_text())
+    results = page.evaluate(f"list => list.map(text => understandJarvis(text, {NOW}))", [text for text, _ in sentences])
+    plain = lambda value: re.sub(r"\s+", "", str(value or "")).lower()
+    missed, misread = [], []
+    for (text, wanted), got in zip(sentences, results):
+        if got["type"] not in wanted["type"]:
+            (missed if got["type"] in ("unknown", "whichTime") else misread).append((text, got))
+        elif got["type"] != "unknown":
+            for key, value in wanted.items():
+                options = value if isinstance(value, list) else [value]
+                if key != "type" and plain(got.get(key)) not in map(plain, options):
+                    (missed if key in ("title", "query", "project") else misread).append((text, got))
+                    break
+    print(f"{len(sentences) - len(missed) - len(misread)} of {len(sentences)} sentences understood")
+    assert len(missed) <= 8 and len(misread) <= 1, (missed, misread)
 
     page.evaluate("change(data => { data.agents = [{ id: 'a', name: '工作', projects: [{ id: 'p', name: '网站' }] }]; })")
     page.evaluate("sentences.push('后天下午三点跟客户开会', '后天下午三点看牙医', '在网站项目记录客户同意报价', '后天有什么安排')")
@@ -83,6 +101,16 @@ with sync_playwright() as playwright:
     assert "待办" in type_text("提醒我交电费")
     assert "已撤销" in type_text("撤销")
     assert not page.evaluate("state.items.some(item => item.title === '交电费')")
+    # Undo never removes work added later, and never guesses.
+    type_text("记一下客户报价")
+    page.evaluate("change(data => { data.items.find(item => item.title === '客户报价').body = '很长的内容'; })")
+    assert "没有删除" in type_text("撤销")
+    assert page.evaluate("state.items.some(item => item.body === '很长的内容')")
+    type_text("不对称加密是什么")
+    assert page.evaluate("state.items.some(item => item.body === '很长的内容')")
+    count = page.evaluate("state.items.length")
+    assert "没有动任何内容" in type_text("取消明天三点的会议")
+    assert page.evaluate("state.items.length") == count
     assert "目标" in type_text("提醒我明天交电费")
     assert page.evaluate("Object.values(state.goals).flat().some(goal => goal.title === '交电费')")
     assert "ChatGPT" in type_text("为什么天空是蓝色的")
@@ -91,5 +119,16 @@ with sync_playwright() as playwright:
     page.fill("#jarvisText", "开始会议")
     page.locator("#jarvisForm button").tap()
     page.wait_for_function("() => !jarvisDialog.open && view === 1 && state.items[0].templateId === 'meeting'")
+    # Back asks before it drops typed text.
+    page.evaluate("openQuickCapture()")
+    field = page.locator("dialog[open] textarea, dialog[open] input:not([type])").first
+    page.wait_for_timeout(50)
+    field.fill("还没保存")
+    page.once("dialog", lambda dialog: dialog.dismiss())
+    page.evaluate("phoneBack()")
+    expect(field).to_be_visible()
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.evaluate("phoneBack()")
+    expect(field).to_be_hidden()
     assert not errors, errors
     print("Jarvis understanding, actions, replies and reminders OK")

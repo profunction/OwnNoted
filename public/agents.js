@@ -163,7 +163,7 @@ function renderRoom() {
       box.append(b);
     }
     const plus = document.createElement("button");
-    plus.textContent = "＋ 新建" + title;
+    plus.textContent = "＋ " + tr("新建") + " " + title;
     plus.onclick = async () => {
       const name = prompt(title + "名称")?.trim();
       if (!name) return;
@@ -202,15 +202,15 @@ function renderRoom() {
     (s, p) => s.agents.find((a) => a.id === agent.id).projects.push(p),
   );
   if (!project)
-    return '<div class="empty">为这个 Agent 新建项目，分别记录进展和图片。</div>';
+    return '<div class="empty">' + tr("为这个 Agent 新建项目，分别记录进展和图片。") + "</div>";
   const logs = state.items
     .filter((x) => x.project === projectId)
     .sort((a, b) => b.created - a.created);
   $("summary").textContent =
     logs.length +
-    " 条记录 · " +
+    tr(" 条记录") + " · " +
     logs.filter((x) => x.kind === 1 || x.kind === 2).length +
-    " 项待完成 · 无 AI";
+    tr(" 项待完成");
   if ($("entry").value !== draft().text) $("entry").value = draft().text;
   preview(draft(), $("entryPics"));
   const q = $("filterLog").value.toLowerCase();

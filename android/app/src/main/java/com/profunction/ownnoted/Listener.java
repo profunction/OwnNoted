@@ -3,6 +3,9 @@ package com.profunction.ownnoted;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
@@ -13,6 +16,7 @@ import java.util.ArrayList;
 class Listener implements RecognitionListener {
     interface Result {
         void part(String text);
+        void volume(float level);
         void end(boolean ok, String value);
     }
 
@@ -21,6 +25,10 @@ class Listener implements RecognitionListener {
     private Result result;
     private String language;
     private boolean onPhone;
+    private long lastVolume;
+    private final Handler clock = new Handler(Looper.getMainLooper());
+    // Some recognition services die without a word, which would leave the app listening forever.
+    private final Runnable gaveUp = () -> finish(false, "unclear");
 
     Listener(MainActivity app) {
         this.app = app;
@@ -47,6 +55,7 @@ class Listener implements RecognitionListener {
                     .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                     .putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
                     .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true));
+            alive();
         } catch (RuntimeException broken) {
             release();
             if (local) begin(false);
@@ -59,7 +68,13 @@ class Listener implements RecognitionListener {
         result = null;
     }
 
+    private void alive() {
+        clock.removeCallbacks(gaveUp);
+        if (recognizer != null) clock.postDelayed(gaveUp, 15000);
+    }
+
     private void release() {
+        clock.removeCallbacks(gaveUp);
         if (recognizer == null) return;
         SpeechRecognizer old = recognizer;
         recognizer = null;
@@ -87,6 +102,7 @@ class Listener implements RecognitionListener {
     }
 
     @Override public void onPartialResults(Bundle results) {
+        alive();
         String text = best(results);
         if (result != null && !text.isEmpty()) result.part(text);
     }
@@ -107,10 +123,16 @@ class Listener implements RecognitionListener {
         finish(false, reason);
     }
 
-    @Override public void onReadyForSpeech(Bundle params) { }
-    @Override public void onBeginningOfSpeech() { }
-    @Override public void onRmsChanged(float volume) { }
+    @Override public void onReadyForSpeech(Bundle params) { alive(); }
+    @Override public void onBeginningOfSpeech() { alive(); }
+    @Override public void onRmsChanged(float volume) {
+        // About ten updates a second are enough for the moving orb.
+        long now = SystemClock.uptimeMillis();
+        if (result == null || now - lastVolume < 90) return;
+        lastVolume = now;
+        result.volume(Math.max(0, Math.min(1, (volume + 2) / 12)));
+    }
     @Override public void onBufferReceived(byte[] buffer) { }
-    @Override public void onEndOfSpeech() { }
+    @Override public void onEndOfSpeech() { alive(); }
     @Override public void onEvent(int type, Bundle params) { }
 }

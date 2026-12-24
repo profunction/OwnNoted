@@ -145,7 +145,13 @@ if (typeof saveOfflineSnapshot === "function") {
   setInterval(() => { if (state?.rev) workspaceSaved(); }, 300000);
 }
 if ($("backup")) $("backup").onclick = async () => {
-  try { if (await flushNotebook()) exportSnapshot(await workspaceSnapshot()); }
+  try {
+    for (let tries = 0; !await flushNotebook(); tries++) {
+      if (tries === 20) throw Error();
+      await new Promise(resolve => setTimeout(resolve, 250));
+    }
+    exportSnapshot(await workspaceSnapshot());
+  }
   catch { alert(tr("无法生成备份")); }
 };
 if ($("restore")) $("restore").onclick = () => $("archive").click();

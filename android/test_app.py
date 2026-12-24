@@ -32,6 +32,10 @@ def connect():
             except OSError:
                 pass
         time.sleep(2)
+    open("crash-log.txt", "w").write(adb("logcat", "-d", "-v", "threadtime"))
+    shot("not-open")
+    log = open("crash-log.txt").read().splitlines()
+    print("\n".join(line for line in log if "ownnoted" in line.lower() or "FATAL" in line or "chromium" in line)[-9000:])
     raise RuntimeError("OwnNoted did not open")
 
 

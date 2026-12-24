@@ -4,14 +4,22 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.provider.DocumentsContract;
+import android.util.Log;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -20,10 +28,15 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.file.Files;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** Shows the offline page and lends it the phone's file pickers, voices and translator. */
 public class MainActivity extends Activity {
@@ -33,7 +46,9 @@ public class MainActivity extends Activity {
     private WebView page;
     private PhoneBridge bridge;
     private ValueCallback<Uri[]> chosenFiles;
-    private byte[] pendingFile;
+    private static int lostPages;
+    private static long lastLoss;
+    private boolean resumed;
     private Listener listener;
     private String waitingLanguage;
     private Listener.Result waitingResult;
@@ -42,19 +57,39 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
         listener = new Listener(this);
-        jarvisWanted = asksForJarvis(getIntent());
+        // A screen that Android rebuilds keeps its old intent, which must not open the microphone again.
+        jarvisWanted = saved == null && asksForJarvis(getIntent());
         if (!browserIsRecent()) {
             // The page needs features that an old WebView lacks. Explain instead of showing a blank screen.
             askForNewerBrowser();
             return;
         }
-        page = new WebView(this);
-        setContentView(page);
+        try {
+            if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
+            page = new WebView(this);
+        } catch (RuntimeException updating) {
+            // Android has no usable WebView, for example while it is being updated.
+            page = null;
+            askForNewerBrowser();
+            return;
+        }
+        FrameLayout frame = new FrameLayout(this);
+        frame.setBackgroundColor(Color.WHITE);
+        frame.addView(page);
+        if (Build.VERSION.SDK_INT >= 35) {
+            // Newer Android draws apps under the system bars, so keep the page clear of them and the keyboard.
+            frame.setOnApplyWindowInsetsListener((view, insets) -> {
+                Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                return WindowInsets.CONSUMED;
+            });
+        }
+        setContentView(frame);
         WebSettings settings = page.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
+        settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         bridge = new PhoneBridge(this, page);
@@ -83,7 +118,11 @@ public class MainActivity extends Activity {
             public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
                 // Android can reclaim the page's memory. Saved notes are safe, so open the page again.
                 pageReady = false;
-                recreate();
+                long now = SystemClock.elapsedRealtime();
+                lostPages = now - lastLoss < 60000 ? lostPages + 1 : 1;
+                lastLoss = now;
+                if (lostPages < 3) recreate();
+                else askToReopen();
                 return true;
             }
 
@@ -126,19 +165,26 @@ public class MainActivity extends Activity {
         page.loadUrl("https://" + HOST + "/index.html");
     }
 
-    void saveFile(String name, byte[] content) {
-        pendingFile = content;
+    void keepPendingFile(byte[] content) throws IOException {
+        Files.write(pendingFile().toPath(), content);
+    }
+
+    void saveFile(String name) {
         String type = name.endsWith(".json") ? "application/json" : "application/octet-stream";
         try {
             startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
                     .addCategory(Intent.CATEGORY_OPENABLE).setType(type).putExtra(Intent.EXTRA_TITLE, name), SAVE_FILE);
         } catch (ActivityNotFoundException none) {
-            pendingFile = null;
+            pendingFile().delete();
             say("找不到文件应用 / No file app found");
         }
     }
 
     void listen(String language, Listener.Result result) {
+        if (!resumed) {
+            result.end(false, "silence");
+            return;
+        }
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
             listener.start(language, result);
             return;
@@ -180,7 +226,7 @@ public class MainActivity extends Activity {
     }
 
     private void showJarvis() {
-        if (!pageReady || !jarvisWanted) return;
+        if (!pageReady || !jarvisWanted || !resumed) return;
         jarvisWanted = false;
         page.evaluateJavascript("typeof openJarvis === 'function' && void openJarvis(true)", null);
     }
@@ -208,31 +254,66 @@ public class MainActivity extends Activity {
             chosenFiles = null;
         }
         if (request == SAVE_FILE) {
-            byte[] content = pendingFile;
-            pendingFile = null;
-            if (result != RESULT_OK || data == null || data.getData() == null || content == null) return;
-            try (OutputStream output = getContentResolver().openOutputStream(data.getData(), "wt")) {
-                if (output == null) throw new IOException("No file");
-                output.write(content);
-                say("已保存 / Saved");
-            } catch (IOException | RuntimeException failed) {
-                say("保存失败 / Could not save");
-            }
+            if (result == RESULT_OK && data != null && data.getData() != null) writePendingFile(data.getData());
+            else pendingFile().delete();
         }
+    }
+
+    /** Kept on disk, because Android may close the app while the save screen is open. */
+    private File pendingFile() {
+        return new File(getCacheDir(), "pending-export");
+    }
+
+    private void writePendingFile(Uri target) {
+        Context context = getApplicationContext();
+        File source = pendingFile();
+        new Thread(() -> {
+            boolean saved = false;
+            try (OutputStream output = context.getContentResolver().openOutputStream(target, "wt")) {
+                if (output != null && source.length() > 0) {
+                    Files.copy(source.toPath(), output);
+                    saved = true;
+                }
+            } catch (IOException | RuntimeException failed) {
+                Log.w("OwnNoted", "Export failed", failed);
+            }
+            source.delete();
+            if (!saved) {
+                try {
+                    // An empty file must not pass for a backup.
+                    DocumentsContract.deleteDocument(context.getContentResolver(), target);
+                } catch (IOException | RuntimeException kept) {
+                    Log.w("OwnNoted", "Empty export was not removed", kept);
+                }
+            }
+            String message = saved ? "已保存 / Saved" : "保存失败，请再导出一次 / Could not save. Please export again";
+            new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(context, message, Toast.LENGTH_LONG).show());
+        }).start();
     }
 
     void say(String text) {
         Toast.makeText(this, text, Toast.LENGTH_LONG).show();
     }
 
-    private static boolean browserIsRecent() {
-        PackageInfo browser = WebView.getCurrentWebViewPackage();
-        if (browser == null || browser.versionName == null) return false;
+    private boolean browserIsRecent() {
         try {
-            return Integer.parseInt(browser.versionName.split("\\.")[0]) >= OLDEST_BROWSER;
-        } catch (NumberFormatException unusual) {
-            return true;
+            // Some makers number their WebView differently, so ask for the engine it is built on.
+            Matcher engine = Pattern.compile("Chrome/(\\d+)").matcher(WebSettings.getDefaultUserAgent(this));
+            return !engine.find() || Integer.parseInt(engine.group(1)) >= OLDEST_BROWSER;
+        } catch (RuntimeException missing) {
+            return false;
         }
+    }
+
+    private void askToReopen() {
+        if (isFinishing()) return;
+        new AlertDialog.Builder(this).setCancelable(false).setTitle("OwnNoted")
+                .setMessage("页面多次中断，手机内存可能不足。已保存的笔记还在。请先关闭其他应用。\n\nThe page stopped several times, perhaps because memory is low. Saved notes are safe. Close other apps first.")
+                .setPositiveButton("重新打开 / Reopen", (dialog, which) -> {
+                    lostPages = 0;
+                    recreate();
+                })
+                .setNegativeButton("关闭 / Close", (dialog, which) -> finish()).show();
     }
 
     private void askForNewerBrowser() {
@@ -261,8 +342,16 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        resumed = true;
+        showJarvis();
+    }
+
+    @Override
     protected void onPause() {
         super.onPause();
+        resumed = false;
         if (page == null) return;
         // A permission question also pauses the app, but the conversation goes on after it.
         if (!asking) {

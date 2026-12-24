@@ -38,6 +38,11 @@ async function load() {
     $("sync").textContent = tr("连接中断");
   }
 }
+// Waits for a save that is already running instead of giving up.
+async function changeSoon(fn) {
+  for (let tries = 0; saving && tries < 50; tries++) await new Promise(resolve => setTimeout(resolve, 100));
+  return change(fn);
+}
 async function change(fn) {
   if (saving || !state) return false;
   saving = true;
@@ -107,8 +112,8 @@ function card(x) {
     ? x.date + " · " + x.time + " – " + hhmm(mins(x.time) + durationOf(x))
     : [tr("笔记"), tr("待办"), "", tr("已完成")][x.kind];
   return `<div class="row card ${x.kind === 3 ? "done" : ""}" data-id="${state.items.indexOf(x)}">
-    <div class="record"><button class="edit"><small>${projectLabel(x)}${esc(time)} · ${x.rounds || 0} 次专注</small><br>${esc(x.title)}<p>${esc(view === 6 && !x.recordingOf ? x.body : x.body.slice(0, 120))}</p></button>${gallery(x)}</div>
-    ${x.kind !== 3 ? '<button class="go">▶ 专注</button><button class="check">完成</button>' : ""}</div>`;
+    <div class="record"><button class="edit"><small>${projectLabel(x)}${esc(time)} · ${x.rounds || 0} ${tr("次专注")}</small><br>${esc(x.title)}<p>${esc(view === 6 && !x.recordingOf ? x.body : x.body.slice(0, 120))}</p></button>${gallery(x)}</div>
+    ${x.kind !== 3 ? `<button class="go">▶ ${tr("专注")}</button><button class="check">${tr("完成")}</button>` : ""}</div>`;
 }
 function render() {
   if (!state) return;
@@ -147,7 +152,7 @@ function render() {
   const oldScroll=stopCalendar();
   $("range").textContent=day.value;
   const empty = (msg) =>
-    `<div class="empty">${msg}<button class="primary" id="create">＋ 新建记录</button></div>`;
+    `<div class="empty">${msg}<button class="primary" id="create">${tr("＋ 新建记录")}</button></div>`;
   const list = (xs) => xs.map(card).join("");
   $("workspace").hidden = view !== 6;
   let html = view === 6 ? renderRoom() : "";
@@ -169,22 +174,23 @@ function render() {
   }
   if (view === 3) {
     const rounds = (state.history || []).filter((h) => h.date === day.value);
+    const focused = rounds.length * 25, earned = rounds.reduce((sum, h) => sum + (h.earned ?? 15), 0);
     html =
-      `<article>专注 ${rounds.length * 25} 分钟　·　获得奖励 ${rounds.reduce((sum, h) => sum + (h.earned ?? 15), 0)} 分钟</article><h2>完成的任务</h2>` +
+      `<article>${copyForLanguage(`专注 ${focused} 分钟　·　获得奖励 ${earned} 分钟`, `${focused} minutes of focus · ${earned} minutes earned`, `Fokus ${focused} minit · ganjaran ${earned} minit`)}</article><h2>${tr("完成的任务")}</h2>` +
       (list(items.filter((x) => x.done === day.value)) ||
         `<small>${tr("暂无完成记录")}</small>`);
   }
   if (view === 5) {
     html = items.length
-      ? '<p>拖动卡片顶部调整位置，点正文编辑。</p><div id="canvas"><div id="surface">' +
+      ? `<p>${tr("拖动卡片顶部调整位置，点正文编辑。")}</p><div id="canvas"><div id="surface">` +
         items
           .map(
             (x, i) =>
-              `<div class="sticky" style="left:${Number(x.x ?? 16 + (i % 3) * 205)}px;top:${Number(x.y ?? 16 + Math.floor(i / 3) * 150)}px"><span class="grip">⠿　${["笔记", "待办", "已安排", "已完成"][x.kind]}</span><button><b>${esc(x.title)}</b><br>${esc(x.body.slice(0, 50))}</button></div>`,
+              `<div class="sticky" style="left:${Number(x.x ?? 16 + (i % 3) * 205)}px;top:${Number(x.y ?? 16 + Math.floor(i / 3) * 150)}px"><span class="grip">⠿　${tr(["笔记", "待办", "已安排", "已完成"][x.kind])}</span><button><b>${esc(x.title)}</b><br>${esc(x.body.slice(0, 50))}</button></div>`,
           )
           .join("") +
         "</div></div>"
-      : empty("新建一条笔记放在白板上");
+      : empty(tr("新建一条笔记放在白板上"));
   }
   const scroll = [$("canvas")?.scrollLeft || 0, $("canvas")?.scrollTop || 0];
   $("content").innerHTML = html;
@@ -398,7 +404,7 @@ $("sound").onclick = () => {
 function begin(mode, n, x) {
   if (state.timer) return alert(tr("请先结束当前计时"));
   unlock();
-  change((s) => {
+  return change((s) => {
     if (mode === "reward") s.credit -= n;
     s.timer = {
       mode,
