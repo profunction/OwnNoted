@@ -462,7 +462,10 @@ function renderLibrary() {
     if (count) $("content").prepend(button(tr("今日复习") + " · " + count, () => show(8)));
   }
   if (view === 5) $("content").prepend(button("手绘白板", openDrawing));
-  if (view === 8) renderLearning();
+  if (view === 8) {
+    renderLearning();
+    $("content").prepend(button("返回书架", () => show(11)));
+  }
   if (view === 3) renderStudyStats();
   if (view === 0 && dueCards().length) {
     $("content").prepend(button(tr("今日复习") + " · " + dueCards().length, () => show(8)));

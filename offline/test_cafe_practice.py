@@ -8,7 +8,8 @@ from playwright.sync_api import expect, sync_playwright
 
 def check_cafe_practice(page, capture=None, require_3d=True):
     page.set_viewport_size({"width": 1380, "height": 940})
-    page.click('nav [data-view="8"]')
+    page.click('nav [data-view="11"]')
+    page.click('#openLearningArchive')
     page.get_by_role("button", name="3D 英文咖啡馆", exact=True).click()
     dialog = page.locator("#libraryDialog")
     expect(dialog).to_be_visible()
@@ -48,7 +49,8 @@ def check_cafe_practice(page, capture=None, require_3d=True):
 
     page.reload()
     page.locator(".fc").wait_for()
-    page.click('nav [data-view="8"]')
+    page.click('nav [data-view="11"]')
+    page.click('#openLearningArchive')
     assert page.evaluate("state.cards.filter(card => card.lessonId?.startsWith('cafe-')).length") == 3
     page.set_viewport_size({"width": 375, "height": 760})
     page.get_by_role("button", name="3D 英文咖啡馆", exact=True).click()

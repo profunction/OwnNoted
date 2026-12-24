@@ -220,6 +220,7 @@ class Handler(SimpleHTTPRequestHandler):
                     databases=state.get("databases", []),
                     studyLog=state.get("studyLog", []),
                     habits=state.get("habits", []),
+                    dayExtras=state.get("dayExtras", {}),
                     drawing=state.get("drawing", []),
                 ),
                 ensure_ascii=False,

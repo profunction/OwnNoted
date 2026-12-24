@@ -9,10 +9,11 @@ const esc = (s) =>
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
-const startupPages = new Map([[0, "时间表"], [10, "首页"], [1, "笔记"], [8, "学习"], [7, "当天目标"]]);
+const startupPages = new Map([[0, "时间表"], [10, "首页"], [1, "笔记"], [11, "书架"], [7, "当天目标"]]);
 function getStartupPage() {
   try {
     const choice = Number(localStorage.getItem("OwnNoted.startPage"));
+    if (choice === 8) return 11;
     if (startupPages.has(choice)) return choice;
   } catch {}
   return 0;
@@ -112,7 +113,7 @@ function card(x) {
 function render() {
   if (!state) return;
   for (const control of document.querySelectorAll("[data-view]")) {
-    const current = +control.dataset.view === view;
+    const current = +control.dataset.view === (view === 8 ? 11 : view);
     control.classList.toggle("active", current);
     if (current) control.setAttribute("aria-current", "page");
     else control.removeAttribute("aria-current");
@@ -129,13 +130,17 @@ function render() {
     tr("学习"),
     tr("AI 目标建议"),
     tr("首页"),
+    tr("书架"),
   ][view];
   if(view===0){const hint=document.createElement("span");hint.className="calendarTip";hint.textContent=layout==="month"?tr("点日期查看当天 · 拖动安排改日期"):tr("点空白处新增 · 拖动安排改时间 · 拉动底边调整时长");$("heading").append(hint)}
   $("dates").hidden = ![0, 3, 7, 9].includes(view);
-  $("add").hidden = [7, 8, 9, 10].includes(view);
+  $("add").hidden = [7, 8, 9, 10, 11].includes(view);
   $("query").hidden = view !== 1;
   const items = state.items;
   $("layout").hidden=view!==0;
+  $("importSchedulePdf").hidden = view !== 0 || layout !== "day";
+  const pdfResult = $("schedulePdfResult");
+  pdfResult.hidden = $("importSchedulePdf").hidden || pdfResult.dataset.date !== day.value;
   $("add").textContent=view===0?tr("＋ 新增安排"):tr("＋ 新建记录");
   const oldScroll=stopCalendar();
   $("range").textContent=day.value;
@@ -184,9 +189,11 @@ function render() {
   renderNotes();
   renderDailyGoal();
   renderDaybook();
+  renderDayExtras();
   renderGoalAdvice();
   renderLibrary();
   if (view === 10) renderWorkspaceHome();
+  if (view === 11) renderBookshelf();
   if(view===0)bindCalendar(oldScroll);
   zoom.detach();
   zoom.attach(document.querySelectorAll(".gallery img"));

@@ -107,7 +107,8 @@ main.goals-view { width: 94%; max-width: 1280px; }
   gap: clamp(16px, 2vw, 28px);
   margin-bottom: 18px;
 }
-.goals-view :is(#dailyGoal, #dailyBookDetails) {
+#dailyPlans { min-width: 0; display: grid; gap: 16px; }
+.goals-view :is(#dailyGoal, #dailyBookDetails, #dailyWork) {
   position: relative;
   min-width: 0;
   padding: 4px 15px 14px 23px;
@@ -118,7 +119,7 @@ main.goals-view { width: 94%; max-width: 1280px; }
   background: var(--daybook-paper);
   box-shadow: 0 3px #f7f9ff, 0 4px #d8e2f3, 0 8px 18px #40538a12;
 }
-.goals-view :is(#dailyGoal, #dailyBookDetails)::before {
+.goals-view :is(#dailyGoal, #dailyBookDetails, #dailyWork)::before {
   content: "";
   pointer-events: none;
   position: absolute;
@@ -209,11 +210,46 @@ main.goals-view { width: 94%; max-width: 1280px; }
 }
 #dayJournalStatus:empty { display: none; }
 #dayJournalStatus { display: block; margin-top: 6px; }
+#dayPages { margin-block: 0 10px; }
+#dayPages button[aria-pressed="true"] { color: #3b51ad; background: #e9edff; }
+#dailyWorkTitle { margin-inline-end: 0; }
+#dayWorkCount { font-size: 13px; color: var(--muted); }
+#dayWorkForm { display: flex; flex-wrap: wrap; gap: 8px; }
+#dayWorkTitle { flex: 1 1 180px; min-width: 0; }
+#dayWorkRows { padding: 0; margin: 0; list-style: none; }
+#dayWorkRows li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 7px; border-bottom: 1px solid var(--daybook-rule); }
+#dayWorkRows input[type="text"] { width: 100%; background: transparent; border: 1px solid transparent; }
+#dayWorkRows input[type="text"]:focus { border-color: var(--border); }
+#dayWorkRows .work-done input[type="text"] { text-decoration: line-through; color: var(--muted); }
+#dayWorkRows button { background: transparent; color: var(--muted); }
+#dayWorkStatus { margin-block-start: 6px; }
+#daySticky { min-width: 0; }
+#dayStickyBoard { position: relative; min-height: 448px; border: 1px solid var(--border); border-radius: 14px;
+  background: radial-gradient(#c6d3ed 1px,transparent 1px) 0 0/18px 18px,var(--soft-sheet); }
+#dayStickyBoard { --day-sticky-width: min(222px, calc(100% - 20px)); }
+article.day-sticky-card { position: absolute; width: var(--day-sticky-width); height: 166px; padding: 8px;
+  margin: 0; display: grid; grid-template-rows: auto minmax(0,1fr); background: #e6edff; color: #243b68;
+  border: 1px solid #253e7222; border-radius: 12px; box-shadow: 0 4px 12px #324c6f28; }
+.day-sticky-card[data-color="yellow"] { background: #fff1bb; }
+.day-sticky-card[data-color="green"] { background: #dff3e9; }
+.day-sticky-card[data-color="pink"] { background: #fce5ef; }
+.day-sticky-card[data-color="purple"] { background: #ece4fc; }
+.day-sticky-card:focus-within,.day-sticky-dragging { z-index: 1; }
+.day-sticky-card button { padding: 3px 7px; background: transparent; color: inherit; text-align: start; }
+.day-sticky-grip { justify-self: start; cursor: grab; touch-action: none; }
+.day-sticky-dragging .day-sticky-grip { cursor: grabbing; }
+.day-sticky-content { overflow: auto; overflow-wrap: anywhere; align-content: start; font-weight: 700; }
+.day-sticky-content span { display: block; white-space: pre-wrap; font-weight: 400; margin-block-start: 5px; }
+#dayStickyDialog { width: min(480px,94vw); }
+#dayStickyForm { display: grid; gap: 8px; }
+#dayStickyForm h2,#dayStickyForm label { margin: 0; }
+.day-sticky-actions { justify-content: flex-end; flex-wrap: wrap; }
+#deleteDaySticky { margin-inline-end: auto; }
 .dark-theme .goals-view #dailyBook {
   --daybook-paper: #202d43;
   --daybook-rule: #394663;
 }
-.dark-theme .goals-view :is(#dailyGoal, #dailyBookDetails) {
+.dark-theme .goals-view :is(#dailyGoal, #dailyBookDetails, #dailyWork) {
   box-shadow: 0 3px #354668, 0 6px #273650;
 }
 .dark-theme .goals-view #goalTable th, .dark-theme #dayEvents th:nth-child(n),
@@ -250,8 +286,8 @@ main.goals-view { width: 94%; max-width: 1280px; }
 }
 @media (max-width: 760px) {
   .goals-view #dailyBook { grid-template-columns: minmax(0, 1fr); }
-  .goals-view :is(#dailyGoal, #dailyBookDetails) { padding-inline: 16px 10px; }
-  .goals-view :is(#dailyGoal, #dailyBookDetails)::before { width: 16px; }
+  .goals-view :is(#dailyGoal, #dailyBookDetails, #dailyWork) { padding-inline: 16px 10px; }
+  .goals-view :is(#dailyGoal, #dailyBookDetails, #dailyWork)::before { width: 16px; }
 }
 @media (max-width: 480px) {
   .daybook-heading h2 { flex-basis: 100%; }
@@ -489,3 +525,43 @@ main.notes-view.learning-view { width: 94%; max-width: 1200px; }
   .cafe-layout { grid-template-columns: minmax(0, 1fr); }
   .cafe-stage { height: clamp(215px, 53vw, 345px); }
 }
+
+.real-bookshelf { max-width: 1060px; margin-inline: auto; }
+.bookshelf-tools { margin-bottom: 16px; }
+.bookshelf-tools button[aria-pressed="true"] { background: #e8eeff; color: #314ca3; }
+.bookshelf-tools #openLearningArchive { margin-inline-start: auto; }
+.bookshelf-books { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 17px; }
+button.bookshelf-cover { position: relative; min-height: 200px; display: grid; align-content: start; gap: 9px;
+  text-align: start; padding: 21px 18px 17px 27px; border: 1px solid #ffffff35; border-inline-start: 9px solid #ffffff26;
+  border-radius: 8px 16px 16px 8px; background: #27427c; color: #fff; box-shadow: 0 7px 15px #253b702c; }
+.bookshelf-cover[data-subject="memoir"] { background: #315966; }
+.bookshelf-cover[data-subject="business"] { background: #5e4b72; }
+.bookshelf-cover[data-subject="speaking"] { background: #3b537f; }
+.bookshelf-cover[data-subject="fiction"] { background: #784a59; }
+.bookshelf-cover[data-subject="philosophy"] { background: #73573f; }
+.bookshelf-cover strong { font-family: Georgia,"Noto Serif CJK SC",serif; font-size: clamp(22px,2.2vw,29px); line-height:1.15; }
+.bookshelf-genre,.bookshelf-cover-language { font-size: 12px; }
+.bookshelf-cover-language { margin-top: 5px; color: #fffde7; }
+.bookshelf-sources { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; }
+.career-search { display: flex; gap: 8px; flex-wrap: wrap; }
+.career-search input { flex: 1 1 270px; min-width: 0; }
+.career-search select { max-width: 100%; }
+.career-status { color: var(--muted); font-size: 14px; }
+.career-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 8px; }
+.career-list button { display: flex; align-items: baseline; gap: 8px; text-align: start; width: 100%; border: 1px solid var(--border); background: var(--sheet,white); color: var(--ink); }
+.career-list span { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.career-list strong { overflow-wrap: anywhere; }
+.career-pages { justify-content: center; gap: 12px; margin-block: 14px; }
+.career-source { color: var(--muted); font-size: 13px; }
+.career-detail ul { padding-inline-start: 22px; }
+.career-detail li { margin-block: 6px; line-height: 1.45; }
+.dark-theme .career-list button { background: var(--soft-sheet); }
+#bookshelfReader { width: min(850px,94vw); max-height: min(92vh,920px); padding: 20px; }
+#bookshelfReader[open] { display: grid; grid-template-rows: auto auto minmax(0,1fr) auto; gap: 10px; }
+.book-reader-heading { display: flex; gap: 12px; justify-content: space-between; align-items: start; }
+.book-reader-heading h2,.book-reader-heading p { margin: 0; }
+.book-reader-heading p { color: var(--muted); margin-block-start: 4px; }
+#bookText { overflow-y: auto; min-height: min(36vh,200px); max-height: 60vh; padding: 12px; border-block: 1px solid var(--border);
+  white-space: pre-wrap; overflow-wrap: anywhere; font: 17px/1.72 Georgia,"Noto Serif CJK SC",serif; }
+.book-reader-footer { justify-content: center; align-items: center; font-size: 13px; }
+.book-reader-footer a { margin-inline-start: auto; }

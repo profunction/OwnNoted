@@ -17,6 +17,7 @@ const { DatabaseSync } = require("node:sqlite");
 const createStorage = require("./storage.cjs");
 const transcribe = require("./voice.cjs");
 const { learningRepository, learningExternalLinks } = require("./public/learning-projects.js");
+const bookshelfExternalLinks = require("./public/bookshelf-resources.js");
 protocol.registerSchemesAsPrivileged([
   {
     scheme: "ownnoted",
@@ -208,11 +209,12 @@ async function route(req) {
         (await systemPreferences.askForMediaAccess("microphone")),
     });
   }
-  if (!/^\/(vendor\/)?[\w.-]+\.(css|html|js)$/.test(p)) return json({}, 404);
+  if (!/^\/(vendor\/)?[\w.-]+\.(css|html|js|mjs)$/.test(p)) return json({}, 404);
   const response = await net.fetch(
     pathToFileURL(path.join(__dirname, "public", p)).href,
   );
   const headers = new Headers(response.headers);
+  if (p.endsWith(".mjs")) headers.set("Content-Type", "text/javascript");
   headers.set("Cache-Control", "no-store");
   headers.set(
     "Content-Security-Policy",
@@ -231,7 +233,7 @@ function createWindow(options) {
     },
   });
   browser.webContents.setWindowOpenHandler(({ url }) => {
-    const external = url === ollamaDownload || url === "https://www.tradingview.com/" || learningExternalLinks.has(url)
+    const external = url === ollamaDownload || url === "https://www.tradingview.com/" || learningExternalLinks.has(url) || bookshelfExternalLinks.has(url)
       ? url : learningRepository(url)?.url;
     if (external) {
       shell.openExternal(external).catch(console.error);

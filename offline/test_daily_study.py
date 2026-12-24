@@ -14,7 +14,8 @@ def check_daily_study(page, touch=False):
             control.click()
 
     page.set_viewport_size({"width": 820, "height": 1180})
-    activate(page.locator('nav [data-view="8"]'))
+    activate(page.locator('nav [data-view="11"]'))
+    activate(page.locator('#openLearningArchive'))
     cards = page.locator(".daily-study-card")
     expect(cards).to_have_count(5)
     today = cards.evaluate_all("cards => cards.map(card => card.dataset.lessonId)")
@@ -76,7 +77,8 @@ def check_daily_study(page, touch=False):
 
     page.reload()
     expect(page.locator(".fc-dayGridMonth-view")).to_be_visible()
-    activate(page.locator('nav [data-view="8"]'))
+    activate(page.locator('nav [data-view="11"]'))
+    activate(page.locator('#openLearningArchive'))
     expect(page.locator(".daily-study-count")).to_have_text("已学 1 / 5")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 

@@ -13,7 +13,13 @@ html=html.replace('<main>', '''<details style="width:94%;max-width:1480px;margin
 <p>语音输入可在文本框中使用 Mac 的「编辑 → 开始听写」。计时期间请保持页面打开和电脑唤醒。</p>
 <button id="backup">导出备份</button> <button id="restore">恢复备份</button> <a href="https://github.com/TypeCellOS/BlockNote" target="_blank" rel="noopener noreferrer">BlockNote · MPL-2.0</a><input id="archive" type="file" hidden accept=".json">
 </details><main>''')
-html=html.replace('<meta charset="utf-8" />','''<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">''')
+html=html.replace('<meta charset="utf-8" />','''<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">''')
+for asset in ('pdfjs', 'pdfjs-worker'):
+    marker = f'<script id="{asset}-inline" type="text/plain">'
+    code = (public / 'vendor' / f'{asset}.mjs').read_text()
+    if re.search(r'</script', code, re.IGNORECASE):
+        raise ValueError(f'{asset} contains a script closing tag')
+    html = html.replace(marker, marker + code)
 def inline(m):
     name=m[1]
     if name=="voice.js":return ""

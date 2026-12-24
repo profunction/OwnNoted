@@ -31,7 +31,7 @@ bash start.sh
 
 ## Mac 桌面版
 
-OwnNoted 0.5.5 桌面版适用于 macOS 13 及以上。Apple Silicon 选择 arm64，Intel 选择 x64。解压后将 OwnNoted.app 拖进「应用程序」。发布包使用 ad hoc 签名，未经 Apple Developer ID 签名和公证，系统的 Gatekeeper 可能阻止启动。
+OwnNoted 0.5.6 桌面版适用于 macOS 13 及以上。Apple Silicon 选择 arm64，Intel 选择 x64。解压后将 OwnNoted.app 拖进「应用程序」。发布包使用 ad hoc 签名，未经 Apple Developer ID 签名和公证，系统的 Gatekeeper 可能阻止启动。
 
 独立版使用 Electron 45.8.1 与本机 SQLite。数据位于用户的 Application Support 目录下 OwnNoted/ownnoted.sqlite。从「首页 → 对话」点「下载 Ollama」，安装并打开 Ollama 后回到 OwnNoted 点「下载本机模型」。默认模型为 `qwen2.5:3b`，也可以通过 `OWNNOTED_OLLAMA_MODEL` 指定已经下载的模型。点「发送」可在同一对话中收到本机回答。点「让 AI 执行」可预览并确认新建笔记、打开笔记和在 Finder 中打开文件夹。
 
@@ -44,6 +44,25 @@ OwnNoted 0.5.5 桌面版适用于 macOS 13 及以上。Apple Silicon 选择 arm6
 运行 `python3 offline/build.py` 生成 `dist/OwnNoted.html`。在 Chrome 普通窗口打开，无需启动服务器。FullCalendar 首页支持日、周、月视图。点月历日期进入日视图，点空白时间添加安排，拖动改期，拉动下边缘调整时长。右侧的 Three.js 时钟显示本地时间，数字显示专注或休息倒计时。电脑休眠或页面关闭时无法保证响铃。
 
 离线版使用浏览器 IndexedDB。不同浏览器、文件路径及桌面版之间没有自动同步。换版本前请通过「备份与恢复」导出，再到新版本恢复。备份包含图片和正文，请妥善保存。
+
+### 导入 PDF 时间表
+
+在月历点选日期，再在当天的时间表点「导入 PDF」。PDF.js 在本机读取文字。预览里可修改时间、活动和备注，也可取消勾选。确认后保存到当天，安排会同时出现在时间表和当天目标的日程里。
+
+使用可选中文字的 PDF，例如由 Excel、Google 表格或 Word 导出的文件。每行一项，建议使用三栏。
+
+| 时间段 | 活动 | 备注（可留空） |
+| --- | --- | --- |
+| 09:00–10:00 | 学习英文 | 读第 3 章 |
+| 14:00–14:25 | 整理笔记 | 写下三个重点 |
+
+单日表可省略日期。多日表请在每天的表格上方写完整日期，例如 `2026-12-25`。导入时会选出打开当天的安排。扫描件请先做 OCR，保存为可选中文字的 PDF。每个文件最多 30 页、20 MB，一次最多导入 200 条。列格式如有偏差，可在预览中修正。
+
+### 工作、便签和书架
+
+「当天目标」的工作清单按日期单独保存，点「便签」可新增多张便签，给它们命名、换色或拖动。书架收录六本公版全文，包括《国富论》、《论语》和《傲慢与偏见》。从书架可继续打开原课程和复习。书籍来自 [Project Gutenberg](https://www.gutenberg.org/) 的 [GITenberg](https://www.gitenberg.org/) 镜像，阅读器使用 Web Speech API 的本机声音朗读当前页。朗读语言和可用声音取决于系统安装的语音包。
+
+「全球职业」收录 [ISCO-08](https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/) 的 436 个四位编码分类。收入方式按职业大类说明，职业详情链接欧洲、美国和马来西亚的求职、培训和薪资资料。部分英文工作内容摘自 Gmyrek 等人（2025）*Generative AI and Jobs: A Refined Global Index of Occupational Exposure*，ILO Working Paper 140（DOI 10.54394/HETP0387），移除评分后显示。应用内列有来源和改编声明。 [数据与 CC BY 4.0 许可](https://github.com/pgmyrek/2025_GenAI_scores_ISCO08)
 
 语音版在上述构建后按 `offline/voice-mac.yml` 下载并校验模型和运行库，执行 `python3 offline/voice_build.py`。保持 `OwnNoted-Voice.html` 和 `Whisper.js` 在同一文件夹。首次转写会加载本地模型，需要较多内存。点击「录音转文字」后允许麦克风，结束时点击「停止录音」。也可以导入不超过 30 MB、时长不超过 3 分钟的音频。核对转写结果后再保存。
 

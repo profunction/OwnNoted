@@ -126,7 +126,8 @@ def check_ai_workspace(page, voice_sample):
         page.locator("#adviceSave").click()
         expect(page.locator("#notebookBody")).to_have_value(re.compile(r"\n先做优先项，再留十分钟缓冲。$"))
 
-        page.locator('nav [data-view="8"]').click()
+        page.locator('nav [data-view="11"]').click()
+        page.locator('#openLearningArchive').click()
         page.locator(".daily-study-card").first.click()
         modal.get_by_role("button", name="动手练习", exact=True).click()
         modal.get_by_role("button", name="请 AI 辅导这节课").click()

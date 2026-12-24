@@ -35,7 +35,8 @@ def open_learning_shelf(page):
 
 def check_learning_shelf(page):
     page.set_viewport_size({"width": 1380, "height": 1080})
-    page.click('nav [data-view="8"]')
+    page.click('nav [data-view="11"]')
+    page.click('#openLearningArchive')
     open_learning_shelf(page)
     tiles = page.locator(".lesson-tile")
     modal = page.locator("#libraryDialog")
@@ -102,7 +103,8 @@ def check_learning_shelf(page):
     expect(tiles.first).to_contain_text("练习逆光人像")
     page.reload()
     page.locator(".fc").wait_for()
-    page.click('nav [data-view="8"]')
+    page.click('nav [data-view="11"]')
+    page.click('#openLearningArchive')
     open_learning_shelf(page)
     page.get_by_label("筛选学习主题").select_option(label="摄影")
     expect(tiles.first).to_contain_text("练习逆光人像")

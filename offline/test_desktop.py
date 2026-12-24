@@ -56,7 +56,8 @@ with sync_playwright() as p:
         page.click('nav [data-view="1"]')
         expect(blocks).to_contain_text(re.compile(r"yellow lamps", re.I))
         print("Desktop shortcut, bundled offline speech recognition and transcription persistence passed")
-    page.click('nav [data-view="8"]')
+    page.click('nav [data-view="11"]')
+    page.click('#openLearningArchive')
     expect(page.locator("#content")).to_contain_text("今日复习")
     print("Packaged desktop, notebook voice controls, native snapshots, floating sticky and learning passed")
     if voice_sample:

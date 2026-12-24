@@ -1,7 +1,7 @@
 name: Build and test OwnNoted for Mac
 on:
   push:
-    branches: [ownnoted-mac-055]
+    branches: [ownnoted-056]
 permissions:
   contents: write
 jobs:
@@ -35,13 +35,13 @@ jobs:
           MACH: ${{ matrix.machine }}
         run: |
           set -eu
-          archive="dist/OwnNoted-0.5.5-Mac-${ARCH}.zip"
+          archive="dist/OwnNoted-0.5.6-Mac-${ARCH}.zip"
           ditto -xk "$archive" verified
           app="verified/OwnNoted.app"
           codesign --verify --deep --strict "$app"
           test "$(lipo -archs "$app/Contents/MacOS/Electron")" = "$MACH"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "0.5.5"
-          "$app/Contents/MacOS/Electron" --user-data-dir="$RUNNER_TEMP/ownnoted-mac-055" --remote-debugging-port=9322 --use-angle=swiftshader --enable-unsafe-swiftshader >desktop.log 2>&1 &
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "0.5.6"
+          "$app/Contents/MacOS/Electron" --user-data-dir="$RUNNER_TEMP/ownnoted-056" --remote-debugging-port=9322 --use-angle=swiftshader --enable-unsafe-swiftshader >desktop.log 2>&1 &
           app_pid=$!
           trap 'tail -60 desktop.log; kill "$app_pid" || true' EXIT
           ready=false
@@ -58,7 +58,9 @@ jobs:
             exit 1
           fi
           export OWNNOTED_TEST_AUDIO="$PWD/.mac/sherpa-onnx-whisper-base/test_wavs/0.wav"
-          if ! python offline/test_desktop.py >desktop-report.log 2>&1; then
+          export CDP_URL=http://127.0.0.1:9322
+          export CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+          if ! (python offline/test_schedule_pdf.py && python offline/test_day_extras_books.py && python offline/test_desktop.py) >desktop-report.log 2>&1; then
             echo "::error::$(tail -c 3600 desktop-report.log | tr '\n' ' ')"
             exit 1
           fi
@@ -68,6 +70,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ARCH: ${{ matrix.arch }}
         run: |
-          archive="dist/OwnNoted-0.5.5-Mac-${ARCH}.zip"
+          archive="dist/OwnNoted-0.5.6-Mac-${ARCH}.zip"
           shasum -a 256 "$archive"
-          gh release upload v0.3.0 "$archive"
+          gh release upload v0.5.6 "$archive"

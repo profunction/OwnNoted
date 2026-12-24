@@ -524,6 +524,29 @@ dialog input,select,textarea,input{border-color:#dce3f0}
 #day::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
 #dates>button{border:1px solid #e0e5f0;line-height:22px;height:38px;padding:4px 13px;font-size:21px}
 #dates #today{font-size:13px;margin-left:6px}
+#dates #importSchedulePdf{font-size:13px;color:#384cbc;background:#f0f2ff}
+#schedulePdfDialog{width:min(780px,94vw);max-height:88vh;overflow:auto;padding:22px}
+#schedulePdfForm{display:grid;gap:12px}
+.schedule-pdf-heading{flex-wrap:wrap;align-items:baseline;gap:10px}
+.schedule-pdf-heading h2,.schedule-pdf-status{margin:0}
+.schedule-pdf-heading time,.schedule-pdf-status{color:#526986;font-size:13px}
+.schedule-pdf-status:empty{display:none}
+.schedule-pdf-help{display:block}
+.schedule-pdf-help[open]{width:100%;order:1}
+.schedule-pdf-help summary{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--border);border-radius:50%;color:#384cbc;cursor:pointer;list-style:none}
+.schedule-pdf-help summary::-webkit-details-marker{display:none}
+.schedule-pdf-help p{margin:8px 0;color:#526986;font-size:13px}
+#schedulePdfFile{width:100%}
+.schedule-pdf-preview{overflow:auto;max-height:42vh;border:1px solid var(--border);border-radius:12px}
+.schedule-pdf-preview table{width:100%;border-collapse:collapse;text-align:left;min-width:520px}
+.schedule-pdf-preview th,.schedule-pdf-preview td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top}
+.schedule-pdf-preview th{position:sticky;top:0;background:#edf0fb;z-index:1;font-size:13px}
+.schedule-pdf-preview td:first-child{text-align:center}
+.schedule-pdf-preview input[type="text"]{width:100%;min-width:0;padding:7px;font-size:14px}
+.schedule-pdf-preview td:nth-child(2){width:150px;white-space:nowrap}
+.schedule-pdf-preview td:nth-child(2) input{width:62px;margin-right:4px;padding-inline:5px;font-variant-numeric:tabular-nums}
+.schedule-pdf-preview .has-conflict{background:#fff1f1}
+.schedule-pdf-footer{justify-content:flex-end;flex-wrap:wrap}
 #layout{margin-left:auto;display:flex;gap:3px;background:#e6eaf5;padding:4px;border-radius:12px}
 #layout button{border-radius:9px;font-size:14px;color:#60718d;padding:6px 21px;background:transparent}
 #layout button.active{background:white;color:#3b53c6;box-shadow:0 1px 5px #102d6815}

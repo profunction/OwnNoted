@@ -1,0 +1,225 @@
+const occupationGroups = {
+  "1": ["管理人员", "Managers", "Pengurus", "管理岗位通常以工资为主，部分私营岗位另有绩效奖励。政府和公共职位请查看公开任职条件。", "Look for salaried management roles. Some private-sector roles also offer performance pay. Check formal eligibility for public roles.", "Cari jawatan pengurusan bergaji. Sesetengah jawatan swasta menawarkan bonus prestasi. Semak syarat untuk jawatan awam."],
+  "2": ["专业人员", "Professionals", "Profesional", "常见途径是受雇，或凭资历按项目收费。医疗、法律等受监管职业须先查当地执照。", "Common routes are salaried employment and project fees for qualified work. Check licensing for regulated professions such as health and law.", "Laluan lazim ialah pekerjaan bergaji dan fi projek untuk kerja berkelayakan. Semak lesen bagi profesion terkawal seperti kesihatan dan undang-undang."],
+  "3": ["技术与辅助专业人员", "Technicians and associate professionals", "Juruteknik dan profesional bersekutu", "可从学徒或助理岗位开始，按小时、班次或月领薪。有资质后可争取负责更复杂的工作。", "Start with apprenticeships or assistant roles paid by hour, shift or month. Qualifications can open more advanced roles.", "Mulakan dengan perantisan atau jawatan pembantu bergaji mengikut jam, syif atau bulan. Kelayakan membuka peluang lanjutan."],
+  "4": ["文职支持人员", "Clerical support workers", "Pekerja sokongan perkeranian", "可以应聘行政、录入或客服岗位。兼职行政支持一般按小时或服务合同计费。", "Apply for office, data entry or service roles. Part-time administrative support is often billed by the hour or contract.", "Mohon jawatan pejabat, kemasukan data atau perkhidmatan. Sokongan pentadbiran sambilan boleh dibayar mengikut jam atau kontrak."],
+  "5": ["服务与销售人员", "Service and sales workers", "Pekerja perkhidmatan dan jualan", "常见收入是时薪、月薪或底薪加佣金。先核对佣金算法、退货扣款与排班。", "Common arrangements include hourly pay, salary, or base pay plus commission. Check the commission formula, returns and shifts.", "Pilihan lazim termasuk upah sejam, gaji atau gaji asas dengan komisen. Semak formula komisen, pemulangan dan syif."],
+  "6": ["农业、林业与渔业技术人员", "Skilled agricultural, forestry and fishery workers", "Pekerja mahir pertanian, perhutanan dan perikanan", "可受雇领薪、按季受聘或出售农渔产品。自营时先算投入、运输、损耗和季节波动。", "Consider employment, seasonal contracts or selling produce. For self-employment, estimate input, transport, spoilage and seasonal costs.", "Pertimbangkan pekerjaan, kontrak bermusim atau jualan hasil. Jika bekerja sendiri, kira kos input, pengangkutan, kerosakan dan musim."],
+  "7": ["工匠与技工", "Craft and related trades workers", "Pekerja pertukangan dan tred berkaitan", "可从学徒和雇员起步。具备资质后，维修、制作或安装可按工时或项目报价。", "Start as an apprentice or employee. Once qualified, quote for repairs, production or installation by time or job.", "Mulakan sebagai perantis atau pekerja. Selepas layak, beri sebut harga pembaikan, pembuatan atau pemasangan mengikut masa atau kerja."],
+  "8": ["设备操作与装配人员", "Plant and machine operators and assemblers", "Operator loji, mesin dan pemasang", "通常以工资、班次津贴或计时合同为主。查岗位要求的操作证、驾照和安全培训。", "Expect wages, shift allowances or time-based contracts. Check equipment certification, driving licences and safety training.", "Pendapatan biasanya berupa gaji, elaun syif atau kontrak mengikut masa. Semak sijil mesin, lesen memandu dan latihan keselamatan."],
+  "9": ["基础岗位", "Elementary occupations", "Pekerjaan asas", "可找时薪、日薪、固定班次或派遣岗位。比较到手收入、工时、通勤和劳动保障。", "Look for hourly or daily wages, regular shifts or agency work. Compare take-home pay, hours, travel and employment protections.", "Cari upah sejam atau harian, syif tetap atau kerja agensi. Bandingkan gaji bersih, waktu, perjalanan dan perlindungan pekerjaan."],
+  "0": ["军队职业", "Armed forces occupations", "Pekerjaan angkatan tentera", "通过当地正式招募渠道查询。收入和福利按公开的国家、军种和级别标准。", "Use official recruitment channels. Pay and benefits follow published country, service and rank rules.", "Rujuk saluran pengambilan rasmi. Gaji dan faedah mengikut peraturan negara, perkhidmatan dan pangkat."],
+};
+const occupationAliases = {
+  "2511": "系统分析 分析师 penganalisis sistem", "2512": "软件工程师 程序员 编程 开发员 programmer pembangun perisian",
+  "2513": "网页开发 网站设计 web developer pembangun laman web", "2514": "程序员 编程 pengatur cara",
+  "2411": "会计 akauntan", "2413": "金融分析 股票 penganalisis kewangan", "2431": "市场营销 广告 marketing pemasaran",
+  "2654": "影视 导演 短视频 video pengarah", "3431": "摄影 摄像 photographer jurugambar", "2641": "作家 penulis",
+  "2211": "医生 doctor doktor", "2221": "护士 nurse jururawat", "2341": "小学老师 教师 guru sekolah rendah",
+  "5120": "厨师 cook tukang masak", "5141": "理发 理发师 hairdresser pendandan rambut", "5131": "服务员 waiter pelayan",
+  "5223": "销售 导购 零售 jualan", "7411": "电工 electrician juruelektrik", "8322": "司机 pemandu",
+  "2631": "经济学家 economist ahli ekonomi", "2142": "土木工程师 jurutera awam", "2611": "律师 lawyer peguam",
+};
+const bookSubjects = {
+  economics: ["经济", "Economics", "Ekonomi"], memoir: ["传记", "Memoir", "Biografi"],
+  business: ["商业", "Business", "Perniagaan"], speaking: ["沟通", "Communication", "Komunikasi"],
+  fiction: ["文学", "Fiction", "Fiksyen"], philosophy: ["哲学", "Philosophy", "Falsafah"],
+};
+const libraryText = values => copyForLanguage(...values);
+let bookshelfPage = "books", careerQuery = "", careerGroup = "", careerPage = 0;
+let currentBook, bookPage = 0, readingRun = 0;
+
+function shelfLink(label, url) {
+  const link = element("a", tr(label));
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function renderBookshelf() {
+  const panel = element("section", "", "real-bookshelf");
+  const tools = element("div", "", "feature-links bookshelf-tools");
+  for (const [key, label] of [["books", "公版书籍"], ["careers", "全球职业"]]) {
+    const control = button(label, () => { bookshelfPage = key; renderBookshelf(); });
+    control.setAttribute("aria-pressed", String(bookshelfPage === key));
+    tools.append(control);
+  }
+  const archive = button("以往课程与复习", () => show(8));
+  archive.id = "openLearningArchive";
+  tools.append(archive);
+  panel.append(tools);
+  if (bookshelfPage === "careers") panel.append(careerDirectory());
+  else {
+    const books = element("div", "", "bookshelf-books");
+    for (const book of bookshelfBooks) {
+      const control = button("", () => openShelfBook(book), "bookshelf-cover");
+      control.dataset.subject = book.category;
+      const title = appLanguage === "zh-CN" ? book.zh : book.title;
+      control.append(element("span", libraryText(bookSubjects[book.category]), "bookshelf-genre"),
+        element("strong", title), element("span", `${book.author} · ${book.year}`),
+        element("span", tr(book.lang === "zh" ? "中文原文" : "英文原文"), "bookshelf-cover-language"));
+      books.append(control);
+    }
+    const links = element("p", "", "bookshelf-sources");
+    links.append(shelfLink("GITenberg", bookshelfResources.gitBooks), shelfLink("OpenStax 教科书", bookshelfResources.openstax));
+    panel.append(books, links);
+  }
+  $("content").replaceChildren(panel);
+}
+
+function careerDirectory() {
+  const directory = element("section", "", "career-directory");
+  const form = element("div", "", "career-search");
+  const search = document.createElement("input");
+  search.type = "search";
+  search.placeholder = tr("搜索职业或 ISCO 编号");
+  search.setAttribute("aria-label", search.placeholder);
+  search.value = careerQuery;
+  const filter = document.createElement("select");
+  filter.setAttribute("aria-label", tr("职业类别"));
+  filter.add(new Option(tr("全部类别"), ""));
+  for (const [code, group] of Object.entries(occupationGroups)) filter.add(new Option(libraryText(group.slice(0, 3)), code));
+  filter.value = careerGroup;
+  const result = element("div", "", "career-results");
+  result.id = "careerResults";
+  form.append(search, filter);
+  const update = () => {
+    const query = careerQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const matches = bookshelfOccupations.filter(([code, title]) => (!careerGroup || code.startsWith(careerGroup)) &&
+      query.every(word => `${code} ${title.toLowerCase()} ${occupationAliases[code] || ""}`.includes(word)));
+    const pageSize = 30;
+    const total = Math.max(1, Math.ceil(matches.length / pageSize));
+    careerPage = Math.min(careerPage, total - 1);
+    const list = element("ul", "", "career-list");
+    for (const role of matches.slice(careerPage * pageSize, (careerPage + 1) * pageSize)) {
+      const entry = element("li", "");
+      const control = button("", () => showCareer(role));
+      control.append(element("span", role[0]), element("strong", role[1]));
+      entry.append(control);
+      list.append(entry);
+    }
+    const pages = element("div", "", "row career-pages");
+    const move = step => { careerPage += step; update(); form.scrollIntoView({ block: "nearest" }); };
+    const prev = button("上一页", () => move(-1)), next = button("下一页", () => move(1));
+    prev.disabled = careerPage === 0;
+    next.disabled = careerPage >= total - 1;
+    pages.append(prev, element("span", `${careerPage + 1} / ${total}`), next);
+    const status = element("p", copyForLanguage(`${matches.length} 个职业分类`, `${matches.length} occupation groups`, `${matches.length} kumpulan pekerjaan`), "career-status");
+    status.setAttribute("role", "status");
+    result.replaceChildren(status, list, pages);
+  };
+  search.oninput = () => { careerQuery = search.value; careerPage = 0; update(); };
+  filter.onchange = () => { careerGroup = filter.value; careerPage = 0; update(); };
+  update();
+  const source = element("details", "", "career-source");
+  source.append(element("summary", tr("资料来源")),
+    element("p", "Gmyrek, Berg, Kamiński, Konopczyński, Ładna, Nafradi, Rosłaniec & Troszyński (2025). Generative AI and Jobs: A Refined Global Index of Occupational Exposure, ILO Working Paper 140. DOI 10.54394/HETP0387. Selected English task descriptions are reproduced with scores removed."),
+    element("p", "This is an adaptation of a copyrighted work of the International Labour Organization (ILO). This adaptation has not been prepared, reviewed or endorsed by the ILO and should not be considered an official ILO adaptation. The ILO disclaims all responsibility for its content and accuracy. Responsibility rests solely with the author(s) of the adaptation."));
+  const sources = element("div", "", "bookshelf-sources");
+  sources.append(shelfLink("ISCO-08", bookshelfResources.ilo), shelfLink("GitHub · ISCO-08", bookshelfResources.structure),
+    shelfLink("GitHub · 任务资料", bookshelfResources.tasks), shelfLink("CC BY 4.0", bookshelfResources.license));
+  source.append(sources);
+  directory.append(form, result, source);
+  return directory;
+}
+
+function showCareer([code, title, tasks]) {
+  const panel = element("div", "", "career-detail");
+  const group = occupationGroups[code[0]];
+  panel.append(element("p", `ISCO-08 ${code} · ${libraryText(group.slice(0, 3))}`, "career-status"));
+  if (tasks.length) {
+    const list = element("ul", "");
+    tasks.forEach(task => list.append(element("li", task)));
+    panel.append(element("h3", tr("典型工作内容")), list);
+  }
+  panel.append(element("h3", tr("常见收入方式")), element("p", libraryText(group.slice(3))),
+    element("p", tr("收入和资格要求以当地雇主、公开招聘和监管机构为准。")),
+    element("h3", tr("求职、培训与薪资资料")));
+  const links = element("ul", "", "career-links");
+  for (const [label, url] of [
+    ["欧洲 · ESCO 职业和技能", bookshelfResources.esco], ["美国 · O*NET 职业和技能", bookshelfResources.onet],
+    ["美国 · BLS 薪资和就业", bookshelfResources.bls], ["马来西亚 · MYFutureJobs 招聘", bookshelfResources.malaysiaJobs],
+    ["马来西亚 · e-LATiH 培训", bookshelfResources.malaysiaTraining],
+  ]) {
+    const item = element("li", "");
+    item.append(shelfLink(label, url));
+    links.append(item);
+  }
+  panel.append(links);
+  dialogContent(title, panel);
+}
+
+const bookshelfReader = $("bookshelfReader");
+const bookVoice = window.speechSynthesis;
+function openShelfBook(book) {
+  currentBook = book;
+  try { bookPage = Math.max(0, Math.min(book.pages.length - 1, Number(localStorage.getItem(`OwnNoted.reading.${book.id}`)) || 0)); }
+  catch { bookPage = 0; }
+  showBookPage();
+  bookshelfReader.showModal();
+}
+function showBookPage() {
+  stopShelfReading();
+  $("bookshelfReaderTitle").textContent = appLanguage === "zh-CN" ? currentBook.zh : currentBook.title;
+  $("bookAuthor").textContent = currentBook.author;
+  $("bookOriginal").href = gutenbergUrl(currentBook.id);
+  const content = $("bookText");
+  content.textContent = currentBook.pages[bookPage];
+  content.lang = currentBook.lang;
+  content.scrollTop = 0;
+  $("bookPageNumber").textContent = `${bookPage + 1} / ${currentBook.pages.length}`;
+  $("previousBookPage").disabled = bookPage === 0;
+  $("nextBookPage").disabled = bookPage === currentBook.pages.length - 1;
+  try { localStorage.setItem(`OwnNoted.reading.${currentBook.id}`, String(bookPage)); } catch {}
+}
+$("previousBookPage").onclick = () => { bookPage--; showBookPage(); };
+$("nextBookPage").onclick = () => { bookPage++; showBookPage(); };
+$("closeBookReader").onclick = () => bookshelfReader.close();
+bookshelfReader.onclose = stopShelfReading;
+
+function stopShelfReading() {
+  readingRun++;
+  bookVoice?.cancel();
+  $("readBookPage").disabled = false;
+  $("pauseBookVoice").disabled = $("stopBookVoice").disabled = true;
+  $("pauseBookVoice").textContent = tr("暂停");
+  $("bookVoiceStatus").textContent = "";
+}
+$("stopBookVoice").onclick = stopShelfReading;
+$("pauseBookVoice").onclick = () => {
+  if (bookVoice.paused) bookVoice.resume();
+  else bookVoice.pause();
+  $("pauseBookVoice").textContent = tr(bookVoice.paused ? "继续" : "暂停");
+};
+$("readBookPage").onclick = () => {
+  stopShelfReading();
+  const voices = bookVoice?.getVoices() || [];
+  const voice = voices.find(item => item.localService && item.lang.toLowerCase().startsWith(currentBook.lang));
+  if (!voice) {
+    $("bookVoiceStatus").textContent = tr("找不到此语言的本机声音，请在系统的朗读设置下载声音后再试。");
+    return;
+  }
+  const run = readingRun;
+  const locale = currentBook.lang === "zh" ? "zh-TW" : "en";
+  const sentences = new Intl.Segmenter(locale, { granularity: "sentence" }).segment(currentBook.pages[bookPage]);
+  const chunks = [...sentences].flatMap(({ segment }) => segment.trim().match(/.{1,210}(?:\s+|$)|.{1,210}/gu) || []);
+  $("readBookPage").disabled = true;
+  $("pauseBookVoice").disabled = $("stopBookVoice").disabled = false;
+  const read = index => {
+    if (run !== readingRun || !bookshelfReader.open) return;
+    if (!chunks[index]) { stopShelfReading(); return; }
+    const speech = new SpeechSynthesisUtterance(chunks[index]);
+    speech.voice = voice;
+    speech.lang = voice.lang;
+    speech.onend = () => read(index + 1);
+    speech.onerror = () => {
+      if (run === readingRun) {
+        stopShelfReading();
+        $("bookVoiceStatus").textContent = tr("无法朗读，请检查系统声音设置。");
+      }
+    };
+    bookVoice.speak(speech);
+  };
+  read(0);
+};

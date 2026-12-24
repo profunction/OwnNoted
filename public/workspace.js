@@ -107,7 +107,7 @@ function settingsGroups() {
     ] },
     { id: "planning", label: "学习与时间表", rows: [
       ["时间表", "打开月历，点日期进入当天。", () => button("打开月历", () => leaveSettings(showWorkspaceCalendar))],
-      ["学习", "查看每日五课和复习卡。", () => button("打开学习", () => leaveSettings(() => show(8)))],
+      ["书架", "阅读公版书籍或查工作类型。", () => button("打开书架", () => leaveSettings(() => show(11)))],
       ["时间模板", "", () => button("选用时间模板", () => leaveSettings(openDayTemplates))],
     ] },
     { id: "storage", label: "导入与备份", rows: [
@@ -252,7 +252,7 @@ function workspaceSidebar() {
   const shortcuts = element("div", "", "workspace-nav-list");
   shortcuts.append(
     workspaceButton("时间表", showWorkspaceCalendar, "calendar-days"),
-    workspaceButton("学习", () => show(8), "graduation-cap"),
+    workspaceButton("书架", () => show(11), "book-open"),
     workspaceButton("笔记", () => show(1), "notebook-pen"),
     workspaceButton("任务看板", () => show(2), "list-checks"),
     workspaceButton("目标与习惯", () => { day.value = iso(); show(7); }, "target"),
@@ -280,25 +280,13 @@ function workspaceAgenda() {
   return panel;
 }
 
-function workspaceLearningToday() {
-  const date = iso();
-  const lessons = lessonsForDate(date);
-  const records = state.dailyLearning?.[date] || {};
-  const completed = lessons.filter(lesson => records[lesson.id]?.done).length;
+function workspaceBooks() {
   const panel = element("section", "", "workspace-card workspace-learning");
-  const heading = element("div", "", "workspace-learning-heading");
-  const count = copyForLanguage(`已学 ${completed} / 5`, `Completed ${completed} / 5`, `Selesai ${completed} / 5`);
-  heading.append(element("h3", tr("今天学什么")), element("span", count));
   const list = element("div", "", "workspace-entry-list");
-  const open = () => { selectedStudyDate = ""; show(8); };
-  for (const lesson of lessons) {
-    const control = workspaceButton(lessonText(lesson.title), () => {
-      open();
-      showDailyLesson(lesson, date);
-    }, records[lesson.id]?.done ? "circle-check" : "book-open");
-    list.append(control);
+  for (const book of bookshelfBooks.slice(0, 3)) {
+    list.append(workspaceButton(appLanguage === "zh-CN" ? book.zh : book.title, () => openShelfBook(book), "book-open"));
   }
-  panel.append(heading, list, workspaceButton("每日 5 个专业知识", open, "arrow-right"));
+  panel.append(element("h3", tr("公版书籍")), list, workspaceButton("打开书架", () => show(11), "arrow-right"));
   return panel;
 }
 
@@ -331,7 +319,7 @@ function workspaceOverview(main, status) {
     workspaceButton("打开模板库", () => openWorkspaceMode("resources", "templates"), "library"));
   quick.append(quickActions);
   cards.append(quick, workspaceAgenda());
-  main.append(cards, workspaceLearningToday());
+  main.append(cards, workspaceBooks());
 }
 
 function workspaceMeetings(main, status) {
@@ -570,7 +558,7 @@ function workspaceResourceItems(category, status) {
   const actions = {
     discover: [
       ["笔记选择", "预览版式后新建笔记。", "浏览模板", () => openWorkspaceMode("resources", "templates")],
-      ["学习", "查看每日五课和复习卡。", "打开学习", goStudy],
+      ["书架", "阅读公版书籍或查工作类型。", "打开书架", () => show(11)],
       ["会议记录", "整理决定、负责人和截止时间。", "打开会议", () => openWorkspaceMode("meetings")],
     ],
     agents: [
