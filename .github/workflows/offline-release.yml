@@ -22,7 +22,22 @@ jobs:
           cp dist/OwnNoted.html dist/OwnNoted-0.5.8.html
           cp dist/OwnNoted-Offline.zip dist/OwnNoted-0.5.8-Offline.zip
           sha256sum dist/OwnNoted-0.5.8-Offline.zip dist/OwnNoted-0.5.8.html examples/OwnNoted-Timetable-Sample.pdf
+      - name: Keep the web downloads with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: OwnNoted-0.5.8-Web
+          path: |
+            dist/OwnNoted-0.5.8-Offline.zip
+            dist/OwnNoted-0.5.8.html
+            examples/OwnNoted-Timetable-Sample.pdf
+          compression-level: 0
+          if-no-files-found: error
       - name: Upload the downloads
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload v0.5.8 dist/OwnNoted-0.5.8-Offline.zip dist/OwnNoted-0.5.8.html examples/OwnNoted-Timetable-Sample.pdf
+        run: |
+          if gh release view v0.5.8 >/dev/null 2>&1; then
+            gh release upload v0.5.8 dist/OwnNoted-0.5.8-Offline.zip dist/OwnNoted-0.5.8.html examples/OwnNoted-Timetable-Sample.pdf
+          else
+            echo "::notice::Create the v0.5.8 release and rerun this job to publish. The files are attached to this run."
+          fi

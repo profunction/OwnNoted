@@ -65,6 +65,14 @@ jobs:
             exit 1
           fi
           cat desktop-report.log
+      - name: Keep the verified Mac app with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: OwnNoted-0.5.8-Mac-${{ matrix.arch }}
+          path: |
+            dist/OwnNoted-0.5.8-Mac-${{ matrix.arch }}.zip
+          compression-level: 0
+          if-no-files-found: error
       - name: Publish the verified Mac download
         env:
           GH_TOKEN: ${{ github.token }}
@@ -72,4 +80,8 @@ jobs:
         run: |
           archive="dist/OwnNoted-0.5.8-Mac-${ARCH}.zip"
           shasum -a 256 "$archive"
-          gh release upload v0.5.8 "$archive"
+          if gh release view v0.5.8 >/dev/null 2>&1; then
+            gh release upload v0.5.8 "$archive"
+          else
+            echo "::notice::Create the v0.5.8 release and rerun this job to publish. The files are attached to this run."
+          fi
