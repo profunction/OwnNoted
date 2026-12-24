@@ -35,12 +35,12 @@ jobs:
           MACH: ${{ matrix.machine }}
         run: |
           set -eu
-          archive="dist/OwnNoted-0.5.7-Mac-${ARCH}.zip"
+          archive="dist/OwnNoted-0.5.8-Mac-${ARCH}.zip"
           ditto -xk "$archive" verified
           app="verified/OwnNoted.app"
           codesign --verify --deep --strict "$app"
           test "$(lipo -archs "$app/Contents/MacOS/Electron")" = "$MACH"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "0.5.7"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "0.5.8"
           "$app/Contents/MacOS/Electron" --user-data-dir="$RUNNER_TEMP/ownnoted-057" --remote-debugging-port=9322 --use-angle=swiftshader --enable-unsafe-swiftshader >desktop.log 2>&1 &
           app_pid=$!
           trap 'tail -60 desktop.log; kill "$app_pid" || true' EXIT
@@ -70,6 +70,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ARCH: ${{ matrix.arch }}
         run: |
-          archive="dist/OwnNoted-0.5.7-Mac-${ARCH}.zip"
+          archive="dist/OwnNoted-0.5.8-Mac-${ARCH}.zip"
           shasum -a 256 "$archive"
-          gh release upload v0.5.7 "$archive"
+          gh release upload v0.5.8 "$archive"

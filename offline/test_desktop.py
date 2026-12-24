@@ -57,6 +57,15 @@ with sync_playwright() as p:
         page.click('nav [data-view="1"]')
         expect(blocks).to_contain_text(re.compile(r"yellow lamps", re.I))
         print("Desktop shortcut, bundled offline speech recognition and transcription persistence passed")
+    for text, language in [("今天的会议九点开始。", "zh"), ("The meeting starts at nine.", "en")]:
+        seconds = page.evaluate("""async ([text, language]) => {
+            const response = await fetch('/api/speak', { method: 'POST', body: JSON.stringify({ text, language, rate: 1 }) });
+            if (!response.ok) return 0;
+            const samples = new Float32Array(await response.arrayBuffer());
+            return samples.some(sample => Math.abs(sample) > 0.05) ? samples.length / Number(response.headers.get('X-Sample-Rate')) : 0;
+        }""", [text, language])
+        assert 1 < seconds < 6, (language, seconds)
+    print("Desktop offline Chinese and English reading voices passed")
     page.click('nav [data-view="11"]')
     page.click('#openLearningArchive')
     expect(page.locator("#content")).to_contain_text("今日复习")

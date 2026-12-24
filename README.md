@@ -31,7 +31,7 @@ bash start.sh
 
 ## Mac 桌面版
 
-OwnNoted 0.5.7 桌面版适用于 macOS 13 及以上。Apple Silicon 选择 arm64，Intel 选择 x64。解压后将 OwnNoted.app 拖进「应用程序」。发布包使用 ad hoc 签名，未经 Apple Developer ID 签名和公证，系统的 Gatekeeper 可能阻止启动。
+OwnNoted 0.5.8 桌面版适用于 macOS 13 及以上。Apple Silicon 选择 arm64，Intel 选择 x64。解压后将 OwnNoted.app 拖进「应用程序」。发布包使用 ad hoc 签名，未经 Apple Developer ID 签名和公证，系统的 Gatekeeper 可能阻止启动。
 
 独立版使用 Electron 45.8.1 与本机 SQLite。数据位于用户的 Application Support 目录下 OwnNoted/ownnoted.sqlite。从「首页 → 对话」点「下载 Ollama」，安装并打开 Ollama 后回到 OwnNoted 点「下载本机模型」。默认模型为 `qwen2.5:3b`，也可以通过 `OWNNOTED_OLLAMA_MODEL` 指定已经下载的模型。点「发送」可在同一对话中收到本机回答。点「让 AI 执行」可预览并确认新建笔记、打开笔记和在 Finder 中打开文件夹。
 

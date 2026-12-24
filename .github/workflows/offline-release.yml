@@ -19,10 +19,10 @@ jobs:
       - name: Build the offline HTML
         run: |
           python offline/build.py
-          cp dist/OwnNoted.html dist/OwnNoted-0.5.7.html
-          cp dist/OwnNoted-Offline.zip dist/OwnNoted-0.5.7-Offline.zip
-          sha256sum dist/OwnNoted-0.5.7-Offline.zip dist/OwnNoted-0.5.7.html examples/OwnNoted-Timetable-Sample.pdf
+          cp dist/OwnNoted.html dist/OwnNoted-0.5.8.html
+          cp dist/OwnNoted-Offline.zip dist/OwnNoted-0.5.8-Offline.zip
+          sha256sum dist/OwnNoted-0.5.8-Offline.zip dist/OwnNoted-0.5.8.html examples/OwnNoted-Timetable-Sample.pdf
       - name: Upload the downloads
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload v0.5.7 dist/OwnNoted-0.5.7-Offline.zip dist/OwnNoted-0.5.7.html examples/OwnNoted-Timetable-Sample.pdf
+        run: gh release upload v0.5.8 dist/OwnNoted-0.5.8-Offline.zip dist/OwnNoted-0.5.8.html examples/OwnNoted-Timetable-Sample.pdf
