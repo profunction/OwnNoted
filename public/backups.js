@@ -122,7 +122,8 @@ async function manageWorkspaceData() {
       }));
     trash.append(row);
   }
-  if (!trash.childElementCount) trash.append(element("p", tr("回收站为空")));
+  if (trash.childElementCount) trash.prepend(button("清空回收站", emptyTrash));
+  else trash.append(element("p", tr("回收站为空")));
   dialogContent("备份与回收站", tools, element("h3", tr("自动备份")), recent,
     element("h3", tr("回收站")), trash);
   try {

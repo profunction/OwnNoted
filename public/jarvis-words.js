@@ -176,7 +176,12 @@ function understandJarvis(spoken, now = new Date()) {
   if (!asked && (match = text.match(/^(?:在|给)?((?!这个|那个).{1,50}?)(?:这个)?(?:项目|\s*project\s*)(?:里面?|中)?(?:记录(?:一下)?|记一?下|记|写(?!手|得|的))(?:一下)?[\s:：,，]*(.+)$/))) {
     return { type: "project", project: match[1].replace(/^(?:给|帮我在)/, ""), title: match[2] };
   }
-  if (/^(?:取消|删|cancel|delete)/i.test(text)) return { type: "unknown", text, change: true };
+  if ((match = text.match(/^(?:把)?(?:删除?掉?|delete|remove)(?:一?下)?\s*(.+)$/i) || text.match(/^把(.+?)删(?:除|掉|了)*$/))) {
+    const when = jarvisWhen(match[1], now);
+    const query = jarvisTitle(when.title.replace(/^\s*(?:the|my)\b|提醒我|这?那?[个条](?=$)|的?(?:笔记|待办|安排|日程)(?=\s*$)|^\s*(?:笔记|待办|安排|日程)(?=.)|\b(?:note|task|event)s?\b/gi, " "));
+    return { type: "delete", query, date: when.date };
+  }
+  if (/^(?:取消|cancel)/i.test(text)) return { type: "unknown", text, change: true };
   if (!asked && /(?:什么|哪些).*待办|待办.*(?:什么|哪些)|(?:看看|读一?下?).*待办|(?:什么|哪些)\s*tasks?|what.*(?:to-?dos?|to do\b|tasks)/i.test(text)) return { type: "todos" };
   if (!asked && /(?:什么|哪些|有没有|看看|读一?下?|念一?下?).*(?:安排|日程|行程|会议|meeting)(?!时间)|有(?:什么|哪些)?(?:会议?|\s*meeting\s*|安排|日程|行程)吗$|(?:今天|明天|后天|[周期拜][一二三四五六日天])的?(?:安排|日程|行程)$|^我?(?:今天|明天|后天)(?:要做|还?有)什么(?:事|要做)?$|^what'?s on(?: (?:my (?:calendar|schedule|agenda)|today|tomorrow|tonight|(?:on )?\w+day))+$|what'?s my (?:schedule|agenda)|what do i have|do i have (?:any|an?) (?:meetings?|events?|appointments?)|(?:my|today'?s|tomorrow'?s) (?:schedule|agenda)/i.test(text)) {
     return { type: "agenda", date: jarvisWhen(text, now).date || iso(now) };

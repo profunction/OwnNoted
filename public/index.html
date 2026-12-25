@@ -212,6 +212,9 @@
         <div id="notebookSidebar" class="notebook-sidebar">
           <select id="noteFolder" aria-label="文件夹"></select>
           <button id="newNoteFolder" type="button" aria-label="新建文件夹">＋</button>
+          <button id="deleteNoteFolder" type="button" hidden>删除文件夹</button>
+          <button id="chooseNotes" type="button" aria-pressed="false">选择多条</button>
+          <div id="noteChoiceBar" hidden></div>
           <div id="notebookList" aria-label="笔记列表"></div>
         </div>
         <div id="notebookPage">
@@ -221,6 +224,7 @@
             <button type="button" id="notebookChoice">笔记选择</button>
             <button type="button" id="notebookListToggle" aria-controls="notebookSidebar" aria-expanded="true">笔记列表</button>
             <button type="button" id="notebookDatabase" hidden>返回数据库</button>
+            <button type="button" id="notebookDelete">删除</button>
             <details id="notebookActions">
               <summary>更多</summary>
               <div>
@@ -270,6 +274,7 @@
                   <option value="pink">粉色</option>
                   <option value="purple">紫色</option>
                 </select>
+                <button type="button" id="notebookStickyDelete" aria-label="删除便签">✕</button>
               </div>
               <textarea id="notebookStickyText" rows="6" aria-label="便签内容" placeholder="先记一句…"></textarea>
             </div>
@@ -538,6 +543,7 @@
   <script src="vendor/fsrs.js"></script>
   <script src="vendor/minisearch.js"></script>
   <script src="library.js"></script>
+  <script src="remove.js"></script>
   <script src="vendor/lightweight-charts.js"></script>
   <script src="vendor/huggingface-tokenizers.js"></script>
   <script src="learning-covers.js"></script>

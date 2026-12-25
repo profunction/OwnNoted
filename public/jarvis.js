@@ -171,6 +171,23 @@ async function actOnJarvis(plan) {
     searchWorkspace(plan.query);
     return jarvisSay(`这是「${plan.query}」的搜索结果。`, `Here are the results for ${plan.query}.`);
   }
+  if (type === "delete") {
+    const query = plan.query.toLowerCase();
+    const found = !query && !plan.date ? [] : state.items.filter(item => (!plan.date || item.date === plan.date) && item.title.toLowerCase().includes(query)).slice(0, 6);
+    if (!found.length) return jarvisSay("找不到这条记录。请说出标题，例如：删除买牛奶。", "I could not find that entry. Say its title, such as: delete buy milk.");
+    setTimeout(() => {
+      const list = element("div", "", "delete-choices");
+      for (const item of found) {
+        const row = element("div", "", "chat-line");
+        row.append(element("span", [item.title, item.date && jarvisDay(item.date), item.time].filter(Boolean).join(" · ")),
+          button(jarvisSay("删除", "Delete"), async () => { if (await trashItem(item.id)) row.remove(); }));
+        list.append(row);
+      }
+      jarvisLog.append(list);
+      list.scrollIntoView({ block: "end" });
+    });
+    return jarvisSay(`找到${found.length}条，请点「删除」确认。`, `I found ${found.length}. Tap Delete to confirm.`);
+  }
   if (plan.change) return jarvisSay("取消、改时间和重复的安排，请在时间表里点开那条记录来改。我没有动任何内容。",
     "To cancel, move or repeat an entry, please open it in the timetable. I have not changed anything.");
   if (desktopAI) return askLocalAI(plan.text);

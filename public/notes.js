@@ -167,6 +167,7 @@ function renderNotes() {
   notebook.closest("main").classList.toggle("workspace-home-view", view === 10);
   if (notebook.hidden) { renderNotebookBlocks(); renderMeetingTools(null); return; }
   renderFolders();
+  renderNoteChoice();
   if (!state.items.length && !blankPages.size) makeBlankPage();
   const items = notebookCandidates();
   if (!items.some(item => item.id === notebookSelection)) notebookSelection = items[0]?.id;
@@ -191,7 +192,8 @@ function renderNotes() {
     summary.textContent = [dayLabel, entry.body?.trim().split("\n")[0]].filter(Boolean).join(" · ");
     if (entry.id === notebookSelection) button.setAttribute("aria-current", "true");
     button.append(heading, summary);
-    button.onclick = () => openBookNote(entry.id);
+    if (chosenNotes) button.setAttribute("aria-pressed", String(chosenNotes.has(entry.id)));
+    button.onclick = () => chosenNotes ? chooseNote(entry.id) : openBookNote(entry.id);
     return button;
   }), ...(items.length > listed.length ? [moreButton(items.length)] : []));
   if (!item) {

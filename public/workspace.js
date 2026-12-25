@@ -245,7 +245,14 @@ function workspaceSidebar() {
       });
       control.disabled = assistantBusy;
       if (chat.id === assistantChatId) control.setAttribute("aria-current", "true");
-      history.append(control);
+      const line = element("div", "", "chat-line"), remove = button("删除", () => {
+        if (chat.id === assistantChatId) assistantChatId = "";
+        removeFrom("assistantChats", chat.id, chat.title);
+      });
+      remove.disabled = assistantBusy;
+      remove.setAttribute("aria-label", `${tr("删除")} · ${chat.title}`);
+      line.append(control, remove);
+      history.append(line);
     }
     sidebar.append(history);
   }
@@ -611,7 +618,8 @@ function workspaceResources(main, status) {
     for (const assistant of state.workspaceAssistants || []) {
       const row = element("div", "", "workspace-assistant-row");
       row.append(element("b", assistant.name), button("打开对话", () => startAssistantChat("", assistant.prompt)),
-        button("编辑", () => editWorkspaceAssistant(assistant)));
+        button("编辑", () => editWorkspaceAssistant(assistant)),
+        button("删除", () => removeFrom("workspaceAssistants", assistant.id, assistant.name)));
       list.append(row);
     }
     custom.append(list);

@@ -430,9 +430,10 @@ function databaseDetail(root, db) {
         current.archived = !db.archived;
       });
       if (saved) openDatabase(db.archived ? db.id : "");
-    }));
+    }), button("删除数据库", () => removeDatabase(db), "danger"));
   for (const field of db.fields) {
-    menuActions.append(button(tr("重命名字段") + " · " + field.name, () => editDatabaseField(db, field)));
+    menuActions.append(button(tr("重命名字段") + " · " + field.name, () => editDatabaseField(db, field)),
+      button(tr("删除字段") + " · " + field.name, () => removeDatabaseField(db, field)));
   }
   menu.append(menuActions);
   tools.append(menu);

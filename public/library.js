@@ -241,25 +241,6 @@ function recordVersions(previous, next) {
   }
 }
 
-async function trashItem(id) {
-  if (!(await flushNotebook()) || !confirm(tr("移到回收站？"))) return false;
-  return change(data => {
-    const item = data.items.find(note => note.id === id);
-    if (!item) throw Error(tr("记录已更新，请重新打开"));
-    (data.trash ||= []).unshift({ ...item, deletedAt: Date.now() });
-    data.items = data.items.filter(note => note.id !== id);
-  });
-}
-
-$("noteTrash").onclick = async () => {
-  $("notebookActions").open = false;
-  if (blankPages.has(notebookSelection) && !notebookPatches.has(notebookSelection)) {
-    blankPages.delete(notebookSelection);
-    render();
-    return;
-  }
-  await trashItem(notebookSelection);
-};
 $("noteHistory").onclick = async () => {
   if (!(await flushNotebook())) return;
   const item = state.items.find(note => note.id === notebookSelection);
@@ -370,7 +351,7 @@ function renderLearning() {
   for (const entry of cards) {
     const row = element("div", "", "row");
     row.append(button(entry.question, () => { reviewCardId = entry.id; revealed = false; render(); }),
-      button("编辑", () => showCardEditor(null, entry)));
+      button("编辑", () => showCardEditor(null, entry)), button("删除", () => removeFrom("cards", entry.id, entry.question)));
     list.append(row);
   }
   catalog.append(list);
@@ -405,7 +386,10 @@ function renderHabits() {
     };
     const label = element("label", "", "library-check");
     label.append(check, document.createTextNode(habit.name));
-    panel.append(label);
+    const row = element("div", "", "habit-row"), remove = button("删除", () => removeFrom("habits", habit.id, habit.name));
+    remove.setAttribute("aria-label", `${tr("删除")} · ${habit.name}`);
+    row.append(label, remove);
+    panel.append(row);
   }
   panel.append(button("添加习惯", async () => {
     const name = prompt(tr("习惯名称"))?.trim();

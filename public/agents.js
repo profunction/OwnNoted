@@ -177,6 +177,13 @@ function renderRoom() {
       }
     };
     box.append(plus);
+    if (current) {
+      const remove = document.createElement("button");
+      remove.textContent = tr(box.id === "agents" ? "删除这个 Agent" : "删除这个项目");
+      remove.className = "remove-tab";
+      remove.onclick = () => box.id === "agents" ? removeAgent(current) : removeProject(current);
+      plus.before(remove);
+    }
   }
   tabs(
     $("agents"),
