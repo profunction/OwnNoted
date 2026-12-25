@@ -68,6 +68,7 @@ jobs:
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             python android/test_${{ matrix.api == 26 && 'old' || 'app' }}.py
             ${{ matrix.api == 34 && 'python android/test_ai.py' || 'true' }}
+            ${{ matrix.api == 34 && 'python android/test_ear.py' || 'true' }}
             python android/test_stress.py
       - name: Say why the emulator stopped
         if: failure()

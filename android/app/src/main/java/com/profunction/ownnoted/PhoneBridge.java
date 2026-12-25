@@ -31,13 +31,14 @@ class PhoneBridge {
     private final TextToSpeech speech;
     private final Map<String, Translator> translators = new HashMap<>();
     private volatile boolean speechReady, closed;
-    private final ModelStore models;
+    private final ModelStore models, ear;
     private final ModelClient model;
 
     PhoneBridge(MainActivity app, WebView page) {
         this.app = app;
         this.page = page;
-        models = new ModelStore(app);
+        models = new ModelStore(app, ModelStore.AI);
+        ear = new ModelStore(app, ModelStore.EAR);
         model = new ModelClient(app);
         speech = new TextToSpeech(app, status -> {
             speechReady = status == TextToSpeech.SUCCESS;
@@ -128,6 +129,21 @@ class PhoneBridge {
     @JavascriptInterface
     public String modelStatus() throws JSONException {
         return models.status();
+    }
+
+    @JavascriptInterface
+    public String earStatus() throws JSONException {
+        return ear.status();
+    }
+
+    @JavascriptInterface
+    public String downloadEar(boolean mobile) {
+        return ear.download(mobile);
+    }
+
+    @JavascriptInterface
+    public void deleteEar() {
+        onScreen(ear::delete);
     }
 
     /** An empty answer means that the download has started. */

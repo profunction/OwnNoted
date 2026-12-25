@@ -19,36 +19,42 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Locale;
 
-/** Finds, downloads, checks and deletes the offline AI model. Both models are open under Apache 2.0. */
+/** Finds, downloads, checks and deletes one offline model. The AI models are open under Apache 2.0, and the speech model under the FunASR model licence. */
 final class ModelStore {
     private enum Model {
-        MAIN("Gemma 4 E2B", "gemma-4-E2B-it-litert-lm/resolve/c6a1202a829ddd234650c1adaebfa7215c935c8b/gemma-4-E2B-it.litertlm",
+        MAIN("Gemma 4 E2B", "litert-community/gemma-4-E2B-it-litert-lm/resolve/c6a1202a829ddd234650c1adaebfa7215c935c8b/gemma-4-E2B-it.litertlm",
                 2481831936L, "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415"),
         /** Too weak for people. The emulator uses it to check the whole path. */
-        TEST("Qwen3 0.6B", "Qwen3-0.6B/resolve/8d42ab5f1db14cad987fac57aeb17d070f9e180d/Qwen3-0.6B_dynamic_wi4b32_afp32.litertlm",
-                343490560L, "bf1aba9ce8d963124407353c6aa4cbf72eba78db21ae133de983eac672ce83e0");
+        TEST("Qwen3 0.6B", "litert-community/Qwen3-0.6B/resolve/8d42ab5f1db14cad987fac57aeb17d070f9e180d/Qwen3-0.6B_dynamic_wi4b32_afp32.litertlm",
+                343490560L, "bf1aba9ce8d963124407353c6aa4cbf72eba78db21ae133de983eac672ce83e0"),
+        EAR("SenseVoice", "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/2365baeacb507f821a0c8120fcee3d484dba7a07/model.int8.onnx",
+                239233841L, "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51");
 
         final String title, address, hash;
         final long size;
 
         Model(String title, String address, long size, String hash) {
             this.title = title;
-            this.address = "https://huggingface.co/litert-community/" + address;
+            this.address = "https://huggingface.co/" + address;
             this.size = size;
             this.hash = hash;
         }
     }
 
+    static final String AI = "model", EAR = "ear";
     private static final String JOB = "job", CHECKED = "checked", FAILED = "failed", MOBILE = "mobile";
     private static final long GIGABYTE = 1_000_000_000L;
     private final Context context;
+    private final String kind;
     private final SharedPreferences saved;
     private volatile boolean checking;
 
-    ModelStore(Context context) {
+    ModelStore(Context context, String kind) {
+        this.kind = kind;
         this.context = context.getApplicationContext();
-        saved = this.context.getSharedPreferences("model", Context.MODE_PRIVATE);
+        saved = this.context.getSharedPreferences(kind, Context.MODE_PRIVATE);
     }
 
     private long memory() {
@@ -59,6 +65,7 @@ final class ModelStore {
 
     /** Phones report a little less than the memory on their box. */
     private Model choose() {
+        if (kind.equals(EAR)) return memory() >= 5 * GIGABYTE / 2 ? Model.EAR : null;
         if (Build.SUPPORTED_64_BIT_ABIS.length == 0) return null;
         // It used about 1.5 GB when measured, less than smaller models that answered worse.
         if (memory() >= 5 * GIGABYTE) return Model.MAIN;
@@ -66,9 +73,13 @@ final class ModelStore {
         return testing ? Model.TEST : null;
     }
 
+    private File folder() {
+        return context.getExternalFilesDir(kind.equals(EAR) ? "ear" : "models");
+    }
+
     private File file(Model model) {
-        File folder = context.getExternalFilesDir("models");
-        return folder == null ? null : new File(folder, model.name().toLowerCase() + ".litertlm");
+        File folder = folder();
+        return folder == null ? null : new File(folder, model.name().toLowerCase(Locale.ROOT) + (model == Model.EAR ? ".onnx" : ".litertlm"));
     }
 
     private DownloadManager downloads() {
@@ -127,7 +138,7 @@ final class ModelStore {
         if (file.getParentFile().getUsableSpace() < model.size * 3 / 2 + GIGABYTE / 2) return "space";
         delete();
         long job = downloads().enqueue(new DownloadManager.Request(Uri.parse(model.address))
-                .setTitle("OwnNoted AI · " + model.title)
+                .setTitle((kind.equals(EAR) ? "OwnNoted 语音 · " : "OwnNoted AI · ") + model.title)
                 .setAllowedOverMetered(mobile).setAllowedOverRoaming(false)
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
                 .setDestinationUri(Uri.fromFile(file)));
@@ -144,7 +155,7 @@ final class ModelStore {
     synchronized void delete() {
         forget();
         saved.edit().remove(CHECKED).putBoolean(FAILED, false).apply();
-        File folder = context.getExternalFilesDir("models");
+        File folder = folder();
         File[] files = folder == null ? null : folder.listFiles();
         if (files != null) for (File old : files) if (!old.delete()) Log.w("OwnNoted", "Not deleted: " + old);
     }

@@ -3,7 +3,7 @@ const phoneAI = window.ownNotedAI, phoneTalk = [];
 let phoneModelTimer = 0;
 
 const phoneAIReady = () => phoneAI?.status().state === "ready";
-const phoneSize = bytes => `${(bytes / 1e9).toFixed(1)} GB`;
+const phoneSize = bytes => bytes < 1e9 ? `${Math.round(bytes / 1e6)} MB` : `${(bytes / 1e9).toFixed(1)} GB`;
 
 // Pairs of characters find related notes in Chinese as well as in English.
 function phonePairs(text) {
@@ -110,23 +110,19 @@ function stopPhoneAI() {
   if (jarvisOrb.dataset.state === "thinking") phoneAI?.stop();
 }
 
-function renderPhoneModel() {
-  clearTimeout(phoneModelTimer);
-  const box = $("jarvisModel");
-  const model = phoneAI?.status();
-  box.hidden = !model || model.state === "unsupported";
-  if (box.hidden) return;
-  const { state: step, name, total, done, mobile } = model;
+// One box per model that can be downloaded: the phone's own ear, and the AI.
+function renderModelBox(box, store, texts) {
+  const model = store?.status();
+  box.hidden = !model || model.state === "unsupported" || !texts[model.state === "ready" ? "ready" : "none"];
+  if (box.hidden) return false;
+  const { state: step, total, done, mobile } = model;
   box.dataset.state = step;
   const text = {
-    none: jarvisSay(`下载离线 AI，就能问我任何问题。${name}，${phoneSize(total)}，只需下载一次。用手机流量可能会另外收费。`,
-      `Download the offline AI to ask me anything. ${name}, ${phoneSize(total)}, only once. Mobile data may cost extra.`),
     failed: jarvisSay("下载没有完成，请再试一次。", "The download did not finish. Please try again."),
     waiting: mobile ? jarvisSay("等待网络继续下载…", "Waiting for a connection to continue…") : jarvisSay("等待 Wi-Fi 继续下载…", "Waiting for Wi-Fi to continue…"),
-    downloading: jarvisSay(`正在下载离线 AI：${phoneSize(done)} / ${phoneSize(total)}。可以先离开。`, `Downloading: ${phoneSize(done)} of ${phoneSize(total)}. You can leave this page.`),
+    downloading: jarvisSay(`正在下载${texts.title}：${phoneSize(done)} / ${phoneSize(total)}。可以先离开。`, `Downloading ${texts.title}: ${phoneSize(done)} of ${phoneSize(total)}. You can leave this page.`),
     checking: jarvisSay("正在检查文件…", "Checking the file…"),
-    ready: jarvisSay(`离线 AI 已就绪（${name}）。它可能会答错，重要的事请再确认。`, `The offline AI is ready (${name}). It can be wrong, so check anything important.`),
-  }[step];
+  }[step] || texts[step](model);
   const parts = [element("p", text)];
   if (step === "downloading" && total) {
     const bar = element("progress", "");
@@ -136,7 +132,7 @@ function renderPhoneModel() {
     parts.push(bar);
   }
   const download = overMobile => {
-    const problem = phoneAI.download(overMobile);
+    const problem = store.download(overMobile);
     renderPhoneModel();
     if (problem === "space") box.querySelector("p").textContent = jarvisSay(`手机空间不够，请先空出约 ${phoneSize(total * 1.5 + 5e8)}。`, `Not enough space. Free about ${phoneSize(total * 1.5 + 5e8)} first.`);
   };
@@ -145,9 +141,23 @@ function renderPhoneModel() {
   if (step === "waiting" && !mobile) parts.push(button(done ? jarvisSay("改用手机流量（重新下载）", "Use mobile data (starts again)") : jarvisSay("改用手机流量", "Use mobile data"), () => download(true)));
   if (step === "waiting" || step === "downloading") parts.push(button(jarvisSay("取消", "Cancel"), () => {
     // It may have finished a moment ago. A finished model stays.
-    if (!phoneAIReady()) phoneAI.delete();
+    if (store.status().state !== "ready") store.delete();
     setTimeout(renderPhoneModel, 300);
   }));
   box.replaceChildren(...parts);
-  if (jarvisDialog.open && ["waiting", "downloading", "checking"].includes(step)) phoneModelTimer = setTimeout(renderPhoneModel, 1500);
+  return ["waiting", "downloading", "checking"].includes(step);
+}
+function renderPhoneModel() {
+  clearTimeout(phoneModelTimer);
+  const ear = renderModelBox($("jarvisEar"), window.ownNotedEar, {
+    title: jarvisSay("离线语音", "offline speech"),
+    none: ({ total }) => jarvisSay(`下载离线语音（${phoneSize(total)}），不用网络也能听懂你说话，而且更稳定。`, `Download offline speech (${phoneSize(total)}). It understands you without a connection, and more reliably.`),
+  });
+  const mind = renderModelBox($("jarvisModel"), phoneAI, {
+    title: jarvisSay("离线 AI", "the offline AI"),
+    none: ({ name, total }) => jarvisSay(`下载离线 AI，就能问我任何问题。${name}，${phoneSize(total)}，只需下载一次。用手机流量可能会另外收费。`,
+      `Download the offline AI to ask me anything. ${name}, ${phoneSize(total)}, only once. Mobile data may cost extra.`),
+    ready: ({ name }) => jarvisSay(`离线 AI 已就绪（${name}）。它可能会答错，重要的事请再确认。`, `The offline AI is ready (${name}). It can be wrong, so check anything important.`),
+  });
+  if (jarvisDialog.open && (ear || mind)) phoneModelTimer = setTimeout(renderPhoneModel, 1500);
 }

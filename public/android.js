@@ -50,6 +50,12 @@ if (window.OwnNotedAndroid) {
   window.ownNotedSoundOff = () => phone.soundOff() === true;
   window.ownNotedStopListening = () => phone.stopListening();
 
+  window.ownNotedEar = {
+    status: () => JSON.parse(phone.earStatus() || '{"state":"unsupported"}'),
+    download: mobile => phone.downloadEar(Boolean(mobile)),
+    delete: () => phone.deleteEar(),
+  };
+
   let onAnswer = () => {};
   window.ownNotedAnswer = text => onAnswer(text);
   window.ownNotedAI = {

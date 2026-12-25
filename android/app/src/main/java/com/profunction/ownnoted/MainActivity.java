@@ -50,6 +50,7 @@ public class MainActivity extends Activity {
     private static long lastLoss;
     private boolean resumed;
     private Listener listener;
+    private Ear ear;
     private String waitingLanguage;
     private Listener.Result waitingResult;
     private boolean pageReady, jarvisWanted, askedForNotices, asking;
@@ -58,6 +59,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         listener = new Listener(this);
+        ear = new Ear(this);
         // A screen that Android rebuilds keeps its old intent, which must not open the microphone again.
         jarvisWanted = saved == null && asksForJarvis(getIntent());
         if (!browserIsRecent()) {
@@ -186,7 +188,7 @@ public class MainActivity extends Activity {
             return;
         }
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-            listener.start(language, result);
+            hear(language, result);
             return;
         }
         if (waitingResult != null) waitingResult.end(false, "silence");
@@ -196,7 +198,15 @@ public class MainActivity extends Activity {
         requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, MICROPHONE);
     }
 
+    /** The offline model once it is there, and the phone's own service until then. */
+    private void hear(String language, Listener.Result result) {
+        listener.stop();
+        if (ear.ready()) ear.start(language, result, () -> listener.start(language, result));
+        else listener.start(language, result);
+    }
+
     void stopListening() {
+        ear.stop();
         listener.stop();
     }
 
@@ -216,7 +226,7 @@ public class MainActivity extends Activity {
         waitingResult = null;
         // An empty answer means another permission question interrupted this one.
         if (results.length == 0) result.end(false, "silence");
-        else if (results[0] == PackageManager.PERMISSION_GRANTED) listener.start(waitingLanguage, result);
+        else if (results[0] == PackageManager.PERMISSION_GRANTED) hear(waitingLanguage, result);
         else result.end(false, "permission");
     }
 
@@ -356,7 +366,7 @@ public class MainActivity extends Activity {
         if (page == null) return;
         // A permission question also pauses the app, but the conversation goes on after it.
         if (!asking) {
-            listener.stop();
+            stopListening();
             page.evaluateJavascript("window.jarvisPaused && jarvisPaused()", null);
         }
         page.evaluateJavascript("typeof flushNotebook === 'function' && void flushNotebook()", null);
@@ -367,6 +377,7 @@ public class MainActivity extends Activity {
         super.onDestroy();
         if (page == null) return;
         listener.stop();
+        ear.close();
         bridge.close();
         ((ViewGroup) page.getParent()).removeView(page);
         page.destroy();

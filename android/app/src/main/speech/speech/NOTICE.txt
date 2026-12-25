@@ -1,0 +1,7 @@
+SenseVoice Small speech recognition by FunAudioLLM / FunASR (Alibaba Group), converted by the k2-fsa sherpa-onnx project.
+Code: https://github.com/FunAudioLLM/SenseVoice (MIT)
+Model licence: https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE
+The model is downloaded by the person from https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17
+
+vad.onnx: Silero VAD, Copyright (c) 2020-present Silero Team, MIT licence, https://github.com/snakers4/silero-vad
+Engine: sherpa-onnx, Apache License 2.0, https://github.com/k2-fsa/sherpa-onnx

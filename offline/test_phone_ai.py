@@ -5,11 +5,15 @@ from playwright.sync_api import expect, sync_playwright
 
 BRIDGE = """
 window.asked = []; window.stops = 0; window.model = { state: 'none', name: 'Gemma', total: 2481831936, done: 0 }; window.replies = [];
+window.ear = { state: 'none', name: 'SenseVoice', total: 239233841, done: 0 };
 window.OwnNotedAndroid = new Proxy({
   voices: () => window.noVoices ? '[]' : JSON.stringify([{ name: 'zh', voiceURI: 'zh', lang: 'zh-CN', localService: true }]),
   speak(id, text, voice, language) { window.spoken = [voice, language]; setTimeout(() => ownNotedReply(id, !window.mute, '')); },
   soundOff: () => Boolean(window.zero),
   listen(id) { window.listens = (window.listens || 0) + 1; ownNotedHeard('\\u0001'); if (!window.hold) setTimeout(() => ownNotedReply(id, false, window.heard || 'silence'), 30); },
+  earStatus: () => JSON.stringify(ear),
+  downloadEar(mobile) { ear.state = 'downloading'; ear.done = 1e8; return ''; },
+  deleteEar() { ear.state = 'none'; },
   modelStatus: () => JSON.stringify(model),
   downloadModel(mobile) { model.mobile = mobile; model.state = mobile ? 'downloading' : 'waiting'; model.done = mobile ? 1e9 : 0; return window.full ? (model.state = 'none', 'space') : ''; },
   deleteModel() { model.state = 'none'; },
@@ -53,6 +57,12 @@ with sync_playwright() as playwright:
         page.locator("#jarvisText").fill(text)
         page.locator("#jarvisForm button").tap()
 
+    ear = page.locator("#jarvisEar")
+    expect(ear).to_contain_text("239 MB")
+    ear.get_by_role("button", name="用手机流量下载").tap()
+    expect(ear).to_contain_text("100 MB / 239 MB")
+    page.evaluate("ear.state = 'ready'")
+    expect(ear).to_be_hidden()
     say("为什么天空是蓝色的")
     expect(replies.last).to_contain_text("下载离线 AI")
     page.evaluate("window.full = true")
