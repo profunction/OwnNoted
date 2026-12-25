@@ -2,7 +2,7 @@ name: Build and test OwnNoted for Android
 on:
   push:
     branches: [ownnoted-057, claude/great-hamilton-poana9]
-    paths: ['android/**', 'public/**', 'offline/build.py', 'offline/store.js', '.github/workflows/android.yml']
+    paths: ['android/**', '!android/test_gemma.py', 'public/**', 'offline/build.py', 'offline/store.js', '.github/workflows/android.yml']
 permissions:
   contents: read
 env:
