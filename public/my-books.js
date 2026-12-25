@@ -96,7 +96,7 @@ async function openStrokes(text) {
   dialogContent("笔顺和练字", status, place);
   try {
     await loadExtra("hanzi-writer.js");
-    strokeData ||= extraBytes("strokes.gz").then(async bytes => JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text()));
+    strokeData ||= extraBytes("strokes.packed").then(async bytes => JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text()));
     strokeData.catch(() => { strokeData = undefined; });
     const data = await strokeData;
     status.textContent = tr("按「看笔顺」看怎么写，按「练习」用手指写。");

@@ -190,6 +190,7 @@ if __name__ == "__main__":
     # The large parts are files inside the app, read when they are first used.
     words = js("""(async () => {
         await Promise.all(['chart.js', 'docx.js', 'mammoth.js', 'jszip.js', 'pinyin.js', 'hanzi-writer.js', 'driver.js', 'mermaid.js', 'peers.js'].map(loadExtra));
+        await extraBytes('strokes.packed');
         const canvas = document.createElement('canvas'), pen = canvas.getContext('2d');
         canvas.width = 900; canvas.height = 260;
         pen.fillStyle = '#fff'; pen.fillRect(0, 0, 900, 260);

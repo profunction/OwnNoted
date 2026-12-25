@@ -28,7 +28,7 @@ async function readPictureWords(file, progress) {
   // One script for the worker, because a page opened from a file cannot give it a second one.
   const code = await Promise.all([extraBytes("tesseract-core.js"), extraBytes("tesseract-worker.js")]);
   const url = URL.createObjectURL(new Blob([code[0], "\nself.TesseractCore = TesseractCore;\n", code[1]], { type: "text/javascript" }));
-  const [chinese, english] = await Promise.all([extraBytes("chi_sim.gz"), extraBytes("eng.gz")]);
+  const [chinese, english] = await Promise.all([extraBytes("chi_sim.packed"), extraBytes("eng.packed")]);
   let worker;
   try {
     worker = await Tesseract.createWorker([{ code: "chi_sim", data: new Uint8Array(chinese) }, { code: "eng", data: new Uint8Array(english) }], 1, {

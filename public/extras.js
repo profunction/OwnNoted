@@ -1,5 +1,6 @@
 // Large open-source parts. Each one is read only when it is first used, so the notebook itself stays quick to open.
 const extraParts = new Map();
+// Not named .gz: Android unpacks such files while the app is built and changes their names.
 async function extraBytes(name) {
   const packed = $("extra-" + name)?.textContent;
   if (packed) {
