@@ -170,6 +170,7 @@ async function actOnJarvis(plan) {
   const model = phoneAI?.status().state;
   if (["waiting", "downloading", "checking"].includes(model)) return jarvisSay("离线 AI 还在准备，好了我就能回答。", "The offline AI is still getting ready. After that I can answer.");
   if (model === "none" || model === "failed") return jarvisSay("要回答这类问题，请先点上面的「下载离线 AI」。", "To answer questions like this, first tap Download above.");
+  if (model === "unsupported") return jarvisSay("这部手机的内存不够运行离线 AI。你可以交给 ChatGPT 回答，或存成笔记。", "This phone does not have enough memory for the offline AI. You can ask ChatGPT, or keep it as a note.");
   return jarvisSay("这个我还不会。你可以交给 ChatGPT 回答，或存成笔记。", "I can't do that yet. You can ask ChatGPT, or keep it as a note.");
 }
 function jarvisOffer(text) {

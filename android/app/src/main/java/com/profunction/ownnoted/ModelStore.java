@@ -23,10 +23,8 @@ import java.security.NoSuchAlgorithmException;
 /** Finds, downloads, checks and deletes the offline AI model. Both models are open under Apache 2.0. */
 final class ModelStore {
     private enum Model {
-        LARGE("Gemma 4 E2B", "gemma-4-E2B-it-litert-lm/resolve/c6a1202a829ddd234650c1adaebfa7215c935c8b/gemma-4-E2B-it.litertlm",
+        MAIN("Gemma 4 E2B", "gemma-4-E2B-it-litert-lm/resolve/c6a1202a829ddd234650c1adaebfa7215c935c8b/gemma-4-E2B-it.litertlm",
                 2481831936L, "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415"),
-        SMALL("Qwen3 1.7B", "Qwen3-1.7B/resolve/3e71fdc616e563401dead2e0992fbf39c79390f6/Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
-                977184032L, "2a72330b504a6596d53a2c00923c57173b10f1b83e6a541213ffec08d1fc5de8"),
         /** Too weak for people. The emulator uses it to check the whole path. */
         TEST("Qwen3 0.6B", "Qwen3-0.6B/resolve/8d42ab5f1db14cad987fac57aeb17d070f9e180d/Qwen3-0.6B_dynamic_wi4b32_afp32.litertlm",
                 343490560L, "bf1aba9ce8d963124407353c6aa4cbf72eba78db21ae133de983eac672ce83e0");
@@ -62,8 +60,8 @@ final class ModelStore {
     /** Phones report a little less than the memory on their box. */
     private Model choose() {
         if (Build.SUPPORTED_64_BIT_ABIS.length == 0) return null;
-        if (memory() >= 7 * GIGABYTE) return Model.LARGE;
-        if (memory() >= 5 * GIGABYTE) return Model.SMALL;
+        // It used about 1.5 GB when measured, less than smaller models that answered worse.
+        if (memory() >= 5 * GIGABYTE) return Model.MAIN;
         boolean testing = (context.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
         return testing ? Model.TEST : null;
     }
