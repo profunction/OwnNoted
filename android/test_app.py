@@ -1,6 +1,7 @@
 """Drive the installed debug app on an emulator through its WebView debugging socket."""
 import asyncio
 import json
+import os
 import subprocess
 import time
 import urllib.request
@@ -17,6 +18,8 @@ def adb(*args, binary=False):
 
 def shot(name):
     # Pictures are for people. A slow emulator screen must not stop the checks.
+    if os.getenv("NO_PICTURES"):
+        return
     try:
         open(f"{name}.png", "wb").write(adb("exec-out", "screencap", "-p", binary=True))
         print("Picture:", name)

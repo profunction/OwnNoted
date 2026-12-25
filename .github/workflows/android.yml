@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [26, 34, 35]
+        api: [26, 34, 35, 36]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,6 +49,8 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           pip install websockets==15.0.1
       - name: Test on an emulator
+        env:
+          NO_PICTURES: ${{ matrix.api > 34 && '1' || '' }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
@@ -58,11 +60,16 @@ jobs:
           disable-animations: true
           ram-size: 4096M
           disk-size: 8192M
+          # The newest emulators stop working while pictures are taken with the usual graphics setting.
+          emulator-options: -no-window -gpu ${{ matrix.api > 34 && 'swangle_indirect' || 'swiftshader_indirect' }} -no-snapshot -noaudio -no-boot-anim
           script: |
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             python android/test_${{ matrix.api == 26 && 'old' || 'app' }}.py
             ${{ matrix.api == 34 && 'python android/test_ai.py' || 'true' }}
             python android/test_stress.py
+      - name: Say why the emulator stopped
+        if: failure()
+        run: free -m; df -h /; sudo dmesg | tail -25; pgrep -af qemu | cut -c1-200 || echo "The emulator is gone"
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4
