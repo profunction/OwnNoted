@@ -13,7 +13,7 @@ APP = "com.profunction.ownnoted"
 
 def adb(*args, binary=False):
     result = subprocess.run(["adb", *args], check=True, capture_output=True, timeout=90)
-    return result.stdout if binary else result.stdout.decode()
+    return result.stdout if binary else result.stdout.decode(errors="replace")
 
 
 def shot(name):
@@ -41,9 +41,13 @@ def report():
 
 def back():
     # System messages about other emulator apps can cover the screen, so press only when ours has the focus.
-    for _ in range(20):
-        if any("mCurrentFocus" in line and APP in line for line in adb("shell", "dumpsys", "window").splitlines()):
+    for second in range(30):
+        focus = [line.strip() for line in adb("shell", "dumpsys", "window").splitlines() if "mCurrentFocus" in line]
+        if any(APP in line for line in focus):
             break
+        print("Focus:", focus)
+        if second % 10 == 9:
+            adb("shell", "am", "start", "-n", f"{APP}/.MainActivity")
         time.sleep(1)
     else:
         report()

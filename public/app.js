@@ -26,11 +26,14 @@ const day = $("day"),
   editor = $("editor");
 day.value = iso();
 
+// Nothing can be pressed until the notebook has been read.
+document.body.inert = true;
 async function load() {
   try {
     const data = await (await fetch("/api/state")).json();
     if (!saving && (!state || data.rev > state.rev)) {
       state = data;
+      document.body.inert = false;
       render();
     }
     $("sync").textContent = tr("● 已同步");

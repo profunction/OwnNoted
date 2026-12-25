@@ -70,6 +70,8 @@ const openedDialogs = [], openedValues = new WeakMap();
 const typedFields = dialog => dialog.id === "jarvisDialog" ? [] : dialog.querySelectorAll('textarea:not([readonly]), input[type="text"], input:not([type])');
 const showModalDialog = HTMLDialogElement.prototype.showModal;
 HTMLDialogElement.prototype.showModal = function () {
+  // A quick second tap must not open the same window twice.
+  if (this.open) return;
   showModalDialog.call(this);
   if (openedDialogs.includes(this)) openedDialogs.splice(openedDialogs.indexOf(this), 1);
   openedDialogs.push(this);
