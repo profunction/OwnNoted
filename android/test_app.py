@@ -136,8 +136,15 @@ if __name__ == "__main__":
     js("openShelfBook(bookshelfBooks.find(book => book.id === '3300' || /Wealth/.test(book.title)))")
     wait("bookshelfReader.open")
     js("bookView.value = 'both'; bookView.onchange()")
+    translated = "bookParagraphs.filter(entry => /[\\u4e00-\\u9fff]/.test(entry.translation)).length > 2"
     try:
-        wait("bookParagraphs.filter(entry => /[\\u4e00-\\u9fff]/.test(entry.translation)).length > 2", 150)
+        try:
+            wait(translated, 150)
+        except AssertionError:
+            # The model comes from the network. After a failed download the page asks the reader to try again.
+            assert "重新选择" in js("bookTranslationStatus.textContent")
+            js("bookView.value = 'original'; bookView.onchange(); bookView.value = 'both'; bookView.onchange()")
+            wait(translated, 150)
         print("Translation OK:", js("bookParagraphs.map(entry => entry.translation).filter(Boolean)[1]"))
     finally:
         print("Translation status:", js("bookTranslationStatus.textContent"))

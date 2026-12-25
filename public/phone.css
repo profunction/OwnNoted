@@ -141,3 +141,4 @@
   #editor :is(#close, #cancelEdit, [type="submit"]) { min-width: 42px; min-height: 42px; }
   body:has(#notebookActions[open]) #add { display: none; }
 }
+.show-more { display: block; width: 100%; min-height: 44px; margin: 10px 0; text-align: center; }

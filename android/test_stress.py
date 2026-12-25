@@ -31,6 +31,11 @@ def check(name):
     found = faults()
     if found:
         open("crash-log.txt", "w").write(log)
+        # Why Android thought that the app had stopped, and how busy the whole phone was.
+        detail = adb("shell", "dumpsys", "activity", "lastanr", check=False)
+        print("\n".join(detail.splitlines()[:45]), flush=True)
+        stacks = adb("shell", "cat /data/anr/* 2>/dev/null | grep -A32 '\"main\" prio' | head -80", check=False)
+        print(stacks, flush=True)
         around = [line for line in log.splitlines() if any(line.split()[2:3] == bad.split()[2:3] for bad in found)]
         raise AssertionError(f"{name}: " + "\n".join(found[:10]) + "\n" + "\n".join(around[-60:]))
     print(name, "OK", flush=True)

@@ -173,6 +173,7 @@ const translations = new Map([
   ["正在保存…", "Saving…", "Sedang menyimpan…"],
   ["未保存，请重试", "Couldn't save. Try again.", "Gagal menyimpan. Cuba lagi."],
   ["更多", "More", "Lagi"],
+  ["显示更多", "Show more", "Tunjuk lagi"],
   ["笔记工作区", "Notes workspace", "Ruang kerja nota"], ["笔记列表", "Note list", "Senarai nota"],
   ["笔记正文", "Note text", "Kandungan nota"], ["无标题", "Untitled", "Tanpa tajuk"],
   ["没有匹配的笔记", "No matching notes", "Tiada nota sepadan"],

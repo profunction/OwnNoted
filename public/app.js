@@ -73,7 +73,18 @@ async function change(fn) {
     saving = false;
   }
 }
+// Long lists show their first part at once, so that saving stays quick with thousands of entries.
+const LIST_PART = 100;
+let listShown = LIST_PART;
+function showMore() {
+  listShown += LIST_PART;
+  render();
+}
+function moreButton(total) {
+  return button(`${tr("显示更多")} (${total - listShown})`, showMore, "show-more");
+}
 function show(v) {
+  listShown = LIST_PART;
   if (v === 0 && view !== 0) {
     layout = "month";
     targetMinute = null;
@@ -156,7 +167,8 @@ function render() {
   $("range").textContent=day.value;
   const empty = (msg) =>
     `<div class="empty">${msg}<button class="primary" id="create">${tr("＋ 新建记录")}</button></div>`;
-  const list = (xs) => xs.map(card).join("");
+  const more = (xs) => xs.length > listShown ? `<button type="button" class="show-more">${tr("显示更多")} (${xs.length - listShown})</button>` : "";
+  const list = (xs) => xs.slice(0, listShown).map(card).join("") + more(xs);
   $("workspace").hidden = view !== 6;
   let html = view === 6 ? renderRoom() : "";
   if (view === 0) {
@@ -187,12 +199,13 @@ function render() {
     html = items.length
       ? `<p>${tr("拖动卡片顶部调整位置，点正文编辑。")}</p><div id="canvas"><div id="surface">` +
         items
+          .slice(0, listShown)
           .map(
             (x, i) =>
               `<div class="sticky" style="left:${Number(x.x ?? 16 + (i % 3) * 205)}px;top:${Number(x.y ?? 16 + Math.floor(i / 3) * 150)}px"><span class="grip">⠿　${tr(["笔记", "待办", "已安排", "已完成"][x.kind])}</span><button><b>${esc(x.title)}</b><br>${esc(x.body.slice(0, 50))}</button></div>`,
           )
           .join("") +
-        "</div></div>"
+        "</div></div>" + more(items)
       : empty(tr("新建一条笔记放在白板上"));
   }
   const scroll = [$("canvas")?.scrollLeft || 0, $("canvas")?.scrollTop || 0];
@@ -233,6 +246,7 @@ function render() {
     $("question").oninput = (e) => (question = e.target.value);
     $("ask").onclick = ask;
   }
+  $("content").querySelectorAll(".show-more").forEach(control => (control.onclick = showMore));
   if ($("create")) $("create").onclick = () => $("add").click();
   $("content").querySelectorAll("[data-id]").forEach((el) => {
     const x = items[el.dataset.id];

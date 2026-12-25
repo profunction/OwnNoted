@@ -152,9 +152,9 @@ async function flushNotebook() {
 
 function notebookCandidates() {
   const q = $("query").value.trim().toLowerCase();
-  const ids = new Set([...blankPages.keys(), ...state.items.map(item => item.id)]);
-  return [...ids]
-    .map(id => notebookItem(id))
+  const saved = new Map(state.items.map(item => [item.id, item]));
+  return [...new Set([...blankPages.keys(), ...saved.keys()])]
+    .map(id => ({ ...(saved.get(id) || blankPages.get(id)), ...notebookPatches.get(id)?.fields }))
     .filter(item => inSelectedFolder(item) && (!q || notebookText(item).toLowerCase().includes(q)));
 }
 
@@ -179,7 +179,9 @@ function renderNotes() {
   };
   renderMeetingTools(item);
   renderNoteLinks(item);
-  $("notebookList").replaceChildren(...items.map(entry => {
+  // The open note stays in the list, however far down it is.
+  const listed = items.filter((entry, index) => index < listShown || entry.id === notebookSelection);
+  $("notebookList").replaceChildren(...listed.map(entry => {
     const button = document.createElement("button");
     const heading = document.createElement("strong");
     const summary = document.createElement("small");
@@ -191,7 +193,7 @@ function renderNotes() {
     button.append(heading, summary);
     button.onclick = () => openBookNote(entry.id);
     return button;
-  }));
+  }), ...(items.length > listed.length ? [moreButton(items.length)] : []));
   if (!item) {
     renderNotebookBlocks();
     $("notebookList").textContent = tr("没有匹配的笔记");
