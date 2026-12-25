@@ -47,6 +47,7 @@ if (window.OwnNotedAndroid) {
   window.ownNotedHeard = text => onPart(text);
   window.ownNotedListen = (language, part) => { onPart = part; return ask("listen", language); };
   window.ownNotedVolume = level => document.getElementById("jarvisOrb").style.setProperty("--voice", level);
+  window.ownNotedSoundOff = () => phone.soundOff() === true;
   window.ownNotedStopListening = () => phone.stopListening();
 
   let onAnswer = () => {};

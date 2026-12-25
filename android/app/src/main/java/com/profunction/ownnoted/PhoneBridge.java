@@ -1,6 +1,7 @@
 package com.profunction.ownnoted;
 
 import android.os.Bundle;
+import android.media.AudioManager;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
@@ -69,7 +70,7 @@ class PhoneBridge {
         if (voices == null) return "[]";
         Voice standard = speech.getDefaultVoice();
         for (Voice voice : voices) {
-            if (voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
+            if (voice.getFeatures() != null && voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
             list.put(new JSONObject()
                     .put("name", voice.getLocale().getDisplayName() + " · " + voice.getName())
                     .put("voiceURI", voice.getName())
@@ -80,13 +81,22 @@ class PhoneBridge {
         return list.toString();
     }
 
+    /** With the media sound at zero an answer would be read to nobody. */
+    @JavascriptInterface
+    public boolean soundOff() {
+        return app.getSystemService(AudioManager.class).getStreamVolume(AudioManager.STREAM_MUSIC) == 0;
+    }
+
     @JavascriptInterface
     public void speak(String id, String text, String name, String language, float rate) {
         Set<Voice> voices = speechReady ? speech.getVoices() : null;
         Voice chosen = null;
         if (voices != null) for (Voice voice : voices) if (voice.getName().equals(name)) chosen = voice;
         if (chosen != null) speech.setVoice(chosen);
-        else if (!language.isEmpty()) speech.setLanguage(Locale.forLanguageTag(language));
+        else if (!language.isEmpty() && speech.setLanguage(Locale.forLanguageTag(language)) < TextToSpeech.LANG_AVAILABLE) {
+            reply(id, false, "No voice for this language");
+            return;
+        }
         speech.setSpeechRate(rate);
         if (speech.speak(text, TextToSpeech.QUEUE_FLUSH, new Bundle(), id) != TextToSpeech.SUCCESS) reply(id, false, "Speech failed");
     }

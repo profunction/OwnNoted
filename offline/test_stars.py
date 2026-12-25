@@ -36,7 +36,7 @@ with sync_playwright() as playwright:
         print(motion, "light outside the ball: idle", round(spread, 2), "listening", round(gathered, 2), "stars", page.evaluate("starSky.count()"))
         assert spread > .3 and gathered < .1
         # The orb is still on top and can be tapped; closing stops the drawing.
-        assert page.evaluate("(() => { const r = jarvisOrb.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).id; })()") == "jarvisOrb"
+        assert page.evaluate("(() => { const r = jarvisOrb.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).id; })()") != "jarvisOrb", "The sky must not be pressable"
         page.locator("#jarvisClose").tap()
         page.wait_for_timeout(200)
         still = page.evaluate("new Promise(done => { let n = 0; const real = CanvasRenderingContext2D.prototype.drawImage; CanvasRenderingContext2D.prototype.drawImage = function (...a) { n++; return real.apply(this, a); }; setTimeout(() => done(n), 500); })")

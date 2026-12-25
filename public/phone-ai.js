@@ -60,17 +60,25 @@ async function askPhoneAI(question) {
     line.textContent = text;
     line.scrollIntoView({ block: "end" });
   };
+  // Seconds that count up show that the phone is still at work.
+  const ticking = setInterval(() => {
+    if (run !== jarvisRun) { clearInterval(ticking); return; }
+    const seconds = Math.round((Date.now() - started) / 1000);
+    if (!line) $("jarvisStatus").textContent = jarvisSay(`正在想… ${seconds} 秒。手机离线回答，可能要半分钟`, `Thinking… ${seconds} s. An offline answer can take half a minute`);
+  }, 1000);
   let answer;
   try {
     answer = plainAnswer(await phoneAI.ask(phoneInstructions(question), phoneTalk.slice(-4), question.slice(0, 1000), show));
     if (!answer) throw Error("failed");
   } catch (error) {
+    clearInterval(ticking);
     if (run !== jarvisRun) return false;
     line?.remove();
     return answerJarvis(error.message === "memory"
       ? jarvisSay("手机内存不够，离线 AI 被关掉了。请先关掉其他应用再试。你的笔记没有受影响。", "The phone ran out of memory, so the offline AI was closed. Close other apps and try again. Your notes are not affected.")
       : jarvisSay("这次没有回答成功，请再问一次。", "That did not work. Please ask again."));
   }
+  clearInterval(ticking);
   if (run !== jarvisRun) return false;
   show(answer);
   phoneTalk.push(question.slice(0, 400), answer.slice(0, 600));
@@ -89,13 +97,13 @@ async function askPhoneAI(question) {
   row.scrollIntoView({ block: "end" });
   // An answer that arrives after leaving the app waits on the screen in silence.
   if (document.hidden) {
-    jarvisState("idle", jarvisSay("点星光说话", "Tap the stars to speak"));
+    jarvisState("idle", jarvisSay("打开语音就能说话", "Turn on voice to speak"));
     return false;
   }
   jarvisState("speaking", jarvisSay("正在回答", "Speaking"));
   await speakJarvis(answer);
   if (run !== jarvisRun) return false;
-  jarvisState("idle", jarvisSay("点星光说话", "Tap the stars to speak"));
+  jarvisState("idle", jarvisSay("打开语音就能说话", "Turn on voice to speak"));
   return true;
 }
 function stopPhoneAI() {
@@ -135,10 +143,9 @@ function renderPhoneModel() {
   if (step === "none" || step === "failed") parts.push(button(jarvisSay("用 Wi-Fi 下载", "Download over Wi-Fi"), () => download(false)),
     button(jarvisSay("用手机流量下载", "Use mobile data"), () => download(true)));
   if (step === "waiting" && !mobile) parts.push(button(done ? jarvisSay("改用手机流量（重新下载）", "Use mobile data (starts again)") : jarvisSay("改用手机流量", "Use mobile data"), () => download(true)));
-  if (step === "waiting" || step === "downloading") parts.push(button(jarvisSay("取消", "Cancel"), () => { phoneAI.delete(); setTimeout(renderPhoneModel, 300); }));
-  if (step === "ready") parts.push(button(jarvisSay("删除", "Delete"), () => {
-    if (!confirm(jarvisSay("删除离线 AI 吗？笔记不会受影响，之后可以再下载。", "Delete the offline AI? Your notes stay, and you can download it again."))) return;
-    phoneAI.delete();
+  if (step === "waiting" || step === "downloading") parts.push(button(jarvisSay("取消", "Cancel"), () => {
+    // It may have finished a moment ago. A finished model stays.
+    if (!phoneAIReady()) phoneAI.delete();
     setTimeout(renderPhoneModel, 300);
   }));
   box.replaceChildren(...parts);

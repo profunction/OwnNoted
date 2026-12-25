@@ -313,14 +313,15 @@
       </article>
     </aside>
   </main>
-  <button id="jarvisButton" type="button" aria-label="语音助手" aria-haspopup="dialog"><img src="jarvis-orb.webp" alt="" /></button>
+  <button id="jarvisButton" type="button" aria-label="语音助手" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" /></svg></button>
   <dialog id="jarvisDialog" aria-label="OwnNoted">
     <canvas id="jarvisStars" aria-hidden="true"></canvas>
     <div class="jarvis-head"><strong>OwnNoted</strong>
       <select id="jarvisLanguage" aria-label="语言"><option value="zh">中文</option><option value="en">English</option></select>
       <button id="jarvisClose" type="button">关闭</button></div>
-    <button id="jarvisOrb" type="button" autofocus aria-label="说话" data-state="idle"></button>
+    <div id="jarvisOrb" aria-hidden="true" data-state="idle"></div>
     <p id="jarvisStatus" role="status"></p>
+    <button id="jarvisMic" type="button" role="switch" aria-checked="false" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" /></svg><span id="jarvisMicText"></span><span class="voice-knob" aria-hidden="true"></span></button>
     <div id="jarvisModel" hidden></div>
     <div id="jarvisLog" role="log"></div>
     <form id="jarvisForm"><input id="jarvisText" placeholder="也可以打字" aria-label="也可以打字" autocomplete="off" /><button type="submit" class="primary">发送</button></form>

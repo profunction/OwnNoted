@@ -6,9 +6,10 @@ from playwright.sync_api import expect, sync_playwright
 BRIDGE = """
 window.asked = []; window.stops = 0; window.model = { state: 'none', name: 'Gemma', total: 2481831936, done: 0 }; window.replies = [];
 window.OwnNotedAndroid = new Proxy({
-  voices: () => JSON.stringify([{ name: 'zh', voiceURI: 'zh', lang: 'zh-CN', localService: true }]),
-  speak(id) { setTimeout(() => ownNotedReply(id, true, '')); },
-  listen(id) { setTimeout(() => ownNotedReply(id, false, 'silence')); },
+  voices: () => window.noVoices ? '[]' : JSON.stringify([{ name: 'zh', voiceURI: 'zh', lang: 'zh-CN', localService: true }]),
+  speak(id, text, voice, language) { window.spoken = [voice, language]; setTimeout(() => ownNotedReply(id, !window.mute, '')); },
+  soundOff: () => Boolean(window.zero),
+  listen(id) { window.listens = (window.listens || 0) + 1; ownNotedHeard('\\u0001'); if (!window.hold) setTimeout(() => ownNotedReply(id, false, window.heard || 'silence'), 30); },
   modelStatus: () => JSON.stringify(model),
   downloadModel(mobile) { model.mobile = mobile; model.state = mobile ? 'downloading' : 'waiting'; model.done = mobile ? 1e9 : 0; return window.full ? (model.state = 'none', 'space') : ''; },
   deleteModel() { model.state = 'none'; },
@@ -65,6 +66,38 @@ with sync_playwright() as playwright:
     expect(box).to_contain_text("1.0 GB / 2.5 GB")
     page.evaluate("model.state = 'ready'")
     expect(box).to_have_attribute("data-state", "ready")
+    # A finished download cannot be thrown away by accident.
+    expect(box.get_by_role("button")).to_have_count(0)
+
+    # Speech: another service takes over, and a fault is not called a missing connection.
+    page.evaluate("window.listens = 0")
+    middle = page.evaluate("(() => { const r = jarvisOrb.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()")
+    page.touchscreen.tap(*middle)
+    page.wait_for_timeout(150)
+    assert page.evaluate("listens") == 0, "Pressing the sky did something"
+    for reply, words in (("network:2", "代码 2"), ("service:4", "代码 4"), ("silence", "没听到声音"), ("language:12", "不支持这个语言")):
+        page.evaluate("reply => { window.heard = reply; }", reply)
+        page.locator("#jarvisMic").tap()
+        expect(status).to_contain_text(words)
+    expect(page.locator("#jarvisMic")).to_have_attribute("aria-checked", "false")
+    # A switch: on while listening, and off at once when pressed again.
+    page.evaluate("window.hold = true")
+    page.locator("#jarvisMic").tap()
+    expect(page.locator("#jarvisMic")).to_have_attribute("aria-checked", "true")
+    expect(status).to_contain_text("请再说一次")
+    if os.getenv("READER_SHOTS"): page.screenshot(path=os.environ["READER_SHOTS"] + "/ai-voice.png")
+    count = page.evaluate("listens")
+    page.locator("#jarvisMic").tap()
+    expect(page.locator("#jarvisMic")).to_have_attribute("aria-checked", "false")
+    page.wait_for_timeout(300)
+    assert page.evaluate("listens") == count, "It went on listening"
+    page.evaluate("window.hold = false")
+    page.context.set_offline(True)
+    page.evaluate("window.heard = 'network:2'")
+    page.locator("#jarvisMic").tap()
+    expect(status).to_contain_text("没有网络")
+    page.context.set_offline(False)
+    if os.getenv("READER_SHOTS"): page.screenshot(path=os.environ["READER_SHOTS"] + "/ai-ready.png")
 
     page.evaluate("replies.push('**先**听他说，再提分两期付款。', '可以。')")
     say("今天下午见陈先生，我该怎么跟他谈？")
@@ -93,7 +126,21 @@ with sync_playwright() as playwright:
     # Commands still work without the AI.
     say("提醒我买牛奶")
     page.wait_for_function("count => state.items.length === count + 1", arg=count)
+    # A phone that lists no voices is still asked to speak, and silence is explained.
+    page.evaluate("window.noVoices = true; replies.push('好。')")
+    say("怎样学好英文")
+    expect(status).to_contain_text("打开语音就能说话")
+    assert page.evaluate("spoken") == ["", "zh-CN"]
+    expect(page.locator(".jarvis-hint")).to_have_count(0)
+    page.evaluate("window.mute = true; replies.push('好。')")
+    say("怎样学好英文")
+    expect(page.locator(".jarvis-hint")).to_contain_text("文字转语音")
+    page.evaluate("jarvisDialog.close(); openJarvis(); window.zero = true; replies.push('好。')")
+    say("怎样学好英文")
+    expect(page.locator(".jarvis-hint").last).to_contain_text("媒体音量是 0")
+    page.evaluate("window.zero = window.mute = window.noVoices = false")
     say("解释一下什么是复利")
+    expect(status).to_contain_text("1 秒")
     page.locator("#jarvisClose").tap()
     page.wait_for_timeout(200)
     assert not errors, errors
