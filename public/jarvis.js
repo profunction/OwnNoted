@@ -1,5 +1,5 @@
 // Jarvis listens, acts on the workspace and answers aloud.
-const jarvisPicture = $("jarvisPicture"), jarvisDialog = $("jarvisDialog"), jarvisLog = $("jarvisLog"), jarvisOrb = $("jarvisOrb");
+const jarvisDialog = $("jarvisDialog"), jarvisLog = $("jarvisLog"), jarvisOrb = $("jarvisOrb");
 const jarvisCanListen = Boolean(window.OwnNotedAndroid);
 let jarvisRun = 0, jarvisUndo = null, jarvisLanguage = appLanguage === "zh-CN" ? "zh" : "en";
 window.jarvisLanguageChanged = () => { jarvisLanguage = appLanguage === "zh-CN" ? "zh" : "en"; jarvisLog.replaceChildren(); };
@@ -8,7 +8,7 @@ const jarvisSay = (zh, en) => jarvisLanguage === "zh" ? zh : en;
 function jarvisState(name, text) {
   jarvisOrb.dataset.state = name;
   jarvisOrb.style.removeProperty("--voice");
-  jarvisPicture.playbackRate = { listening: 1.7, thinking: 2.4, speaking: 1.3 }[name] || 0.8;
+  starSky.changed();
   $("jarvisStatus").textContent = text;
 }
 function jarvisLine(who, text) {
@@ -228,7 +228,7 @@ async function answerJarvis(text) {
   jarvisLine("jarvis-reply", text);
   jarvisState("speaking", jarvisSay("正在回答", "Speaking"));
   await speakJarvis(text);
-  if (run === jarvisRun) jarvisState("idle", jarvisSay("点圆球说话", "Tap the orb to speak"));
+  if (run === jarvisRun) jarvisState("idle", jarvisSay("点星光说话", "Tap the stars to speak"));
   return run === jarvisRun;
 }
 async function handleJarvis(text) {
@@ -258,12 +258,12 @@ async function listenJarvis() {
   }); } catch (error) {
     if (run !== jarvisRun) return;
     jarvisState("idle", {
-      silence: jarvisSay("没听到声音，点圆球再说一次", "I heard nothing. Tap the orb to try again"),
+      silence: jarvisSay("没听到声音，点星光再说一次", "I heard nothing. Tap the stars to try again"),
       permission: jarvisSay("请在手机设置里允许 OwnNoted 使用麦克风", "Allow OwnNoted to use the microphone in the phone's settings"),
       network: jarvisSay("语音识别需要网络，请检查后再试，也可以打字", "Speech recognition needs a connection. Check it, or type instead"),
       missing: jarvisSay("这部手机没有可用的语音识别，请打字", "This phone has no speech recognition. Please type"),
       language: jarvisSay("手机的语音识别不支持这个语言，请换语言或打字", "Speech recognition does not support this language. Switch language or type"),
-    }[error.message] || jarvisSay("没听清楚，点圆球再说一次", "I did not catch that. Tap the orb to try again"));
+    }[error.message] || jarvisSay("没听清楚，点星光再说一次", "I did not catch that. Tap the stars to try again"));
     return;
   }
   if (run !== jarvisRun) return;
@@ -275,22 +275,13 @@ function openJarvis(listen = false) {
   if (!jarvisDialog.open) {
     for (const dialog of document.querySelectorAll("dialog[open]")) if (dialog !== jarvisDialog) return;
     jarvisDialog.showModal();
-    playJarvisPicture();
+    starSky.start();
   }
   $("jarvisLanguage").value = jarvisLanguage;
-  jarvisState("idle", jarvisCanListen ? jarvisSay("点圆球说话", "Tap the orb to speak") : jarvisSay("请打字告诉我", "Type what you need"));
+  jarvisState("idle", jarvisCanListen ? jarvisSay("点星光说话", "Tap the stars to speak") : jarvisSay("请打字告诉我", "Type what you need"));
   if (!jarvisLog.childElementCount) jarvisExamples();
   renderPhoneModel();
   if (listen && jarvisCanListen) listenJarvis();
-}
-// The light orb was rendered in Blender (art/jarvis_orb.py). A still picture stands in when it cannot play.
-function playJarvisPicture() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (!jarvisPicture.src) {
-    jarvisPicture.src = jarvisPicture.dataset.src;
-    jarvisPicture.defaultPlaybackRate = 0.8;
-  }
-  jarvisPicture.play().catch(() => {});
 }
 function jarvisExamples() {
   const examples = jarvisLanguage === "zh" ? ["帮我安排今天", "今天有什么安排", "明天下午三点跟客户开会", "提醒我交电费", ...(phoneAIReady() ? ["帮我想三个省钱的方法"] : ["记一下买牛奶"])]
@@ -304,9 +295,9 @@ function jarvisExamples() {
   }));
   jarvisLog.replaceChildren(row);
 }
-jarvisOrb.onclick = () => jarvisOrb.dataset.state === "listening" ? (window.ownNotedStopListening(), jarvisState("idle", jarvisSay("点圆球说话", "Tap the orb to speak")), jarvisRun++) : listenJarvis();
+jarvisOrb.onclick = () => jarvisOrb.dataset.state === "listening" ? (window.ownNotedStopListening(), jarvisState("idle", jarvisSay("点星光说话", "Tap the stars to speak")), jarvisRun++) : listenJarvis();
 $("jarvisClose").onclick = () => jarvisDialog.close();
-jarvisDialog.onclose = () => { dropDraft(); jarvisPicture.pause(); jarvisRun++; stopPhoneAI(); clearTimeout(phoneModelTimer); phoneTalk.length = 0; window.ownNotedStopListening?.(); window.speechSynthesis?.cancel(); };
+jarvisDialog.onclose = () => { dropDraft(); jarvisRun++; stopPhoneAI(); clearTimeout(phoneModelTimer); phoneTalk.length = 0; window.ownNotedStopListening?.(); window.speechSynthesis?.cancel(); };
 $("jarvisLanguage").onchange = () => { jarvisLanguage = $("jarvisLanguage").value; jarvisExamples(); openJarvis(); };
 $("jarvisForm").onsubmit = event => {
   event.preventDefault();
@@ -321,4 +312,4 @@ $("jarvisForm").onsubmit = event => {
 };
 $("jarvisButton").onclick = () => openJarvis(true);
 // Leaving the app ends the conversation, so the microphone never stays on.
-window.jarvisPaused = () => { if (["listening", "speaking"].includes(jarvisOrb.dataset.state)) { jarvisRun++; window.speechSynthesis?.cancel(); jarvisState("idle", jarvisSay("点圆球说话", "Tap the orb to speak")); } };
+window.jarvisPaused = () => { if (["listening", "speaking"].includes(jarvisOrb.dataset.state)) { jarvisRun++; window.speechSynthesis?.cancel(); jarvisState("idle", jarvisSay("点星光说话", "Tap the stars to speak")); } };

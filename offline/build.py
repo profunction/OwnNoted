@@ -14,7 +14,7 @@ html=html.replace('<main>', '''<details id="offlineBackup" style="width:94%;max-
 <button id="backup">导出备份</button> <button id="restore">恢复备份</button> <a href="https://github.com/TypeCellOS/BlockNote" target="_blank" rel="noopener noreferrer">BlockNote · MPL-2.0</a><input id="archive" type="file" hidden accept=".json">
 </details><main>''')
 html=html.replace('<meta charset="utf-8" />','''<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">''')
-for name, kind in (('jarvis-orb.webp', 'image/webp'), ('jarvis-orb.webm', 'video/webm')):
+for name, kind in (('jarvis-orb.webp', 'image/webp'),):
     html = html.replace(f'"{name}"', f'"data:{kind};base64,{base64.b64encode((public / name).read_bytes()).decode()}"')
 for asset in ('pdfjs', 'pdfjs-worker'):
     marker = f'<script id="{asset}-inline" type="text/plain">'
