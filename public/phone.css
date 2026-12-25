@@ -92,8 +92,6 @@
 #jarvisOrb:focus-visible { outline: 2px solid #8fdcff; outline-offset: -6px; }
 #jarvisStars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #jarvisDialog > :not(#jarvisStars) { position: relative; }
-@keyframes jarvis-turn { to { transform: rotate(1turn); } }
-@media (prefers-reduced-motion: reduce) { #jarvisButton img { animation: none; transform: none; } }
 #jarvisStatus { margin: 0; min-height: 24px; text-align: center; color: #b8dcf5; }
 #jarvisModel { grid-row: 4; width: 100%; padding: 10px 12px; background: #0b1c2e; border: 1px solid #24476a; border-radius: 14px; text-align: center; }
 #jarvisModel p { margin: 0 0 6px; font-size: 14px; line-height: 1.45; color: #cfe6f8; }
@@ -117,7 +115,7 @@
   .phone-typing #jarvisOrb { width: 96px; }
   #jarvisButton { display: block; position: fixed; inset-inline-start: 14px; bottom: calc(var(--phone-bar) + 12px); z-index: 14;
     width: 58px; height: 58px; padding: 0; overflow: hidden; border-radius: 50%; border: 1px solid #6cc6f5; background: #000; box-shadow: 0 6px 20px #0d4a8677; }
-  #jarvisButton img { display: block; width: 122%; height: 122%; margin: -11%; max-width: none; animation: jarvis-turn 24s steps(240) infinite; }
+  #jarvisButton img { display: block; width: 122%; height: 122%; margin: -11%; max-width: none; }
   .phone-typing #jarvisButton { display: none; -webkit-tap-highlight-color: transparent; }
   body:has(#meetingCaptureBar:not([hidden])) #jarvisButton { bottom: calc(var(--phone-bar) + 88px); }
 }
@@ -162,3 +160,5 @@
 .dark-theme :is(button.danger, button.remove-tab, #notebookDelete, #deleteNoteFolder) { color: #ff8d98; }
 #chooseNotes, #deleteNoteFolder { grid-column: 1 / -1; }
 @media (max-width: 680px) { #notebookDate { display: none; } }
+/* Blurring the whole page behind a window is too much work for a phone. */
+@media (max-width: 680px) { dialog::backdrop { backdrop-filter: none; background: #14203a99; } }

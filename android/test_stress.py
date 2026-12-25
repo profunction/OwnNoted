@@ -36,6 +36,8 @@ def check(name):
         print("\n".join(detail.splitlines()[:45]), flush=True)
         stacks = adb("shell", "cat /data/anr/$(ls -t /data/anr | head -1) 2>/dev/null | grep -A32 '\"main\" prio' | head -80", check=False)
         print(stacks, flush=True)
+        print(adb("shell", "top -b -n 1 -m 12 | tail -14", check=False), flush=True)
+        print("\n".join(line[:200] for line in log.splitlines() if "ActivityManager" in line and re.search(r"CPU usage|Load:|% \d+/", line))[:4000], flush=True)
         around = [line for line in log.splitlines() if any(line.split()[2:3] == bad.split()[2:3] for bad in found)]
         raise AssertionError(f"{name}: " + "\n".join(found[:10]) + "\n" + "\n".join(around[-60:]))
     print(name, "OK", flush=True)

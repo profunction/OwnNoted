@@ -3,7 +3,7 @@ const starSky = (() => {
   const canvas = $("jarvisStars"), pen = canvas.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)");
   const poses = { idle: [1, .12], listening: [0, .5], thinking: [.3, 1.5], speaking: [.1, .35] }; // how scattered, how fast it turns
   const colours = ["190,226,255", "96,178,255", "255,196,120", "255,255,255"];
-  let stars = [], glows = [], frame = 0, last = 0, spread = 1, turn = 0, voice = 0, clock = 0, slow = 0, box = null;
+  let stars = [], glows = [], frame = 0, last = 0, spread = 1, turn = 0, voice = 0, clock = 0, slow = 0, sharp = 2, box = null;
   const random = Math.random;
 
   function glow(colour) {
@@ -31,9 +31,9 @@ const starSky = (() => {
     });
   }
   function measure() {
-    const dialog = jarvisDialog.getBoundingClientRect(), orb = jarvisOrb.getBoundingClientRect(), ratio = Math.min(devicePixelRatio || 1, 2);
+    const dialog = jarvisDialog.getBoundingClientRect(), orb = jarvisOrb.getBoundingClientRect(), ratio = Math.min(devicePixelRatio || 1, sharp);
     const next = { width: dialog.width, height: dialog.height, x: orb.left - dialog.left + orb.width / 2, y: orb.top - dialog.top + orb.height / 2, radius: orb.width * .36, ratio };
-    if (!box || box.width !== next.width || box.height !== next.height) {
+    if (!box || box.width !== next.width || box.height !== next.height || box.ratio !== ratio) {
       canvas.width = Math.round(next.width * ratio);
       canvas.height = Math.round(next.height * ratio);
       box = next;
@@ -87,12 +87,16 @@ const starSky = (() => {
     if (!jarvisDialog.open || document.hidden) { frame = 0; return; }
     frame = requestAnimationFrame(tick);
     if (now - last < 30) return; // about 30 pictures a second is enough
-    const seconds = Math.min(.1, (now - last) / 1000), before = performance.now();
+    const gap = now - last, before = performance.now();
     last = now;
-    draw(seconds);
-    // A slow phone gets fewer stars instead of a slow app.
-    slow = performance.now() - before > 9 ? slow + 1 : Math.max(0, slow - .2);
-    if (slow > 12 && stars.length > 160) { stars = stars.filter((_, index) => index % 3); slow = 0; }
+    draw(Math.min(.1, gap / 1000));
+    // A slow phone gets a softer sky with fewer stars instead of a slow app. The gap also shows slow graphics.
+    slow = performance.now() - before > 9 || gap > 70 ? slow + 1 : Math.max(0, slow - .2);
+    if (slow > 8 && (sharp > 1 || stars.length > 160)) {
+      sharp = Math.max(1, sharp - .5);
+      if (stars.length > 160) stars = stars.filter((_, index) => index % 3);
+      slow = 0;
+    }
   }
   function start() {
     if (!stars.length) create();

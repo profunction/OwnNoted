@@ -19,6 +19,9 @@ with sync_playwright() as playwright:
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(Path("dist/OwnNoted.html").resolve().as_uri())
         page.wait_for_function("() => typeof state === 'object' && state")
+        page.wait_for_timeout(500)
+        moving = page.evaluate("document.getAnimations().filter(entry => entry.playState === 'running').length")
+        assert moving == 0, "Something keeps moving while nobody uses the app"
         page.evaluate("window.jarvisStarsCopy = () => document.getElementById('jarvisStars'); openJarvis()")
         page.wait_for_timeout(1500)
         spread = page.evaluate(OUTSIDE)
