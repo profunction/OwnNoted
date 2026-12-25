@@ -39,9 +39,9 @@ with sync_playwright() as playwright:
     page.reload()
     page.wait_for_function("() => typeof state === 'object' && state && state.items.length === 2000")
     page.evaluate("show(2)")
-    expect(cards).to_have_count(30)
+    expect(cards).to_have_count(31)  # and the finished one
     page.locator("#content .show-more").click()
-    expect(cards).to_have_count(60)
+    expect(cards).to_have_count(61)
     assert not errors, errors
     browser.close()
 print("Long lists OK")
