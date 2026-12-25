@@ -128,6 +128,7 @@ function templatePreview(template) {
 
 function templateBlocks(template) {
   const blocks = [{ type: "heading", props: { level: 1 }, content: lessonText(template.name) }];
+  if (template.layout) return blocks.concat(layoutBlocks(template.layout));
   if (template.table) {
     const headers = template.table[0].map(lessonText);
     blocks.push({
@@ -135,18 +136,19 @@ function templateBlocks(template) {
       content: { type: "tableContent", headerRows: 1, rows: [{ cells: headers }, { cells: headers.map(() => "") }] },
     });
   }
-  for (const [label] of template.sections) {
-    blocks.push({ type: "heading", props: { level: 2 }, content: lessonText(label) }, { type: "paragraph", content: "" });
+  for (const [index, [label]] of template.sections.entries()) {
+    blocks.push({ type: "heading", props: { level: 2, ...(!plainTemplates && { backgroundColor: pastel[index % pastel.length] }) }, content: lessonText(label) }, { type: "paragraph", content: "" });
   }
   return blocks;
 }
 
-async function createTemplateNote(title, body, richBlocks, templateId) {
+async function createTemplateNote(title, body, richBlocks, templateId, cover) {
   if (!(await flushNotebook())) return false;
   const id = crypto.randomUUID();
   const note = { id, kind: 0, title, body, created: Date.now(), folder: selectedNoteFolder || "" };
   if (richBlocks) note.richBlocks = richBlocks;
   if (templateId) note.templateId = templateId;
+  if (cover && !plainTemplates) note.cover = { ...cover };
   if (!(await change(data => data.items.unshift(note)))) return false;
   goToNote(id);
   return true;
@@ -193,7 +195,7 @@ async function openNoteTemplate(template) {
     return true;
   }
   const blocks = templateBlocks(template);
-  return createTemplateNote(lessonText(template.name), blockText(blocks).slice(1).join("\n"), blocks, template.id);
+  return createTemplateNote(lessonText(template.name), blockText(blocks).slice(1).join("\n"), blocks, template.id, template.cover);
 }
 
 function noteTemplateGallery(status) {
@@ -208,7 +210,7 @@ function noteTemplateGallery(status) {
   for (const [id, name] of [["", "全部"], ["study", "学习"], ["work", "工作"], ["personal", "生活"]]) {
     category.add(new Option(tr(name), id));
   }
-  const tiles = noteTemplates.map(template => {
+  const makeTiles = () => noteTemplates.map(template => {
     const title = lessonText(template.name);
     const tile = button("", async () => {
       tile.disabled = true;
@@ -216,9 +218,12 @@ function noteTemplateGallery(status) {
       tile.disabled = false;
       if (!saved) status.textContent = tr("保存失败，请重试");
     }, "note-template-tile");
-    tile.append(templatePreview(template), element("strong", title));
+    const picture = template.whiteboard || template.blank || (plainTemplates && !template.layout) ? templatePreview(template) : layoutPreview(template);
+    picture.setAttribute("aria-hidden", "true");
+    tile.append(...(plainTemplates ? [] : [coverBanner(template.cover, "cover-small")]), element("strong", title), picture);
     return { tile, category: template.category, text: [...template.name, ...template.sections.flat(2)].join(" ").toLowerCase() };
   });
+  let tiles = makeTiles();
   search.oninput = () => {
     const found = tiles.filter(item => (!category.value || item.category === category.value) &&
       item.text.includes(search.value.trim().toLowerCase()));
@@ -228,7 +233,7 @@ function noteTemplateGallery(status) {
   category.onchange = search.oninput;
   search.oninput();
   const toolbar = element("div", "", "template-search-bar");
-  toolbar.append(search, category, markdownTemplateImport(status));
+  toolbar.append(templateStyleChoice(() => { tiles = makeTiles(); search.oninput(); }), search, category, markdownTemplateImport(status));
   gallery.append(toolbar, grid);
   return gallery;
 }

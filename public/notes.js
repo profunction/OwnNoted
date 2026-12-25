@@ -180,6 +180,7 @@ function renderNotes() {
   };
   renderMeetingTools(item);
   renderNoteLinks(item);
+  renderNoteCover(item);
   // The open note stays in the list, however far down it is.
   const listed = items.filter((entry, index) => index < listShown || entry.id === notebookSelection);
   $("notebookList").replaceChildren(...listed.map(entry => {

@@ -235,6 +235,7 @@
                 <button type="button" id="noteHistory">历史版本</button>
                 <button type="button" id="noteTrash">移到回收站</button>
                 <button type="button" id="floatSticky" hidden>在桌面显示便签</button>
+                <button type="button" id="notebookCover">加封面</button>
                 <button type="button" id="notebookBlocksToggle">区块编辑</button>
                 <button type="button" id="notebookAlarm">设闹钟</button>
                 <button type="button" id="notebookStickyToggle">展开便签</button>
@@ -252,6 +253,7 @@
             <div class="book">
               <div id="paperViewport">
                 <div id="paperContent">
+              <div id="noteCover" hidden></div>
               <textarea id="notebookBody" aria-label="笔记正文" placeholder="现在就写。复制图片后，按 ⌘V 或 Ctrl+V 贴进来。"></textarea>
               <div id="notebookBlocks" hidden></div>
               <div id="notebookPictures"></div>
@@ -565,6 +567,8 @@
   <script src="daily-study.js"></script>
   <script src="note-templates.js"></script>
   <script src="more-templates.js"></script>
+  <script src="vendor/fluent-icons.js"></script>
+  <script src="pretty-templates.js"></script>
   <script src="vendor/cafe-three.js"></script>
   <script src="cafe-scene.js"></script>
   <script src="cafe-practice.js"></script>

@@ -175,7 +175,7 @@ async function startMeetingRecord(project) {
   blocks[0].content = title;
   const meeting = {
     id: crypto.randomUUID(), kind: 0, created: Date.now(), folder: "", project, title,
-    body: blockText(blocks).slice(1).join("\n"), richBlocks: blocks, templateId: template.id,
+    body: blockText(blocks).slice(1).join("\n"), richBlocks: blocks, templateId: template.id, ...(!plainTemplates && { cover: { ...template.cover } }),
   };
   if (!await changeSoon(data => data.items.unshift(meeting))) return "";
   if (desktopAI) startMeetingAudio(meeting);

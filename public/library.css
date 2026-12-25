@@ -583,3 +583,54 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 .career-books button { display: grid; gap: 4px; text-align: start; border: 1px solid var(--border); background: var(--sheet,white); color: var(--ink); }
 .career-books strong { display: block; font-size: 15px; letter-spacing: 0; }
 .career-books span { font-size: 12px; color: var(--muted); }
+
+/* Covers and coloured templates */
+.cover-banner { position: relative; height: 132px; border-radius: 14px; overflow: hidden; background: var(--cover, #cfe3ff); }
+.cover-banner::before, .cover-banner::after { content: ""; position: absolute; border-radius: 50%; background: #ffffff3d; }
+.cover-banner::before { width: 46%; aspect-ratio: 1; right: -9%; top: -62%; }
+.cover-banner::after { width: 30%; aspect-ratio: 1; right: 24%; bottom: -78%; background: #ffffff2b; }
+.cover-banner > img { position: absolute; z-index: 1; left: 18px; bottom: 14px; width: 72px; height: 72px; filter: drop-shadow(0 5px 9px #1b2a5533); }
+.cover-banner > button { position: absolute; z-index: 1; right: 10px; bottom: 10px; min-height: 40px; padding: 6px 12px; font-size: 13px; color: #24345c; background: #ffffffd9; border: 0; border-radius: 10px; }
+.cover-small { height: 74px; border-radius: 9px; }
+.cover-small > img { width: 46px; height: 46px; left: 11px; bottom: 9px; }
+[data-tone="sun"] { --cover: linear-gradient(120deg, #ffe08a, #ffb36b 60%, #ff9671); }
+[data-tone="sky"] { --cover: linear-gradient(120deg, #a9d8ff, #7fb2ff 60%, #8c9bff); }
+[data-tone="mint"] { --cover: linear-gradient(120deg, #c4f2d3, #7fdcb5 60%, #55c3b8); }
+[data-tone="rose"] { --cover: linear-gradient(120deg, #ffd1dc, #ff9db4 60%, #f2809f); }
+[data-tone="lilac"] { --cover: linear-gradient(120deg, #e6d5ff, #bfa2ff 60%, #9b8cf5); }
+[data-tone="sand"] { --cover: linear-gradient(120deg, #f7e6cc, #e9c49a 60%, #cf9f74); }
+[data-tone="ocean"] { --cover: linear-gradient(120deg, #8fe3e8, #3fa9cf 60%, #3573bd); }
+[data-tone="night"] { --cover: linear-gradient(120deg, #55639f, #343f7d 60%, #1f2858); }
+.cover-preview { min-height: 178px; max-height: 214px; overflow: hidden; padding: 2px 6px; font-size: 10.5px; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
+.note-template-tile { align-content: start; }
+.note-template-tile > strong { font-size: 15px !important; line-height: 1.35; margin: 0 !important; }
+#libraryDialogBody .cover-preview p, .cover-preview p { margin: 2px 0; min-height: 1em; font-weight: 450; }
+.cover-preview [data-tint] { padding: 3px 6px; border-radius: 5px; }
+#libraryDialogBody .cover-preview .cover-preview-heading, .cover-preview .cover-preview-heading { font-weight: 700; margin-top: 6px; }
+.cover-preview table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 4px 0; }
+.cover-preview td { height: 17px; padding: 2px 4px; border: 1px solid var(--border); border-radius: 0; }
+[data-tint="red"] { background: #fbe4e4; } [data-tint="orange"] { background: #faebdd; } [data-tint="yellow"] { background: #fbf3db; }
+[data-tint="green"] { background: #ddedea; } [data-tint="blue"] { background: #ddebf1; } [data-tint="purple"] { background: #eae4f2; }
+[data-tint="pink"] { background: #f4dfeb; } [data-tint="gray"] { background: #ebeced; } [data-tint="brown"] { background: #e9e5e3; }
+.dark-theme [data-tint] { color: #1d2742; }
+.cover-tones, .cover-icons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#libraryDialog .cover-tone { width: 54px; height: 44px; padding: 0; border: 2px solid transparent; border-radius: 11px; background: var(--cover); }
+#libraryDialog .cover-icon { width: 54px; height: 54px; padding: 7px; border: 2px solid transparent; border-radius: 12px; background: var(--soft-sheet, #f2f5ff); }
+#libraryDialog :is(.cover-tone, .cover-icon)[aria-pressed="true"] { border-color: #4a63e0; }
+.cover-icon img { display: block; width: 100%; height: 100%; }
+/* A page with a cover is clean paper instead of ruled lines. */
+#noteCover { margin: 0 -6px 14px -46px; }
+#paperContent:has(#noteCover:not([hidden])) { background: none; }
+#paperViewport:has(#noteCover:not([hidden])) { background: none; }
+#paperViewport:has(#noteCover:not([hidden]))::after { background: none; }
+#paperContent .bn-editor [data-content-type="heading"] .bn-inline-content { line-height: 1.35; }
+#paperContent .bn-editor [data-content-type="heading"][data-level="2"] .bn-inline-content { font-size: 20px; }
+#paperContent .bn-editor h1.bn-inline-content { font-size: 32px; }
+#paperContent .bn-editor .bn-block:has(> [data-background-color]), #paperContent .bn-editor .bn-block[data-background-color] { border-radius: 9px; margin-block: 5px; }
+#paperContent .bn-editor .bn-block-content[data-background-color] { border-radius: 9px; padding: 3px 11px !important; }
+@media (max-width: 680px) { .cover-banner:not(.cover-small) { height: 112px; } #noteCover { margin-inline: -38px -8px; } }
+.template-style { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--soft-sheet, #e9eeff); }
+.template-style button { min-height: 40px; padding: 6px 18px; border: 0; background: transparent; color: var(--ink); }
+.template-style button[aria-pressed="true"] { background: var(--sheet, white); font-weight: 700; box-shadow: 0 1px 4px #2336652b; }
+/* Pastel blocks stay light in the dark theme, so their words must be dark. */
+.dark-theme #notebookBlocks [data-background-color]:not([data-background-color="default"]) { color: #1d2742; }
