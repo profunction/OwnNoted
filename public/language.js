@@ -288,7 +288,7 @@ const translations = new Map([
   ["思维导图", "Mind map", "Peta minda"],
   ["历史版本", "Version history", "Sejarah versi"],
   ["好看", "Colourful", "Berwarna"], ["普通", "Plain", "Biasa"], ["模板样式", "Template style", "Gaya templat"],
-  ["加封面", "Add a cover", "Tambah kulit"], ["更换封面", "Change cover", "Tukar kulit"], ["删除封面", "Remove cover", "Padam kulit"], ["封面和图标", "Cover and icon", "Kulit dan ikon"],
+  ["更多模板", "More templates", "Lagi templat"], ["加封面", "Add a cover", "Tambah kulit"], ["更换封面", "Change cover", "Tukar kulit"], ["删除封面", "Remove cover", "Padam kulit"], ["封面和图标", "Cover and icon", "Kulit dan ikon"],
   ["阳光", "Sun", "Matahari"], ["天空", "Sky", "Langit"], ["薄荷", "Mint", "Pudina"], ["玫瑰", "Rose", "Mawar"], ["丁香", "Lilac", "Lilac"], ["沙滩", "Sand", "Pasir"], ["海洋", "Ocean", "Lautan"], ["夜空", "Night", "Malam"],
   ["选择多条", "Select several", "Pilih beberapa"], ["全选", "Select all", "Pilih semua"], ["取消全选", "Select none", "Nyahpilih semua"],
   ["撤销", "Undo", "Buat asal"], ["删除文件夹", "Delete folder", "Padam folder"], ["删除便签", "Delete sticky note", "Padam nota lekat"], ["没有删除，请再试一次", "Nothing was deleted. Please try again.", "Tiada apa dipadam. Sila cuba lagi."],

@@ -224,10 +224,14 @@ function noteTemplateGallery(status) {
     return { tile, category: template.category, text: [...template.name, ...template.sections.flat(2)].join(" ").toLowerCase() };
   });
   let tiles = makeTiles();
-  search.oninput = () => {
+  // A phone draws a short page much faster, so the rest waits for a press.
+  let shown = 12;
+  search.oninput = () => { shown = 12; draw(); };
+  const draw = () => {
     const found = tiles.filter(item => (!category.value || item.category === category.value) &&
       item.text.includes(search.value.trim().toLowerCase()));
-    grid.replaceChildren(...found.map(item => item.tile));
+    grid.replaceChildren(...found.slice(0, shown).map(item => item.tile));
+    if (found.length > shown) grid.append(button("更多模板", () => { shown += 12; draw(); }, "template-more"));
     if (!found.length) grid.append(element("p", tr("没有匹配的模板")));
   };
   category.onchange = search.oninput;

@@ -27,7 +27,14 @@ with sync_playwright() as p:
     assert len(names) >= 44, len(names)
 
     page.evaluate("openWorkspaceMode('resources', 'templates')")
+    expect(page.locator(".note-template-tile .cover-banner img")).to_have_count(12)
+    page.get_by_role("searchbox", name="搜索模板").fill("一对一")
+    expect(page.locator(".note-template-tile")).to_have_count(1)
+    page.get_by_role("searchbox", name="搜索模板").fill("")
+    for _ in range(3):
+        page.get_by_role("button", name="更多模板").click()
     expect(page.locator(".note-template-tile .cover-banner img")).to_have_count(page.evaluate("noteTemplates.length"))
+    expect(page.get_by_role("button", name="更多模板")).to_have_count(0)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "The gallery is wider than the phone"
 
     # The editor must accept every template and keep its blocks.
@@ -90,7 +97,7 @@ with sync_playwright() as p:
         expect(page.locator("#noteCover")).to_be_hidden()
     page.evaluate("openWorkspaceMode('resources', 'templates')")
     page.get_by_role("button", name="好看", exact=True).click()
-    expect(page.locator(".note-template-tile .cover-banner")).to_have_count(page.evaluate("noteTemplates.length"))
+    expect(page.locator(".note-template-tile .cover-banner")).to_have_count(12)
     browser.close()
 assert errors == [], errors
 print("Pretty templates OK:", len(names))

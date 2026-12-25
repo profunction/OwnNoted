@@ -16,7 +16,9 @@ with sync_playwright() as p:
     page.fill('#notebookBody','整理客户提案\n先记下客户需求，再写第一版提案。')
     page.locator("#notebookStatus").get_by_text("已保存",exact=True).wait_for()
     page.click('#notebookChoice')
+    page.get_by_role('searchbox', name='搜索模板').fill('头脑')
     page.get_by_role('button', name='头脑风暴', exact=True).wait_for()
+    page.get_by_role('searchbox', name='搜索模板').fill('')
     page.keyboard.press('Escape')
     png=page.screenshot()
     page.locator('#notebookBody').evaluate('''(node, encoded) => {

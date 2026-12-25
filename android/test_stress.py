@@ -31,6 +31,11 @@ def check(name):
     found = faults()
     if found:
         open("crash-log.txt", "w").write(log)
+        try:
+            from test_app import js
+            print("Page shown:", js("JSON.stringify({ view, open: [...document.querySelectorAll('dialog[open]')].map(d => d.id), title: document.querySelector('dialog[open] h2')?.textContent, height: document.documentElement.scrollHeight, size: [innerWidth, innerHeight], elements: document.getElementsByTagName('*').length, note: notebookItem(notebookSelection)?.title })", 20), flush=True)
+        except BaseException as error:  # noqa: BLE001 - the real fault is reported below
+            print("Page did not answer:", type(error).__name__, flush=True)
         # Why Android thought that the app had stopped, and how busy the whole phone was.
         detail = adb("shell", "dumpsys", "activity", "lastanr", check=False)
         print("\n".join(detail.splitlines()[:45]), flush=True)
