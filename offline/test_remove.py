@@ -63,7 +63,8 @@ with sync_playwright() as playwright:
     page.locator("#notebookList button", has_text="买菜").tap()
     page.locator("#notebookList button", has_text="交电费").tap()
     if os.getenv("READER_SHOTS"): page.screenshot(path=os.environ["READER_SHOTS"] + "/choose.png")
-    page.get_by_role("button", name="删除所选（2）").tap()
+    # Two quick presses must delete once and raise nothing.
+    page.get_by_role("button", name="删除所选（2）").evaluate("node => { const note = notebookList.querySelector('button'); node.click(); node.click(); note.click(); }")
     check(has("n1") + " && " + has("n3"), "several notes")
 
     page.locator("#noteFolder").select_option("f")

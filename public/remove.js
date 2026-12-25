@@ -180,6 +180,7 @@ $("notebookStickyDelete").onclick = async () => {
 // Several notes at once.
 let chosenNotes = null;
 function chooseNote(id) {
+  if (!chosenNotes) return;
   if (!chosenNotes.delete(id)) chosenNotes.add(id);
   render();
 }
@@ -194,6 +195,7 @@ function renderNoteChoice() {
   for (const id of chosenNotes) if (!visible.has(id)) chosenNotes.delete(id);
   const all = listed.length > 0 && chosenNotes.size === listed.length;
   const remove = button(copyForLanguage(`删除所选（${chosenNotes.size}）`, `Delete selected (${chosenNotes.size})`, `Padam pilihan (${chosenNotes.size})`), async () => {
+    if (!chosenNotes) return; // Pressed twice: the first press is still at work.
     const ids = [...chosenNotes];
     chosenNotes = null;
     if (!await trashItems(ids)) { chosenNotes = new Set(ids); render(); }
