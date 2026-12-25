@@ -49,6 +49,16 @@ if (window.OwnNotedAndroid) {
   window.ownNotedVolume = level => document.getElementById("jarvisOrb").style.setProperty("--voice", level);
   window.ownNotedStopListening = () => phone.stopListening();
 
+  let onAnswer = () => {};
+  window.ownNotedAnswer = text => onAnswer(text);
+  window.ownNotedAI = {
+    status: () => JSON.parse(phone.modelStatus() || '{"state":"unsupported"}'),
+    download: () => phone.downloadModel(),
+    delete: () => phone.deleteModel(),
+    ask: (system, turns, question, part) => { onAnswer = part; return ask("askModel", system, JSON.stringify(turns), question); },
+    stop: () => phone.stopModel(),
+  };
+
   // The phone rings for every scheduled entry, even when the app is closed.
   let sent = "[]";
   window.ownNotedReminders = items => {

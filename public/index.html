@@ -313,6 +313,7 @@
       <button id="jarvisClose" type="button">关闭</button></div>
     <button id="jarvisOrb" type="button" autofocus aria-label="说话" data-state="idle"><video id="jarvisPicture" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="jarvis-orb.webp" data-src="jarvis-orb.webm"></video></button>
     <p id="jarvisStatus" role="status"></p>
+    <div id="jarvisModel" hidden></div>
     <div id="jarvisLog" role="log"></div>
     <form id="jarvisForm"><input id="jarvisText" placeholder="也可以打字" aria-label="也可以打字" autocomplete="off" /><button type="submit" class="primary">发送</button></form>
   </dialog>
@@ -574,4 +575,5 @@
   <script src="phone.js"></script>
   <script src="jarvis-words.js"></script>
   <script src="jarvis.js"></script>
+  <script src="phone-ai.js"></script>
 </html>

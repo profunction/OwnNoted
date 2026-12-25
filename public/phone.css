@@ -82,7 +82,7 @@
 #jarvisButton { display: none; }
 #jarvisDialog { width: min(520px, 100vw); height: min(860px, 100dvh); padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); border: 0;
   background: #000; color: #e4f3ff; overflow: hidden; }
-#jarvisDialog[open] { display: grid; grid-template: auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 8px; justify-items: center; }
+#jarvisDialog[open] { display: grid; grid-template: auto auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 8px; justify-items: center; }
 #jarvisDialog > * { max-width: 100%; }
 .jarvis-head { display: flex; align-items: center; gap: 8px; width: 100%; }
 .jarvis-head strong { flex: 1; letter-spacing: 2px; font-size: 17px; font-weight: 600; color: #a9e2ff; }
@@ -100,7 +100,14 @@
 @keyframes jarvis-pulse { 50% { transform: scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { #jarvisOrb[data-state] #jarvisPicture, #jarvisButton img { animation: none; transform: none; } }
 #jarvisStatus { margin: 0; min-height: 24px; text-align: center; color: #b8dcf5; }
-#jarvisLog { width: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+#jarvisModel { grid-row: 4; width: 100%; padding: 10px 12px; background: #0b1c2e; border: 1px solid #24476a; border-radius: 14px; text-align: center; }
+#jarvisModel p { margin: 0 0 6px; font-size: 14px; line-height: 1.45; color: #cfe6f8; }
+#jarvisModel progress { width: 100%; accent-color: #59c8ff; }
+#jarvisDialog #jarvisModel[data-state="none"] button { color: #04121f; background: #8fdcff; border-color: #8fdcff; font-weight: 600; }
+#jarvisDialog:has(.jarvis-heard) #jarvisModel[data-state="ready"], .phone-typing #jarvisModel { display: none; }
+#jarvisDialog:has(.jarvis-heard) #jarvisOrb { width: min(100%, 26dvh); }
+#jarvisForm { grid-row: 6; }
+#jarvisLog { grid-row: 5; width: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
 #jarvisLog p { margin: 0; padding: 10px 13px; border-radius: 15px; max-width: 86%; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 #jarvisLog .feature-links { flex-shrink: 0; }
 .jarvis-heard { align-self: flex-end; background: #1f4fae; color: #fff; }

@@ -167,6 +167,9 @@ async function actOnJarvis(plan) {
     "To cancel, move or repeat an entry, please open it in the timetable. I have not changed anything.");
   if (desktopAI) return askLocalAI(plan.text);
   setTimeout(() => jarvisOffer(plan.text));
+  const model = phoneAI?.status().state;
+  if (["waiting", "downloading", "checking"].includes(model)) return jarvisSay("离线 AI 还在准备，好了我就能回答。", "The offline AI is still getting ready. After that I can answer.");
+  if (model === "none" || model === "failed") return jarvisSay("要回答这类问题，请先点上面的「下载离线 AI」。", "To answer questions like this, first tap Download above.");
   return jarvisSay("这个我还不会。你可以交给 ChatGPT 回答，或存成笔记。", "I can't do that yet. You can ask ChatGPT, or keep it as a note.");
 }
 function jarvisOffer(text) {
@@ -206,6 +209,7 @@ async function handleJarvis(text) {
   jarvisLine("jarvis-heard", text);
   const plan = understandJarvis(text);
   if (plan.type === "stop") { jarvisDialog.close(); return false; }
+  if (plan.type === "unknown" && !plan.change && phoneAIReady()) return await askPhoneAI(text) && jarvisDialog.open;
   jarvisState("thinking", jarvisSay("正在处理", "Working"));
   let reply;
   try { reply = await actOnJarvis(plan); } catch (error) { reply = error.message; }
@@ -213,6 +217,7 @@ async function handleJarvis(text) {
 }
 async function listenJarvis() {
   const run = ++jarvisRun;
+  stopPhoneAI();
   window.speechSynthesis?.cancel();
   if (!jarvisCanListen) { $("jarvisText").focus(); return; }
   jarvisState("listening", jarvisSay("正在听…", "Listening…"));
@@ -244,6 +249,7 @@ function openJarvis(listen = false) {
   $("jarvisLanguage").value = jarvisLanguage;
   jarvisState("idle", jarvisCanListen ? jarvisSay("点圆球说话", "Tap the orb to speak") : jarvisSay("请打字告诉我", "Type what you need"));
   if (!jarvisLog.childElementCount) jarvisExamples();
+  renderPhoneModel();
   if (listen && jarvisCanListen) listenJarvis();
 }
 // The light orb was rendered in Blender (art/jarvis_orb.py). A still picture stands in when it cannot play.
@@ -256,8 +262,8 @@ function playJarvisPicture() {
   jarvisPicture.play().catch(() => {});
 }
 function jarvisExamples() {
-  const examples = jarvisLanguage === "zh" ? ["今天有什么安排", "明天下午三点跟客户开会", "提醒我交电费", "记一下买牛奶"]
-    : ["What's on today", "Meet the client tomorrow at 3 pm", "Remind me to pay the bill", "Take a note buy milk"];
+  const examples = jarvisLanguage === "zh" ? ["今天有什么安排", "明天下午三点跟客户开会", "提醒我交电费", ...(phoneAIReady() ? ["帮我想三个省钱的方法"] : ["记一下买牛奶"])]
+    : ["What's on today", "Meet the client tomorrow at 3 pm", "Remind me to pay the bill", ...(phoneAIReady() ? ["Give me three ways to save money"] : ["Take a note buy milk"])];
   const row = element("div", "", "jarvis-examples");
   row.append(...examples.map(text => {
     const example = element("button", text);
@@ -269,7 +275,7 @@ function jarvisExamples() {
 }
 jarvisOrb.onclick = () => jarvisOrb.dataset.state === "listening" ? (window.ownNotedStopListening(), jarvisState("idle", jarvisSay("点圆球说话", "Tap the orb to speak")), jarvisRun++) : listenJarvis();
 $("jarvisClose").onclick = () => jarvisDialog.close();
-jarvisDialog.onclose = () => { jarvisPicture.pause(); jarvisRun++; window.ownNotedStopListening?.(); window.speechSynthesis?.cancel(); };
+jarvisDialog.onclose = () => { jarvisPicture.pause(); jarvisRun++; stopPhoneAI(); clearTimeout(phoneModelTimer); phoneTalk.length = 0; window.ownNotedStopListening?.(); window.speechSynthesis?.cancel(); };
 $("jarvisLanguage").onchange = () => { jarvisLanguage = $("jarvisLanguage").value; jarvisExamples(); openJarvis(); };
 $("jarvisForm").onsubmit = event => {
   event.preventDefault();
@@ -277,7 +283,9 @@ $("jarvisForm").onsubmit = event => {
   if (!text) return;
   $("jarvisText").value = "";
   window.ownNotedStopListening?.();
+  window.speechSynthesis?.cancel();
   jarvisRun++;
+  stopPhoneAI();
   handleJarvis(text);
 };
 $("jarvisButton").onclick = () => openJarvis(true);

@@ -30,10 +30,14 @@ class PhoneBridge {
     private final TextToSpeech speech;
     private final Map<String, Translator> translators = new HashMap<>();
     private volatile boolean speechReady, closed;
+    private final ModelStore models;
+    private final ModelClient model;
 
     PhoneBridge(MainActivity app, WebView page) {
         this.app = app;
         this.page = page;
+        models = new ModelStore(app);
+        model = new ModelClient(app);
         speech = new TextToSpeech(app, status -> {
             speechReady = status == TextToSpeech.SUCCESS;
             if (speechReady) run("window.ownNotedVoicesChanged && ownNotedVoicesChanged()");
@@ -112,6 +116,52 @@ class PhoneBridge {
     }
 
     @JavascriptInterface
+    public String modelStatus() throws JSONException {
+        return models.status();
+    }
+
+    /** An empty answer means that the download has started. */
+    @JavascriptInterface
+    public String downloadModel() {
+        return models.download();
+    }
+
+    @JavascriptInterface
+    public void deleteModel() {
+        onScreen(() -> {
+            model.close();
+            models.delete();
+        });
+    }
+
+    @JavascriptInterface
+    public void askModel(String id, String system, String turns, String question) throws JSONException {
+        String path = models.ready();
+        if (path == null) {
+            reply(id, false, "missing");
+            return;
+        }
+        JSONArray list = new JSONArray(turns);
+        String[] earlier = new String[list.length()];
+        for (int i = 0; i < earlier.length; i++) earlier[i] = list.getString(i);
+        Bundle data = new Bundle();
+        data.putString("path", path);
+        data.putString("system", system);
+        data.putStringArray("turns", earlier);
+        data.putString("question", question);
+        onScreen(() -> model.ask(data, new Listener.Result() {
+            @Override public void part(String text) { run("ownNotedAnswer(" + JSONObject.quote(text) + ")"); }
+            @Override public void volume(float level) { }
+            @Override public void end(boolean ok, String value) { reply(id, ok, value); }
+        }));
+    }
+
+    @JavascriptInterface
+    public void stopModel() {
+        onScreen(model::stop);
+    }
+
+    @JavascriptInterface
     public void stopSpeaking() {
         speech.stop();
     }
@@ -150,6 +200,7 @@ class PhoneBridge {
 
     synchronized void close() {
         closed = true;
+        model.close();
         // A stuck speech engine must not freeze the screen.
         new Thread(speech::shutdown).start();
         for (Translator translator : translators.values()) translator.close();

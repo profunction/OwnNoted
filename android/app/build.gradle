@@ -7,8 +7,8 @@ android {
         applicationId "com.profunction.ownnoted"
         minSdk 26
         targetSdk 36
-        versionCode 511
-        versionName "0.6.1"
+        versionCode 512
+        versionName "0.7.0"
         ndk { abiFilters "arm64-v8a", "armeabi-v7a", "x86_64" }
     }
     compileOptions {
@@ -28,4 +28,7 @@ def page = tasks.register("copyPage", Copy) {
 }
 tasks.named("preBuild") { dependsOn page }
 
-dependencies { implementation "com.google.mlkit:translate:17.0.3" }
+dependencies {
+    implementation "com.google.mlkit:translate:17.0.3"
+    implementation "com.google.ai.edge.litertlm:litertlm-android:0.19.1"
+}
