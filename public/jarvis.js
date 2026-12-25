@@ -5,26 +5,42 @@ let jarvisRun = 0, jarvisUndo = null, jarvisLanguage = appLanguage === "zh-CN" ?
 window.jarvisLanguageChanged = () => { jarvisLanguage = appLanguage === "zh-CN" ? "zh" : "en"; jarvisLog.replaceChildren(); };
 const jarvisSay = (zh, en) => jarvisLanguage === "zh" ? zh : en;
 
-// The voice switch is on for the whole spoken conversation, also while the answer is read aloud.
-let voiceTalk = 0;
+// The voice switch stays on until the person turns it off or closes the assistant.
+// Silence, a typed question or a fault only starts the next round of listening.
+let voiceOn = false, voiceAway = false, voiceTimer = 0, voiceNote = "", voiceFaults = 0;
 function voiceSwitch(on) {
+  voiceOn = on;
   $("jarvisMic").setAttribute("aria-checked", String(on));
   $("jarvisMicText").textContent = on ? jarvisSay("语音开着", "Voice on") : jarvisSay("语音", "Voice");
 }
-function endVoice() {
-  voiceTalk++;
+const voiceIdle = () => voiceOn ? jarvisSay("语音开着，请说", "Voice is on. Go ahead") : jarvisSay("打开语音就能说话", "Turn on voice to speak");
+function voiceAgain(delay) {
+  clearTimeout(voiceTimer);
+  if (voiceOn && !voiceAway) voiceTimer = setTimeout(() => { if (voiceOn && !voiceAway && jarvisDialog.open) listenJarvis(); }, delay);
+}
+// Stops listening, thinking and speaking, and leaves the switch as it is.
+function interruptJarvis() {
+  clearTimeout(voiceTimer);
   jarvisRun++;
   stopPhoneAI();
   window.ownNotedStopListening?.();
   window.speechSynthesis?.cancel();
+}
+function endVoice() {
   voiceSwitch(false);
+  voiceNote = "";
+  voiceFaults = 0;
+  interruptJarvis();
 }
 
 function jarvisState(name, text) {
+  clearTimeout(voiceTimer);
   jarvisOrb.dataset.state = name;
   jarvisOrb.style.removeProperty("--voice");
   starSky.changed();
   $("jarvisStatus").textContent = text;
+  // Whatever was going on is over, so the conversation continues.
+  if (name === "idle") voiceAgain(300);
 }
 function jarvisLine(who, text) {
   const line = element("p", text, who);
@@ -215,7 +231,14 @@ async function actOnJarvis(plan) {
 }
 function jarvisOffer(text) {
   const row = element("div", "", "feature-links");
-  row.append(button("问 ChatGPT", () => copyAIPrompt(text, "chatgpt")),
+  row.append(button("问 ChatGPT", async () => {
+    try {
+      await copyAIPrompt(text, "chatgpt");
+      jarvisLine("jarvis-hint", jarvisSay("问题已复制，请在 ChatGPT 粘贴并发送。", "The question is copied. Paste it into ChatGPT and send it."));
+    } catch {
+      jarvisLine("jarvis-hint", jarvisSay("没有复制成功，请按住你的问题来复制。", "Copying did not work. Hold your question to copy it."));
+    }
+  }),
     button("存成笔记", async () => {
       let reply;
       try { reply = await actOnJarvis({ type: "note", title: text }); row.remove(); } catch (error) { reply = error.message; }
@@ -257,10 +280,12 @@ function speakJarvis(text) {
 }
 async function answerJarvis(text) {
   const run = ++jarvisRun;
+  // It must not hear its own answer.
+  window.ownNotedStopListening?.();
   jarvisLine("jarvis-reply", text);
   jarvisState("speaking", jarvisSay("正在回答", "Speaking"));
   await speakJarvis(text);
-  if (run === jarvisRun) jarvisState("idle", jarvisSay("打开语音就能说话", "Turn on voice to speak"));
+  if (run === jarvisRun) jarvisState("idle", voiceIdle());
   return run === jarvisRun;
 }
 async function handleJarvis(text) {
@@ -279,37 +304,49 @@ async function handleJarvis(text) {
   return await answerJarvis(reply) && jarvisDialog.open;
 }
 async function listenJarvis() {
-  const run = ++jarvisRun, talk = ++voiceTalk;
-  stopPhoneAI();
-  window.speechSynthesis?.cancel();
   if (!jarvisCanListen) { $("jarvisText").focus(); return; }
+  interruptJarvis();
+  const run = jarvisRun, started = Date.now();
   voiceSwitch(true);
-  jarvisState("listening", jarvisSay("正在听…", "Listening…"));
+  jarvisState("listening", voiceNote || jarvisSay("正在听…", "Listening…"));
   let heard;
   try { heard = await window.ownNotedListen(jarvisLanguage === "zh" ? "zh-CN" : "en-US", part => {
     if (run === jarvisRun) $("jarvisStatus").textContent = part === "\u0001" ? jarvisSay("换了一个语音服务，请再说一次", "Using another speech service. Please say it again") : part;
   }); } catch (error) {
     if (run !== jarvisRun) return;
-    voiceSwitch(false);
     const [reason, code] = error.message.split(":");
-    jarvisState("idle", {
-      silence: jarvisSay("没听到声音，打开语音再说一次", "I heard nothing. Turn on voice to try again"),
+    const fault = {
       permission: jarvisSay("请在手机设置里允许 OwnNoted 使用麦克风", "Allow OwnNoted to use the microphone in the phone's settings"),
-      network: navigator.onLine
-        ? jarvisSay(`手机的语音服务连不上（代码 ${code}）。可以先打字，或用键盘上的麦克风`, `The phone's speech service cannot connect (code ${code}). Type, or use the microphone on the keyboard`)
-        : jarvisSay("现在没有网络，语音识别用不了，可以先打字", "There is no connection for speech recognition. You can type"),
-      service: jarvisSay(`手机的语音服务出错（代码 ${code}）。可以先打字，或用键盘上的麦克风`, `The phone's speech service failed (code ${code}). Type, or use the microphone on the keyboard`),
       missing: jarvisSay("这部手机没有可用的语音识别，请打字", "This phone has no speech recognition. Please type"),
       language: jarvisSay("手机的语音识别不支持这个语言，请换语言或打字", "Speech recognition does not support this language. Switch language or type"),
-    }[reason] || jarvisSay("没听清楚，打开语音再说一次", "I did not catch that. Turn on voice to try again"));
+      network: navigator.onLine
+        ? jarvisSay(`手机的语音服务连不上（代码 ${code}），正在再试。也可以先打字`, `The phone's speech service cannot connect (code ${code}). Trying again. You can also type`)
+        : jarvisSay("现在没有网络，语音识别用不了。有网络后会继续听，可以先打字", "There is no connection for speech recognition. Listening goes on once there is one. You can type"),
+      service: jarvisSay(`手机的语音服务出错（代码 ${code}），正在再试。也可以先打字`, `The phone's speech service failed (code ${code}). Trying again. You can also type`),
+    }[reason];
+    // Listening can never work in these cases, so the switch does not pretend that it does.
+    if (["permission", "missing", "language"].includes(reason)) {
+      endVoice();
+      jarvisState("idle", fault);
+      return;
+    }
+    if (fault) {
+      voiceNote = fault;
+      jarvisState("idle", fault);
+      voiceAgain(Math.min(3000 * ++voiceFaults, 15000));
+      return;
+    }
+    // Nobody spoke. A service that gives up at once gets a longer rest.
+    voiceNote = "";
+    voiceFaults = 0;
+    $("jarvisStatus").textContent = jarvisSay("还在听，随时可以说", "Still listening. Speak whenever you like");
+    voiceAgain(Date.now() - started < 1500 ? 2000 : 300);
     return;
   }
   if (run !== jarvisRun) return;
-  // Keep the conversation going until the user is silent or says stop.
-  const more = await handleJarvis(heard);
-  if (talk !== voiceTalk) return;
-  if (more) listenJarvis();
-  else voiceSwitch(false);
+  voiceNote = "";
+  voiceFaults = 0;
+  handleJarvis(heard);
 }
 function openJarvis(listen = false) {
   $("jarvisMic").hidden = !jarvisCanListen;
@@ -320,8 +357,8 @@ function openJarvis(listen = false) {
     starSky.start();
   }
   $("jarvisLanguage").value = jarvisLanguage;
-  voiceSwitch(false);
-  jarvisState("idle", jarvisCanListen ? jarvisSay("打开语音就能说话", "Turn on voice to speak") : jarvisSay("请打字告诉我", "Type what you need"));
+  voiceSwitch(voiceOn);
+  jarvisState("idle", jarvisCanListen ? voiceIdle() : jarvisSay("请打字告诉我", "Type what you need"));
   if (!jarvisLog.childElementCount) jarvisExamples();
   renderPhoneModel();
   if (listen && jarvisCanListen) listenJarvis();
@@ -333,28 +370,37 @@ function jarvisExamples() {
   row.append(...examples.map(text => {
     const example = element("button", text);
     example.type = "button";
-    example.onclick = () => { endVoice(); handleJarvis(text); };
+    example.onclick = () => { interruptJarvis(); handleJarvis(text); };
     return example;
   }));
   jarvisLog.replaceChildren(row);
 }
 // The sky is only a picture. Speaking starts with the microphone.
 $("jarvisMic").onclick = () => {
-  if ($("jarvisMic").getAttribute("aria-checked") !== "true") { listenJarvis(); return; }
+  if (!voiceOn) { listenJarvis(); return; }
   endVoice();
-  jarvisState("idle", jarvisSay("打开语音就能说话", "Turn on voice to speak"));
+  jarvisState("idle", voiceIdle());
 };
 $("jarvisClose").onclick = () => jarvisDialog.close();
 jarvisDialog.onclose = () => { dropDraft(); endVoice(); clearTimeout(phoneModelTimer); phoneTalk.length = 0; silenceExplained = false; };
-$("jarvisLanguage").onchange = () => { jarvisLanguage = $("jarvisLanguage").value; endVoice(); jarvisExamples(); openJarvis(); };
+$("jarvisLanguage").onchange = () => { jarvisLanguage = $("jarvisLanguage").value; interruptJarvis(); jarvisExamples(); openJarvis(); };
 $("jarvisForm").onsubmit = event => {
   event.preventDefault();
   const text = $("jarvisText").value.trim();
   if (!text) return;
   $("jarvisText").value = "";
-  endVoice();
+  interruptJarvis();
   handleJarvis(text);
 };
 $("jarvisButton").onclick = () => openJarvis(true);
-// Leaving the app ends the conversation, so the microphone never stays on.
-window.jarvisPaused = () => { if (["listening", "speaking"].includes(jarvisOrb.dataset.state)) { endVoice(); jarvisState("idle", jarvisSay("打开语音就能说话", "Turn on voice to speak")); } };
+// The microphone rests while the app is away, and goes on when the person returns.
+window.jarvisPaused = () => {
+  voiceAway = true;
+  clearTimeout(voiceTimer);
+  if (["listening", "speaking"].includes(jarvisOrb.dataset.state)) { interruptJarvis(); jarvisState("idle", voiceIdle()); }
+};
+window.jarvisResumed = () => {
+  if (!voiceAway) return;
+  voiceAway = false;
+  if (jarvisOrb.dataset.state === "idle") voiceAgain(300);
+};

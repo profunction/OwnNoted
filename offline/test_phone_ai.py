@@ -69,16 +69,28 @@ with sync_playwright() as playwright:
     # A finished download cannot be thrown away by accident.
     expect(box.get_by_role("button")).to_have_count(0)
 
+    # The button that opened the assistant also turned the voice on, and nothing since has turned it off.
+    expect(page.locator("#jarvisMic")).to_have_attribute("aria-checked", "true")
+    page.locator("#jarvisMic").tap()
     # Speech: another service takes over, and a fault is not called a missing connection.
     page.evaluate("window.listens = 0")
     middle = page.evaluate("(() => { const r = jarvisOrb.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()")
     page.touchscreen.tap(*middle)
     page.wait_for_timeout(150)
     assert page.evaluate("listens") == 0, "Pressing the sky did something"
-    for reply, words in (("network:2", "代码 2"), ("service:4", "代码 4"), ("silence", "没听到声音"), ("language:12", "不支持这个语言")):
+    for reply, words in (("network:2", "代码 2"), ("service:4", "代码 4"), ("silence", "还在听")):
         page.evaluate("reply => { window.heard = reply; }", reply)
         page.locator("#jarvisMic").tap()
         expect(status).to_contain_text(words)
+        # Only the person turns the switch off.
+        count = page.evaluate("listens")
+        page.wait_for_function("count => listens > count", arg=count)
+        expect(page.locator("#jarvisMic")).to_have_attribute("aria-checked", "true")
+        page.locator("#jarvisMic").tap()
+        expect(page.locator("#jarvisMic")).to_have_attribute("aria-checked", "false")
+    page.evaluate("window.heard = 'language:12'")
+    page.locator("#jarvisMic").tap()
+    expect(status).to_contain_text("不支持这个语言")
     expect(page.locator("#jarvisMic")).to_have_attribute("aria-checked", "false")
     # A switch: on while listening, and off at once when pressed again.
     page.evaluate("window.hold = true")
@@ -89,13 +101,30 @@ with sync_playwright() as playwright:
     count = page.evaluate("listens")
     page.locator("#jarvisMic").tap()
     expect(page.locator("#jarvisMic")).to_have_attribute("aria-checked", "false")
-    page.wait_for_timeout(300)
+    page.wait_for_timeout(2500)
     assert page.evaluate("listens") == count, "It went on listening"
+    # It stays on through a typed question, a change of language, and leaving and returning.
+    page.locator("#jarvisMic").tap()
+    count = page.evaluate("listens")
+    say("今天有什么安排")
+    page.wait_for_function("count => listens > count && jarvisOrb.dataset.state === 'listening'", arg=count)
+    page.evaluate("jarvisPaused()")
+    count = page.evaluate("listens")
+    page.wait_for_timeout(800)
+    assert page.evaluate("listens") == count, "It listened while the app was away"
+    page.evaluate("jarvisResumed()")
+    page.wait_for_function("count => listens > count", arg=count)
+    page.select_option("#jarvisLanguage", "en")
+    page.wait_for_function("count => listens > count + 1", arg=count)
+    page.select_option("#jarvisLanguage", "zh")
+    expect(page.locator("#jarvisMic")).to_have_attribute("aria-checked", "true")
+    page.locator("#jarvisMic").tap()
     page.evaluate("window.hold = false")
     page.context.set_offline(True)
     page.evaluate("window.heard = 'network:2'")
     page.locator("#jarvisMic").tap()
     expect(status).to_contain_text("没有网络")
+    page.locator("#jarvisMic").tap()
     page.context.set_offline(False)
     if os.getenv("READER_SHOTS"): page.screenshot(path=os.environ["READER_SHOTS"] + "/ai-ready.png")
 

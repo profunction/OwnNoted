@@ -97,13 +97,13 @@ async function askPhoneAI(question) {
   row.scrollIntoView({ block: "end" });
   // An answer that arrives after leaving the app waits on the screen in silence.
   if (document.hidden) {
-    jarvisState("idle", jarvisSay("打开语音就能说话", "Turn on voice to speak"));
+    jarvisState("idle", voiceIdle());
     return false;
   }
   jarvisState("speaking", jarvisSay("正在回答", "Speaking"));
   await speakJarvis(answer);
   if (run !== jarvisRun) return false;
-  jarvisState("idle", jarvisSay("打开语音就能说话", "Turn on voice to speak"));
+  jarvisState("idle", voiceIdle());
   return true;
 }
 function stopPhoneAI() {

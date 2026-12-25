@@ -34,8 +34,10 @@ async function copyAIPrompt(prompt, provider = "") {
     if (!response.ok) throw Error("Clipboard handoff failed");
     return;
   }
+  // Copying starts first, because it is refused once the other page is in front.
+  const copied = navigator.clipboard.writeText(prompt);
   if (provider) window.open(adviceSites[provider], "_blank", "noopener,noreferrer");
-  await navigator.clipboard.writeText(prompt);
+  await copied;
 }
 
 function previewAIPrompt(prompt) {

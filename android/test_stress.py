@@ -88,9 +88,16 @@ time.sleep(4)
 shot("jarvis")
 for _ in range(15):
     js("listenJarvis(); listenJarvis(); ownNotedStopListening()")
-js("listenJarvis(); 1")
-wait("jarvisOrb.dataset.state !== 'listening'", 45)
+js("window.rounds = 0; const listenOnce = window.ownNotedListen; window.ownNotedListen = (...all) => { window.rounds++; return listenOnce(...all); }; listenJarvis(); 1")
+wait("window.rounds >= 3", 90)
 print("Microphone result:", js("jarvisStatus.textContent"))
+assert js("voiceOn") is True, "The voice switch turned itself off"
+adb("shell", "input", "keyevent", "3")
+time.sleep(3)
+start()
+wait("jarvisOrb.dataset.state === 'listening'", 30)
+js("jarvisMic.click(); 1")
+assert js("voiceOn") is False and js("jarvisOrb.dataset.state") == "idle"
 js("jarvisDialog.close()")
 check("Jarvis")
 

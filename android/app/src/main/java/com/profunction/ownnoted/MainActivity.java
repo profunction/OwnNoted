@@ -345,6 +345,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         resumed = true;
+        if (page != null) page.evaluateJavascript("window.jarvisResumed && jarvisResumed()", null);
         showJarvis();
     }
 
