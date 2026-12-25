@@ -19,7 +19,8 @@ else:
     raise AssertionError(f"The speech model did not arrive: {status}")
 
 adb("push", "android/speech.pcm", "/data/local/tmp/speech.pcm")
-adb("shell", f"run-as {APP} cp /data/local/tmp/speech.pcm files/speech.pcm")
+adb("shell", f"cat /data/local/tmp/speech.pcm | run-as {APP} sh -c 'mkdir -p files && cat > files/speech.pcm'")
+print(adb("shell", f"run-as {APP} ls -l files/speech.pcm").strip())
 started = time.time()
 js("jarvisLanguage = 'zh'; openJarvis(true); 1")
 try:
