@@ -22,7 +22,7 @@ android {
     sourceSets.main.assets.srcDirs = [layout.buildDirectory.dir("page").get().asFile, file("src/main/speech")]
 }
 
-def page = tasks.register("copyPage", Copy) {
+def page = tasks.register("copyPage", Sync) {
     from(rootProject.file("../dist/android"))
     into(layout.buildDirectory.dir("page"))
     doFirst {
