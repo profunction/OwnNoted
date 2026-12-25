@@ -117,6 +117,20 @@ class PhoneBridge {
     }
 
     @JavascriptInterface
+    public void recordMeeting(String id) {
+        onScreen(() -> app.recordMeeting(new Listener.Result() {
+            @Override public void part(String text) { run("ownNotedSentence(" + JSONObject.quote(text) + ")"); }
+            @Override public void volume(float level) { }
+            @Override public void end(boolean ok, String value) { reply(id, ok, value); }
+        }));
+    }
+
+    @JavascriptInterface
+    public void finishMeeting() {
+        onScreen(app::finishMeeting);
+    }
+
+    @JavascriptInterface
     public void setReminders(String list) {
         try {
             Reminders.replace(app.getApplicationContext(), list);

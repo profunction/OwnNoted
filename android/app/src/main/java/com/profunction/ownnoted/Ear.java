@@ -58,8 +58,25 @@ final class Ear {
     void start(String language, Listener.Result result, Runnable otherwise) {
         stop();
         main.removeCallbacks(rest);
-        session = new Session(language.startsWith("zh") ? "zh" : "en", result, otherwise);
+        session = new Session(language.startsWith("zh") ? "zh" : "en", false, result, otherwise);
         work.execute(session);
+    }
+
+    /** Every sentence of a meeting arrives as a part, until finish() is called. */
+    void startMeeting(Listener.Result result) {
+        stop();
+        main.removeCallbacks(rest);
+        session = new Session("auto", true, result, () -> result.end(false, "service"));
+        work.execute(session);
+    }
+
+    boolean inMeeting() {
+        return session != null && session.meeting;
+    }
+
+    /** The last words are still written down before the meeting ends. */
+    void finish() {
+        if (inMeeting()) session.finishing = true;
     }
 
     void stop() {
@@ -139,16 +156,16 @@ final class Ear {
         private final short[] part = new short[WINDOW];
 
         @SuppressLint("MissingPermission")
-        Sound() throws IOException {
+        Sound(int seconds) throws IOException {
             File file = new File(app.getFilesDir(), "speech.pcm");
             if ((app.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0 && file.exists()) {
                 recorded = ByteBuffer.wrap(Files.readAllBytes(file.toPath())).order(ByteOrder.LITTLE_ENDIAN);
                 Files.delete(file.toPath());
                 return;
             }
-            // Eight seconds of room, so that words said while the model loads are kept.
+            // Some seconds of room, so that words said while the model loads or writes are kept.
             record = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
-                    AudioFormat.ENCODING_PCM_16BIT, RATE * 2 * 8);
+                    AudioFormat.ENCODING_PCM_16BIT, RATE * 2 * seconds);
             if (record.getState() != AudioRecord.STATE_INITIALIZED) throw new IOException("No microphone");
             record.startRecording();
         }
@@ -178,12 +195,14 @@ final class Ear {
 
     private final class Session implements Runnable {
         private final String language;
+        private final boolean meeting;
         private final Listener.Result result;
         private final Runnable otherwise;
-        private volatile boolean stopped;
+        private volatile boolean stopped, finishing;
 
-        Session(String language, Listener.Result result, Runnable otherwise) {
+        Session(String language, boolean meeting, Listener.Result result, Runnable otherwise) {
             this.language = language;
+            this.meeting = meeting;
             this.result = result;
             this.otherwise = otherwise;
         }
@@ -195,16 +214,34 @@ final class Ear {
         @Override
         public void run() {
             if (stopped) return;
-            try (Sound sound = new Sound()) {
+            try (Sound sound = new Sound(meeting ? 40 : 8)) {
                 load(language);
                 vad.reset();
                 vad.clear();
-                String text = listen(sound);
-                if (!text.isEmpty()) tell(() -> { stop(); result.end(true, text); });
+                String text = meeting ? write(sound) : listen(sound);
+                if (meeting || !text.isEmpty()) tell(() -> { stop(); result.end(true, text); });
             } catch (IOException | InterruptedException | RuntimeException | LinkageError failed) {
                 Log.w("OwnNoted", "Listening inside the app failed", failed);
-                tell(() -> { broken = true; stop(); otherwise.run(); });
+                tell(() -> { broken = !meeting; stop(); otherwise.run(); });
             }
+        }
+
+        private void sentences() {
+            while (!vad.empty()) {
+                String text = words(vad.front().getSamples());
+                vad.pop();
+                if (!text.isEmpty()) tell(() -> result.part(text));
+            }
+        }
+
+        private String write(Sound sound) throws IOException, InterruptedException {
+            while (!stopped && !finishing) {
+                vad.acceptWaveform(sound.next());
+                sentences();
+            }
+            vad.flush();
+            sentences();
+            return "";
         }
 
         private String listen(Sound sound) throws IOException, InterruptedException {

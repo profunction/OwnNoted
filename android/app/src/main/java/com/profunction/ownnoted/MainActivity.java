@@ -19,6 +19,7 @@ import android.os.SystemClock;
 import android.provider.DocumentsContract;
 import android.util.Log;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.view.WindowInsets;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
@@ -206,15 +207,49 @@ public class MainActivity extends Activity {
         requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, MICROPHONE);
     }
 
+    /** Writes down everything said until the meeting is finished. The screen stays on, because Android silences apps in the background. */
+    void recordMeeting(Listener.Result result) {
+        if (!resumed) {
+            result.end(false, "silence");
+            return;
+        }
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            if (waitingResult != null) waitingResult.end(false, "silence");
+            waitingLanguage = null;
+            waitingResult = result;
+            asking = true;
+            requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, MICROPHONE);
+            return;
+        }
+        listener.stop();
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        ear.startMeeting(new Listener.Result() {
+            @Override public void part(String text) { result.part(text); }
+            @Override public void volume(float level) { }
+            @Override public void end(boolean ok, String value) {
+                getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                result.end(ok, value);
+            }
+        });
+    }
+
+    void finishMeeting() {
+        ear.finish();
+    }
+
     /** The offline model once it is there, and the phone's own service until then. */
     private void hear(String language, Listener.Result result) {
+        if (ear.inMeeting()) {
+            result.end(false, "silence");
+            return;
+        }
         listener.stop();
         if (ear.ready()) ear.start(language, result, () -> listener.start(language, result));
         else listener.start(language, result);
     }
 
     void stopListening() {
-        ear.stop();
+        if (!ear.inMeeting()) ear.stop();
         listener.stop();
     }
 
@@ -234,7 +269,10 @@ public class MainActivity extends Activity {
         waitingResult = null;
         // An empty answer means another permission question interrupted this one.
         if (results.length == 0) result.end(false, "silence");
-        else if (results[0] == PackageManager.PERMISSION_GRANTED) hear(waitingLanguage, result);
+        else if (results[0] == PackageManager.PERMISSION_GRANTED) {
+            if (waitingLanguage == null) recordMeeting(result);
+            else hear(waitingLanguage, result);
+        }
         else result.end(false, "permission");
     }
 
@@ -375,6 +413,7 @@ public class MainActivity extends Activity {
         // A permission question also pauses the app, but the conversation goes on after it.
         if (!asking) {
             stopListening();
+            finishMeeting();
             page.evaluateJavascript("window.jarvisPaused && jarvisPaused()", null);
         }
         page.evaluateJavascript("typeof flushNotebook === 'function' && void flushNotebook()", null);

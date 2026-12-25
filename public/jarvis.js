@@ -204,8 +204,8 @@ async function actOnJarvis(plan) {
     jarvisUndo = null;
     close();
     goToNote(id);
-    return jarvisSay(desktopAI ? "会议开始了。" : "会议记录已打开。手机上还不能录音，请直接写重点。",
-      desktopAI ? "The meeting has started." : "The meeting notes are open. Recording is not available on the phone yet.");
+    return jarvisSay(canRecordMeeting() ? "会议开始了。" : "会议记录已打开。下载离线语音后就能录音转文字。",
+      canRecordMeeting() ? "The meeting has started." : "The meeting notes are open. Download offline speech to record and transcribe.");
   }
   if (type === "open") {
     close();
@@ -322,6 +322,11 @@ async function handleJarvis(text) {
 async function listenJarvis() {
   if (!jarvisCanListen) { $("jarvisText").focus(); return; }
   interruptJarvis();
+  if (meetingBusy()) {
+    endVoice();
+    jarvisState("idle", jarvisSay("会议正在录音，请先结束录音，或打字告诉我", "A meeting is being recorded. Stop it first, or type"));
+    return;
+  }
   const run = jarvisRun, started = Date.now();
   voiceSwitch(true);
   jarvisState("listening", voiceNote || jarvisSay("正在听…", "Listening…"));

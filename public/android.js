@@ -56,6 +56,14 @@ if (window.OwnNotedAndroid) {
     delete: () => phone.deleteEar(),
   };
 
+  let onSentence = () => {};
+  window.ownNotedSentence = text => onSentence(text);
+  window.ownNotedMeeting = {
+    ready: () => ownNotedEar.status().state === "ready",
+    record: sentence => { onSentence = sentence; return ask("recordMeeting"); },
+    finish: () => phone.finishMeeting(),
+  };
+
   let onAnswer = () => {};
   window.ownNotedAnswer = text => onAnswer(text);
   window.ownNotedAI = {

@@ -37,6 +37,24 @@ assert js("voiceOn && jarvisOrb.dataset.state === 'listening'") is True
 js("jarvisMic.click(); jarvisDialog.close(); 1")
 assert "FATAL" not in adb("logcat", "-d", "-s", "AndroidRuntime:E")
 print("Offline speech OK")
+
+# A meeting is written down until it is finished, also when the app is left in between.
+adb("shell", f"cat /data/local/tmp/speech.pcm | run-as {APP} sh -c 'cat > files/speech.pcm'")
+js("startMeetingRecord(''); 1")
+try:
+    wait("meetingSession?.lines.some(line => line.includes('客户'))", 60)
+    adb("shell", "input", "keyevent", "3")
+    time.sleep(3)
+    adb("shell", "am", "start", "-n", f"{APP}/.MainActivity")
+    wait("meetingBar.textContent.includes('让 OwnNoted 开着')", 30)
+    js("finishMeetingAudio(meetingSession); 1")
+    wait("meetingSession.phase === 'done' && state.items.some(item => item.recordingOf && item.body.includes('客户'))", 60)
+except BaseException:
+    report()
+    print("Meeting:", js("JSON.stringify([meetingSession?.phase, meetingSession?.status, meetingSession?.lines])"))
+    raise
+print("Meeting OK:", js("state.items.find(item => item.recordingOf).body"))
+assert "FATAL" not in adb("logcat", "-d", "-s", "AndroidRuntime:E")
 # The later tests use the phone's own service again.
 js("ownNotedEar.delete(); 1")
 wait("ownNotedEar.status().state === 'none'", 20)

@@ -1,6 +1,10 @@
 const meetingTools = $("meetingTools");
 const meetingBar = $("meetingCaptureBar");
 let meetingSession;
+// On the phone the offline speech model writes the meeting down, and the offline AI sums it up.
+const phoneMeeting = window.ownNotedMeeting;
+const canRecordMeeting = () => desktopAI || Boolean(phoneMeeting?.ready());
+const askMeetingAI = async prompt => phoneMeeting ? plainAnswer(await phoneAI.ask(prompt.slice(0, prompt.indexOf("\n\n")), [], prompt.slice(prompt.indexOf("\n\n") + 2), () => {})) : askLocalAI(prompt);
 
 function meetingPrompt(source) {
   return copyForLanguage(
@@ -15,12 +19,12 @@ async function meetingSummary(source) {
   while (material.length > 3500) {
     const parts = [];
     for (const chunk of material.match(/[\s\S]{1,3000}/gu)) {
-      const summary = await askLocalAI(meetingPrompt(chunk));
+      const summary = await askMeetingAI(meetingPrompt(chunk));
       parts.push(summary.slice(0, 520));
     }
     material = parts.join("\n\n");
   }
-  return askLocalAI(meetingPrompt(material));
+  return askMeetingAI(meetingPrompt(material));
 }
 
 function meetingBusy() {
@@ -47,12 +51,13 @@ function renderMeetingTools(item) {
     }));
     meetingBar.replaceChildren(...controls);
   }
-  meetingTools.hidden = item?.templateId !== "meeting" || offlineAI();
+  meetingTools.hidden = item?.templateId !== "meeting" || offlineAI() && !phoneMeeting;
   if (meetingTools.hidden) return;
   const open = button("开始会议录音", () => startMeetingAudio(item), "primary");
   open.disabled = Boolean(meetingBusy());
-  open.hidden = !desktopAI;
+  open.hidden = !canRecordMeeting();
   const controls = [open];
+  if (phoneMeeting && open.hidden) controls.push(button("下载离线语音，就能录音转文字", () => openJarvis()));
   const transcript = state.items.find(note => note.recordingOf === item.id);
   if (transcript) {
     controls.push(button("打开逐字稿", () => goToNote(transcript.id)));
@@ -90,6 +95,12 @@ async function saveMeetingTranscript(session) {
 async function createMeetingSummary(session) {
   const transcript = state.items.find(note => note.id === session.transcriptId);
   if (!transcript?.body) return;
+  if (phoneMeeting && !phoneAIReady()) {
+    session.phase = "done";
+    session.status = tr("逐字稿已保存。下载离线 AI 后可以生成摘要");
+    refreshMeetingUI();
+    return;
+  }
   session.phase = "summarizing";
   session.status = tr("正在生成会议摘要…");
   refreshMeetingUI();
@@ -127,6 +138,49 @@ function queueMeetingSegment(session, samples) {
   });
 }
 
+// Leaving the app ends one stretch of listening. The next one starts on return.
+async function recordPhoneMeeting(session) {
+  let saving = 0;
+  const save = () => { clearTimeout(saving); saving = 0; session.pending = session.pending.then(() => saveMeetingTranscript(session)); };
+  while (session.phase === "recording") {
+    if (document.hidden) {
+      await new Promise(resolve => {
+        const check = () => {
+          if (document.hidden && session.phase === "recording") return;
+          clearInterval(timer);
+          resolve();
+        };
+        const timer = setInterval(check, 500);
+      });
+      continue;
+    }
+    session.status = tr("会议录音中，请让 OwnNoted 开着");
+    refreshMeetingUI();
+    try {
+      await phoneMeeting.record(text => {
+        session.lines.push(text);
+        session.transcribed += 1;
+        meetingBar.querySelector("span").textContent = `${session.title} · ${text}`;
+        saving ||= setTimeout(save, 10000);
+      });
+      save();
+    } catch (error) {
+      if (error.message !== "silence") {
+        session.problem = tr(error.message === "permission" ? "无法开始录音，请检查麦克风权限" : "录音中断了，已保存听到的内容");
+        if (session.phase === "recording") finishMeetingAudio(session);
+        break;
+      }
+    }
+    // The app was left, or a phone question covered it.
+    if (session.phase === "recording") {
+      session.status = tr("录音暂停，回到 OwnNoted 会继续");
+      refreshMeetingUI();
+      await new Promise(resolve => setTimeout(resolve, 700));
+    }
+  }
+  save();
+}
+
 async function startMeetingAudio(item) {
   if (meetingBusy() || !(await flushNotebook()) || meetingBusy()) return;
   const session = {
@@ -134,6 +188,11 @@ async function startMeetingAudio(item) {
     status: tr("正在打开麦克风…"), pending: Promise.resolve(), lines: [], savedCount: 0, transcribed: 0,
   };
   meetingSession = session;
+  if (phoneMeeting) {
+    session.phase = "recording";
+    session.listening = recordPhoneMeeting(session);
+    return;
+  }
   refreshMeetingUI();
   try {
     const permission = await (await fetch("/api/microphone")).json();
@@ -178,7 +237,7 @@ async function startMeetingRecord(project) {
     body: blockText(blocks).slice(1).join("\n"), richBlocks: blocks, templateId: template.id, ...(templateCover(template) && { cover: templateCover(template) }),
   };
   if (!await changeSoon(data => data.items.unshift(meeting))) return "";
-  if (desktopAI) startMeetingAudio(meeting);
+  if (canRecordMeeting()) startMeetingAudio(meeting);
   return meeting.id;
 }
 async function startProjectMeeting() {
@@ -187,7 +246,7 @@ async function startProjectMeeting() {
   control.disabled = true;
   const id = await startMeetingRecord(projectId);
   control.disabled = Boolean(meetingBusy());
-  $("feedback").textContent = tr(!id ? "未保存，请稍后重试" : desktopAI ? "" : "已建立会议记录。录音和自动总结需要桌面版。");
+  $("feedback").textContent = tr(!id ? "未保存，请稍后重试" : canRecordMeeting() ? "" : phoneMeeting ? "已建立会议记录。下载离线语音后可以录音转文字。" : "已建立会议记录。录音和自动总结需要桌面版。");
   if (id && !desktopAI) goToNote(id);
 }
 $("projectMeeting").onclick = startProjectMeeting;
@@ -198,7 +257,11 @@ async function finishMeetingAudio(session) {
   session.phase = "finishing";
   session.status = tr("正在完成逐字稿…");
   refreshMeetingUI();
-  if (recording) {
+  if (phoneMeeting) {
+    phoneMeeting.finish();
+    await Promise.race([session.listening, new Promise(resolve => setTimeout(resolve, 60000))]);
+    await session.pending;
+  } else if (recording) {
     await new Promise(resolve => {
       const timeout = setTimeout(resolve, 1500);
       session.resolveCapture = () => { clearTimeout(timeout); resolve(); };
@@ -211,7 +274,7 @@ async function finishMeetingAudio(session) {
   }
   if (!session.lines.length) {
     session.phase = "done";
-    session.status = tr("没有识别到语音，请重试");
+    session.status = session.problem || tr("没有识别到语音，请重试");
     refreshMeetingUI();
     return;
   }
@@ -223,7 +286,7 @@ async function finishMeetingAudio(session) {
   }
   if (!session.transcribed) {
     session.phase = "done";
-    session.status = tr("没有识别到语音，请重试");
+    session.status = session.problem || tr("没有识别到语音，请重试");
     refreshMeetingUI();
     return;
   }
