@@ -122,8 +122,8 @@ class PhoneBridge {
 
     /** An empty answer means that the download has started. */
     @JavascriptInterface
-    public String downloadModel() {
-        return models.download();
+    public String downloadModel(boolean mobile) {
+        return models.download(mobile);
     }
 
     @JavascriptInterface

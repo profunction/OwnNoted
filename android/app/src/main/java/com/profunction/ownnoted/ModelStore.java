@@ -40,7 +40,7 @@ final class ModelStore {
         }
     }
 
-    private static final String JOB = "job", CHECKED = "checked", FAILED = "failed";
+    private static final String JOB = "job", CHECKED = "checked", FAILED = "failed", MOBILE = "mobile";
     private static final long GIGABYTE = 1_000_000_000L;
     private final Context context;
     private final SharedPreferences saved;
@@ -87,7 +87,8 @@ final class ModelStore {
         JSONObject answer = new JSONObject();
         if (model == null || file(model) == null) return answer.put("state", "unsupported").toString();
         File file = file(model);
-        answer.put("name", model.title).put("total", model.size).put("done", 0);
+        answer.put("name", model.title).put("total", model.size).put("done", 0)
+                .put("mobile", saved.getBoolean(MOBILE, false));
         if (ready() != null) return answer.put("state", "ready").toString();
         if (checking) return answer.put("state", "checking").toString();
         long job = saved.getLong(JOB, -1);
@@ -111,20 +112,26 @@ final class ModelStore {
         return answer.put("state", saved.getBoolean(FAILED, false) ? "failed" : "none").toString();
     }
 
-    synchronized String download() {
+    /** Mobile data costs money, so it is used only when the person chose it. */
+    synchronized String download(boolean mobile) {
         Model model = choose();
         File file = model == null ? null : file(model);
         if (file == null) return "unsupported";
-        if (saved.getLong(JOB, -1) >= 0 || checking || ready() != null) return "";
+        if (checking || ready() != null) return "";
+        // A running download goes on, unless it waits for Wi-Fi and the person now allows mobile data.
+        if (saved.getLong(JOB, -1) >= 0) {
+            if (!mobile || saved.getBoolean(MOBILE, false)) return "";
+            delete();
+        }
         // The engine also writes a prepared copy of part of the model next to it.
         if (file.getParentFile().getUsableSpace() < model.size * 3 / 2 + GIGABYTE / 2) return "space";
         delete();
         long job = downloads().enqueue(new DownloadManager.Request(Uri.parse(model.address))
                 .setTitle("OwnNoted AI · " + model.title)
-                .setAllowedOverMetered(false).setAllowedOverRoaming(false)
+                .setAllowedOverMetered(mobile).setAllowedOverRoaming(false)
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
                 .setDestinationUri(Uri.fromFile(file)));
-        saved.edit().putLong(JOB, job).putBoolean(FAILED, false).apply();
+        saved.edit().putLong(JOB, job).putBoolean(MOBILE, mobile).putBoolean(FAILED, false).apply();
         return "";
     }
 

@@ -10,7 +10,7 @@ window.OwnNotedAndroid = new Proxy({
   speak(id) { setTimeout(() => ownNotedReply(id, true, '')); },
   listen(id) { setTimeout(() => ownNotedReply(id, false, 'silence')); },
   modelStatus: () => JSON.stringify(model),
-  downloadModel() { model.state = 'downloading'; model.done = 1e9; return window.full ? (model.state = 'none', 'space') : ''; },
+  downloadModel(mobile) { model.mobile = mobile; model.state = mobile ? 'downloading' : 'waiting'; model.done = mobile ? 1e9 : 0; return window.full ? (model.state = 'none', 'space') : ''; },
   deleteModel() { model.state = 'none'; },
   stopModel() { stops++; if (window.open_) ownNotedReply(open_, false, 'stopped'); window.open_ = null; },
   askModel(id, system, turns, question) {
@@ -55,10 +55,13 @@ with sync_playwright() as playwright:
     say("为什么天空是蓝色的")
     expect(replies.last).to_contain_text("下载离线 AI")
     page.evaluate("window.full = true")
-    box.get_by_role("button", name="下载离线 AI").tap()
+    box.get_by_role("button", name="用 Wi-Fi 下载").tap()
     expect(box).to_contain_text("空间不够")
     page.evaluate("window.full = false")
-    box.get_by_role("button", name="下载离线 AI").tap()
+    box.get_by_role("button", name="用 Wi-Fi 下载").tap()
+    expect(box).to_contain_text("等待 Wi-Fi")
+    assert page.evaluate("model.mobile") is False
+    box.get_by_role("button", name="改用手机流量").tap()
     expect(box).to_contain_text("1.0 GB / 2.5 GB")
     page.evaluate("model.state = 'ready'")
     expect(box).to_have_attribute("data-state", "ready")

@@ -1,9 +1,9 @@
-"""Download the real 2.5 GB model the way a person does, go offline, and ask it questions in Chinese."""
+"""Download the real 2.5 GB model over mobile data the way a person does, go offline, and ask it questions in Chinese."""
 import json
 import subprocess
 import time
 
-from test_app import APP, adb, js, report, shot, start, wait
+from test_app import APP, adb, js, report, settle, shot, start, wait
 
 
 def tell(command):
@@ -17,6 +17,7 @@ def stuck(message):
     raise AssertionError(message)
 
 
+settle()
 start()
 print("Memory:", tell("grep MemTotal /proc/meminfo").strip(), "Free space:", tell("df -h /data | tail -1").strip())
 js("jarvisLanguage = 'zh'; openJarvis(); 1")
@@ -24,7 +25,18 @@ status = lambda: js("ownNotedAI.status()")
 first = status()
 print("Model:", first)
 assert first["name"] == "Gemma 4 E2B" and first["total"] == 2481831936 and first["state"] == "none", first
-js("document.querySelector('#jarvisModel button').click()")
+press = lambda name: js(f"[...document.querySelectorAll('#jarvisModel button')].find(control => control.textContent === '{name}').click()")
+# Without Wi-Fi the ordinary download waits and spends no mobile data.
+tell("svc data enable; svc wifi disable")
+time.sleep(10)
+print("Networks:", tell("dumpsys connectivity | grep 'Active default'").strip())
+press("用 Wi-Fi 下载")
+time.sleep(20)
+held = status()
+print("Without Wi-Fi:", held)
+assert held["state"] == "waiting" and held["done"] == 0, held
+wait("[...document.querySelectorAll('#jarvisModel button')].some(control => control.textContent === '改用手机流量')", 10)
+press("改用手机流量")
 
 started = changed = time.time()
 last = pictured = 0
@@ -47,7 +59,7 @@ print(f"Gemma downloaded and checked in {time.time() - started:.0f} s")
 
 tomorrow = "const day = new Date(); day.setDate(day.getDate() + 1);"
 js("(() => { " + tomorrow + " return change(data => data.items.push({ id: 'g1', kind: 2, title: '交月结单', body: '', created: 1, folder: '', date: iso(day), time: '09:00', duration: 30, done: '', photos: [], project: '' })); })()")
-tell("svc wifi disable; svc data disable")
+tell("svc data disable")
 time.sleep(5)
 print("Online:", js("navigator.onLine"))
 assert not js("navigator.onLine")

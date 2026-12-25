@@ -46,6 +46,11 @@ def back():
         if any(APP in line for line in focus):
             break
         print("Focus:", focus)
+        # Close such a message about another app. One about OwnNoted stays and fails the test.
+        for line in focus:
+            other = line.partition("Application Not Responding: ")[2].rstrip("}")
+            if other and other != APP:
+                adb("shell", "am", "force-stop", other)
         if second % 10 == 9:
             adb("shell", "am", "start", "-n", f"{APP}/.MainActivity")
         time.sleep(1)
@@ -106,7 +111,18 @@ def start():
     wait("typeof state === 'object' && Boolean(state) && typeof phoneBack === 'function'", 90)
 
 
+def settle():
+    """A fresh emulator updates Google's apps first, and closes apps that use them."""
+    for _ in range(24):
+        load = float(adb("shell", "cat", "/proc/loadavg").split()[0])
+        if load < 4:
+            break
+        time.sleep(5)
+    print("Load after starting:", load)
+
+
 if __name__ == "__main__":
+    settle()
     start()
     assert js("innerWidth <= 680 && getComputedStyle(document.querySelector('header nav')).position === 'fixed'")
     js("openWorkspaceMode('home')")

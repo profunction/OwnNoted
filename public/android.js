@@ -53,7 +53,7 @@ if (window.OwnNotedAndroid) {
   window.ownNotedAnswer = text => onAnswer(text);
   window.ownNotedAI = {
     status: () => JSON.parse(phone.modelStatus() || '{"state":"unsupported"}'),
-    download: () => phone.downloadModel(),
+    download: mobile => phone.downloadModel(Boolean(mobile)),
     delete: () => phone.deleteModel(),
     ask: (system, turns, question, part) => { onAnswer = part; return ask("askModel", system, JSON.stringify(turns), question); },
     stop: () => phone.stopModel(),

@@ -108,13 +108,13 @@ function renderPhoneModel() {
   const model = phoneAI?.status();
   box.hidden = !model || model.state === "unsupported";
   if (box.hidden) return;
-  const { state: step, name, total, done } = model;
+  const { state: step, name, total, done, mobile } = model;
   box.dataset.state = step;
   const text = {
-    none: jarvisSay(`下载离线 AI，就能问我任何问题。${name}，${phoneSize(total)}，只用 Wi-Fi，下载一次就好。`,
-      `Download the offline AI to ask me anything. ${name}, ${phoneSize(total)}, over Wi-Fi, only once.`),
+    none: jarvisSay(`下载离线 AI，就能问我任何问题。${name}，${phoneSize(total)}，只需下载一次。用手机流量可能会另外收费。`,
+      `Download the offline AI to ask me anything. ${name}, ${phoneSize(total)}, only once. Mobile data may cost extra.`),
     failed: jarvisSay("下载没有完成，请再试一次。", "The download did not finish. Please try again."),
-    waiting: jarvisSay("等待 Wi-Fi 继续下载…", "Waiting for Wi-Fi to continue…"),
+    waiting: mobile ? jarvisSay("等待网络继续下载…", "Waiting for a connection to continue…") : jarvisSay("等待 Wi-Fi 继续下载…", "Waiting for Wi-Fi to continue…"),
     downloading: jarvisSay(`正在下载离线 AI：${phoneSize(done)} / ${phoneSize(total)}。可以先离开。`, `Downloading: ${phoneSize(done)} of ${phoneSize(total)}. You can leave this page.`),
     checking: jarvisSay("正在检查文件…", "Checking the file…"),
     ready: jarvisSay(`离线 AI 已就绪（${name}）。它可能会答错，重要的事请再确认。`, `The offline AI is ready (${name}). It can be wrong, so check anything important.`),
@@ -127,11 +127,14 @@ function renderPhoneModel() {
     bar.setAttribute("aria-label", text);
     parts.push(bar);
   }
-  if (step === "none" || step === "failed") parts.push(button(jarvisSay("下载离线 AI", "Download"), () => {
-    const problem = phoneAI.download();
+  const download = overMobile => {
+    const problem = phoneAI.download(overMobile);
     renderPhoneModel();
     if (problem === "space") box.querySelector("p").textContent = jarvisSay(`手机空间不够，请先空出约 ${phoneSize(total * 1.5 + 5e8)}。`, `Not enough space. Free about ${phoneSize(total * 1.5 + 5e8)} first.`);
-  }));
+  };
+  if (step === "none" || step === "failed") parts.push(button(jarvisSay("用 Wi-Fi 下载", "Download over Wi-Fi"), () => download(false)),
+    button(jarvisSay("用手机流量下载", "Use mobile data"), () => download(true)));
+  if (step === "waiting" && !mobile) parts.push(button(done ? jarvisSay("改用手机流量（重新下载）", "Use mobile data (starts again)") : jarvisSay("改用手机流量", "Use mobile data"), () => download(true)));
   if (step === "waiting" || step === "downloading") parts.push(button(jarvisSay("取消", "Cancel"), () => { phoneAI.delete(); setTimeout(renderPhoneModel, 300); }));
   if (step === "ready") parts.push(button(jarvisSay("删除", "Delete"), () => {
     if (!confirm(jarvisSay("删除离线 AI 吗？笔记不会受影响，之后可以再下载。", "Delete the offline AI? Your notes stay, and you can download it again."))) return;

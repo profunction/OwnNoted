@@ -79,7 +79,7 @@
 @media (max-width: 350px) { .phone-menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Jarvis */
-#jarvisButton { display: none; }
+#jarvisButton { display: none; -webkit-tap-highlight-color: transparent; }
 #jarvisDialog { width: min(520px, 100vw); height: min(860px, 100dvh); padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); border: 0;
   background: radial-gradient(120% 70% at 50% 30%, #0c1c3f, #050a18 60%, #02040b); color: #e4f3ff; overflow: hidden; }
 #jarvisDialog[open] { display: grid; grid-template: auto auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 8px; justify-items: center; }
@@ -97,6 +97,7 @@
 #jarvisStatus { margin: 0; min-height: 24px; text-align: center; color: #b8dcf5; }
 #jarvisModel { grid-row: 4; width: 100%; padding: 10px 12px; background: #0b1c2e; border: 1px solid #24476a; border-radius: 14px; text-align: center; }
 #jarvisModel p { margin: 0 0 6px; font-size: 14px; line-height: 1.45; color: #cfe6f8; }
+#jarvisModel button { margin: 2px 4px; }
 #jarvisModel progress { width: 100%; accent-color: #59c8ff; }
 #jarvisDialog #jarvisModel[data-state="none"] button { color: #04121f; background: #8fdcff; border-color: #8fdcff; font-weight: 600; }
 #jarvisDialog:has(.jarvis-heard) #jarvisModel[data-state="ready"], .phone-typing #jarvisModel { display: none; }
@@ -117,7 +118,7 @@
   #jarvisButton { display: block; position: fixed; inset-inline-start: 14px; bottom: calc(var(--phone-bar) + 12px); z-index: 14;
     width: 58px; height: 58px; padding: 0; overflow: hidden; border-radius: 50%; border: 1px solid #6cc6f5; background: #000; box-shadow: 0 6px 20px #0d4a8677; }
   #jarvisButton img { display: block; width: 122%; height: 122%; margin: -11%; max-width: none; animation: jarvis-turn 24s steps(240) infinite; }
-  .phone-typing #jarvisButton { display: none; }
+  .phone-typing #jarvisButton { display: none; -webkit-tap-highlight-color: transparent; }
   body:has(#meetingCaptureBar:not([hidden])) #jarvisButton { bottom: calc(var(--phone-bar) + 88px); }
 }
 
