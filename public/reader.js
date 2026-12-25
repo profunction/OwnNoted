@@ -24,7 +24,7 @@ const otherLanguage = language => language === "zh" ? "en" : "zh";
 async function openShelfBook(book) {
   const run = ++openingRun;
   let pages;
-  try { pages = JSON.parse(await unpackText(book.packed)); }
+  try { pages = book.pages ? await book.pages() : JSON.parse(await unpackText(book.packed)); }
   catch { $("sync").textContent = tr("无法打开这本书，请更新浏览器后再试。"); return; }
   if (run !== openingRun) return;
   currentBook = book;
@@ -43,7 +43,9 @@ function showBookPage() {
   closeWordPanel();
   $("bookshelfReaderTitle").textContent = bookTitle(currentBook);
   $("bookAuthor").textContent = currentBook.author;
-  $("bookOriginal").href = gutenbergUrl(currentBook.id);
+  $("bookOriginal").hidden = Boolean(currentBook.mine);
+  $("bookOriginal").textContent = currentBook.source ? "chinese-poetry" : "Project Gutenberg";
+  $("bookOriginal").href = currentBook.source || gutenbergUrl(currentBook.id);
   bookParagraphs = splitParagraphs(bookPages[bookPage]).map(source => ({ source, translation: "" }));
   const content = $("bookText");
   content.replaceChildren(...bookParagraphs.map(entry => {
@@ -239,7 +241,12 @@ function wordAt(event) {
 $("bookText").onclick = async event => {
   if (!getSelection().isCollapsed) return;
   const picked = wordAt(event);
-  if (!picked) { closeWordPanel(); return; }
+  if (!picked) {
+    const letter = chineseLetterAt(event);
+    if (letter) showChineseWord(letter);
+    else closeWordPanel();
+    return;
+  }
   const entry = await lookUpWord(picked.word);
   if (!bookshelfReader.open) return;
   chosenPassage = "";
@@ -250,6 +257,7 @@ $("bookText").onclick = async event => {
   $("wordStatus").textContent = "";
   $("speakWord").hidden = false;
   $("saveWord").hidden = !entry;
+  $("wordStrokes").hidden = true;
   $("savePassage").hidden = true;
   $("wordPanel").hidden = false;
 };
@@ -265,13 +273,41 @@ document.addEventListener("selectionchange", () => {
   $("wordStatus").textContent = "";
   $("speakWord").hidden = $("saveWord").hidden = true;
   $("savePassage").hidden = false;
+  $("wordStrokes").hidden = !chineseLetters(text).length;
   $("wordPanel").hidden = false;
+  if (chineseLetters(text).length && text.length <= 60) pinyinOf(text).then(sound => { if (chosenPassage === text) $("wordPhonetic").textContent = sound; }, () => {});
 });
+function chineseLetterAt(event) {
+  const spot = document.caretPositionFromPoint?.(event.clientX, event.clientY);
+  const range = spot ? null : document.caretRangeFromPoint?.(event.clientX, event.clientY);
+  const node = spot?.offsetNode || range?.startContainer, offset = spot?.offset ?? range?.startOffset;
+  if (node?.nodeType !== Node.TEXT_NODE) return "";
+  for (const start of [offset, offset - 1]) {
+    if (!/\p{Script=Han}/u.test(node.data[start] || "")) continue;
+    const box = document.createRange();
+    box.setStart(node, start);
+    box.setEnd(node, start + 1);
+    const rect = box.getBoundingClientRect();
+    if (event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom) return node.data[start];
+  }
+  return "";
+}
+function showChineseWord(letter) {
+  chosenPassage = "";
+  chosenWord = { word: letter, sentence: "", meaning: "", chinese: true };
+  $("wordName").textContent = letter;
+  $("wordPhonetic").textContent = $("wordMeaning").textContent = $("wordStatus").textContent = "";
+  $("speakWord").hidden = $("wordStrokes").hidden = false;
+  $("saveWord").hidden = $("savePassage").hidden = true;
+  $("wordPanel").hidden = false;
+  pinyinOf(letter).then(sound => { if (chosenWord?.word === letter) $("wordPhonetic").textContent = sound; }, () => {});
+}
+$("wordStrokes").onclick = () => openStrokes(chosenWord?.word || chosenPassage);
 $("closeWord").onclick = closeWordPanel;
 $("speakWord").onclick = () => {
   if (!chosenWord) return;
   stopShelfReading();
-  speakPassages([{ text: chosenWord.word }], "en");
+  speakPassages([{ text: chosenWord.word }], chosenWord.chinese ? "zh" : "en");
 };
 $("saveWord").onclick = async () => {
   const picked = chosenWord;

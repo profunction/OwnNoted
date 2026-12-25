@@ -187,3 +187,18 @@ if __name__ == "__main__":
         raise AssertionError("The save screen did not open")
     shot("save")
     print("Backup export OK")
+    # The large parts are files inside the app, read when they are first used.
+    words = js("""(async () => {
+        await Promise.all(['chart.js', 'docx.js', 'mammoth.js', 'jszip.js', 'pinyin.js', 'hanzi-writer.js', 'driver.js', 'mermaid.js', 'peers.js'].map(loadExtra));
+        const canvas = document.createElement('canvas'), pen = canvas.getContext('2d');
+        canvas.width = 900; canvas.height = 260;
+        pen.fillStyle = '#fff'; pen.fillRect(0, 0, 900, 260);
+        pen.fillStyle = '#000'; pen.font = '52px sans-serif';
+        pen.fillText('会议改到星期五下午', 30, 90); pen.fillText('Meeting room 12', 30, 190);
+        const picture = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        return readPictureWords(new File([picture], 'a.png', { type: 'image/png' }), () => {}).catch(error => 'failed: ' + error);
+    })()""")
+    print("Words from a picture:", repr(words))
+    assert "会议改到星期五下午" in words and "Meeting room 12" in words, words
+    assert js("typeof RTCPeerConnection") == "function", "no direct connection for device sync"
+    print("Extra parts OK")

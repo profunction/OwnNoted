@@ -7,8 +7,8 @@ android {
         applicationId "com.profunction.ownnoted"
         minSdk 26
         targetSdk 36
-        versionCode 526
-        versionName "0.8.1"
+        versionCode 527
+        versionName "0.9.0"
         ndk { abiFilters "arm64-v8a", "armeabi-v7a" }
     }
     // Only the emulator has this processor.
@@ -23,10 +23,10 @@ android {
 }
 
 def page = tasks.register("copyPage", Copy) {
-    from(rootProject.file("../dist/OwnNoted.html")) { rename { "index.html" } }
+    from(rootProject.file("../dist/android"))
     into(layout.buildDirectory.dir("page"))
     doFirst {
-        if (!rootProject.file("../dist/OwnNoted.html").isFile()) throw new GradleException("Run python3 offline/build.py first")
+        if (!rootProject.file("../dist/android/index.html").isFile()) throw new GradleException("Run python3 offline/build.py first")
     }
 }
 tasks.named("preBuild") { dependsOn page }

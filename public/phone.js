@@ -30,6 +30,8 @@ const phoneMenuGroups = [
   ]],
   ["学习和工具", [
     ["AI 助手", "message-square", phonePage(4)], ["以往课程与复习", "graduation-cap", phonePage(8)],
+    ["设备同步", "refresh-cw", () => openPeerSync()], ["统计图表", "chart-column", () => openCharts()],
+    ["使用教学", "circle-help", () => startTour()],
     ["专注时钟", "timer", () => { openWorkspaceMode("home"); $("plannerAside").scrollIntoView(); }],
     ["设置", "settings", () => openWorkspaceSettings()],
     ...($("offlineBackup") ? [["备份与恢复", "archive", () => {

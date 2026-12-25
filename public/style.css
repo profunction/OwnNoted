@@ -1029,3 +1029,28 @@ main.goals-view { max-width: 860px; }
 .lunar { display: block; margin: -4px 7px 2px; text-align: right; font-size: 10px; line-height: 1.2; color: var(--muted, #64748b); white-space: nowrap; overflow: hidden; }
 .lunar-special { color: #b4232f; }
 @media (max-width: 680px) { .lunar { margin: -3px 2px 1px; text-align: center; } }
+
+/* Charts, note tools, own books and device sync */
+.chart-panel { margin-block: 0 22px; }
+.chart-panel h3 { margin-block: 0 8px; }
+.chart-box { position: relative; height: 210px; }
+.chart-table { margin-top: 6px; font-size: 13px; }
+.chart-table table { width: 100%; border-collapse: collapse; }
+.chart-table :is(th, td) { padding: 6px 4px; border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent); text-align: start; font-weight: 400; }
+.chart-table td { text-align: end; font-variant-numeric: tabular-nums; }
+.scan-text { width: 100%; min-height: 180px; box-sizing: border-box; font-size: 16px; line-height: 1.6; }
+.scan-text[hidden] { display: none; }
+.flow-picture { max-height: 55vh; margin-block: 10px; padding: 10px; overflow: auto; border-radius: 12px; background: #fff; }
+.flow-picture:empty { display: none; }
+.flow-picture svg { max-width: 100%; height: auto; }
+.peer-sync { display: grid; gap: 10px; justify-items: start; }
+.peer-sync h3, .peer-sync p { margin: 0; }
+.peer-sync input { width: 100%; box-sizing: border-box; font: 600 18px/1.4 ui-monospace, monospace; letter-spacing: .06em; }
+.peer-code { padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, #257de0 12%, transparent); font: 600 clamp(16px, 5vw, 22px)/1.4 ui-monospace, monospace; user-select: all; overflow-wrap: anywhere; }
+.peer-note { font-size: 13px; opacity: .8; }
+.my-book { display: grid; gap: 6px; align-content: start; }
+.my-book .bookshelf-cover { width: 100%; }
+.stroke-letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; }
+.stroke-letter { display: grid; gap: 8px; justify-items: center; }
+.stroke-letter strong { font-size: 20px; }
+.stroke-board { width: 150px; height: 150px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; color: #334155; touch-action: none; }

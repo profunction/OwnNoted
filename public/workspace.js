@@ -88,6 +88,7 @@ function settingsGroups() {
     { id: "general", label: "常规", rows: [
       ["打开应用时", "在这台设备选择启动页。", () => settingsChoice("打开应用时", startupPages,
         getStartupPage(), value => saveSetting("OwnNoted.startPage", value))],
+      ["使用教学", "一分钟看完主要的按钮。", () => button("开始教学", () => leaveSettings(startTour))],
       ["外观", "", () => settingsChoice("外观", [["light", "浅色"], ["dark", "深色"], ["system", "跟随系统"]],
         currentAppearance(), value => { if (saveSetting("OwnNoted.theme", value)) applyAppearance(); })],
       ["界面语言", "", () => settingsChoice("界面语言", [["zh-CN", "简体中文"], ["en", "English"], ["ms", "Bahasa Melayu"]],
@@ -103,6 +104,7 @@ function settingsGroups() {
         direction.value, value => { direction.value = value; direction.onchange(); updateBookCounter(); })],
       ["笔记选择", "预览版式后新建笔记。", () => button("打开模板库", () => leaveSettings(() => openWorkspaceMode("resources", "templates")))],
       ["快速记录", "", () => button("快速记录", () => leaveSettings(openQuickCapture))],
+      ["统计图表", "完成的事、专注时间和习惯。", () => button("打开图表", () => leaveSettings(openCharts))],
       ["会议记录", "整理决定、负责人和截止时间。", () => button("打开会议", () => leaveSettings(() => openWorkspaceMode("meetings")))],
     ] },
     { id: "planning", label: "学习与时间表", rows: [
@@ -112,9 +114,11 @@ function settingsGroups() {
     ] },
     { id: "storage", label: "导入与备份", rows: [
       ["Markdown", "从文本文件新建可编辑的笔记。", () => markdownTemplateImport(settingsStatus, () => workspaceSettings.close())],
+      ["Word、PDF 和文字文件", "读成可以编辑的笔记。图片不会带进来。", () => button("选文件", () => chooseFile(".docx,.pdf,.txt,.md,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf,text/plain", file => importDocument(file, settingsStatus)))],
       ["备份与回收站", "导出或恢复工作区，找回删除的记录。", () => button("备份与回收站", () => leaveSettings(manageWorkspaceData))],
     ] },
     { id: "connections", label: "连接", rows: [
+      ["设备同步", "手机和电脑直接连接，自动保持一样。", () => button("设备同步", () => leaveSettings(openPeerSync))],
       ["同步工作区", isDesktopWorkspace() ? "通过同步文件夹交换工作区副本。" : "用工作区备份在设备之间传递记录。",
         () => button(isDesktopWorkspace() ? "管理同步文件夹" : "备份与回收站", () => leaveSettings(manageWorkspaceData))],
       ["本机 AI", "桌面版用 Ollama 在本机处理你选择的笔记。", () => offlineAI()

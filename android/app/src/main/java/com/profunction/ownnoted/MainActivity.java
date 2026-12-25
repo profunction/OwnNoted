@@ -107,6 +107,14 @@ public class MainActivity extends Activity {
                         throw new IllegalStateException(missing);
                     }
                 }
+                String path = String.valueOf(request.getUrl().getPath());
+                if (path.matches("/extras/[\\w.-]+")) {
+                    try {
+                        return new WebResourceResponse("application/octet-stream", null, getAssets().open(path.substring(1)));
+                    } catch (IOException missing) {
+                        Log.w("OwnNoted", "No file " + path);
+                    }
+                }
                 return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
             }
 

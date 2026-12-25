@@ -1,5 +1,5 @@
 from pathlib import Path
-import base64,re,zipfile
+import base64,gzip,re,shutil,zipfile
 here=Path(__file__).resolve().parent
 public=here.parent/'public'
 dist=here.parent/'dist'
@@ -13,7 +13,7 @@ html=html.replace('<main>', '''<details id="offlineBackup" style="width:94%;max-
 <p>语音输入可在文本框中使用 Mac 的「编辑 → 开始听写」。计时期间请保持页面打开和电脑唤醒。</p>
 <button id="backup">导出备份</button> <button id="restore">恢复备份</button> <a href="https://github.com/TypeCellOS/BlockNote" target="_blank" rel="noopener noreferrer">BlockNote · MPL-2.0</a><input id="archive" type="file" hidden accept=".json">
 </details><main>''')
-html=html.replace('<meta charset="utf-8" />','''<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">''')
+html=html.replace('<meta charset="utf-8" />','''<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src data: blob:; connect-src __CONNECT__; object-src 'none'; base-uri 'none'; form-action 'none'">''')
 for asset in ('pdfjs', 'pdfjs-worker'):
     marker = f'<script id="{asset}-inline" type="text/plain">'
     code = (public / 'vendor' / f'{asset}.mjs').read_text()
@@ -38,7 +38,17 @@ def inline(m):
     return '<script>'+code.replace('</script','<\\/script')+'\n</script>'
 html=re.sub(r'<script src="([^"]+)"></script>',inline,html)
 html+='\n<!--'+ '\n'.join(f.read_text() for f in sorted((public/'vendor').glob('*.LICENSE')))+'-->'
+# Notes leave the page only for device sync, and only through these addresses.
+relays=re.search(r'const peerRelays = \[(.*?)\]',(public/'sync.js').read_text())[1].replace('"','').replace(',','')
+extras=sorted(f for f in (public/'extras').iterdir())
 out=dist/'OwnNoted.html'
-out.write_text(html)
+packed=''.join(f'<script id="extra-{f.name}" type="text/plain">{base64.b64encode(gzip.compress(f.read_bytes(),9,mtime=0)).decode()}</script>\n' for f in extras)
+out.write_text(html.replace('__CONNECT__',relays)+packed)
+# The Android app keeps the large parts in files of their own.
+phone=dist/'android'
+shutil.rmtree(phone,ignore_errors=True)
+(phone/'extras').mkdir(parents=True)
+(phone/'index.html').write_text(html.replace('__CONNECT__','https://appassets.androidplatform.net/extras/ '+relays))
+for f in extras: shutil.copy(f,phone/'extras'/f.name)
 with zipfile.ZipFile(dist/'OwnNoted-Offline.zip','w',zipfile.ZIP_DEFLATED) as z:
  z.write(out,out.name)

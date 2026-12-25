@@ -81,6 +81,8 @@ function checkpoint() {
   try { storage.checkpoint(); }
   catch (error) { console.error("Backup failed:", error.message); }
 }
+// Device sync is the only thing in the page that uses the internet, and only these addresses.
+const relays = require("node:fs").readFileSync(path.join(__dirname, "public", "sync.js"), "utf8").match(/const peerRelays = \[(.*?)\]/)[1].replace(/[",]/g, "");
 async function route(req) {
   if (!req.url.startsWith(origin)) return json({}, 403);
   const { pathname: p } = new URL(req.url);
@@ -224,7 +226,7 @@ async function route(req) {
         (await systemPreferences.askForMediaAccess("microphone")),
     });
   }
-  if (!/^\/(vendor\/)?[\w.-]+\.(css|html|js|mjs)$/.test(p)) return json({}, 404);
+  if (!/^\/(vendor\/)?[\w.-]+\.(css|html|js|mjs)$/.test(p) && !/^\/extras\/[\w.-]+$/.test(p)) return json({}, 404);
   const response = await net.fetch(
     pathToFileURL(path.join(__dirname, "public", p)).href,
   );
@@ -233,7 +235,7 @@ async function route(req) {
   headers.set("Cache-Control", "no-store");
   headers.set(
     "Content-Security-Policy",
-    "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'",
+    `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' ${relays}; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'`,
   );
   return new Response(response.body, { headers });
 }

@@ -65,6 +65,7 @@ async function change(fn) {
     state = data;
     render();
     workspaceSaved();
+    window.peerChanged?.();
     return true;
   } catch (e) {
     $("sync").textContent = e.message;

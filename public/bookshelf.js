@@ -33,6 +33,7 @@ const bookSubjects = {
   trades: ["手艺与制造", "Crafts and trades", "Kraf dan tred"], food: ["食品", "Food", "Makanan"],
   safety: ["安保与军事", "Safety and defence", "Keselamatan dan pertahanan"],
   nature: ["农林渔牧", "Farming, forestry and fishing", "Pertanian, perhutanan dan perikanan"],
+  poetry: ["诗词", "Poetry", "Puisi"], mine: ["我的书", "My books", "Buku saya"],
   transport: ["驾驶与运输", "Driving and transport", "Pemanduan dan pengangkutan"],
 };
 const libraryText = values => copyForLanguage(...values);
@@ -72,15 +73,24 @@ function renderBookshelf() {
     filter.add(new Option(tr("全部类别"), ""));
     for (const [key, names] of Object.entries(bookSubjects)) filter.add(new Option(libraryText(names), key));
     filter.value = bookSubject;
+    const importing = element("div", "", "feature-links"), importStatus = element("small", "");
+    importStatus.setAttribute("role", "status");
+    importing.append(button("＋ 加入我的电子书", () => addMyBook(importStatus)), importStatus);
     form.append(search, filter);
     const books = element("div", "", "bookshelf-books");
     const status = element("p", "", "career-status");
     status.setAttribute("role", "status");
     const update = () => {
       const words = bookQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const matches = bookshelfBooks.filter(book => (!bookSubject || book.category === bookSubject) &&
+      const matches = [...myBooks, ...bookshelfBooks].filter(book => (!bookSubject || book.category === bookSubject) &&
         words.every(word => `${book.zh} ${book.title} ${book.author}`.toLowerCase().includes(word)));
-      books.replaceChildren(...matches.map(bookCover));
+      books.replaceChildren(...matches.map(book => {
+        if (!book.mine) return bookCover(book);
+        const place = element("div", "", "my-book"), remove = button("删除", () => removeMyBook(book));
+        remove.setAttribute("aria-label", `${tr("删除")} · ${book.title}`);
+        place.append(bookCover(book), remove);
+        return place;
+      }));
       status.textContent = copyForLanguage(`${matches.length} 本书`, `${matches.length} books`, `${matches.length} buku`);
     };
     search.oninput = () => { bookQuery = search.value; update(); };
@@ -88,7 +98,7 @@ function renderBookshelf() {
     update();
     const links = element("p", "", "bookshelf-sources");
     links.append(shelfLink("GITenberg", bookshelfResources.gitBooks), shelfLink("OpenStax 教科书", bookshelfResources.openstax));
-    panel.append(form, status, books, links);
+    panel.append(form, importing, status, books, links);
   }
   $("content").replaceChildren(panel);
 }
