@@ -589,7 +589,7 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 .cover-banner::before, .cover-banner::after { content: ""; position: absolute; border-radius: 50%; background: #ffffff3d; }
 .cover-banner::before { width: 46%; aspect-ratio: 1; right: -9%; top: -62%; }
 .cover-banner::after { width: 30%; aspect-ratio: 1; right: 24%; bottom: -78%; background: #ffffff2b; }
-.cover-banner > img { position: absolute; z-index: 1; left: 18px; bottom: 14px; width: 72px; height: 72px; filter: drop-shadow(0 5px 9px #1b2a5533); }
+.cover-banner > img { position: absolute; z-index: 1; left: 18px; bottom: 14px; width: 72px; height: 72px; }
 .cover-banner > button { position: absolute; z-index: 1; right: 10px; bottom: 10px; min-height: 40px; padding: 6px 12px; font-size: 13px; color: #24345c; background: #ffffffd9; border: 0; border-radius: 10px; }
 .cover-small { height: 74px; border-radius: 9px; }
 .cover-small > img { width: 46px; height: 46px; left: 11px; bottom: 9px; }
