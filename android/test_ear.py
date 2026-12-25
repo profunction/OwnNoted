@@ -4,6 +4,8 @@ import time
 from test_app import APP, adb, js, report, start, wait
 
 adb("shell", "pm", "grant", APP, "android.permission.RECORD_AUDIO")
+# The question about notices would cover the app and pause the meeting.
+adb("shell", "pm", "grant", APP, "android.permission.POST_NOTIFICATIONS")
 start()
 wait("typeof state === 'object' && Boolean(state)", 60)
 print("Ear:", js("JSON.stringify(ownNotedEar.status())"))

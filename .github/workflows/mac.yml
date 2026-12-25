@@ -2,6 +2,7 @@ name: Build and test OwnNoted for Mac
 on:
   push:
     branches: [ownnoted-057, claude/great-hamilton-poana9]
+    paths-ignore: ['android/**', 'offline/test_phone*.py', '.github/workflows/android*.yml']
 permissions:
   contents: write
 jobs:
