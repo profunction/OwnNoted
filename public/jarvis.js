@@ -55,12 +55,18 @@ async function actOnJarvis(plan) {
   const { type } = plan, close = () => jarvisDialog.close();
   if (type === "hello") return jarvisSay("我在，请说。", "I'm here. Go ahead.");
   if (type === "help") return jarvisSay(
-    "你可以说：记一下明天要买的东西；明天下午三点跟客户开会；提醒我交电费；今天有什么安排；开始会议；搜索报价；打开书架。",
-    "Try: take a note, buy milk. Meet the client tomorrow at 3 pm. Remind me to pay the bill. What's on today? Start a meeting. Search for quote. Open books.");
+    "你可以说：帮我安排今天；明天什么时候有空；记一下明天要买的东西；明天下午三点跟客户开会；提醒我交电费；今天有什么安排；开始会议；搜索报价；打开书架。",
+    "Try: plan my day. When am I free tomorrow? Take a note, buy milk. Meet the client tomorrow at 3 pm. Remind me to pay the bill. What's on today? Start a meeting. Search for quote. Open books.");
   if (type === "clock") return jarvisSay(`现在${jarvisTime(hhmm(nowMinutes()))}。`, `It is ${hhmm(nowMinutes())}.`);
   if (type === "date") return new Date().toLocaleDateString(jarvisLanguage === "zh" ? "zh-CN" : "en-GB", { dateStyle: "full" });
   if (type === "undo") {
     if (!jarvisUndo) return jarvisSay("没有可以撤销的操作。", "There is nothing to undo.");
+    if (jarvisUndo.plan) {
+      const kept = await flushNotebook() && await undoPlan(jarvisUndo.plan);
+      if (kept === false) return jarvisSay("撤销失败，请再试一次。", "That could not be undone. Please try again.");
+      jarvisUndo = null;
+      return kept ? jarvisSay(`已撤销，有${kept}条后来改过，我没有动。`, `Undone, except ${kept} that changed since.`) : jarvisSay("已撤销，待办回到原来的样子。", "Undone. Your tasks are as they were.");
+    }
     const { id, added, date } = jarvisUndo, changed = jarvisSay("这条记录后来改过，我没有删除。请打开它处理。", "That entry has changed since, so I left it alone. Please open it to edit or delete it.");
     if (!await flushNotebook()) return jarvisSay("撤销失败，请再试一次。", "That could not be undone. Please try again.");
     if (date) {
@@ -97,7 +103,9 @@ async function actOnJarvis(plan) {
     return jarvisSay(`已写进${jarvisDay(plan.date)}的目标：${plan.title}。想要响铃提醒，请说一个时间。`,
       `Added to your goals for ${jarvisDay(plan.date)}: ${plan.title}. Say a time if you want an alert.`);
   }
-  if (type === "whichTime") return jarvisSay("请连时间一起说，例如：明天下午三点开会。", "Please include a time, such as tomorrow at 3 pm.");
+  if (type === "plan") return draftPlan(plan);
+  if (type === "whichTime") return draftPlan({ date: plan.date, tasks: [{ title: plan.title }] });
+  if (type === "free") return describeFree(plan.date, plan.part);
   if (type === "event") {
     const duration = Math.min(Math.max(5, Math.round(plan.duration || 30)), 1440 - plan.minute), time = hhmm(plan.minute);
     const busy = state.items.find(item => item.date === plan.date && item.time && mins(item.time) < plan.minute + duration &&
@@ -208,6 +216,11 @@ async function answerJarvis(text) {
 }
 async function handleJarvis(text) {
   jarvisLine("jarvis-heard", text);
+  if (jarvisDraft && /^(?:确认|确定|可以|好的?|是的?|对|就这样|保存|yes|ok|okay|confirm|sure|save(?: it)?)(?:安排)?[。.!！]?$/i.test(text.trim())) return await answerJarvis(await saveDraft()) && jarvisDialog.open;
+  if (jarvisDraft && /^(?:取消|不要了?|不用了?|no|cancel|discard)[。.!！]?$/i.test(text.trim())) {
+    dropDraft();
+    return await answerJarvis(jarvisSay("好，没有保存。", "OK, nothing was saved.")) && jarvisDialog.open;
+  }
   const plan = understandJarvis(text);
   if (plan.type === "stop") { jarvisDialog.close(); return false; }
   if (plan.type === "unknown" && !plan.change && phoneAIReady()) return await askPhoneAI(text) && jarvisDialog.open;
@@ -263,8 +276,8 @@ function playJarvisPicture() {
   jarvisPicture.play().catch(() => {});
 }
 function jarvisExamples() {
-  const examples = jarvisLanguage === "zh" ? ["今天有什么安排", "明天下午三点跟客户开会", "提醒我交电费", ...(phoneAIReady() ? ["帮我想三个省钱的方法"] : ["记一下买牛奶"])]
-    : ["What's on today", "Meet the client tomorrow at 3 pm", "Remind me to pay the bill", ...(phoneAIReady() ? ["Give me three ways to save money"] : ["Take a note buy milk"])];
+  const examples = jarvisLanguage === "zh" ? ["帮我安排今天", "今天有什么安排", "明天下午三点跟客户开会", "提醒我交电费", ...(phoneAIReady() ? ["帮我想三个省钱的方法"] : ["记一下买牛奶"])]
+    : ["Plan my day", "What's on today", "Meet the client tomorrow at 3 pm", "Remind me to pay the bill", ...(phoneAIReady() ? ["Give me three ways to save money"] : ["Take a note buy milk"])];
   const row = element("div", "", "jarvis-examples");
   row.append(...examples.map(text => {
     const example = element("button", text);
@@ -276,7 +289,7 @@ function jarvisExamples() {
 }
 jarvisOrb.onclick = () => jarvisOrb.dataset.state === "listening" ? (window.ownNotedStopListening(), jarvisState("idle", jarvisSay("点圆球说话", "Tap the orb to speak")), jarvisRun++) : listenJarvis();
 $("jarvisClose").onclick = () => jarvisDialog.close();
-jarvisDialog.onclose = () => { jarvisPicture.pause(); jarvisRun++; stopPhoneAI(); clearTimeout(phoneModelTimer); phoneTalk.length = 0; window.ownNotedStopListening?.(); window.speechSynthesis?.cancel(); };
+jarvisDialog.onclose = () => { dropDraft(); jarvisPicture.pause(); jarvisRun++; stopPhoneAI(); clearTimeout(phoneModelTimer); phoneTalk.length = 0; window.ownNotedStopListening?.(); window.speechSynthesis?.cancel(); };
 $("jarvisLanguage").onchange = () => { jarvisLanguage = $("jarvisLanguage").value; jarvisExamples(); openJarvis(); };
 $("jarvisForm").onsubmit = event => {
   event.preventDefault();

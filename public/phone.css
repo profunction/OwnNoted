@@ -142,3 +142,8 @@
   body:has(#notebookActions[open]) #add { display: none; }
 }
 .show-more { display: block; width: 100%; min-height: 44px; margin: 10px 0; text-align: center; }
+#jarvisPlan { flex-shrink: 0; display: grid; gap: 6px; padding: 10px; background: #0b1c2e; border: 1px solid #24476a; border-radius: 14px; }
+.plan-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 44px; align-items: center; gap: 8px; }
+.plan-row span { overflow-wrap: anywhere; }
+.plan-row small { color: #9dbbd6; }
+#jarvisDialog .plan-row input { padding: 6px; color-scheme: dark; }

@@ -165,7 +165,8 @@ function understandJarvis(spoken, now = new Date()) {
   if (!text) return { type: "hello" };
   let match;
   if ((match = text.match(NOTE))) return { type: "note", title: match[1].trim() };
-  const asked = REMIND_START.test(text);
+  const asked = REMIND_START.test(text), plan = !asked && !NOT_NEW.test(text) && jarvisPlanWords(text, spoken, now);
+  if (plan) return plan;
   if (/^(?:你好|您好|嗨|hello|hi|早上好|晚上好|good (?:morning|evening))$/i.test(text)) return { type: "hello" };
   if (/^(?:撤销|(?:取消|删掉)刚才.{0,3}$|刚才.{0,3}不要了?$|不对$|undo(?: that| it)?$)/i.test(text)) return { type: "undo" };
   if (/^(?:(?:好了?|可以了|ok|okay|that'?s all)\s*)?(?:停|停止|退出|关闭|再见|拜拜|没事了?|谢谢你?|stop|bye(?: bye)?|goodbye|close|thanks?|thank you)$/i.test(text)) return { type: "stop" };
@@ -175,6 +176,7 @@ function understandJarvis(spoken, now = new Date()) {
   if (!asked && (match = text.match(/^(?:在|给)?((?!这个|那个).{1,50}?)(?:这个)?(?:项目|\s*project\s*)(?:里面?|中)?(?:记录(?:一下)?|记一?下|记|写(?!手|得|的))(?:一下)?[\s:：,，]*(.+)$/))) {
     return { type: "project", project: match[1].replace(/^(?:给|帮我在)/, ""), title: match[2] };
   }
+  if (/^(?:取消|删|cancel|delete)/i.test(text)) return { type: "unknown", text, change: true };
   if (!asked && /(?:什么|哪些).*待办|待办.*(?:什么|哪些)|(?:看看|读一?下?).*待办|(?:什么|哪些)\s*tasks?|what.*(?:to-?dos?|to do\b|tasks)/i.test(text)) return { type: "todos" };
   if (!asked && /(?:什么|哪些|有没有|看看|读一?下?|念一?下?).*(?:安排|日程|行程|会议|meeting)(?!时间)|有(?:什么|哪些)?(?:会议?|\s*meeting\s*|安排|日程|行程)吗$|(?:今天|明天|后天|[周期拜][一二三四五六日天])的?(?:安排|日程|行程)$|^我?(?:今天|明天|后天)(?:要做|还?有)什么(?:事|要做)?$|^what'?s on(?: (?:my (?:calendar|schedule|agenda)|today|tomorrow|tonight|(?:on )?\w+day))+$|what'?s my (?:schedule|agenda)|what do i have|do i have (?:any|an?) (?:meetings?|events?|appointments?)|(?:my|today'?s|tomorrow'?s) (?:schedule|agenda)/i.test(text)) {
     return { type: "agenda", date: jarvisWhen(text, now).date || iso(now) };

@@ -39,8 +39,8 @@ function phoneInstructions(question) {
   return [
     say("你是 OwnNoted 里的私人助手，在用户的手机上离线运行。用简体中文回答，像朋友说话，直接给有用的内容，一般一到四句。回答会读出来，所以不用标题、表格和符号。",
       "You are the personal assistant inside OwnNoted, running offline on the user's phone. Answer in English, like a helpful friend, usually in one to four sentences. The answer is read aloud, so use no headings, tables or symbols."),
-    say("你不能上网，不知道最新消息。不确定就说不知道，不要编造。你不能自己保存或修改记录，所以不要说已经帮用户记下或安排好。用户想记录时，请他说「记一下」或「提醒我」。",
-      "You cannot go online and do not know recent news. If you are unsure, say so and never invent facts. You cannot save or change entries, so never say that you did. To save something, the user can say \"take a note\" or \"remind me\"."),
+    say("你不能上网，不知道最新消息。不确定就说不知道，不要编造。你不能自己保存或修改记录，所以不要说已经帮用户记下或安排好。用户想记录时，请他说「记一下」或「提醒我」；想排时间时，请他说「帮我安排今天」。",
+      "You cannot go online and do not know recent news. If you are unsure, say so and never invent facts. You cannot save or change entries, so never say that you did. To save something, the user can say \"take a note\", \"remind me\" or \"plan my day\"."),
     say(`现在是${now}。下面是用户自己的资料，只在跟问题有关时使用。`, `It is ${now}. Below is the user's own information. Use it only when it is relevant.`),
     ...plans,
     say("待办: ", "Tasks: ") + (todos.join(say("；", "; ")) || say("没有", "none")),
