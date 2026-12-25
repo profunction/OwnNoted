@@ -301,6 +301,7 @@ function edit(x, kind, quick = false) {
   while (n <= 1415 && clash(n, day.value, x?.id)) n += 5;
   $("time").value = x?.time || (n <= 1415 ? hhmm(n) : "");
   $("remove").hidden = !x;
+  showRepeat(x);
   fields();
   editor.showModal();
 }
@@ -354,13 +355,16 @@ $("form").onsubmit = async (e) => {
     time, duration,color:$("tone").selectedIndex,
     done: kind === 3 ? x?.done || iso() : "",
   };
+  let busy = [];
   if (
     await change((s) => {
       s.uploads = uploads(editing);
       s.items = [item, ...s.items.filter((i) => i.id !== item.id)];
+      busy = applyRepeat(s, item, x, $("repeat").value, $("repeatLater").checked);
     })
   ) {
     editor.close();
+    if (busy.length) alert(repeatBusyText(busy));
     if (quick) $("draft").value = "";
     if (date) day.value = date;
     if (kind===2 && view!==6) targetMinute=mins(time);

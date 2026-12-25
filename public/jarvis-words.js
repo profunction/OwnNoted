@@ -148,6 +148,32 @@ const jarvisPages = [
   [/首页|主页|home/i, 10], [/^(?:全部)?笔记$|^(?:my )?notes$/i, 1],
 ];
 
+// "Every Monday at nine" becomes a rule and the first date to start from.
+const repeatWords = [
+  [/每(?:隔一个?|两个?|2个?)(?:周|星期|礼拜)(?:的?(?:周|星期|礼拜)?([一二三四五六日天1-6]))?/, "biweekly", day => day ? "周" + day : ""],
+  [/每一?个?(?:周|星期|礼拜|拜)(?:的?(?:周|星期|礼拜))?([一二三四五六日天1-6])/, "weekly", day => "周" + day],
+  [/每一?个?月(?:的)?(\d{1,2}|[一二三四五六七八九十]{1,3})[号日]/, "monthly", day => day + "号"],
+  [/每一?个?(?:工作日|上班日)|\b(?:every|each) (?:weekday|working day)s?\b/i, "weekdays", () => ""],
+  [/每(?:一?天|日)的?/, "daily", () => ""], [/每(?:天|日)?(?:个)?晚上?/, "daily", () => "晚上"], [/每(?:天|日)?(?:个)?早上?/, "daily", () => "早上"],
+  [/\b(?:every|each) (?:other|second) (sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/i, "biweekly", day => "on " + day],
+  [/\b(?:every|each) (sunday|monday|tuesday|wednesday|thursday|friday|saturday)s?\b/i, "weekly", day => "on " + day],
+  [/\b(?:every ?day|each day|daily)\b/i, "daily", () => ""], [/\bevery (morning|evening|night)\b/i, "daily", part => "in the " + part],
+];
+function jarvisRepeat(text, now) {
+  for (const [pattern, repeat, words] of repeatWords) {
+    const match = text.match(pattern);
+    if (!match) continue;
+    const once = text.replace(match[0], ` ${words(match[1])} `).replace(/\s+/g, " ").trim();
+    if (NOT_NEW.test(once) || QUESTION.test(once) || PAST.test(once)) return null;
+    const plain = once.replace(/(?:can|could) you|\bremind\s*(?:me|我)(?: to\b)?|(?:请|帮我)?(?:提醒我?(?:一下)?|记得|别忘了?)|叫我(?=\S)/gi, " ");
+    const when = jarvisWhen(plain, now), title = jarvisTitle(when.title);
+    if (when.minute === null || !title) return null;
+    if (repeat === "weekdays") while (dayStart(when.date).getDay() % 6 === 0) when.date = addDays(when.date, 1);
+    return { type: "event", ...when, title, repeat };
+  }
+  return null;
+}
+
 // The first rule that matches wins, so notes come before everything they might mention.
 const FILLER = /^(?:(?:嗯+|呃+|啊|哦|那个|就是|请问?|麻烦你?|(?:你?(?:可不可以|可以|能不能|能))?帮我|你?可以(?=提醒)|um+|uh+|please|(?:can|could) you)\s*)+/i;
 const NOTE = /^(?:记一?下(?!来)|记录(?:一下|(?!仪|片))|记住|[记写做]个?笔记(?!本)|新建笔记|笔记(?!本)|(?:take|make) (?:a )?note(?: that)?|note(?: that)?\b|write down)[\s:：,，]*(.+)$/i;
@@ -196,6 +222,8 @@ function understandJarvis(spoken, now = new Date()) {
     if (/^(?:打开|open)|笔记$|\bnotes?$/i.test(text)) return { type: "search", query: match[1].replace(/笔记$/, "").trim() };
   }
   if ((match = text.match(/^add (.+) to (?:my |the )?(?:to[- ]?do|task)s?(?: list)?$|^把(.+?)(?:加进|加到|放进)待办$/i))) return { type: "todo", title: (match[1] || match[2]).trim() };
+  const repeated = jarvisRepeat(text, now);
+  if (repeated) return repeated;
   const reminds = asked || /提醒我|remind/i.test(text);
   if (NOT_NEW.test(text)) return { type: "unknown", text, change: true };
   if (!reminds && (QUESTION.test(text) || PAST.test(text))) return { type: "unknown", text };

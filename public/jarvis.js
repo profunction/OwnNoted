@@ -57,14 +57,17 @@ const jarvisTime = time => {
   const part = hour < 6 ? "凌晨" : hour < 11 ? "上午" : hour < 13 ? "中午" : hour < 18 ? "下午" : "晚上";
   return `${part}${hour > 12 ? hour - 12 : hour}点${minute === 30 ? "半" : minute ? minute + "分" : ""}`;
 };
-async function jarvisAdd(item) {
+async function jarvisAdd(item, rule = "") {
+  let busy = [];
   const id = crypto.randomUUID();
-  const saved = await changeSoon(data => data.items.unshift({
-    id, body: "", created: Date.now(), folder: "", date: "", time: "", done: "", photos: [], project: "", ...item,
-  }));
+  const saved = await changeSoon(data => {
+    const entry = { id, body: "", created: Date.now(), folder: "", date: "", time: "", done: "", photos: [], project: "", ...item };
+    data.items.unshift(entry);
+    if (rule) busy = applyRepeat(data, entry, null, rule, false);
+  });
   if (!saved) throw Error(jarvisSay("保存失败，请再说一次。", "That could not be saved. Please say it again."));
   jarvisUndo = { id, added: JSON.stringify(state.items.find(entry => entry.id === id)) };
-  return id;
+  return rule ? busy : id;
 }
 // Goals typed on the page but not saved yet stay there, next to the row that changed here.
 async function changeJarvisGoals(date, edit) {
@@ -110,7 +113,11 @@ async function actOnJarvis(plan) {
       }
     } else {
       if (JSON.stringify(state.items.find(entry => entry.id === id)) !== added) return changed;
-      if (!await changeSoon(data => { data.items = data.items.filter(entry => entry.id !== id); })) {
+      const series = state.items.find(entry => entry.id === id).repeat;
+      if (!await changeSoon(data => {
+        data.items = data.items.filter(entry => entry.id !== id && !(series && entry.repeat === series && entry.kind === 2));
+        if (series) delete data.repeats[series];
+      })) {
         return jarvisSay("撤销失败，请再试一次。", "That could not be undone. Please try again.");
       }
     }
@@ -139,12 +146,21 @@ async function actOnJarvis(plan) {
   if (type === "free") return describeFree(plan.date, plan.part);
   if (type === "event") {
     const duration = Math.min(Math.max(5, Math.round(plan.duration || 30)), 1440 - plan.minute), time = hhmm(plan.minute);
+    const past = () => dayStart(plan.date).getTime() + plan.minute * 60000 < Date.now() - 60000;
+    if (plan.repeat && past()) plan.date = repeatDates(plan.repeat, plan.date, iso(), addDays(iso(), 1100))[0];
     const busy = state.items.find(item => item.date === plan.date && item.time && mins(item.time) < plan.minute + duration &&
       plan.minute < mins(item.time) + durationOf(item));
     if (busy) return jarvisSay(`${jarvisDay(plan.date)}${jarvisTime(time)}已经有「${busy.title}」，请换个时间。`,
       `You already have "${busy.title}" ${jarvisDay(plan.date)} at ${time}. Please pick another time.`);
-    if (dayStart(plan.date).getTime() + plan.minute * 60000 < Date.now() - 60000) {
+    if (past()) {
       return jarvisSay("这个时间已经过了，请换个时间。", "That time has passed. Please pick another.");
+    }
+    if (plan.repeat) {
+      const left = await jarvisAdd({ kind: 2, title: plan.title, date: plan.date, time, duration }, plan.repeat);
+      const name = repeatRules.find(([rule]) => rule === plan.repeat)[1];
+      return jarvisSay(`已安排${name}：${jarvisTime(time)}，${plan.title}，从${jarvisDay(plan.date)}开始。`,
+        `Scheduled ${plan.title} at ${time}, ${({ daily: "every day", weekdays: "every weekday", weekly: "every week", biweekly: "every two weeks", monthly: "every month", yearly: "every year" })[plan.repeat]}, starting ${jarvisDay(plan.date)}.`) +
+        (left.length ? jarvisSay(`有${left.length}天那个时段已有安排，没有加。`, ` ${left.length} days were already taken and left out.`) : "");
     }
     await jarvisAdd({ kind: 2, title: plan.title, date: plan.date, time, duration });
     return jarvisSay(`已安排：${jarvisDay(plan.date)}${jarvisTime(time)}，${plan.title}。`, `Scheduled ${plan.title} ${jarvisDay(plan.date)} at ${time}.`);
@@ -219,8 +235,8 @@ async function actOnJarvis(plan) {
     });
     return jarvisSay(`找到${found.length}条，请点「删除」确认。`, `I found ${found.length}. Tap Delete to confirm.`);
   }
-  if (plan.change) return jarvisSay("取消、改时间和重复的安排，请在时间表里点开那条记录来改。我没有动任何内容。",
-    "To cancel, move or repeat an entry, please open it in the timetable. I have not changed anything.");
+  if (plan.change) return jarvisSay("取消或改时间，请在时间表里点开那条记录来改。我没有动任何内容。",
+    "To cancel or move an entry, please open it in the timetable. I have not changed anything.");
   if (desktopAI) return askLocalAI(plan.text);
   setTimeout(() => jarvisOffer(plan.text));
   const model = phoneAI?.status().state;

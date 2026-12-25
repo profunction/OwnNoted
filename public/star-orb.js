@@ -3,7 +3,7 @@ const starSky = (() => {
   const canvas = $("jarvisStars"), pen = canvas.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)");
   const poses = { idle: [1, .12], listening: [0, .5], thinking: [.3, 1.5], speaking: [.1, .35] }; // how scattered, how fast it turns
   const colours = ["190,226,255", "96,178,255", "255,196,120", "255,255,255"];
-  let stars = [], glows = [], frame = 0, last = 0, spread = 1, turn = 0, voice = 0, clock = 0, slow = 0, sharp = 2, box = null;
+  let stars = [], glows = [], frame = 0, last = 0, spread = 1, turn = 0, voice = 0, clock = 0, slow = 0, sharp = 2, box = null, pose = "", lively = 0, rest = 30;
   const random = Math.random;
 
   function glow(colour) {
@@ -86,13 +86,18 @@ const starSky = (() => {
   function tick(now) {
     if (!jarvisDialog.open || document.hidden) { frame = 0; return; }
     frame = requestAnimationFrame(tick);
-    if (now - last < 30) return; // about 30 pictures a second is enough
+    // About 30 pictures a second while something happens, and fewer when the voice stays on and nobody speaks.
+    if (pose !== jarvisOrb.dataset.state || Number(jarvisOrb.style.getPropertyValue("--voice")) > .1) lively = now;
+    pose = jarvisOrb.dataset.state;
+    const quiet = now - lively;
+    if (now - last < Math.max(rest, quiet > 20000 ? 120 : quiet > 4000 ? 62 : 30)) return;
     const gap = now - last, before = performance.now();
     last = now;
     draw(Math.min(.1, gap / 1000));
     // A slow phone gets a softer sky with fewer stars instead of a slow app. The gap also shows slow graphics.
-    slow = performance.now() - before > 9 || gap > 70 ? slow + 1 : Math.max(0, slow - .2);
-    if (slow > 8 && (sharp > 1 || stars.length > 160)) {
+    slow = performance.now() - before > 9 || gap > rest + 75 ? slow + 1 : Math.max(0, slow - .2);
+    if (slow > 8) {
+      rest = Math.min(150, rest * 1.5);
       sharp = Math.max(1, sharp - .5);
       if (stars.length > 160) stars = stars.filter((_, index) => index % 3);
       slow = 0;

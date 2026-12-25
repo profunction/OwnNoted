@@ -1021,3 +1021,11 @@ main.goals-view { max-width: 860px; }
   border: 1px solid #e4d8df;
 }
 .notebook-remove-photo:hover { color: #92274a; background: #fff3f7; }
+
+/* Repeats and the Chinese calendar */
+.inline-choice { display: flex; align-items: center; gap: 8px; }
+.inline-choice[hidden] { display: none; }
+.inline-choice input { width: 20px; height: 20px; flex: none; }
+.lunar { display: block; margin: -4px 7px 2px; text-align: right; font-size: 10px; line-height: 1.2; color: var(--muted, #64748b); white-space: nowrap; overflow: hidden; }
+.lunar-special { color: #b4232f; }
+@media (max-width: 680px) { .lunar { margin: -3px 2px 1px; text-align: center; } }

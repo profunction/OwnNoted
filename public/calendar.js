@@ -107,6 +107,10 @@ function bindCalendar(oldScroll){
    dayCellDidMount:arg=>{
      if (!month) return
      const top = arg.el.querySelector(".fc-daygrid-day-top")
+     if (top && appLanguage === "zh-CN") {
+       const label = lunarLabel(iso(arg.date))
+       top.after(element("small", label.text, label.special ? "lunar lunar-special" : "lunar"))
+     }
      const goals = calendarGoal(arg.date)
      if (!top || !goals.length) return
      top.classList.add("has-calendar-goal")

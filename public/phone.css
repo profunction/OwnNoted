@@ -127,6 +127,8 @@
 #jarvisForm input { flex: 1; min-width: 0; font-size: 16px; }
 #jarvisText::placeholder { color: #9dbbd6; }
 @media (max-width: 680px) {
+  /* The assistant covers the whole phone, so the page behind it is not drawn. */
+  body:has(#jarvisDialog[open]) :is(header, main, #jarvisButton) { visibility: hidden; }
   #jarvisDialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
   .phone-typing #jarvisOrb { width: 96px; }
   #jarvisButton { display: block; position: fixed; inset-inline-start: 14px; bottom: calc(var(--phone-bar) + 12px); z-index: 14;

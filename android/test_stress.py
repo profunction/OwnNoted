@@ -53,13 +53,19 @@ def start(*extra):
     adb("shell", "am", "start", "-n", f"{APP}/.MainActivity", *extra)
 
 
-def monkey(events, seed):
+def monkey(events, seed, again=False):
     # Random taps, swipes, typing and rotation inside the app.
     result = subprocess.run(["adb", "shell", "monkey", "-p", APP, "-s", str(seed), "--throttle", "40",
                              "--pct-syskeys", "0", "--pct-appswitch", "3", "--pct-rotation", "3", "--pct-anyevent", "0",
                              "--ignore-security-exceptions", str(events)], capture_output=True, timeout=600)
     output = result.stdout.decode(errors="replace")
-    assert "Events injected" in output and "CRASH" not in output and "NOT RESPONDING" not in output, output[-3000:]
+    assert "CRASH" not in output and "NOT RESPONDING" not in output, output[-3000:]
+    # Android's tool sometimes stops by itself, for example when the emulator cannot turn the screen.
+    if "Events injected" not in output:
+        check(f"The random input tool stopped early in round {seed}, app")
+        assert not again, output[-3000:]
+        start()
+        monkey(events, seed, True)
 
 
 adb("logcat", "-G", "16M", check=False)
