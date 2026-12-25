@@ -34,6 +34,14 @@ with sync_playwright() as playwright:
     expect(page.locator(".sticky")).to_have_count(100)
     page.locator("#content .show-more").click()
     expect(page.locator(".sticky")).to_have_count(200)
+    # A phone gets shorter parts, and still reaches everything.
+    page.set_viewport_size({"width": 412, "height": 839})
+    page.reload()
+    page.wait_for_function("() => typeof state === 'object' && state && state.items.length === 2000")
+    page.evaluate("show(2)")
+    expect(cards).to_have_count(30)
+    page.locator("#content .show-more").click()
+    expect(cards).to_have_count(60)
     assert not errors, errors
     browser.close()
 print("Long lists OK")

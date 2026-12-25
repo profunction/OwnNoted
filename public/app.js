@@ -74,7 +74,8 @@ async function change(fn) {
   }
 }
 // Long lists show their first part at once, so that saving stays quick with thousands of entries.
-const LIST_PART = 100;
+// A phone draws a page of a hundred cards slowly.
+const LIST_PART = matchMedia("(max-width: 680px)").matches ? 30 : 100;
 let listShown = LIST_PART;
 function showMore() {
   listShown += LIST_PART;
