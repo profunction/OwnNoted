@@ -1,5 +1,6 @@
 """Every template makes a page with a cover that saves, reopens, changes and comes off again."""
 import os
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -10,6 +11,7 @@ with sync_playwright() as p:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto((Path(__file__).parents[1] / "dist" / "OwnNoted.html").as_uri())
     page.wait_for_function("() => typeof state === 'object' && state")
+    assert page.evaluate("templateStyle") == "mature"
 
     wrong = page.evaluate("""() => {
       const bad = [];
@@ -24,14 +26,27 @@ with sync_playwright() as p:
     }""")
     assert wrong == [], wrong
     names = page.evaluate("noteTemplates.filter(t => !t.blank && !t.whiteboard).map(t => t.name[0])")
-    assert len(names) >= 44, len(names)
+    assert len(names) >= 56, len(names)
 
     page.evaluate("openWorkspaceMode('resources', 'templates')")
+    # Calm is first: no emoji anywhere, muted colours, line drawings, money and family pages in front.
+    expect(page.locator(".note-template-tile .cover-calm svg")).to_have_count(12)
+    expect(page.locator(".note-template-tile > strong").first).to_have_text("家庭预算")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "The gallery is wider than the phone"
+    for name in names:
+        page.evaluate("name => openNoteTemplate(noteTemplates.find(t => t.name[0] === name))", name)
+        expect(page.locator("#notebookBlocks .bn-editor h1").first).to_contain_text(name)
+        expect(page.locator("#noteCover .cover-calm svg")).to_be_visible()
+        text = page.evaluate("JSON.stringify(state.items[0].richBlocks)")
+        assert not page.evaluate("text => /\\p{Extended_Pictographic}/u.test(text)", text), name
+        assert set(re.findall(r'"backgroundColor":"(\w+)"', text)) <= {"gray", "default"}, name
+    page.evaluate("openWorkspaceMode('resources', 'templates')")
+    page.get_by_role("button", name="好看", exact=True).click()
     expect(page.locator(".note-template-tile .cover-banner img")).to_have_count(12)
     page.get_by_role("searchbox", name="搜索模板").fill("一对一")
     expect(page.locator(".note-template-tile")).to_have_count(1)
     page.get_by_role("searchbox", name="搜索模板").fill("")
-    for _ in range(3):
+    for _ in range(4):
         page.get_by_role("button", name="更多模板").click()
     expect(page.locator(".note-template-tile .cover-banner img")).to_have_count(page.evaluate("noteTemplates.length"))
     expect(page.get_by_role("button", name="更多模板")).to_have_count(0)

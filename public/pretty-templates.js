@@ -103,21 +103,49 @@ noteTemplates.forEach((template, index) => {
 noteTemplates.unshift(...prettyRows.map(([category, icon, tone, name, layout]) =>
   ({ category, name: templateWords(name), cover: { icon, tone }, layout, sections: layout.filter(part => part[0] === "h").map(part => [templateWords(part[1]), ["", "", ""]]) })));
 
-// Plain templates have no cover and no colours, as before.
-let plainTemplates = false;
-try { plainTemplates = localStorage.getItem("OwnNoted.templateStyle") === "plain"; } catch {}
+// The same picture in the calm style: a muted colour and a thin line drawing.
+const calmTones = ["navy", "ink", "slate", "sage", "wine", "clay", "stone"];
+const calmToneFor = { sun: "clay", sky: "navy", mint: "sage", rose: "wine", lilac: "slate", sand: "stone", ocean: "navy", night: "ink" };
+const lineFor = {
+  sun: "sun", calendar: "calendar-days", seedling: "sprout", airplane: "plane", cooking: "utensils", books: "book-open", "hot-beverage": "coffee", pencil: "pencil",
+  laptop: "laptop", "credit-card": "credit-card", handshake: "handshake", "birthday-cake": "cake", "potted-plant": "sprout", "clapper-board": "clapperboard",
+  rocket: "rocket", automobile: "car", "bar-chart": "chart-line", "light-bulb": "lightbulb", "open-book": "book-open", memo: "notebook-pen", "speech-balloon": "message-square",
+  clipboard: "clipboard-list", bullseye: "target", sparkles: "gem", "money-bag": "banknote", "artist-palette": "palette", "magnifying-glass-tilted-left": "search",
+  trophy: "trophy", "red-heart": "heart-pulse", house: "house", gear: "settings", "crescent-moon": "moon", "globe-showing-asia-australia": "globe", robot: "bot",
+  "puzzle-piece": "puzzle", "graduation-cap": "graduation-cap",
+};
+
+// Calm has muted colours and no emoji, colourful has all of them, plain has no cover and no colours.
+const templateStyles = [["mature", "成熟"], ["pretty", "好看"], ["plain", "普通"]];
+let templateStyle = "mature";
+try {
+  const saved = localStorage.getItem("OwnNoted.templateStyle");
+  if (templateStyles.some(([id]) => id === saved)) templateStyle = saved;
+} catch {}
+const templateTint = (color, calm = "") => {
+  const chosen = { mature: calm, pretty: color }[templateStyle];
+  return chosen ? { backgroundColor: chosen } : {};
+};
+const templateCover = template => {
+  if (templateStyle === "plain" || !template.cover) return null;
+  if (templateStyle === "pretty") return { ...template.cover };
+  return { ...(template.calm || { icon: `line-${lineFor[template.cover.icon] || "file-text"}`, tone: calmToneFor[template.cover.tone] }) };
+};
+// The calm gallery starts with the pages about money, health, work and family.
+const templatesInOrder = () => templateStyle === "mature"
+  ? [...noteTemplates.filter(template => template.grown), ...noteTemplates.filter(template => !template.grown)] : noteTemplates;
 function templateStyleChoice(redraw) {
-  const choice = element("div", "", "template-style"), options = [["好看", false], ["普通", true]].map(([name, plain]) => {
+  const choice = element("div", "", "template-style"), options = templateStyles.map(([id, name]) => {
     const option = button(name, () => {
-      plainTemplates = plain;
-      try { localStorage.setItem("OwnNoted.templateStyle", plain ? "plain" : "pretty"); } catch {}
+      templateStyle = id;
+      try { localStorage.setItem("OwnNoted.templateStyle", id); } catch {}
       mark();
       redraw();
     });
-    option.dataset.plain = plain;
+    option.dataset.look = id;
     return option;
   });
-  const mark = () => options.forEach(option => option.setAttribute("aria-pressed", String(option.dataset.plain === String(plainTemplates))));
+  const mark = () => options.forEach(option => option.setAttribute("aria-pressed", String(option.dataset.look === templateStyle)));
   choice.setAttribute("role", "group");
   choice.setAttribute("aria-label", tr("模板样式"));
   choice.append(...options);
@@ -127,16 +155,19 @@ function templateStyleChoice(redraw) {
 
 // Turns the short notation above into editor blocks.
 function layoutBlocks(layout) {
-  const word = value => lessonText(templateWords(value));
+  const word = value => {
+    const text = lessonText(templateWords(value));
+    return templateStyle === "mature" ? text.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]+ ?/gu, "") : text;
+  };
   return layout.flatMap(([kind, ...rest]) => {
     if (kind === "h") return [{ type: "heading", props: { level: 2 }, content: word(rest[0]) }];
     if (kind === "p") return [{ type: "paragraph", content: "" }];
-    if (kind === "say") return [{ type: "paragraph", props: plainTemplates ? {} : { backgroundColor: rest[0] }, content: word(rest[1]) }];
+    if (kind === "say") return [{ type: "paragraph", props: templateTint(rest[0], "gray"), content: word(rest[1]) }];
     if (kind === "check") return rest.map(text => ({ type: "checkListItem", content: word(text) }));
     if (kind === "list") return rest.map(text => ({ type: "bulletListItem", content: word(text) }));
     if (kind === "steps") return rest.map(text => ({ type: "numberedListItem", content: word(text) }));
     const header = rest[0].split(";").map(word), firstNames = rest[0].startsWith(" ");
-    const cell = (text, color) => ({ type: "tableCell", content: text, props: color && !plainTemplates ? { backgroundColor: color } : {} });
+    const cell = (text, color) => ({ type: "tableCell", content: text, props: color ? templateTint(color, "gray") : {} });
     return [{ type: "table", content: { type: "tableContent", headerRows: 1, ...(firstNames && { headerCols: 1 }), rows: [
       { cells: header.map((text, index) => cell(text, pastel[index % pastel.length])) },
       ...rest.slice(1).map(row => { const cells = row.split(";").map(word); return { cells: header.map((_, index) => cell(cells[index] || "")) }; }),
@@ -146,7 +177,10 @@ function layoutBlocks(layout) {
 
 function coverBanner(cover, className = "") {
   const banner = element("div", "", `cover-banner ${className}`.trim());
-  banner.dataset.tone = coverTones.includes(cover.tone) ? cover.tone : "sky";
+  banner.dataset.tone = [...coverTones, ...calmTones].includes(cover.tone) ? cover.tone : "sky";
+  banner.classList.toggle("cover-calm", calmTones.includes(cover.tone));
+  const line = /^line-/.test(cover.icon) && cover.icon.slice(5);
+  if (line && Object.hasOwn(coverLineIcons, line)) banner.append(workspaceIcon(line));
   if (Object.hasOwn(fluentIcons, cover.icon)) {
     const icon = document.createElement("img");
     icon.src = fluentIcons[cover.icon];
@@ -197,19 +231,27 @@ function editNoteCover(id) {
   $("notebookActions").open = false;
   const item = notebookItem(id);
   if (!item) return;
-  let cover = { tone: "sky", icon: "sparkles", ...item.cover };
+  let cover = { ...(templateStyle === "pretty" ? { tone: "sky", icon: "sparkles" } : { tone: "navy", icon: "line-file-text" }), ...item.cover };
   const preview = element("div", ""), tones = element("div", "", "cover-tones"), icons = element("div", "", "cover-icons");
   const draw = () => {
     preview.replaceChildren(coverBanner(cover));
     for (const choice of tones.children) choice.setAttribute("aria-pressed", String(choice.dataset.tone === cover.tone));
     for (const choice of icons.children) choice.setAttribute("aria-pressed", String(choice.dataset.icon === cover.icon));
   };
-  const toneNames = { sun: "阳光", sky: "天空", mint: "薄荷", rose: "玫瑰", lilac: "丁香", sand: "沙滩", ocean: "海洋", night: "夜空" };
-  for (const tone of coverTones) {
+  const toneNames = { sun: "阳光", sky: "天空", mint: "薄荷", rose: "玫瑰", lilac: "丁香", sand: "沙滩", ocean: "海洋", night: "夜空",
+    navy: "深蓝", ink: "墨色", slate: "石板灰", sage: "灰绿", wine: "酒红", clay: "陶土", stone: "米灰" };
+  for (const tone of [...calmTones, ...coverTones]) {
     const choice = button("", () => { cover = { ...cover, tone }; draw(); }, "cover-tone");
     choice.dataset.tone = tone;
     choice.setAttribute("aria-label", tr(toneNames[tone]));
     tones.append(choice);
+  }
+  for (const line of Object.keys(coverLineIcons)) {
+    const icon = `line-${line}`, choice = button("", () => { cover = { ...cover, icon }; draw(); }, "cover-icon");
+    choice.dataset.icon = icon;
+    choice.setAttribute("aria-label", line.replaceAll("-", " "));
+    choice.append(workspaceIcon(line));
+    icons.append(choice);
   }
   for (const [icon, source] of Object.entries(fluentIcons)) {
     const choice = button("", () => { cover = { ...cover, icon }; draw(); }, "cover-icon"), picture = document.createElement("img");

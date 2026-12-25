@@ -633,3 +633,24 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 .template-style button[aria-pressed="true"] { background: var(--sheet, white); font-weight: 700; box-shadow: 0 1px 4px #2336652b; }
 /* Pastel blocks stay light in the dark theme, so their words must be dark. */
 .dark-theme #notebookBlocks [data-background-color]:not([data-background-color="default"]) { color: #1d2742; }
+/* Calm covers */
+[data-tone="navy"] { --cover: linear-gradient(#2f4058, #2f4058); } [data-tone="ink"] { --cover: linear-gradient(#2d2f33, #2d2f33); }
+[data-tone="slate"] { --cover: linear-gradient(#56616e, #56616e); } [data-tone="sage"] { --cover: linear-gradient(#5f7263, #5f7263); }
+[data-tone="wine"] { --cover: linear-gradient(#6b3a43, #6b3a43); } [data-tone="clay"] { --cover: linear-gradient(#96634b, #96634b); }
+[data-tone="stone"] { --cover: linear-gradient(#81766a, #81766a); }
+.cover-calm, .cover-calm.cover-small { background: var(--cover); border-radius: 6px; }
+.cover-calm:not(.cover-small), .cover-banner.cover-calm:not(.cover-small) { height: 88px; }
+.cover-calm.cover-small { height: 52px; }
+.cover-banner > .workspace-icon { position: absolute; left: 18px; top: 50%; translate: 0 -50%; width: 34px; height: 34px; color: #ffffffe6; stroke-width: 1.3; }
+.cover-small > .workspace-icon { left: 12px; width: 24px; height: 24px; }
+.cover-calm > button { color: #ffffff; background: #ffffff24; border-radius: 6px; }
+.cover-icon .workspace-icon { width: 28px; height: 28px; color: var(--ink); stroke-width: 1.4; }
+#libraryDialog .cover-icon { display: grid; place-items: center; }
+/* A calm page is a plain sheet: no rings, narrow margin, book lettering for the title. */
+.book:has(#noteCover:not([hidden]) .cover-calm) { --margin: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--sheet, white); box-shadow: none; }
+.book:has(#noteCover:not([hidden]) .cover-calm)::before { display: none; }
+.book:has(#noteCover:not([hidden]) .cover-calm) #noteCover { margin-inline: -14px 0; }
+.book:has(#noteCover:not([hidden]) .cover-calm) .bn-editor h1.bn-inline-content { font-family: Georgia, "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif; font-size: 28px; font-weight: 600; }
+.book:has(#noteCover:not([hidden]) .cover-calm) .bn-editor [data-content-type="heading"][data-level="2"] .bn-inline-content { font-size: 17px; }
+.book:has(#noteCover:not([hidden]) .cover-calm) .bn-editor .bn-block-content[data-background-color] { border-radius: 4px; }
+.template-style button { padding-inline: 14px; }

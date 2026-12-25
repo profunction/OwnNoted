@@ -137,7 +137,7 @@ function templateBlocks(template) {
     });
   }
   for (const [index, [label]] of template.sections.entries()) {
-    blocks.push({ type: "heading", props: { level: 2, ...(!plainTemplates && { backgroundColor: pastel[index % pastel.length] }) }, content: lessonText(label) }, { type: "paragraph", content: "" });
+    blocks.push({ type: "heading", props: { level: 2, ...templateTint(pastel[index % pastel.length]) }, content: lessonText(label) }, { type: "paragraph", content: "" });
   }
   return blocks;
 }
@@ -148,7 +148,7 @@ async function createTemplateNote(title, body, richBlocks, templateId, cover) {
   const note = { id, kind: 0, title, body, created: Date.now(), folder: selectedNoteFolder || "" };
   if (richBlocks) note.richBlocks = richBlocks;
   if (templateId) note.templateId = templateId;
-  if (cover && !plainTemplates) note.cover = { ...cover };
+  if (cover) note.cover = cover;
   if (!(await change(data => data.items.unshift(note)))) return false;
   goToNote(id);
   return true;
@@ -195,7 +195,7 @@ async function openNoteTemplate(template) {
     return true;
   }
   const blocks = templateBlocks(template);
-  return createTemplateNote(lessonText(template.name), blockText(blocks).slice(1).join("\n"), blocks, template.id, template.cover);
+  return createTemplateNote(lessonText(template.name), blockText(blocks).slice(1).join("\n"), blocks, template.id, templateCover(template));
 }
 
 function noteTemplateGallery(status) {
@@ -210,7 +210,7 @@ function noteTemplateGallery(status) {
   for (const [id, name] of [["", "全部"], ["study", "学习"], ["work", "工作"], ["personal", "生活"]]) {
     category.add(new Option(tr(name), id));
   }
-  const makeTiles = () => noteTemplates.map(template => {
+  const makeTiles = () => templatesInOrder().map(template => {
     const title = lessonText(template.name);
     const tile = button("", async () => {
       tile.disabled = true;
@@ -218,9 +218,9 @@ function noteTemplateGallery(status) {
       tile.disabled = false;
       if (!saved) status.textContent = tr("保存失败，请重试");
     }, "note-template-tile");
-    const picture = template.whiteboard || template.blank || (plainTemplates && !template.layout) ? templatePreview(template) : layoutPreview(template);
+    const picture = template.whiteboard || template.blank || (templateStyle === "plain" && !template.layout) ? templatePreview(template) : layoutPreview(template);
     picture.setAttribute("aria-hidden", "true");
-    tile.append(...(plainTemplates ? [] : [coverBanner(template.cover, "cover-small")]), element("strong", title), picture);
+    tile.append(...(templateStyle === "plain" ? [] : [coverBanner(templateCover(template), "cover-small")]), element("strong", title), picture);
     return { tile, category: template.category, text: [...template.name, ...template.sections.flat(2)].join(" ").toLowerCase() };
   });
   let tiles = makeTiles();
