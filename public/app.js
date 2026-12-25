@@ -492,6 +492,10 @@ $("ring").oncancel = (e) => {
   e.preventDefault();
   $("dismiss").click();
 };
+// Runs four times a second, so it only touches the page when a text really changes.
+function setText(target, text) {
+  if (target.textContent !== text) target.textContent = text;
+}
 function display() {
   if (!state) return;
   const t = state.timer;
@@ -500,20 +504,18 @@ function display() {
     : t
       ? Math.max(0, Math.ceil((t.end ? t.end - Date.now() : t.left) / 1000))
       : 1500;
-  $("clock").textContent = pad(Math.floor(secs / 60)) + ":" + pad(secs % 60);
-  $("target").textContent =
-    t?.title ||
+  setText($("clock"), pad(Math.floor(secs / 60)) + ":" + pad(secs % 60));
+  setText($("target"), t?.title ||
     tr({ focus: "自由专注", reward: "自由时间 · 休息一下", alarm: "小睡闹钟" }[
       t?.mode
-    ] || "选择一件事，专心做完它");
-  $("start").textContent = !t ? tr("开始专注") : t.end ? tr("暂停") : tr("继续");
-  document.querySelector(".focus small").textContent = t
+    ] || "选择一件事，专心做完它"));
+  setText($("start"), !t ? tr("开始专注") : t.end ? tr("暂停") : tr("继续"));
+  setText(document.querySelector(".focus small"), t
     ? { focus: tr("专注"), reward: tr("休息"), alarm: tr("闹钟") }[t.mode]
-    : tr("25 分钟");
-  $("warning").textContent =
-    t && audio?.state !== "running"
+    : tr("25 分钟"));
+  setText($("warning"), t && audio?.state !== "running"
       ? tr("请点击试听启用声音，保持页面开启")
-      : tr("请保持页面开启，锁屏可能延迟响铃");
+      : tr("请保持页面开启，锁屏可能延迟响铃"));
   if (t?.fired && t.end === mutedEnd && !saving && Date.now() > retryAfter) {
     retryAfter = Date.now() + 3000;
     change((s) => (s.timer = null));

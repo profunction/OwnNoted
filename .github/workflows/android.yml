@@ -58,6 +58,8 @@ jobs:
           arch: x86_64
           profile: pixel_7
           disable-animations: true
+          # With two cores the newest Android waited for the processor eight times longer than it ran.
+          cores: 4
           ram-size: 4096M
           disk-size: 8192M
           # The newest emulators stop working while pictures are taken with the usual graphics setting.
