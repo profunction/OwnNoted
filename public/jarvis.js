@@ -99,7 +99,7 @@ async function actOnJarvis(plan) {
       const kept = await flushNotebook() && await undoPlan(jarvisUndo.plan);
       if (kept === false) return jarvisSay("撤销失败，请再试一次。", "That could not be undone. Please try again.");
       jarvisUndo = null;
-      return kept ? jarvisSay(`已撤销，有${kept}条后来改过，我没有动。`, `Undone, except ${kept} that changed since.`) : jarvisSay("已撤销，待办回到原来的样子。", "Undone. Your tasks are as they were.");
+      return kept ? jarvisSay(`已撤销，有${kept}条后来改过，我没有动。`, `Undone, except ${kept} that changed since.`) : jarvisSay("已撤销，回到原来的样子。", "Undone. Everything is as it was.");
     }
     const { id, added, date } = jarvisUndo, changed = jarvisSay("这条记录后来改过，我没有删除。请打开它处理。", "That entry has changed since, so I left it alone. Please open it to edit or delete it.");
     if (!await flushNotebook()) return jarvisSay("撤销失败，请再试一次。", "That could not be undone. Please try again.");
@@ -164,6 +164,38 @@ async function actOnJarvis(plan) {
     }
     await jarvisAdd({ kind: 2, title: plan.title, date: plan.date, time, duration });
     return jarvisSay(`已安排：${jarvisDay(plan.date)}${jarvisTime(time)}，${plan.title}。`, `Scheduled ${plan.title} ${jarvisDay(plan.date)} at ${time}.`);
+  }
+  if (type === "events") {
+    const wanted = [...plan.entries].sort((a, b) => a.date.localeCompare(b.date) || a.minute - b.minute), done = [], taken = [];
+    // Two things at the same moment share one entry.
+    for (let index = wanted.length - 1; index > 0; index--) {
+      const [first, second] = [wanted[index - 1], wanted[index]];
+      if (first.date !== second.date || first.minute !== second.minute) continue;
+      first.title += jarvisSay("、", ", ") + second.title;
+      wanted.splice(index, 1);
+    }
+    const saved = await changeSoon(data => {
+      done.length = taken.length = 0;
+      wanted.forEach((entry, index) => {
+        const next = wanted[index + 1], room = next?.date === entry.date ? next.minute - entry.minute : 1440 - entry.minute;
+        const duration = Math.min(Math.max(5, Math.round(entry.duration || 30)), Math.max(room, 1)), end = entry.minute + duration;
+        const busy = data.items.find(item => item.date === entry.date && item.time && !done.some(({ id }) => id === item.id) &&
+          mins(item.time) < end && entry.minute < mins(item.time) + durationOf(item));
+        if (busy) { taken.push({ ...entry, busy: busy.title }); return; }
+        const item = { id: crypto.randomUUID(), kind: 2, title: entry.title, body: "", created: Date.now(), folder: "", date: entry.date, time: hhmm(entry.minute), duration, done: "", photos: [], project: "" };
+        data.items.unshift(item);
+        done.push({ id: item.id, item, before: null, after: JSON.stringify(item) });
+      });
+    });
+    if (!saved) return jarvisSay("保存失败，请再说一次。", "That could not be saved. Please say it again.");
+    let day = "";
+    const list = done.map(({ item }) => {
+      const name = item.date === day ? "" : jarvisDay(day = item.date);
+      return jarvisSay(`${name}${jarvisTime(item.time)}，${item.title}`, `${name && name + " "}${item.time}, ${item.title}`);
+    }).join(jarvisSay("；", "; "));
+    if (done.length) jarvisUndo = { plan: done };
+    return (done.length ? jarvisSay(`已安排${done.length}件：${list}。`, `Scheduled ${done.length}: ${list}.`) : "") + taken.map(entry =>
+      jarvisSay(`${jarvisTime(hhmm(entry.minute))}的「${entry.title}」没有加，因为撞到「${entry.busy.slice(0, 20)}」。`, ` "${entry.title}" at ${hhmm(entry.minute)} was left out because of "${entry.busy.slice(0, 30)}".`)).join("");
   }
   if (type === "agenda") {
     const events = state.items.filter(item => item.date === plan.date && item.time && item.kind === 2)

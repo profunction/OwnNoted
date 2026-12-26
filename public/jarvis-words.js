@@ -21,7 +21,7 @@ function jarvisWhen(sentence, now = new Date()) {
     .replace(new RegExp(`\\b(in|for) (${word})(?= (?:minutes?|hours?)\\b)`, "gi"), (_, first, count) => `${first} ${value(count)}`)
     .replace(/\b(in|for) an hour and a half\b/gi, "$1 90 minutes")
     .replace(/(周|星期|礼拜|(?<!礼)拜)([1-6])(?!\d|[点:：])/g, (_, name, day) => name + "日一二三四五六"[day]);
-  let rest = sentence, date = "", minute = null, duration = 0;
+  let rest = sentence, date = "", minute = null, duration = 0, bare = false;
   const take = (pattern, use) => {
     const match = rest.match(pattern);
     if (!match || use(match) === false) return false;
@@ -41,7 +41,7 @@ function jarvisWhen(sentence, now = new Date()) {
   }) || take(/\bin (\d+|an?|half an) (minutes?|hours?|hour)\b/i, ([, amount, unit]) => {
     const count = /half/i.test(amount) ? 0.5 : /^an?$/i.test(amount) ? 1 : Number(amount);
     afterNow(count * (/hour/i.test(unit) ? 60 : 1));
-  })) return { title: rest, date, minute, duration, relative: true };
+  })) return { title: rest, date, minute, duration, relative: true, dated: true };
 
   take(new RegExp(`(半|${spokenNumber})个?(半)?(分钟|小时|钟头)`), ([, half, amount, extra, unit]) => {
     duration = ((half === "半" ? 0.5 : jarvisNumber(amount)) + (extra ? 0.5 : 0)) * (unit === "分钟" ? 1 : 60);
@@ -103,6 +103,7 @@ function jarvisWhen(sentence, now = new Date()) {
     });
   const settle = (hour, extra, name) => {
     if (hour > 24 || extra > 59) return false;
+    bare = (!name || name === "24") && hour > 0 && hour <= 12;
     if (/晚/.test(name) && (hour === 12 || hour > 0 && hour < 4)) {
       // "Tonight at twelve" is the start of the next day.
       hour %= 12;
@@ -132,13 +133,14 @@ function jarvisWhen(sentence, now = new Date()) {
     if (end > minute) { duration = end - minute; rest = until[1] + rest.slice(until[0].length); }
   }
   if (minute === null) take(/中午|\bat noon\b/i, () => { minute = 720; });
+  const dated = Boolean(date);
   if (minute !== null && !date) date = later(minute <= now.getHours() * 60 + now.getMinutes() ? 1 : 0);
-  return { title: rest.replaceAll("\uE000", "点"), date, minute, duration };
+  return { title: rest.replaceAll("\uE000", "点"), date, minute, duration, dated, bare };
 }
 
 function jarvisTitle(text) {
   return text.replace(/(?<!\d)[,.]+|[,.]+(?!\d)|[，。!！?？、]+/g, " ").replace(/\s+/g, " ").trim()
-    .replace(/^(?:(?:请|帮我|麻烦你?|我要|我想|我|要|在|有个?(?!时间|空)|的|到|去做|安排|新增|添加|加上?|一个|日程|to|that|please|schedule|add|(?:an? )?event(?= ))\s*)+/i, "")
+    .replace(/^(?:(?:请|帮我|麻烦你?|我要|我想|我|要|在|有个?(?!时间|空)|的|到(?=\s)|去做|安排|新增|添加|加上?|一个|日程|to|that|please|schedule|add|(?:an? )?event(?= ))\s*)+/i, "")
     .replace(/\s*(?:的)?(?:提醒我|安排|日程|吧|一下|\b(?:on|at))$/i, "").trim() || "";
 }
 
@@ -173,6 +175,65 @@ function jarvisRepeat(text, now) {
   }
   return null;
 }
+
+// "At 8 fetch the car, 9 reach Bugis, 9:30 work" is several entries. Returns null unless at least two parts have their own time.
+const CLOCK_START = new RegExp(`(?:(?:今天?|明天?|后天|大后天)的?\\s*)?(?:凌晨|清晨|早上|早晨|早|上午|中午|下午|傍晚|晚上|晚)?\\s*(?:(?<!\\d)\\d{1,2}[:：]\\d{2}|(?<![\\d零〇一二两三四五六七八九十百])${spokenNumber}[点时])|\\b(?:at )?\\d{1,2}(?::\\d{2})? ?(?:am|pm)\\b|\\bat \\d{1,2}\\b`, "gi");
+function jarvisDayList(text, now) {
+  const pieces = [];
+  for (const part of text.split(/[，,。；;、\n]+|然后|接着|之后再|还有|\b(?:and )?then\b|\bafter that\b/i)) {
+    let from = 0, end = -1;
+    for (const match of part.matchAll(CLOCK_START)) {
+      // "9点到11点" is one stretch of time.
+      const range = end >= 0 && /^(?:半|[一三]刻|\d{1,2}分?|钟|整|\s)*(?:到|至|-|–|~|to|until|till)\s*$/i.test(part.slice(end, match.index));
+      if (end >= 0 && !range) { pieces.push(part.slice(from, match.index)); from = match.index; }
+      end = match.index + match[0].length;
+    }
+    pieces.push(part.slice(from));
+  }
+  const command = /(?:请|帮我|你)*(?:安排|规划|计划|排)(?:一?下|好)*(?:我的?|的)*(?:时间表?|行程|日程|一天)?|(?:我的?|的)*(?:行程|日程|时间表|安排)(?:是|有|如下)*[:：]?|(?:please )?(?:plan|schedule) (?:it|them|these|my day)(?: for me)?/gi;
+  const found = [];
+  let before = "", day = "";
+  for (const piece of pieces) {
+    const when = jarvisWhen(piece.replace(/(?:请|帮我)?(?:提醒我?(?:一下)?|记得|别忘了?)|叫我(?=\S)|\bremind me(?: to)?\b/gi, " "), now), last = found.at(-1);
+    if (when.minute !== null) {
+      if (when.dated) day = when.date;
+      found.push({ ...when, date: day, title: `${before} ${when.title}` });
+      before = "";
+      continue;
+    }
+    const words = when.title.replace(command, " ").trim();
+    if (when.date && !words) { day = when.date; continue; }
+    if (last && !when.date) last.title += " " + words;
+    else { if (when.date) day = when.date; before += " " + words; }
+  }
+  if (found.length < 2) return null;
+  for (const entry of found) entry.title = jarvisTitle(entry.title);
+  // In "三点去七点便利店" the second time is part of a name.
+  if (found.some(entry => !entry.title || /^(?:去|到|在|跟|和|去到)$/.test(entry.title))) return null;
+  // After eight in the evening, "nine" is nine in the evening.
+  const inOrder = first => {
+    let earlier = null;
+    return found.map(entry => {
+      let minute = entry.minute;
+      const choices = [minute % 720, minute % 720 + 720];
+      if (entry.bare && earlier?.date === entry.date) minute = choices.find(choice => choice > earlier.minute) ?? minute;
+      else if (entry.bare && first && !earlier) minute = choices[1];
+      else if (entry.bare && !earlier && /起床|早餐|早饭|晨|\bwake|breakfast/i.test(entry.title)) minute = choices[0];
+      return (earlier = { ...entry, minute });
+    });
+  };
+  const today = iso(now), nowMinute = now.getHours() * 60 + now.getMinutes();
+  const over = list => list.filter(entry => !entry.date || entry.date === today).every(entry => entry.minute <= nowMinute);
+  let list = inOrder(false);
+  // Everything over already means the evening, or tomorrow when no day was said.
+  if ((!found[0].date || found[0].date === today) && over(list)) {
+    const evening = inOrder(true);
+    if (!over(evening)) list = evening;
+    else if (!found[0].date) return { type: "events", entries: list.map(entry => dayEntry(entry, addDays(today, 1))) };
+  }
+  return { type: "events", entries: list.map(entry => dayEntry(entry, today)) };
+}
+const dayEntry = ({ title, date, minute, duration }, day) => ({ title, date: date || day, minute, duration });
 
 // The first rule that matches wins, so notes come before everything they might mention.
 const FILLER = /^(?:(?:嗯+|呃+|啊|哦|那个|就是|请问?|麻烦你?|(?:你?(?:可不可以|可以|能不能|能))?帮我|你?可以(?=提醒)|um+|uh+|please|(?:can|could) you)\s*)+/i;
@@ -227,6 +288,8 @@ function understandJarvis(spoken, now = new Date()) {
   const reminds = asked || /提醒我|remind/i.test(text);
   if (NOT_NEW.test(text)) return { type: "unknown", text, change: true };
   if (!reminds && (QUESTION.test(text) || PAST.test(text))) return { type: "unknown", text };
+  const several = jarvisDayList(text, now);
+  if (several) return several;
   const reminder = text.match(/(?:(?:can|could) you )?\bremind\s*(?:me|我)(?: to\b)?|(?:请|帮我)?(?:提醒我?(?:一下)?|记得|别忘了?)|叫我(?=\S)|^(?:添加|新增|加)?(?:到|一?个)?待办(?:事项)?|^add (?:a )?(?:to[- ]?do|task)/i);
   const plain = reminder ? text.replace(reminder[0], " ") : text;
   const when = jarvisWhen(plain, now), title = jarvisTitle(when.title);

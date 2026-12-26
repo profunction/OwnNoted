@@ -36,12 +36,12 @@ jobs:
           MACH: ${{ matrix.machine }}
         run: |
           set -eu
-          archive="dist/OwnNoted-0.9.1-Mac-${ARCH}.zip"
+          archive="dist/OwnNoted-0.9.2-Mac-${ARCH}.zip"
           ditto -xk "$archive" verified
           app="verified/OwnNoted.app"
           codesign --verify --deep --strict "$app"
           test "$(lipo -archs "$app/Contents/MacOS/Electron")" = "$MACH"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "0.9.1"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "0.9.2"
           "$app/Contents/MacOS/Electron" --user-data-dir="$RUNNER_TEMP/ownnoted-057" --remote-debugging-port=9322 --use-angle=swiftshader --enable-unsafe-swiftshader >desktop.log 2>&1 &
           app_pid=$!
           trap 'tail -60 desktop.log; kill "$app_pid" || true' EXIT
@@ -69,9 +69,9 @@ jobs:
       - name: Keep the verified Mac app with this run
         uses: actions/upload-artifact@v4
         with:
-          name: OwnNoted-0.9.1-Mac-${{ matrix.arch }}
+          name: OwnNoted-0.9.2-Mac-${{ matrix.arch }}
           path: |
-            dist/OwnNoted-0.9.1-Mac-${{ matrix.arch }}.zip
+            dist/OwnNoted-0.9.2-Mac-${{ matrix.arch }}.zip
           compression-level: 0
           if-no-files-found: error
       - name: Publish the verified Mac download
@@ -79,10 +79,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ARCH: ${{ matrix.arch }}
         run: |
-          archive="dist/OwnNoted-0.9.1-Mac-${ARCH}.zip"
+          archive="dist/OwnNoted-0.9.2-Mac-${ARCH}.zip"
           shasum -a 256 "$archive"
-          if gh release view v0.9.1 >/dev/null 2>&1; then
-            gh release upload v0.9.1 "$archive"
+          if gh release view v0.9.2 >/dev/null 2>&1; then
+            gh release upload v0.9.2 "$archive"
           else
-            echo "::notice::Create the v0.9.1 release and rerun this job to publish. The files are attached to this run."
+            echo "::notice::Create the v0.9.2 release and rerun this job to publish. The files are attached to this run."
           fi
