@@ -424,8 +424,13 @@ $("notebookAlarmClear").onclick = () => {
 $("notebookAlarmCancel").onclick = () => $("notebookAlarmDialog").close();
 setInterval(() => {
   if (!state || document.querySelector("dialog[open]")) return;
-  const item = state.items.map(entry => notebookItem(entry.id)).find(entry => entry.alarmAt && entry.alarmAt <= Date.now());
-  if (!item) return;
+  // This runs every second, so it looks at each entry once.
+  const now = Date.now(), due = state.items.find(entry => {
+    const { alarmAt } = { alarmAt: entry.alarmAt, ...notebookPatches.get(entry.id)?.fields };
+    return alarmAt && alarmAt <= now;
+  });
+  if (!due) return;
+  const item = notebookItem(due.id);
   queueNotebookSave(item.id, { alarmAt: null });
   $("notebookRingText").textContent = item.title;
   $("notebookRing").showModal();

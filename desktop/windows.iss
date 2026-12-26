@@ -1,5 +1,5 @@
 #define AppName "OwnNoted"
-#define AppVersion "0.9.3"
+#define AppVersion "0.9.4"
 #define AppExe "OwnNoted.exe"
 
 [Setup]

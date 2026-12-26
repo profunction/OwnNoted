@@ -181,3 +181,5 @@
 @media (max-width: 680px) { #notebookDate { display: none; } }
 /* Blurring the whole page behind a window is too much work for a phone. */
 @media (max-width: 680px) { dialog::backdrop { backdrop-filter: none; background: #14203a99; } }
+/* Cards outside the screen are not drawn. */
+@media (max-width: 680px) { #content > .row.card { content-visibility: auto; contain-intrinsic-size: auto 163px; } }

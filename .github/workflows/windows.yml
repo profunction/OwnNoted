@@ -35,7 +35,7 @@ jobs:
         shell: pwsh
         run: |
           $install = Join-Path $env:RUNNER_TEMP 'OwnNoted Installed'
-          $setup = Resolve-Path 'dist/OwnNoted-0.9.3-Windows-x64-Setup.exe'
+          $setup = Resolve-Path 'dist/OwnNoted-0.9.4-Windows-x64-Setup.exe'
           $result = Start-Process $setup -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$install`"" -PassThru -Wait
           if ($result.ExitCode -ne 0) { throw "Installation failed with exit code $($result.ExitCode)" }
 
@@ -72,7 +72,7 @@ jobs:
           }
 
           $portable = Join-Path $env:RUNNER_TEMP 'portable'
-          Expand-Archive 'dist/OwnNoted-0.9.3-Windows-x64-Portable.zip' $portable
+          Expand-Archive 'dist/OwnNoted-0.9.4-Windows-x64-Portable.zip' $portable
           foreach ($relative in @('OwnNoted.exe', 'resources/app/main.cjs', 'resources/app/model/base-encoder.int8.onnx', 'resources/app/node_modules/sherpa-onnx-win-x64/onnxruntime.dll')) {
             $installedHash = (Get-FileHash (Join-Path $install $relative)).Hash
             $portableHash = (Get-FileHash (Join-Path "$portable/OwnNoted" $relative)).Hash
@@ -81,10 +81,10 @@ jobs:
       - name: Keep the verified Windows downloads with this run
         uses: actions/upload-artifact@v4
         with:
-          name: OwnNoted-0.9.3-Windows-x64
+          name: OwnNoted-0.9.4-Windows-x64
           path: |
-            dist/OwnNoted-0.9.3-Windows-x64-Setup.exe
-            dist/OwnNoted-0.9.3-Windows-x64-Portable.zip
+            dist/OwnNoted-0.9.4-Windows-x64-Setup.exe
+            dist/OwnNoted-0.9.4-Windows-x64-Portable.zip
           compression-level: 0
           if-no-files-found: error
       - name: Publish the verified Windows downloads
@@ -92,10 +92,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v0.9.3 *> $null
+          gh release view v0.9.4 *> $null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload v0.9.3 dist/OwnNoted-0.9.3-Windows-x64-Setup.exe dist/OwnNoted-0.9.3-Windows-x64-Portable.zip
+            gh release upload v0.9.4 dist/OwnNoted-0.9.4-Windows-x64-Setup.exe dist/OwnNoted-0.9.4-Windows-x64-Portable.zip
             exit $LASTEXITCODE
           }
-          Write-Host "::notice::Create the v0.9.3 release and rerun this job to publish. The files are attached to this run."
+          Write-Host "::notice::Create the v0.9.4 release and rerun this job to publish. The files are attached to this run."
           exit 0
