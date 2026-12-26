@@ -1,0 +1,82 @@
+name: Compare versions on Android 16
+on:
+  push:
+    branches: [ownnoted-057, claude/great-hamilton-poana9]
+    paths: ['.github/workflows/android-compare.yml']
+permissions:
+  contents: read
+env:
+  PYTHONUNBUFFERED: "1"
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [36]
+        # The last version that passed, the present one, and one that does not draw the page behind the entry window.
+        version: [passed, present, hidden]
+        round: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ matrix.version == 'passed' && '2c246a63575681ddef1baa92fb935faf2fbb363d' || '98232ffc67d2641c50c449a5e8d9c40a90366d27' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Leave out the page behind the entry window
+        if: matrix.version == 'hidden'
+        run: echo '@media (max-width:680px){:root:has(dialog[open]) body>main{visibility:hidden}}' >> public/phone.css
+      - name: Build the app
+        run: |
+          python offline/build.py
+          gradle -p android assembleDebug assembleRelease --no-daemon --console=plain
+          ls -l android/app/build/outputs/apk/*/
+      - name: Allow emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          pip install websockets==15.0.1
+      - name: Test on an emulator
+        env:
+          NO_PICTURES: ${{ matrix.api > 34 && '1' || '' }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          # With two cores the newest Android waited for the processor eight times longer than it ran.
+          cores: 4
+          ram-size: 4096M
+          disk-size: 8192M
+          # The newest emulators stop working while pictures are taken with the usual graphics setting.
+          emulator-options: -no-window -gpu ${{ matrix.api > 34 && 'swangle_indirect' || 'swiftshader_indirect' }} -no-snapshot -noaudio -no-boot-anim
+          script: |
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            python android/test_${{ matrix.api == 26 && 'old' || 'app' }}.py
+            ${{ matrix.api == 34 && 'python android/test_ai.py' || 'true' }}
+            ${{ matrix.api == 34 && 'python android/test_ear.py' || 'true' }}
+            python android/test_stress.py
+      - name: Say why the emulator stopped
+        if: failure()
+        run: free -m; df -h /; sudo dmesg | tail -25; pgrep -af qemu | cut -c1-200 || echo "The emulator is gone"
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: OwnNoted-Android-compare-${{ matrix.version }}-${{ matrix.round }}
+          path: |
+            *.png
+            crash-log.txt
