@@ -40,6 +40,18 @@ js("jarvisMic.click(); jarvisDialog.close(); 1")
 assert "FATAL" not in adb("logcat", "-d", "-s", "AndroidRuntime:E")
 print("Offline speech OK")
 
+# Talking while an answer is read aloud stops it.
+adb("shell", f"cat /data/local/tmp/speech.pcm | run-as {APP} sh -c 'cat > files/speech.pcm'")
+js("change(data => { data.items = []; }).then(() => { openJarvis(); voiceSwitch(true); answerJarvis('这是一个很长的回答。'.repeat(20)); }); 1")
+try:
+    wait("state.items.some(item => item.kind === 2 && item.time === '15:00')", 40)
+except BaseException:
+    report()
+    print("Over:", js("[jarvisOrb.dataset.state, jarvisStatus.textContent, jarvisLog.innerText].join(' | ')"))
+    raise
+print("Talking over an answer OK")
+js("jarvisDialog.close(); 1")
+
 # A meeting is written down until it is finished, also when the app is left in between.
 adb("shell", f"cat /data/local/tmp/speech.pcm | run-as {APP} sh -c 'cat > files/speech.pcm'")
 js("startMeetingRecord(''); 1")

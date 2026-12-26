@@ -117,6 +117,15 @@ class PhoneBridge {
     }
 
     @JavascriptInterface
+    public void listenOver(String id, String language) {
+        onScreen(() -> app.listenOver(language, new Listener.Result() {
+            @Override public void part(String text) { run("ownNotedHeard(" + JSONObject.quote(text) + ")"); }
+            @Override public void volume(float level) { }
+            @Override public void end(boolean ok, String value) { reply(id, ok, value); }
+        }));
+    }
+
+    @JavascriptInterface
     public void recordMeeting(String id) {
         onScreen(() -> app.recordMeeting(new Listener.Result() {
             @Override public void part(String text) { run("ownNotedSentence(" + JSONObject.quote(text) + ")"); }

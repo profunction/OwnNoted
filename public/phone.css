@@ -113,6 +113,7 @@
 .jarvis-examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: auto 0; }
 #jarvisForm { display: flex; gap: 8px; width: 100%; }
 /* The voice switch */
+#jarvisDialog #jarvisHush { min-height: 40px; margin-inline-start: 10px; padding: 0 14px; font-size: 14px; }
 #jarvisDialog #jarvisMic { grid-row: 4; -webkit-tap-highlight-color: transparent; display: flex; align-items: center; gap: 11px; min-height: 54px; padding: 0 10px 0 18px; border-radius: 27px; font-size: 16px; font-weight: 600; }
 #jarvisDialog #jarvisMic[hidden], .phone-typing #jarvisMic { display: none !important; }
 #jarvisMic svg { width: 24px; height: 24px; }

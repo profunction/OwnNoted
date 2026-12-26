@@ -39,6 +39,13 @@ function jarvisState(name, text) {
   jarvisOrb.style.removeProperty("--voice");
   starSky.changed();
   $("jarvisStatus").textContent = text;
+  if (name === "speaking") {
+    const hush = element("button", jarvisSay("停止朗读", "Stop reading"));
+    hush.id = "jarvisHush";
+    hush.type = "button";
+    hush.onclick = () => { interruptJarvis(); jarvisState("idle", voiceIdle()); };
+    $("jarvisStatus").append(hush);
+  }
   // Whatever was going on is over, so the conversation continues.
   if (name === "idle") voiceAgain(300);
 }
@@ -295,6 +302,7 @@ function jarvisOffer(text) {
   jarvisLog.append(row);
 }
 
+const speakingNote = () => voiceOn && window.ownNotedEar?.status().state === "ready" ? jarvisSay("正在回答，你可以直接插话", "Speaking. Just talk to interrupt") : jarvisSay("正在回答", "Speaking");
 // Says why an answer stays silent, once each time the assistant is opened.
 let silenceExplained = false;
 function explainSilence(text) {
@@ -322,16 +330,77 @@ function speakJarvis(text) {
       resolve();
     };
     window.speechSynthesis.speak(speech);
+    listenOverAnswer(text);
     // Never wait forever for a voice that does not report back.
     setTimeout(resolve, 4000 + text.length * 450);
   });
 }
+
+// While an answer is read aloud the microphone also hears the phone itself. Words that sound like the answer are its own voice.
+const plainSound = sound => sound.replace(/^([zcs])h/, "$1").replace(/ng$/, "n");
+function soundsOf(text) {
+  const words = [...text.matchAll(/\p{Script=Han}|[a-z']+|\d+/giu)].map(match => ({ sound: match[0].toLowerCase(), at: match.index }));
+  const letters = words.filter(word => /\p{Script=Han}/u.test(word.sound));
+  if (letters.length) {
+    PinyinPro.pinyin(letters.map(word => word.sound).join(""), { toneType: "none", type: "array" })
+      .forEach((sound, index) => { if (letters[index]) letters[index].sound = plainSound(sound); });
+  }
+  return words;
+}
+const HUSH = /停|等一下|等等|别[说念读讲]|不要再?[说念读讲]|安静|闭嘴|够了|\b(?:stop|wait|quiet|enough|shut up)\b/i;
+const ONLY_HUSH = /^(?:好了?|ok|okay)?[\s,，]*(?:你?先?停(?:一下|下来?|止)?|等一下|等等|别[说念读讲]了?|不要再?[说念读讲]了?|安静(?:一下)?|闭嘴|够了|stop(?: it| talking| reading)?|wait|(?:be )?quiet|(?:that'?s )?enough|shut up)[\s,，。.!！]*(?:了|吧|谢谢|please)?[。.!！]*$/i;
+// Returns what the person said, or "" while only the answer itself was heard.
+function saidOver(heard, answer) {
+  const own = new Set(), sounds = soundsOf(answer).map(word => word.sound), words = soundsOf(heard);
+  sounds.forEach((sound, index) => own.add(`${sound} ${sounds[index + 1]}`));
+  const known = words.map((word, index) => own.has(`${words[index - 1]?.sound} ${word.sound}`) || own.has(`${word.sound} ${words[index + 1]?.sound}`));
+  const quiet = heard.match(HUSH);
+  if (quiet && !HUSH.test(answer)) return known.slice(0, 3).every(Boolean) && words.length > 3 ? heard.slice(quiet.index) : heard;
+  let start = -1, length = 0;
+  const mostlyNew = known.filter(echo => !echo).length >= words.length * 0.4;
+  known.forEach((echo, index) => {
+    length = echo ? 0 : length + 1;
+    if (start < 0 && length >= (mostlyNew ? 3 : 4)) start = index - length + 1;
+  });
+  if (start < 0) return "";
+  // Only a real stretch of the answer in front is cut away.
+  return known.slice(0, start).filter(Boolean).length >= 3 ? heard.slice(words[start].at) : heard;
+}
+async function listenOverAnswer(answer) {
+  if (!voiceOn || !window.ownNotedListenOver || ownNotedEar.status().state !== "ready" || meetingBusy()) return;
+  let run = jarvisRun, caught = false;
+  try { await loadExtra("pinyin.js"); } catch { return; }
+  const notice = text => {
+    const said = caught ? saidOver(text, answer) || text : saidOver(text, answer);
+    if (!said) return "";
+    if (!caught) {
+      caught = true;
+      run = ++jarvisRun;
+      stopPhoneAI();
+      window.speechSynthesis.cancel();
+      jarvisState("listening", said);
+    } else $("jarvisStatus").textContent = said;
+    return said;
+  };
+  while (run === jarvisRun && (caught || jarvisOrb.dataset.state === "speaking")) {
+    let heard;
+    try { heard = await window.ownNotedListenOver(jarvisLanguage === "zh" ? "zh-CN" : "en-US", part => { if (run === jarvisRun) notice(part); }); } catch {
+      if (caught && run === jarvisRun) jarvisState("idle", voiceIdle());
+      return;
+    }
+    if (run !== jarvisRun) return;
+    const said = notice(heard);
+    if (!said) continue;
+    if (ONLY_HUSH.test(said.trim())) { jarvisLine("jarvis-heard", said); jarvisState("idle", voiceIdle()); } else handleJarvis(said);
+    return;
+  }
+}
 async function answerJarvis(text) {
   const run = ++jarvisRun;
-  // It must not hear its own answer.
+  // The usual listening would take the answer for a question.
   window.ownNotedStopListening?.();
   jarvisLine("jarvis-reply", text);
-  jarvisState("speaking", jarvisSay("正在回答", "Speaking"));
+  jarvisState("speaking", speakingNote());
   await speakJarvis(text);
   if (run === jarvisRun) jarvisState("idle", voiceIdle());
   return run === jarvisRun;

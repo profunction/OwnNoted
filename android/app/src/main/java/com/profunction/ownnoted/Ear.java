@@ -5,6 +5,7 @@ import android.content.pm.ApplicationInfo;
 import android.media.AudioFormat;
 import android.media.AudioRecord;
 import android.media.MediaRecorder;
+import android.media.audiofx.AcousticEchoCanceler;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
@@ -58,7 +59,15 @@ final class Ear {
     void start(String language, Listener.Result result, Runnable otherwise) {
         stop();
         main.removeCallbacks(rest);
-        session = new Session(language.startsWith("zh") ? "zh" : "en", false, result, otherwise);
+        session = new Session(language.startsWith("zh") ? "zh" : "en", false, false, result, otherwise);
+        work.execute(session);
+    }
+
+    /** Listens while the phone is reading aloud, with the phone's own voice taken out as far as it can. */
+    void startOver(String language, Listener.Result result) {
+        stop();
+        main.removeCallbacks(rest);
+        session = new Session(language.startsWith("zh") ? "zh" : "en", false, true, result, () -> result.end(false, "service"));
         work.execute(session);
     }
 
@@ -66,7 +75,7 @@ final class Ear {
     void startMeeting(Listener.Result result) {
         stop();
         main.removeCallbacks(rest);
-        session = new Session("auto", true, result, () -> result.end(false, "service"));
+        session = new Session("auto", true, false, result, () -> result.end(false, "service"));
         work.execute(session);
     }
 
@@ -152,11 +161,12 @@ final class Ear {
     /** The microphone, or on the test emulator a recorded sentence, because it has nobody to listen to. */
     private final class Sound implements AutoCloseable {
         private AudioRecord record;
+        private AcousticEchoCanceler echo;
         private ByteBuffer recorded;
         private final short[] part = new short[WINDOW];
 
         @SuppressLint("MissingPermission")
-        Sound(int seconds) throws IOException {
+        Sound(int seconds, boolean over) throws IOException {
             File file = new File(app.getFilesDir(), "speech.pcm");
             if ((app.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0 && file.exists()) {
                 recorded = ByteBuffer.wrap(Files.readAllBytes(file.toPath())).order(ByteOrder.LITTLE_ENDIAN);
@@ -164,9 +174,13 @@ final class Ear {
                 return;
             }
             // Some seconds of room, so that words said while the model loads or writes are kept.
-            record = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
+            record = new AudioRecord(over ? MediaRecorder.AudioSource.VOICE_COMMUNICATION : MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
                     AudioFormat.ENCODING_PCM_16BIT, RATE * 2 * seconds);
             if (record.getState() != AudioRecord.STATE_INITIALIZED) throw new IOException("No microphone");
+            if (over && AcousticEchoCanceler.isAvailable()) {
+                echo = AcousticEchoCanceler.create(record.getAudioSessionId());
+                if (echo != null) echo.setEnabled(true);
+            }
             record.startRecording();
         }
 
@@ -189,20 +203,22 @@ final class Ear {
 
         @Override
         public void close() {
+            if (echo != null) echo.release();
             if (record != null) record.release();
         }
     }
 
     private final class Session implements Runnable {
         private final String language;
-        private final boolean meeting;
+        private final boolean meeting, over;
         private final Listener.Result result;
         private final Runnable otherwise;
         private volatile boolean stopped, finishing;
 
-        Session(String language, boolean meeting, Listener.Result result, Runnable otherwise) {
+        Session(String language, boolean meeting, boolean over, Listener.Result result, Runnable otherwise) {
             this.language = language;
             this.meeting = meeting;
+            this.over = over;
             this.result = result;
             this.otherwise = otherwise;
         }
@@ -214,7 +230,7 @@ final class Ear {
         @Override
         public void run() {
             if (stopped) return;
-            try (Sound sound = new Sound(meeting ? 40 : 8)) {
+            try (Sound sound = new Sound(meeting ? 40 : 8, over)) {
                 load(language);
                 vad.reset();
                 vad.clear();
@@ -222,7 +238,7 @@ final class Ear {
                 if (meeting || !text.isEmpty()) tell(() -> { stop(); result.end(true, text); });
             } catch (IOException | InterruptedException | RuntimeException | LinkageError failed) {
                 Log.w("OwnNoted", "Listening inside the app failed", failed);
-                tell(() -> { broken = !meeting; stop(); otherwise.run(); });
+                tell(() -> { broken = !meeting && !over; stop(); otherwise.run(); });
             }
         }
 

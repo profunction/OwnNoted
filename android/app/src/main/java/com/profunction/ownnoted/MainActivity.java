@@ -248,6 +248,13 @@ public class MainActivity extends Activity {
         else listener.start(language, result);
     }
 
+    /** Only the offline model can do this. The phone's own service would beep into the answer. */
+    void listenOver(String language, Listener.Result result) {
+        if (!resumed || ear.inMeeting() || !ear.ready() ||
+                checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) result.end(false, "silence");
+        else ear.startOver(language, result);
+    }
+
     void stopListening() {
         if (!ear.inMeeting()) ear.stop();
         listener.stop();

@@ -1,1 +1,1 @@
-{"name":"ownnoted","productName":"OwnNoted","version":"0.9.2","main":"main.cjs","private":true,"dependencies":{"sherpa-onnx-node":"2.0.4","phonemizer":"1.2.1"}}
+{"name":"ownnoted","productName":"OwnNoted","version":"0.9.3","main":"main.cjs","private":true,"dependencies":{"sherpa-onnx-node":"2.0.4","phonemizer":"1.2.1"}}

@@ -100,7 +100,7 @@ async function askPhoneAI(question) {
     jarvisState("idle", voiceIdle());
     return false;
   }
-  jarvisState("speaking", jarvisSay("正在回答", "Speaking"));
+  jarvisState("speaking", speakingNote());
   await speakJarvis(answer);
   if (run !== jarvisRun) return false;
   jarvisState("idle", voiceIdle());
