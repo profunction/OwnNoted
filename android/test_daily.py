@@ -116,10 +116,14 @@ def enter_pin():
 
 adb("shell", "locksettings", "set-pin", "1234")
 # Today's rates over the real network, and the spending page.
+# Android 15 and later give no network to an app behind the Home Screen.
+adb("shell", "am", "start", "-n", f"{APP}/.MainActivity")
+wait("typeof state === 'object' && Boolean(state) && !document.hidden", 60)
+js("window.rateTrouble = []; const warned = console.warn; console.warn = (...words) => { rateTrouble.push(words.join(' ')); warned(...words); }; 1")
 js("window.rated = null; fetchRates(true).then(done => { rated = [done, ratesNow.date, rateBetween('USD', 'MYR')]; }); 1")
 wait("window.rated !== null", 60)
 rated = js("rated")
-assert rated[0] is True and 2 < rated[2] < 8, rated
+assert rated[0] is True and 2 < rated[2] < 8, (rated, js("[document.hidden, navigator.onLine, rateTrouble]"))
 js("openExpenses(); 1")
 wait("document.querySelector('#moneyPage .money-bar') && innerWidth >= document.documentElement.scrollWidth", 10)
 print("Rates and spending page OK:", rated)
