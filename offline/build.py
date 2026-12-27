@@ -39,7 +39,7 @@ def inline(m):
 html=re.sub(r'<script src="([^"]+)"></script>',inline,html)
 html+='\n<!--'+ '\n'.join(f.read_text() for f in sorted((public/'vendor').glob('*.LICENSE')))+'-->'
 # Notes leave the page only for device sync, and only through these addresses.
-relays=re.search(r'const peerRelays = \[(.*?)\]',(public/'sync.js').read_text())[1].replace('"','').replace(',','')
+relays=re.search(r'const peerRelays = \[(.*?)\]',(public/'sync.js').read_text())[1].replace('"','').replace(',','')+' https://cdn.jsdelivr.net/npm/@fawazahmed0/ https://latest.currency-api.pages.dev'
 extras=sorted(f for f in (public/'extras').iterdir())
 out=dist/'OwnNoted.html'
 packed=''.join(f'<script id="extra-{f.name}" type="text/plain">{base64.b64encode(gzip.compress(f.read_bytes(),9,mtime=0)).decode()}</script>\n' for f in extras)

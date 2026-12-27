@@ -3,9 +3,9 @@
 ## 商店文字
 
 ### 中文（简体）
-**名称**：OwnNoted：笔记、日程和语音助手
+**名称**：OwnNoted：笔记、日程和记账
 
-**简短说明**：笔记、日程、待办和记账，全部存在你的手机里。说一句话就能记下。
+**简短说明**：随身生活本：笔记、日程和记账放在一起。说一句话就记下，不用账号，离线能用。
 
 **完整说明**：
 OwnNoted 把笔记、日程、待办和记账放在一起，全部存在你的手机里。不用注册，没有广告，没有网络也能用。
@@ -15,6 +15,9 @@ OwnNoted 把笔记、日程、待办和记账放在一起，全部存在你的�
 
 ● 日程准时提醒
 这是 OwnNoted 的核心功能：你排好的每一个日程，会在准确的时间响起提醒，关掉应用也一样。早上告诉你今天有什么，晚上提醒你还有什么没做完。
+
+● 记账有自己的页面
+每日账单、日历、统计、预算和账户都有。每天更新各国汇率，也可以读入银行对账单（CSV 或 PDF），文件不会上传。
 
 ● 帮你找空档
 说「帮我安排今天」，它会避开已有的安排，先给你看，你同意才保存。
@@ -35,9 +38,9 @@ OwnNoted 把笔记、日程、待办和记账放在一起，全部存在你的�
 可以每天自动备份到你选的文件夹，可以用指纹锁上应用，也可以在自己的设备之间同步。
 
 ### English
-**Name**: OwnNoted: Notes & Schedule
+**Name**: OwnNoted: Notes, Plan & Money
 
-**Short description**: Notes, schedule, tasks and spending, kept on your phone. Just say it.
+**Short description**: Notes, schedule and spending in one place. Works offline, no account needed.
 
 **Full description**:
 OwnNoted keeps your notes, schedule, tasks and spending together on your own phone. No account, no ads, and it works offline.
@@ -67,9 +70,9 @@ Public-domain books, classical Chinese poems, an English-Chinese dictionary, pin
 Back up every day to a folder you choose, lock the app with your fingerprint, and sync between your own devices.
 
 ### Bahasa Melayu
-**Nama**: OwnNoted: Nota & Jadual
+**Nama**: OwnNoted: Nota, Jadual & Wang
 
-**Penerangan ringkas**: Nota, jadual, tugasan dan perbelanjaan, semuanya dalam telefon anda.
+**Penerangan ringkas**: Nota, jadual dan perbelanjaan dalam satu aplikasi. Luar talian, tanpa akaun.
 
 **Penerangan penuh**:
 OwnNoted menyimpan nota, jadual, tugasan dan perbelanjaan bersama dalam telefon anda. Tiada akaun, tiada iklan, dan boleh digunakan tanpa internet.

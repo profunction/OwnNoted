@@ -191,10 +191,11 @@ async function receiveShared(words, count) {
     day.value = (plan.entries?.[0] || plan).date;
     show(0);
   });
-  const look = () => { schedule.hidden = text.value.length > 200 || !["event", "events"].includes(understandJarvis(text.value.trim()).type); };
+  const pay = button("记账", () => { const found = readPaymentWords(text.value); if (found.length) checkStatement(found, "bank"); });
+  const look = () => { pay.hidden = !readPaymentWords(text.value).length; schedule.hidden = text.value.length > 200 || !["event", "events"].includes(understandJarvis(text.value.trim()).type); };
   text.oninput = look;
   look();
-  actions.append(button("存成笔记", () => save(0), "primary"), button("加入待办", () => save(1)), schedule);
+  actions.append(button("存成笔记", () => save(0), "primary"), button("加入待办", () => save(1)), schedule, pay);
   for (const dialog of [...document.querySelectorAll("dialog[open]")].reverse()) if (dialog !== libraryDialog && dialog.id !== "editor") dialog.close();
   dialogContent("存到 OwnNoted", text, shown, actions);
   if (count) backupStatus("正在处理图片…");

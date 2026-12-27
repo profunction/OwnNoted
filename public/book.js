@@ -6,6 +6,8 @@ const bookTurn = $("bookTurn");
 let bookNotes = [];
 let bookIndex = -1;
 let turnAnimation;
+// On a touch screen a note is one long page that scrolls with the screen. Pages that turn under a finger get in the way of tables.
+const flowing = matchMedia("(max-width: 680px), (pointer: coarse)");
 
 try {
   if (localStorage.getItem("OwnNoted.turnDirection") === "vertical") direction.value = "vertical";
@@ -15,7 +17,7 @@ function updateDirection() {
   const vertical = direction.value === "vertical";
   $("bookPrev").textContent = vertical ? "↑" : "←";
   $("bookNext").textContent = vertical ? "↓" : "→";
-  paper.style.touchAction = vertical ? "auto" : "pan-y pinch-zoom";
+  paper.style.touchAction = vertical || flowing.matches ? "auto" : "pan-y pinch-zoom";
 }
 direction.onchange = () => {
   try { localStorage.setItem("OwnNoted.turnDirection", direction.value); } catch {}
@@ -35,6 +37,7 @@ function updateBook(id, items) {
 function fitPaper() {
   const height = paper.clientHeight;
   if (!height) return;
+  if (flowing.matches) { paper.style.setProperty("--paper-tail", "0px"); updateBookCounter(); return; }
   const tail = (height - paperContent.offsetHeight % height) % height;
   paper.style.setProperty("--paper-tail", tail + "px");
   updateBookCounter();
@@ -42,8 +45,8 @@ function fitPaper() {
 
 function updateBookCounter() {
   if (!paper.clientHeight || bookIndex < 0) return;
-  const count = Math.ceil(paper.scrollHeight / paper.clientHeight);
-  const end = paper.scrollTop + paper.clientHeight >= paper.scrollHeight - 1;
+  const count = flowing.matches ? 1 : Math.ceil(paper.scrollHeight / paper.clientHeight);
+  const end = flowing.matches || paper.scrollTop + paper.clientHeight >= paper.scrollHeight - 1;
   const page = end ? count : Math.floor(paper.scrollTop / paper.clientHeight) + 1;
   const note = (bookIndex + 1) + " / " + bookNotes.length;
   $("bookCounter").textContent = count === 1 ? note : note + " · " +
@@ -70,11 +73,13 @@ function openBookNote(id, fromEnd = false) {
   $("notebookActions").open = false;
   render();
   paper.scrollTop = fromEnd ? paper.scrollHeight : 0;
+  if (step && flowing.matches) $("notebookPage").scrollIntoView();
   if (step) animateTurn(step);
   updateBookCounter();
 }
 
 function turnPage(step) {
+  if (flowing.matches) { const next = bookNotes[bookIndex + step]; if (next) openBookNote(next); return; }
   const max = paper.scrollHeight - paper.clientHeight;
   if (step > 0 ? paper.scrollTop < max - 1 : paper.scrollTop > 1) {
     const position = paper.scrollTop / paper.clientHeight;
@@ -121,7 +126,7 @@ paper.ontouchstart = event => {
 paper.ontouchcancel = () => { touchStart = null; };
 paper.ontouchend = event => {
   const last = event.changedTouches[0];
-  if (touchStart && last && direction.value === "horizontal") {
+  if (touchStart && last && !flowing.matches && direction.value === "horizontal") {
     finishSwipe(last.clientX - touchStart.clientX, last.clientY - touchStart.clientY);
   }
   touchStart = null;
@@ -131,7 +136,7 @@ let wheelDistance = 0;
 let wheelTurned = false;
 paper.addEventListener("wheel", event => {
   const delta = event.deltaX;
-  if (direction.value !== "horizontal" || event.ctrlKey ||
+  if (flowing.matches || direction.value !== "horizontal" || event.ctrlKey ||
       Math.abs(delta) <= Math.abs(event.deltaY)) return;
   if (event.timeStamp - lastWheel > 180) {
     wheelDistance = 0;
@@ -145,3 +150,4 @@ paper.addEventListener("wheel", event => {
     turnPage(Math.sign(wheelDistance));
   }
 }, { passive: false });
+flowing.addEventListener("change", () => { updateDirection(); fitPaper(); });

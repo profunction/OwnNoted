@@ -1,5 +1,5 @@
 // Page bar icons, the menu behind ☰, and the Back button used on phones.
-for (const [target, icon] of [[7, "target"], [11, "book-open"]]) {
+for (const [target, icon] of [[7, "target"], [11, "book-open"], [12, "wallet"]]) {
   const mark = workspaceIcon(icon);
   mark.classList.add("phone-icon");
   document.querySelector(`nav [data-view="${target}"]`).prepend(mark);
@@ -21,23 +21,30 @@ function phonePage(next) {
     else show(next);
   };
 }
+// By what a person wants to do, most used first.
 const phoneMenuGroups = [
-  ["记录和项目", [
-    ["项目", "folder", phonePage(6)], ["任务看板", "list-checks", phonePage(2)],
-    ["白板", "sticky-note", phonePage(5)], ["数据库", "database", () => openWorkspaceMode("databases")],
-    ["会议", "video", () => openWorkspaceMode("meetings")], ["模板", "library", () => openWorkspaceMode("resources", "templates")],
-    ["回顾", "history", phonePage(3)], ["快速记录", "notebook-pen", () => openQuickCapture()],
+  ["记下来", [
+    ["快速记录", "notebook-pen", () => openQuickCapture()], ["记账", "wallet", () => openExpenses()],
+    ["模板", "library", () => openWorkspaceMode("resources", "templates")], ["白板", "sticky-note", phonePage(5)],
   ]],
-  ["学习和工具", [
-    ["AI 助手", "message-square", phonePage(4)], ["以往课程与复习", "graduation-cap", phonePage(8)],
-    ["设备同步", "refresh-cw", () => openPeerSync()], ["记账", "wallet", () => openExpenses()], ["统计图表", "chart-column", () => openCharts()],
-    ["使用教学", "circle-help", () => startTour()],
-    ["专注时钟", "timer", () => { openWorkspaceMode("home"); $("plannerAside").scrollIntoView(); }],
-    ["设置", "settings", () => openWorkspaceSettings()],
+  ["安排和回顾", [
+    ["任务看板", "list-checks", phonePage(2)], ["专注时钟", "timer", () => { openWorkspaceMode("home"); $("plannerAside").scrollIntoView(); }],
+    ["每日回顾", "history", phonePage(3)], ["统计图表", "chart-column", () => openCharts()],
+  ]],
+  ["工作", [
+    ["项目", "folder", phonePage(6)], ["会议", "video", () => openWorkspaceMode("meetings")],
+    ["数据库", "database", () => openWorkspaceMode("databases")], ["AI 助手", "message-square", phonePage(4)],
+  ]],
+  ["学习", [
+    ["书架", "book-open", phonePage(11)], ["课程复习", "graduation-cap", phonePage(8)],
+  ]],
+  ["资料和设置", [
+    ["设备同步", "refresh-cw", () => openPeerSync()],
     ...($("offlineBackup") ? [["备份与恢复", "archive", () => {
       $("offlineBackup").open = true;
       window.scrollTo(0, 0);
     }]] : []),
+    ["使用教学", "circle-help", () => startTour()], ["设置", "settings", () => openWorkspaceSettings()],
   ]],
 ];
 function openPhoneMenu() {
@@ -90,6 +97,7 @@ function phoneBack() {
     else top.close();
     return true;
   }
+  if (view === 12 && (moneyTab !== "list" || moneySearching)) { moneySearching = false; moneyWords = moneyOnly = moneyFrom = ""; openMoneyTab("list"); return true; }
   if (view === 10 && workspaceMode === "home") return false;
   openWorkspaceMode("home");
   return true;

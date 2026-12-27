@@ -10,6 +10,8 @@ OwnNoted 是一本放在你自己设备里的笔记本。**没有账号，没有
 - **麦克风**：只有你打开语音或开始会议录音时才使用。声音用来转成文字，不会保存成录音。下载「离线语音」后，声音只在手机里处理。没有下载时，应用使用手机自带的语音服务，那个服务（例如 Google）可能会把声音传到它的服务器，并按它自己的隐私政策处理。
 - **离线 AI**：回答在手机里产生，问题和笔记不会传出去。
 - **下载**：你选择下载离线 AI 或离线语音时，应用从 Hugging Face 下载文件，对方会看到你的 IP 地址，这是任何下载都有的。
+- **汇率**：开始记账后，应用每天从 jsDelivr 或 Cloudflare Pages 下载一次汇率表，对方会看到你的 IP 地址。你的账目不会传出去。
+- **银行记录**：对账单和银行短信只在你的设备里读取。应用不会连接你的银行，也不会问你银行密码。
 - **翻译**：由 Google ML Kit 在手机里完成，文字不会传给 Google。ML Kit 会把设备型号、应用信息、使用的语言和性能数据传给 Google，用于诊断和使用统计。
 - **设备同步**（要你自己打开）：内容加密后在你的设备之间直接传送。为了让设备互相找到，会使用公共中转服务器和 Cloudflare 的连接服务，它们会看到你的 IP 地址，但看不到你的笔记。拿到同步代码的人可以读到你的笔记，请不要给别人。
 - **备份文件夹**（要你自己选）：每天在你选的文件夹存一份文件。文件没有加密；如果那个文件夹会同步到云端，备份也会跟着上传。
@@ -29,6 +31,8 @@ OwnNoted is a notebook that stays on your own device. **There are no accounts an
 - **Microphone**: used only while you have voice switched on or are recording a meeting. Sound is turned into text and is not kept as a recording. With "Offline speech" downloaded, sound is processed on the phone only. Without it, the app uses the phone's own speech service. That service (for example Google's) may send sound to its servers under its own privacy policy.
 - **Offline AI**: answers are made on the phone. Questions and notes are not sent anywhere.
 - **Downloads**: if you choose to download the offline AI or offline speech, the files come from Hugging Face, which sees your IP address as with any download.
+- **Exchange rates**: once you keep spending in the app, it downloads one list of rates a day from jsDelivr or Cloudflare Pages, which see your IP address. Your entries are not sent.
+- **Bank records**: statements and bank messages are read on your device only. The app never connects to your bank or asks for bank passwords.
 - **Translation**: done on the phone by Google ML Kit. The text is not sent to Google. ML Kit sends Google the device model, app information, the languages used and performance data for diagnostics and usage analytics.
 - **Device sync** (only if you switch it on): content is encrypted and sent directly between your devices. Public relay servers and a Cloudflare connection service help the devices find each other. They see your IP address but not your notes. Anyone with your sync code can read your notes, so keep it private.
 - **Backup folder** (only if you choose one): a file is saved there every day. It is not encrypted. If that folder is synced to a cloud service, the backup is uploaded with it.
@@ -47,6 +51,8 @@ OwnNoted ialah buku nota yang kekal dalam peranti anda sendiri. **Tiada akaun da
 - **Kandungan anda**: nota, jadual, tugasan, perbelanjaan, gambar dan teks mesyuarat disimpan hanya dalam peranti anda.
 - **Mikrofon**: digunakan hanya semasa suara dihidupkan atau mesyuarat dirakam. Bunyi ditukar kepada teks dan tidak disimpan sebagai rakaman. Dengan "pertuturan luar talian", bunyi diproses dalam telefon sahaja. Tanpanya, aplikasi menggunakan perkhidmatan pertuturan telefon, yang mungkin menghantar bunyi ke pelayannya mengikut dasar privasinya sendiri.
 - **AI luar talian**: jawapan dihasilkan dalam telefon. Soalan dan nota tidak dihantar ke mana-mana.
+- **Kadar pertukaran**: selepas anda mula merekod perbelanjaan, senarai kadar dimuat turun sekali sehari dari jsDelivr atau Cloudflare Pages, yang melihat alamat IP anda. Rekod anda tidak dihantar.
+- **Rekod bank**: penyata dan mesej bank dibaca dalam peranti anda sahaja. Aplikasi tidak menyambung ke bank anda.
 - **Muat turun**: fail AI dan pertuturan datang dari Hugging Face, yang melihat alamat IP anda.
 - **Terjemahan**: dibuat dalam telefon oleh Google ML Kit. Teks tidak dihantar kepada Google. ML Kit menghantar model peranti, maklumat aplikasi, bahasa yang digunakan dan data prestasi untuk diagnostik dan analitik penggunaan.
 - **Penyegerakan peranti** (jika anda hidupkan): kandungan disulitkan dan dihantar terus antara peranti anda. Pelayan geganti awam dan perkhidmatan sambungan Cloudflare melihat alamat IP anda tetapi bukan nota anda. Sesiapa yang mempunyai kod penyegerakan boleh membaca nota anda.

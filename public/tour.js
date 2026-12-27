@@ -8,7 +8,7 @@ async function startTour() {
   }
   show(0);
   const steps = [
-    [".phone-only-nav, header nav", "换页面", "在这里换到首页、时间表、笔记、当天目标和书架。"],
+    [".phone-only-nav, header nav", "换页面", "在这里换到首页、时间表、笔记、当天目标和记账。"],
     ["#add", "新增", "按这里新增安排、待办或笔记。安排可以选「重复」。"],
     ["#calendar, #content", "时间表", "点日期看当天，按住安排可以拖动改时间。"],
     ["#jarvisButton", "语音助手", "打开语音，用说的记事和排日程。例如「明天下午三点开会」。"],

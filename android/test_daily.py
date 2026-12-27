@@ -115,6 +115,15 @@ def enter_pin():
 
 
 adb("shell", "locksettings", "set-pin", "1234")
+# Today's rates over the real network, and the spending page.
+js("window.rated = null; fetchRates(true).then(done => { rated = [done, ratesNow.date, rateBetween('USD', 'MYR')]; }); 1")
+wait("window.rated !== null", 60)
+rated = js("rated")
+assert rated[0] is True and 2 < rated[2] < 8, rated
+js("openExpenses(); 1")
+wait("document.querySelector('#moneyPage .money-bar') && innerWidth >= document.documentElement.scrollWidth", 10)
+print("Rates and spending page OK:", rated)
+
 try:
     start()
     js("window.passed = null; ownNotedLock.set(true).then(() => { passed = true; }, error => { passed = error.message; }); 1")

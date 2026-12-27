@@ -26,7 +26,7 @@ with sync_playwright() as playwright:
     page.goto(Path("dist/OwnNoted.html").resolve().as_uri())
     page.wait_for_function("() => typeof state === 'object' && state")
 
-    for view in (0, 1, 7, 11, 10):
+    for view in (0, 1, 7, 10):
         page.locator(f'nav [data-view="{view}"]').tap()
         assert page.evaluate("view") == view
         box = page.locator(f'nav [data-view="{view}"]').bounding_box()
@@ -37,7 +37,7 @@ with sync_playwright() as playwright:
     assert add["y"] + add["height"] < page.locator("header nav").bounding_box()["y"]
     page.locator("#phoneMenuButton").tap()
     menu = page.locator("#phoneMenu")
-    expect(menu.get_by_role("button")).to_have_count(18)
+    expect(menu.get_by_role("button")).to_have_count(19)
     menu.get_by_role("button", name="项目", exact=True).tap()
     assert page.evaluate("view === 6 && !phoneMenu.open")
     page.locator("#phoneMenuButton").tap()
