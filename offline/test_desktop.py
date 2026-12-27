@@ -66,6 +66,7 @@ with sync_playwright() as p:
         }""", [text, language])
         assert 1 < seconds < 6, (language, seconds)
     print("Desktop offline Chinese and English reading voices passed")
+    page.set_viewport_size({"width": 1280, "height": 900})  # In a small window the shelf is behind ☰.
     page.click('nav [data-view="11"]')
     page.click('#openLearningArchive')
     expect(page.locator("#content")).to_contain_text("今日复习")
