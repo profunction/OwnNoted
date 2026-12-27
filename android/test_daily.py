@@ -128,7 +128,8 @@ try:
     # Refusing leaves the cover, and its button asks again.
     # The first Back may only close the keyboard.
     for _ in range(4):
-        if "解锁 / Unlock" in screen():
+        focus = [line for line in adb("shell", "dumpsys", "window").splitlines() if "mCurrentFocus" in line]
+        if any("MainActivity" in line for line in focus):
             break
         adb("shell", "input", "keyevent", "4")
         time.sleep(2)
