@@ -132,6 +132,8 @@ function card(x) {
     ${x.kind !== 3 ? `<button class="go">▶ ${tr("专注")}</button><button class="check">${tr("完成")}</button>` : ""}</div>`;
 }
 function render() {
+  // The language may have changed since this was written.
+  if ($("sync").textContent.startsWith("●")) $("sync").textContent = tr("● 已同步");
   if (!state) return;
   document.body.dataset.view = view;
   window.ownNotedReminders?.(state.items, dailyAlerts());

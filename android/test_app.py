@@ -35,7 +35,7 @@ def report():
     for line in adb("shell", "dumpsys", "window").splitlines():
         if "mCurrentFocus" in line or "mFocusedApp" in line:
             print(line.strip())
-    wanted = ("ownnoted", "FATAL", "ANR in", "CONSOLE", "isn't responding", "lowmemorykiller")
+    wanted = ("ownnoted", " OwnNoted", "FATAL", "ANR in", "CONSOLE", "isn't responding", "lowmemorykiller")
     print("\n".join(line[:300] for line in log.splitlines() if any(word in line for word in wanted))[-9000:])
 
 

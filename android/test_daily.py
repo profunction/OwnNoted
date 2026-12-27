@@ -51,7 +51,11 @@ adb("shell", "touch", "/sdcard/Documents/OwnNoted-mine.json")
 js("window.chosen = null; window.alert = () => {}; chooseBackupFolder().then(saved => { window.chosen = saved; }); 1")
 tap("use this folder")
 tap("allow")
-wait("window.chosen === true", 60)
+wait("window.chosen !== null", 60)
+print("Chosen:", js("JSON.stringify([window.chosen, ownNotedFolder.folder(), state.rev, workspacePreference('OwnNoted.backupFailed', '-')])"))
+if not js("chosen"):
+    report()
+    raise AssertionError("The first backup failed")
 assert js("ownNotedFolder.folder()") == "Documents", js("ownNotedFolder.folder()")
 for _ in range(2):
     time.sleep(1.1)
@@ -122,7 +126,12 @@ try:
     wait("typeof state === 'object' && Boolean(state)", 60)
     assert js("document.visibilityState !== 'x' && !document.querySelector('#libraryDialog')?.open") is True, "content was shown behind the lock"
     # Refusing leaves the cover, and its button asks again.
-    adb("shell", "input", "keyevent", "4")
+    # The first Back may only close the keyboard.
+    for _ in range(4):
+        if "解锁 / Unlock" in screen():
+            break
+        adb("shell", "input", "keyevent", "4")
+        time.sleep(2)
     tap("解锁 / Unlock")
     enter_pin()
     wait("document.querySelector('#libraryDialog textarea')?.value === 'kept-while-locked'", 40)

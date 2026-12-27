@@ -1,0 +1,60 @@
+# OwnNoted 隐私政策 · Privacy Policy · Dasar Privasi
+
+最后更新 / Last updated / Kemas kini terakhir: 2026-12-27
+
+## 中文
+
+OwnNoted 是一本放在你自己设备里的笔记本。**没有账号，没有广告，我们没有服务器，也收不到你写的内容。**
+
+- **你的内容**：笔记、日程、待办、记账、图片和会议文字只存在你的设备里。
+- **麦克风**：只有你打开语音或开始会议录音时才使用。声音用来转成文字，不会保存成录音。下载「离线语音」后，声音只在手机里处理。没有下载时，应用使用手机自带的语音服务，那个服务（例如 Google）可能会把声音传到它的服务器，并按它自己的隐私政策处理。
+- **离线 AI**：回答在手机里产生，问题和笔记不会传出去。
+- **下载**：你选择下载离线 AI 或离线语音时，应用从 Hugging Face 下载文件，对方会看到你的 IP 地址，这是任何下载都有的。
+- **翻译**：由 Google ML Kit 在手机里完成，文字不会传给 Google。ML Kit 会把设备型号、应用信息、使用的语言和性能数据传给 Google，用于诊断和使用统计。
+- **设备同步**（要你自己打开）：内容加密后在你的设备之间直接传送。为了让设备互相找到，会使用公共中转服务器和 Cloudflare 的连接服务，它们会看到你的 IP 地址，但看不到你的笔记。拿到同步代码的人可以读到你的笔记，请不要给别人。
+- **备份文件夹**（要你自己选）：每天在你选的文件夹存一份文件。文件没有加密；如果那个文件夹会同步到云端，备份也会跟着上传。
+- **问 ChatGPT**：只有你按下这个按钮，才会复制问题并打开 ChatGPT 网站。
+- **应用锁**：指纹、人脸和密码由手机系统检查，应用拿不到。
+- **提醒和小组件**：日程标题会出现在通知和手机桌面上。
+- **删除**：你可以在应用里删除任何内容。卸载应用会删除应用里的全部资料，但不会删除你自己导出或存在备份文件夹里的文件。
+- **儿童**：本应用不是专门给儿童使用的。
+
+有问题请在这里联系：https://github.com/profunction/OwnNoted/issues （公开页面，请不要写私人内容）
+
+## English
+
+OwnNoted is a notebook that stays on your own device. **There are no accounts and no advertising. We run no servers and never receive what you write.**
+
+- **Your content**: notes, schedule, tasks, spending, pictures and meeting text are stored only on your device.
+- **Microphone**: used only while you have voice switched on or are recording a meeting. Sound is turned into text and is not kept as a recording. With "Offline speech" downloaded, sound is processed on the phone only. Without it, the app uses the phone's own speech service. That service (for example Google's) may send sound to its servers under its own privacy policy.
+- **Offline AI**: answers are made on the phone. Questions and notes are not sent anywhere.
+- **Downloads**: if you choose to download the offline AI or offline speech, the files come from Hugging Face, which sees your IP address as with any download.
+- **Translation**: done on the phone by Google ML Kit. The text is not sent to Google. ML Kit sends Google the device model, app information, the languages used and performance data for diagnostics and usage analytics.
+- **Device sync** (only if you switch it on): content is encrypted and sent directly between your devices. Public relay servers and a Cloudflare connection service help the devices find each other. They see your IP address but not your notes. Anyone with your sync code can read your notes, so keep it private.
+- **Backup folder** (only if you choose one): a file is saved there every day. It is not encrypted. If that folder is synced to a cloud service, the backup is uploaded with it.
+- **Ask ChatGPT**: only when you press that button is the question copied and the ChatGPT website opened.
+- **App lock**: your fingerprint, face or passcode is checked by the phone. The app never receives it.
+- **Alerts and widget**: entry titles appear in notifications and on the Home Screen.
+- **Deletion**: you can delete anything inside the app. Uninstalling removes everything stored in the app, but not files you exported or kept in the backup folder.
+- **Children**: the app is not directed at children.
+
+Contact: https://github.com/profunction/OwnNoted/issues (a public page, so please leave out private details)
+
+## Bahasa Melayu
+
+OwnNoted ialah buku nota yang kekal dalam peranti anda sendiri. **Tiada akaun dan tiada iklan. Kami tidak mempunyai pelayan dan tidak menerima apa yang anda tulis.**
+
+- **Kandungan anda**: nota, jadual, tugasan, perbelanjaan, gambar dan teks mesyuarat disimpan hanya dalam peranti anda.
+- **Mikrofon**: digunakan hanya semasa suara dihidupkan atau mesyuarat dirakam. Bunyi ditukar kepada teks dan tidak disimpan sebagai rakaman. Dengan "pertuturan luar talian", bunyi diproses dalam telefon sahaja. Tanpanya, aplikasi menggunakan perkhidmatan pertuturan telefon, yang mungkin menghantar bunyi ke pelayannya mengikut dasar privasinya sendiri.
+- **AI luar talian**: jawapan dihasilkan dalam telefon. Soalan dan nota tidak dihantar ke mana-mana.
+- **Muat turun**: fail AI dan pertuturan datang dari Hugging Face, yang melihat alamat IP anda.
+- **Terjemahan**: dibuat dalam telefon oleh Google ML Kit. Teks tidak dihantar kepada Google. ML Kit menghantar model peranti, maklumat aplikasi, bahasa yang digunakan dan data prestasi untuk diagnostik dan analitik penggunaan.
+- **Penyegerakan peranti** (jika anda hidupkan): kandungan disulitkan dan dihantar terus antara peranti anda. Pelayan geganti awam dan perkhidmatan sambungan Cloudflare melihat alamat IP anda tetapi bukan nota anda. Sesiapa yang mempunyai kod penyegerakan boleh membaca nota anda.
+- **Folder sandaran** (jika anda pilih): satu fail disimpan setiap hari. Ia tidak disulitkan. Jika folder itu disegerakkan ke awan, sandaran turut dimuat naik.
+- **Tanya ChatGPT**: soalan disalin dan laman ChatGPT dibuka hanya apabila anda menekan butang itu.
+- **Kunci aplikasi**: cap jari, wajah atau kata laluan diperiksa oleh telefon. Aplikasi tidak menerimanya.
+- **Peringatan dan widget**: tajuk jadual muncul dalam pemberitahuan dan skrin utama.
+- **Pemadaman**: anda boleh memadam apa-apa dalam aplikasi. Menyahpasang aplikasi membuang semua data di dalamnya, tetapi bukan fail yang anda eksport atau simpan dalam folder sandaran.
+- **Kanak-kanak**: aplikasi ini tidak ditujukan khusus kepada kanak-kanak.
+
+Hubungi: https://github.com/profunction/OwnNoted/issues (halaman awam; jangan tulis maklumat peribadi)

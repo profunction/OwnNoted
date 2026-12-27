@@ -130,12 +130,16 @@ function widgetData() {
 
 // Android only: a dated copy in a folder outside the app.
 const folderBackup = window.ownNotedFolder || null;
-let folderBackupRunning = false;
-async function backupToFolder(force = false) {
-  if (!folderBackup || !state?.rev || folderBackupRunning || !folderBackup.folder()) return false;
+let folderBackupRunning = null;
+// One at a time: a second request waits for the first.
+function backupToFolder(force = false) {
+  const run = async () => writeFolderBackup(force);
+  return folderBackupRunning = folderBackupRunning ? folderBackupRunning.then(run) : run();
+}
+async function writeFolderBackup(force) {
+  if (!folderBackup || !state?.rev || !folderBackup.folder()) return false;
   const last = Number(workspacePreference("OwnNoted.folderBackupAt", "0")), rev = String(state.rev);
   if (!force && (workspacePreference("OwnNoted.folderBackupRev", "") === rev || iso(new Date(last)) === iso() && Date.now() - last < 3 * 3600000)) return true;
-  folderBackupRunning = true;
   try {
     await folderBackup.save(await workspaceSnapshot());
     writeWorkspacePreference("OwnNoted.folderBackupAt", String(Date.now()));
@@ -146,10 +150,10 @@ async function backupToFolder(force = false) {
     console.warn("Folder backup:", error.message);
     writeWorkspacePreference("OwnNoted.backupFailed", "yes");
     return false;
-  } finally { folderBackupRunning = false; }
+  }
 }
 async function chooseBackupFolder() {
-  try { await folderBackup.choose(); } catch { return false; }
+  try { await folderBackup.choose(); } catch (error) { console.warn("No folder:", error.message); return false; }
   const saved = await backupToFolder(true);
   if (view === 10) render();
   if (workspaceSettings.open) renderWorkspaceSettings();
