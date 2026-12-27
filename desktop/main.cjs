@@ -36,6 +36,7 @@ const origin = "ownnoted://local/";
 const adviceSites = {
   chatgpt: "https://chatgpt.com/",
   deepseek: "https://chat.deepseek.com/",
+  tiktok: "https://www.tiktok.com/tiktokstudio/upload",
 };
 const ollamaDownload = "https://ollama.com/download";
 const ollamaUrl = "http://127.0.0.1:11434";

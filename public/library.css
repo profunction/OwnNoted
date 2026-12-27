@@ -659,9 +659,9 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 :root { --spend: #c9302c; --earn: #1766c2; --money-accent: #d8453f; }
 .dark-theme { --spend: #ff8079; --earn: #74b4ff; --money-accent: #e0524c; }
 .money-in { color: var(--earn); } .money-out { color: var(--spend); }
-#moneyPage { max-width: 760px; margin-inline: auto; position: relative; }
-#moneyPage[hidden] { display: none; }
-#moneyPage button { background: transparent; border: 0; }
+:is(#moneyPage, #creatorPage) { max-width: 760px; margin-inline: auto; position: relative; }
+:is(#moneyPage, #creatorPage)[hidden] { display: none; }
+:is(#moneyPage, #creatorPage) button { background: transparent; border: 0; }
 .money-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 52px; }
 .money-icon { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; }
 .money-icon .workspace-icon { width: 23px; height: 23px; }
@@ -671,7 +671,7 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 .money-month button { min-width: 44px; min-height: 44px; font-size: 25px; padding: 0; }
 .money-tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
 .money-tabs button { flex: 1; min-height: 46px; padding: 4px 2px; border-radius: 0; color: var(--muted); font-size: 15px; }
-#moneyPage .money-tabs button[aria-pressed=true], .money-form .money-tabs button[aria-pressed=true] { color: var(--ink); font-weight: 700; border-bottom: 3px solid var(--money-accent); }
+:is(#moneyPage, #creatorPage) .money-tabs button[aria-pressed=true], .money-form .money-tabs button[aria-pressed=true] { color: var(--ink); font-weight: 700; border-bottom: 3px solid var(--money-accent); }
 .money-sums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 9px 0; border-bottom: 1px solid var(--border); }
 .money-sums > div { display: grid; gap: 1px; text-align: center; }
 .money-sums small { font-size: 13px; }
@@ -682,7 +682,7 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 .money-day > span:nth-last-child(-n+2) { font-size: 14px; }
 .money-weekday { font-size: 12px; padding: 2px 6px; border-radius: 5px; color: #fff; background: #6b7280; }
 .money-weekday.is-sunday { background: #c9302c; } .money-weekday.is-saturday { background: #1766c2; }
-#moneyPage .money-row, .money-row { width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 54px; padding: 8px 4px; text-align: start; border-radius: 0; background: transparent; }
+:is(#moneyPage, #creatorPage) .money-row, .money-row { width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 54px; padding: 8px 4px; text-align: start; border-radius: 0; background: transparent; }
 .money-row > i, .money-share > i, .rate-row > i, .money-kinds i { all: unset; font-size: 22px; line-height: 1; }
 :is(.money-row, .money-share, .rate-row, .money-kinds) i::after { content: none; }
 .money-row > span { display: grid; min-width: 0; overflow-wrap: anywhere; }
@@ -691,13 +691,13 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 .money-amount { justify-items: end; font-variant-numeric: tabular-nums; }
 .money-hint { color: var(--muted); font-size: 14px; }
 .money-empty { text-align: center; padding: 34px 10px; display: grid; gap: 10px; justify-items: center; }
-#moneyPage button.primary { background: var(--money-accent); color: #fff; padding: 11px 24px; }
-#moneyPage :is(.money-empty, .money-card, .feature-links) > button:not(.primary, .money-share) { border: 1px solid var(--border); min-height: 44px; padding: 8px 18px; }
+:is(#moneyPage, #creatorPage) button.primary { background: var(--money-accent); color: #fff; padding: 11px 24px; }
+:is(#moneyPage, #creatorPage) :is(.money-empty, .money-card, .feature-links) > button:not(.primary, .money-share) { border: 1px solid var(--border); min-height: 44px; padding: 8px 18px; }
 .money-bar { position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--sheet, #fff); border-top: 1px solid var(--border); margin-top: 24px; z-index: 5; }
 .money-bar button { display: grid; justify-items: center; gap: 3px; min-height: 58px; padding: 7px 2px; font-size: 13px; color: var(--muted); }
 .money-bar .workspace-icon { width: 23px; height: 23px; }
-#moneyPage .money-bar button[aria-current] { color: var(--money-accent); font-weight: 700; }
-#moneyPage .money-add { position: sticky; bottom: 76px; margin-inline-start: auto; display: block; width: 60px; height: 60px; padding: 0; border-radius: 50%; background: var(--money-accent); color: #fff; font-size: 31px; line-height: 1; box-shadow: 0 6px 18px #0004; z-index: 6; }
+:is(#moneyPage, #creatorPage) .money-bar button[aria-current] { color: var(--money-accent); font-weight: 700; }
+:is(#moneyPage, #creatorPage) .money-add { position: sticky; bottom: 76px; margin-inline-start: auto; display: block; width: 60px; height: 60px; padding: 0; border-radius: 50%; background: var(--money-accent); color: #fff; font-size: 31px; line-height: 1; box-shadow: 0 6px 18px #0004; z-index: 6; }
 .money-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 8px; border-inline-start: 1px solid var(--border); border-top: 1px solid var(--border); }
 .money-calendar > * { border-inline-end: 1px solid var(--border) !important; border-bottom: 1px solid var(--border) !important; border-radius: 0; }
 .money-calendar > small { text-align: center; padding: 5px 0; }
@@ -706,7 +706,7 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 .money-calendar button small.money-in { color: var(--earn); } .money-calendar button small.money-out { color: var(--spend); }
 .money-calendar b { font-size: 13px; font-weight: 500; }
 .money-calendar .is-today b { background: var(--money-accent); color: #fff; border-radius: 9px; padding: 0 6px; }
-#moneyPage .money-calendar button[aria-pressed=true] { background: var(--soft-sheet, #eef1f8); }
+:is(#moneyPage, #creatorPage) .money-calendar button[aria-pressed=true] { background: var(--soft-sheet, #eef1f8); }
 .money-table button { width: 100%; display: grid; grid-template-columns: 62px repeat(3, minmax(0, 1fr)); gap: 6px; min-height: 50px; padding: 6px 2px; align-items: center; text-align: end; border-bottom: 1px solid var(--border) !important; border-radius: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
 .money-table b { text-align: start; }
 .money-card { padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px; margin-top: 12px; }
@@ -715,15 +715,15 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 .money-budget { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 9px; margin-bottom: 13px; }
 .money-budget :is(meter, small) { grid-column: 1 / -1; width: 100%; }
 .money-budget meter { height: 14px; }
-#moneyPage .money-share { width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto auto; gap: 4px 10px; align-items: center; text-align: start; padding: 8px 0; }
+:is(#moneyPage, #creatorPage) .money-share { width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto auto; gap: 4px 10px; align-items: center; text-align: start; padding: 8px 0; }
 .money-share > b { font-weight: 600; } .money-share > span:not(.money-share-bar) { color: var(--muted); font-size: 14px; }
 .money-share-bar { grid-column: 2 / -1; height: 7px; border-radius: 4px; background: linear-gradient(90deg, #257de0 calc(var(--share) * 100%), var(--soft-sheet, #e9edf5) 0); }
 #moneyChart { margin-top: 12px; }
-#moneyPage > .money-body > textarea { width: 100%; margin-top: 10px; padding: 12px; font-size: 16px; line-height: 1.6; border: 1px solid var(--border); border-radius: 12px; }
+:is(#moneyPage, #creatorPage) > .money-body > textarea { width: 100%; margin-top: 10px; padding: 12px; font-size: 16px; line-height: 1.6; border: 1px solid var(--border); border-radius: 12px; }
 .money-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0; }
 .money-filters > * { width: 100%; min-width: 0; min-height: 46px; margin: 0; border: 1px solid var(--border); font-size: 16px; }
 .money-filters input { grid-column: 1 / -1; }
-#moneyPage .money-more button { width: 100%; display: flex; gap: 14px; align-items: center; min-height: 62px; padding: 8px 4px; text-align: start; border-bottom: 1px solid var(--border); border-radius: 0; }
+:is(#moneyPage, #creatorPage) .money-more button { width: 100%; display: flex; gap: 14px; align-items: center; min-height: 62px; padding: 8px 4px; text-align: start; border-bottom: 1px solid var(--border); border-radius: 0; }
 .money-more span { display: grid; gap: 2px; } .money-more .workspace-icon { flex: 0 0 23px; }
 .money-form { display: grid; gap: 11px; }
 .money-form .money-tabs { margin: 0; } .money-form .money-tabs button { background: transparent; }
@@ -775,3 +775,5 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 
 /* A sideways finger must not leave the page. */
 html, body { overscroll-behavior-x: none; }
+.money-field > textarea { width: 100%; min-width: 0; padding: 10px; font-size: 16px; line-height: 1.5; border: 1px solid var(--border); }
+.money-form .feature-links button:not(.primary) { min-height: 46px; padding: 8px 18px; border: 1px solid var(--border); font-size: 15px; }

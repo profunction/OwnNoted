@@ -1,6 +1,7 @@
 const adviceSites = {
   chatgpt: "https://chatgpt.com/",
   deepseek: "https://chat.deepseek.com/",
+  tiktok: "https://www.tiktok.com/tiktokstudio/upload",
 };
 
 const offlineAI = () => typeof readOfflineSnapshot === "function";

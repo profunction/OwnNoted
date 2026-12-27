@@ -128,6 +128,13 @@ js("openExpenses(); 1")
 wait("document.querySelector('#moneyPage .money-bar') && innerWidth >= document.documentElement.scrollWidth", 10)
 print("Rates and spending page OK:", rated)
 
+# Publishing a short video: the phone's own picker opens, and leaving it is answered.
+js("window.sent = null; ownNotedShareVideo('words').then(done => { sent = done; }); 1")
+until(lambda: "documentsui" in adb("shell", "dumpsys", "activity", "activities").split("ResumedActivity", 1)[-1][:400], "The video picker did not open")
+adb("shell", "input", "keyevent", "4")
+wait("window.sent === false", 20)
+print("Video picker OK")
+
 try:
     start()
     js("window.passed = null; ownNotedLock.set(true).then(() => { passed = true; }, error => { passed = error.message; }); 1")

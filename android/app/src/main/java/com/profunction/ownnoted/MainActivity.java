@@ -3,6 +3,7 @@ package com.profunction.ownnoted;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ClipData;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -57,7 +58,7 @@ public class MainActivity extends Activity {
     // A fixed secure address keeps the saved notes in the same place across updates.
     private static final String HOST = "appassets.androidplatform.net";
     static final String REVIEW = "com.profunction.ownnoted.REVIEW";
-    private static final int OPEN_FILE = 1, SAVE_FILE = 2, MICROPHONE = 3, NOTICES = 4, FOLDER = 5, OLDEST_BROWSER = 105;
+    private static final int OPEN_FILE = 1, SAVE_FILE = 2, MICROPHONE = 3, NOTICES = 4, FOLDER = 5, VIDEO = 6, OLDEST_BROWSER = 105;
     private WebView page;
     private PhoneBridge bridge;
     private ValueCallback<Uri[]> chosenFiles;
@@ -74,7 +75,8 @@ public class MainActivity extends Activity {
     private Lock lock;
     private View cover;
     private boolean locked, waitForTap, reviewWanted;
-    private Consumer<Boolean> folderResult;
+    private Consumer<Boolean> folderResult, videoResult;
+    private String videoWords = "";
     private Intent shared;
     private boolean pageReady, jarvisWanted, askedForNotices, asking;
 
@@ -444,6 +446,34 @@ public class MainActivity extends Activity {
         });
     }
 
+    void shareVideo(String words, Consumer<Boolean> result) {
+        if (videoResult != null) videoResult.accept(false);
+        videoResult = result;
+        videoWords = words;
+        try {
+            startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("video/*"), VIDEO);
+        } catch (ActivityNotFoundException none) {
+            videoResult = null;
+            result.accept(false);
+            say("找不到文件应用 / No file app found");
+        }
+    }
+
+    private boolean sendVideo(Uri video) {
+        String type = getContentResolver().getType(video);
+        Intent send = new Intent(Intent.ACTION_SEND).setType(type == null ? "video/*" : type)
+                .putExtra(Intent.EXTRA_STREAM, video).putExtra(Intent.EXTRA_TEXT, videoWords)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        send.setClipData(ClipData.newRawUri("", video));
+        try {
+            startActivity(Intent.createChooser(send, null));
+            return true;
+        } catch (ActivityNotFoundException | SecurityException refused) {
+            Log.w("OwnNoted", "This video cannot be shared", refused);
+            return false;
+        }
+    }
+
     void chooseFolder(Consumer<Boolean> result) {
         if (folderResult != null) folderResult.accept(false);
         folderResult = result;
@@ -495,6 +525,12 @@ public class MainActivity extends Activity {
             Consumer<Boolean> waiting = folderResult;
             folderResult = null;
             if (waiting != null) waiting.accept(kept);
+        }
+        if (request == VIDEO) {
+            boolean sent = result == RESULT_OK && data != null && data.getData() != null && sendVideo(data.getData());
+            Consumer<Boolean> waiting = videoResult;
+            videoResult = null;
+            if (waiting != null) waiting.accept(sent);
         }
         if (request == OPEN_FILE && chosenFiles != null) {
             Uri[] files = null;

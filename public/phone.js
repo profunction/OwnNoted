@@ -32,8 +32,8 @@ const phoneMenuGroups = [
     ["每日回顾", "history", phonePage(3)], ["统计图表", "chart-column", () => openCharts()],
   ]],
   ["工作", [
-    ["项目", "folder", phonePage(6)], ["会议", "video", () => openWorkspaceMode("meetings")],
-    ["数据库", "database", () => openWorkspaceMode("databases")], ["AI 助手", "message-square", phonePage(4)],
+    ["项目", "folder", phonePage(6)], ["会议", "users", () => openWorkspaceMode("meetings")],
+    ["短视频", "video", () => openCreator()], ["数据库", "database", () => openWorkspaceMode("databases")], ["AI 助手", "message-square", phonePage(4)],
   ]],
   ["学习", [
     ["书架", "book-open", phonePage(11)], ["课程复习", "graduation-cap", phonePage(8)],
@@ -98,6 +98,7 @@ function phoneBack() {
     return true;
   }
   if (view === 12 && (moneyTab !== "list" || moneySearching)) { moneySearching = false; moneyWords = moneyOnly = moneyFrom = ""; openMoneyTab("list"); return true; }
+  if (view === 13 && creatorTab !== "videos") { openCreator(); return true; }
   if (view === 10 && workspaceMode === "home") return false;
   openWorkspaceMode("home");
   return true;

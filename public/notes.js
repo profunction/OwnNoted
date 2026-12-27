@@ -162,8 +162,8 @@ function notebookCandidates() {
 function renderNotes() {
   notebook.hidden = view !== 1;
   notebook.closest("main").classList.toggle("goals-view", view === 7);
-  $("plannerAside").hidden = [1,7,8,9,10,11,12].includes(view);
-  notebook.closest("main").classList.toggle("notes-view", [1,7,8,9,10,11,12].includes(view));
+  $("plannerAside").hidden = [1,7,8,9,10,11,12,13].includes(view);
+  notebook.closest("main").classList.toggle("notes-view", [1,7,8,9,10,11,12,13].includes(view));
   notebook.closest("main").classList.toggle("learning-view", view === 8);
   notebook.closest("main").classList.toggle("workspace-home-view", view === 10);
   if (notebook.hidden) { renderNotebookBlocks(); renderMeetingTools(null); return; }

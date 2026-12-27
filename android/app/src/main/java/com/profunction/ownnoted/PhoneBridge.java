@@ -261,6 +261,12 @@ class PhoneBridge {
         onScreen(() -> app.chooseFolder(kept -> reply(id, kept, "")));
     }
 
+    /** The person picks a video, then the app that gets it. OwnNoted keeps no copy. */
+    @JavascriptInterface
+    public void shareVideo(String id, String words) {
+        onScreen(() -> app.shareVideo(words, sent -> reply(id, true, String.valueOf(sent))));
+    }
+
     @JavascriptInterface
     public void forgetBackupFolder() {
         backups.forget(null);
