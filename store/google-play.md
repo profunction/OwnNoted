@@ -97,7 +97,7 @@ Sandaran harian ke folder pilihan anda, kunci cap jari, dan penyegerakan antara 
 | Play Console 的问题 | 填什么 |
 |---|---|
 | 类别 | 效率 / Productivity |
-| 隐私政策网址 | 合并到正式分支后：https://github.com/profunction/OwnNoted/blob/HEAD/PRIVACY.md |
+| 隐私政策网址 | https://github.com/profunction/OwnNoted/blob/ownnoted-057/PRIVACY.md |
 | 有广告吗 | 没有 |
 | 需要登录才能用吗 | 不需要，全部功能都能直接打开 |
 | 目标年龄 | 18 岁以上（最省事；选 13 岁以下会多很多规定） |
