@@ -131,7 +131,13 @@ print("Rates and spending page OK:", rated)
 # Publishing a short video: the phone's own picker opens, and leaving it is answered.
 js("window.sent = null; ownNotedShareVideo('words').then(done => { sent = done; }); 1")
 until(lambda: "documentsui" in adb("shell", "dumpsys", "activity", "activities").split("ResumedActivity", 1)[-1][:400], "The video picker did not open")
-adb("shell", "input", "keyevent", "4")
+# A Back that comes before the picker has drawn itself is lost.
+for _ in range(6):
+    time.sleep(3)
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(1)
+    if "documentsui" not in adb("shell", "dumpsys", "activity", "activities").split("ResumedActivity", 1)[-1][:400]:
+        break
 wait("window.sent === false", 20)
 print("Video picker OK")
 
