@@ -1,5 +1,11 @@
 // Large open-source parts. Each one is read only when it is first used, so the notebook itself stays quick to open.
 const extraParts = new Map();
+// Device sync needs this, and web views before version 119 do not have it.
+Promise.withResolvers ||= function () {
+  let resolve, reject;
+  const promise = new this((yes, no) => { resolve = yes; reject = no; });
+  return { promise, resolve, reject };
+};
 // Not named .gz: Android unpacks such files while the app is built and changes their names.
 async function extraBytes(name) {
   const packed = $("extra-" + name)?.textContent;

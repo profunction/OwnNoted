@@ -64,6 +64,8 @@ with sync_playwright() as playwright:
     errors, pages = [], []
     for name in ("phone", "computer"):
         page = browser.new_context(viewport={"width": 412, "height": 840} if name == "phone" else {"width": 1200, "height": 800}).new_page()
+        if name == "phone":
+            page.add_init_script("delete Promise.withResolvers")  # as in an older phone
         page.on("pageerror", lambda error, name=name: errors.append(f"{name}: {error}"))
         page.on("console", lambda message, name=name: print(name, message.text[:200]) if message.type == "error" else None)
         page.on("dialog", lambda dialog: dialog.accept())

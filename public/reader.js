@@ -11,9 +11,9 @@ function saveReaderPreference(key, value) {
   readerPreferences[key] = value;
   try { localStorage.setItem("OwnNoted.reader", JSON.stringify(readerPreferences)); } catch {}
 }
-async function unpackText(value) {
-  const bytes = Uint8Array.from(atob(value), letter => letter.charCodeAt(0));
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+// Books and the dictionary are read only when they are opened.
+async function unpackText(name) {
+  const stream = new Blob([await extraBytes(`${name}.packed`)]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
   return new Response(stream).text();
 }
 const splitParagraphs = page => page.split(/\n\s*\n/);
@@ -24,7 +24,7 @@ const otherLanguage = language => language === "zh" ? "en" : "zh";
 async function openShelfBook(book) {
   const run = ++openingRun;
   let pages;
-  try { pages = book.pages ? await book.pages() : JSON.parse(await unpackText(book.packed)); }
+  try { pages = book.pages ? await book.pages() : JSON.parse(await unpackText(`book-${book.id}`)); }
   catch { $("sync").textContent = tr("无法打开这本书，请更新浏览器后再试。"); return; }
   if (run !== openingRun) return;
   currentBook = book;
@@ -99,8 +99,8 @@ $("bookScript").onchange = () => {
 // Translation: a printed edition if the book has one, otherwise a model on this computer.
 const parallelBooks = new Map();
 async function printedTranslation(id) {
-  if (!bookshelfParallel[id]) return null;
-  if (!parallelBooks.has(id)) parallelBooks.set(id, JSON.parse(await unpackText(bookshelfParallel[id])));
+  if (!bookshelfParallel.includes(id)) return null;
+  if (!parallelBooks.has(id)) parallelBooks.set(id, JSON.parse(await unpackText(`english-${id}`)));
   return parallelBooks.get(id);
 }
 const translationStore = new Promise(resolve => {
@@ -206,7 +206,7 @@ async function translateBookPage() {
 // Word meanings, review cards and passages.
 let dictionaryEntries;
 async function lookUpWord(word) {
-  dictionaryEntries ||= unpackText(bookshelfDictionary).then(text => new Map(text.split("\n").map(line => {
+  dictionaryEntries ||= unpackText("dictionary").then(text => new Map(text.split("\n").map(line => {
     const [name, phonetic, meaning] = line.split("\t");
     return [name, { phonetic, meaning }];
   })));

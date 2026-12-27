@@ -140,7 +140,7 @@ with sync_playwright() as playwright:
     broken = page.evaluate("""async () => {
         const bad = [];
         for (const book of bookshelfBooks) {
-            const pages = JSON.parse(await unpackText(book.packed));
+            const pages = JSON.parse(await unpackText(`book-${book.id}`));
             if (pages.length !== book.size || pages.some(text => !text.trim() || text.includes('\\ufffd'))) bad.push(book.title);
         }
         return bad;
