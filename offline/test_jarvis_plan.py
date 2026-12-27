@@ -15,7 +15,7 @@ CASES = [
     ("find time to write the report for an hour tomorrow", "plan", TOMORROW, [("write the report", 60)]),
     ("明天什么时候有空", "free", TOMORROW, None), ("when am i free tomorrow", "free", TOMORROW, None),
     ("怎样安排时间比较好", "unknown", None, None), ("今天有什么安排", "agenda", TODAY, None), ("明天的安排", "agenda", TOMORROW, None),
-    ("帮我安排明天下午三点开会", "event", TOMORROW, None), ("取消明天的安排", "unknown", None, None), ("提醒我安排时间", "todo", None, None),
+    ("帮我安排明天下午三点开会", "event", TOMORROW, None), ("取消明天的安排", "delete", TOMORROW, None), ("提醒我安排时间", "todo", None, None),
 ]
 
 with sync_playwright() as playwright:

@@ -1,5 +1,7 @@
 package com.profunction.ownnoted;
 
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.os.Bundle;
 import android.media.AudioManager;
 import android.speech.tts.TextToSpeech;
@@ -33,6 +35,7 @@ class PhoneBridge {
     private volatile boolean speechReady, closed;
     private final ModelStore models, ear;
     private final ModelClient model;
+    private final Backups backups;
 
     PhoneBridge(MainActivity app, WebView page) {
         this.app = app;
@@ -40,6 +43,7 @@ class PhoneBridge {
         models = new ModelStore(app, ModelStore.AI);
         ear = new ModelStore(app, ModelStore.EAR);
         model = new ModelClient(app);
+        backups = new Backups(app);
         speech = new TextToSpeech(app, status -> {
             speechReady = status == TextToSpeech.SUCCESS;
             if (speechReady) run("window.ownNotedVoicesChanged && ownNotedVoicesChanged()");
@@ -245,6 +249,73 @@ class PhoneBridge {
         } catch (IOException | IllegalArgumentException | OutOfMemoryError failed) {
             onScreen(() -> app.say("保存失败 / Could not save"));
         }
+    }
+
+    @JavascriptInterface
+    public String backupFolder() {
+        return backups.folder();
+    }
+
+    @JavascriptInterface
+    public void chooseBackupFolder(String id) {
+        onScreen(() -> app.chooseFolder(kept -> reply(id, kept, "")));
+    }
+
+    @JavascriptInterface
+    public void forgetBackupFolder() {
+        backups.forget(null);
+    }
+
+    /** A notebook with pictures is large, so it arrives in parts. An answer other than an empty one is a fault. */
+    @JavascriptInterface
+    public String addBackup(boolean first, String part) {
+        try {
+            if (first) backups.begin();
+            backups.add(part);
+            return "";
+        } catch (IOException | RuntimeException failed) {
+            return String.valueOf(failed.getMessage());
+        }
+    }
+
+    @JavascriptInterface
+    public void finishBackup(String id, String name) {
+        new Thread(() -> {
+            try {
+                backups.finish(name);
+                reply(id, true, "");
+            } catch (IOException | RuntimeException failed) {
+                Log.w("OwnNoted", "The folder backup failed", failed);
+                reply(id, false, String.valueOf(failed.getMessage()));
+            }
+        }).start();
+    }
+
+    @JavascriptInterface
+    public void setWidget(String data) {
+        onScreen(() -> TodayWidget.show(app.getApplicationContext(), data));
+    }
+
+    /** False when this Home Screen cannot place widgets for apps. */
+    @JavascriptInterface
+    public boolean pinWidget() {
+        AppWidgetManager manager = AppWidgetManager.getInstance(app);
+        return manager != null && manager.isRequestPinAppWidgetSupported() &&
+                manager.requestPinAppWidget(new ComponentName(app, TodayWidget.class), null, null);
+    }
+
+    @JavascriptInterface
+    public boolean lockOn() {
+        return Lock.on(app);
+    }
+
+    @JavascriptInterface
+    public void setLock(String id, boolean on) {
+        onScreen(() -> app.setLock(on, new Listener.Result() {
+            @Override public void part(String text) { }
+            @Override public void volume(float level) { }
+            @Override public void end(boolean ok, String value) { reply(id, ok, value); }
+        }));
     }
 
     synchronized void close() {

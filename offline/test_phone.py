@@ -6,7 +6,7 @@ from playwright.sync_api import expect, sync_playwright
 BRIDGE = """
 window.calls = [];
 const later = (id, ok, value) => setTimeout(() => ownNotedReply(id, ok, value));
-window.OwnNotedAndroid = {
+window.OwnNotedAndroid = { backupFolder: () => '', setWidget() {}, lockOn: () => false,
   voices: () => JSON.stringify([{ name: 'English', voiceURI: 'en-local', lang: 'en-US', localService: true, default: true }]),
   speak(id, text, voice, lang, rate) { calls.push(['speak', text, voice, rate]); if (calls.filter(call => call[0] === 'speak').length < 3) later(id, true, ''); },
   stopSpeaking() { calls.push(['stop']); },
@@ -37,7 +37,7 @@ with sync_playwright() as playwright:
     assert add["y"] + add["height"] < page.locator("header nav").bounding_box()["y"]
     page.locator("#phoneMenuButton").tap()
     menu = page.locator("#phoneMenu")
-    expect(menu.get_by_role("button")).to_have_count(17)
+    expect(menu.get_by_role("button")).to_have_count(18)
     menu.get_by_role("button", name="项目", exact=True).tap()
     assert page.evaluate("view === 6 && !phoneMenu.open")
     page.locator("#phoneMenuButton").tap()

@@ -89,7 +89,7 @@ with sync_playwright() as playwright:
     assert "已记到「网站」" in replies.nth(2).inner_text() and "1个安排" in replies.nth(3).inner_text()
     event = page.evaluate("state.items.find(item => item.title === '跟客户开会')")
     assert event["kind"] == 2 and event["time"] == "15:00"
-    assert page.evaluate("calls.filter(call => call[0] === 'reminders').at(-1)[1][0].title") == "跟客户开会"
+    assert page.evaluate("calls.filter(call => call[0] === 'reminders').at(-1)[1].map(entry => entry.title)").count("跟客户开会") == 1
     if os.getenv("READER_SHOTS"):
         page.screenshot(path=os.environ["READER_SHOTS"] + "/jarvis.png")
 
@@ -111,7 +111,7 @@ with sync_playwright() as playwright:
     type_text("不对称加密是什么")
     assert page.evaluate("state.items.some(item => item.body === '很长的内容')")
     count = page.evaluate("state.items.length")
-    assert "没有动任何内容" in type_text("取消明天三点的会议")
+    assert "没有动任何内容" in type_text("取消")
     assert page.evaluate("state.items.length") == count
     assert "目标" in type_text("提醒我明天交电费")
     assert page.evaluate("Object.values(state.goals).flat().some(goal => goal.title === '交电费')")

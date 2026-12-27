@@ -96,11 +96,17 @@ async function actOnJarvis(plan) {
   const { type } = plan, close = () => jarvisDialog.close();
   if (type === "hello") return jarvisSay("我在，请说。", "I'm here. Go ahead.");
   if (type === "help") return jarvisSay(
-    "你可以说：帮我安排今天；明天什么时候有空；记一下明天要买的东西；明天下午三点跟客户开会；提醒我交电费；今天有什么安排；开始会议；搜索报价；打开书架。",
-    "Try: plan my day. When am I free tomorrow? Take a note, buy milk. Meet the client tomorrow at 3 pm. Remind me to pay the bill. What's on today? Start a meeting. Search for quote. Open books.");
+    "你可以说：帮我安排今天；把开会改到四点；午餐12块；这个月花了多少；明天什么时候有空；记一下明天要买的东西；明天下午三点跟客户开会；提醒我交电费；今天有什么安排；开始会议；搜索报价；打开书架。",
+    "Try: plan my day. Move the meeting to 4 pm. Lunch 12 dollars. How much did I spend this month? When am I free tomorrow? Take a note, buy milk. Meet the client tomorrow at 3 pm. Remind me to pay the bill. What's on today? Start a meeting. Search for quote. Open books.");
   if (type === "clock") return jarvisSay(`现在${jarvisTime(hhmm(nowMinutes()))}。`, `It is ${hhmm(nowMinutes())}.`);
   if (type === "date") return new Date().toLocaleDateString(jarvisLanguage === "zh" ? "zh-CN" : "en-GB", { dateStyle: "full" });
   if (type === "undo") {
+    if (jarvisUndo?.expenses) {
+      const ids = new Set(jarvisUndo.expenses);
+      if (!await changeSoon(data => { data.expenses = data.expenses.filter(entry => !ids.has(entry.id)); })) return jarvisSay("撤销失败，请再试一次。", "That could not be undone. Please try again.");
+      jarvisUndo = null;
+      return jarvisSay("已撤销。", "Undone.");
+    }
     if (!jarvisUndo) return jarvisSay("没有可以撤销的操作。", "There is nothing to undo.");
     if (jarvisUndo.plan) {
       const kept = await flushNotebook() && await undoPlan(jarvisUndo.plan);
@@ -257,9 +263,13 @@ async function actOnJarvis(plan) {
     searchWorkspace(plan.query);
     return jarvisSay(`这是「${plan.query}」的搜索结果。`, `Here are the results for ${plan.query}.`);
   }
+  if (type === "expense") return saveSpoken(plan.entries);
+  if (type === "spent") return describeSpending(plan.range);
+  if (type === "expenses") { close(); openExpenses(); return jarvisSay("好的。", "Done."); }
+  if (type === "move") return moveSpoken(plan);
   if (type === "delete") {
     const query = plan.query.toLowerCase();
-    const found = !query && !plan.date ? [] : state.items.filter(item => (!plan.date || item.date === plan.date) && item.title.toLowerCase().includes(query)).slice(0, 6);
+    const found = plan.only ? spokenMatches(plan).slice(0, 6) : !query && !plan.date ? [] : state.items.filter(item => (!plan.date || item.date === plan.date) && item.title.toLowerCase().includes(query)).slice(0, 6);
     if (!found.length) return jarvisSay("找不到这条记录。请说出标题，例如：删除买牛奶。", "I could not find that entry. Say its title, such as: delete buy milk.");
     setTimeout(() => {
       const list = element("div", "", "delete-choices");
@@ -274,8 +284,8 @@ async function actOnJarvis(plan) {
     });
     return jarvisSay(`找到${found.length}条，请点「删除」确认。`, `I found ${found.length}. Tap Delete to confirm.`);
   }
-  if (plan.change) return jarvisSay("取消或改时间，请在时间表里点开那条记录来改。我没有动任何内容。",
-    "To cancel or move an entry, please open it in the timetable. I have not changed anything.");
+  if (plan.change) return jarvisSay("我没听懂要改什么，所以没有动任何内容。你可以说：把做工改到10点；开会推迟半小时；取消明天三点的会。",
+    "I did not catch what to change, so I left everything alone. Try: move the meeting to 4 pm. Postpone lunch by 30 minutes. Cancel the 3 pm meeting.");
   if (desktopAI) return askLocalAI(plan.text);
   setTimeout(() => jarvisOffer(plan.text));
   const model = phoneAI?.status().state;

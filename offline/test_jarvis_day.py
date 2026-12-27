@@ -26,7 +26,7 @@ CASES = [
 ]
 # These stay one entry, or no entry.
 SINGLE = [("明天下午三点跟客户开会", "event", "跟客户开会"), ("明天9点到11点开会", "event", "开会"), ("明天三点到bugis", "event", "到bugis"),
-          ("取消明天三点的会，改到四点", "unknown", None), ("明天三点开会，两点有什么安排", "agenda", None), ("记一下8点拿车9点上班", "note", "8点拿车9点上班"),
+          ("取消明天三点的会，改到四点", "move", None), ("明天三点开会，两点有什么安排", "agenda", None), ("记一下8点拿车9点上班", "note", "8点拿车9点上班"),
           ("提醒我到三点开会", "event", "开会")]
 
 with sync_playwright() as playwright:

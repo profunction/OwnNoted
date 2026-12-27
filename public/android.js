@@ -77,14 +77,42 @@ if (window.OwnNotedAndroid) {
 
   // The phone rings for every scheduled entry, even when the app is closed.
   let sent = "[]";
-  window.ownNotedReminders = items => {
+  window.ownNotedReminders = (items, alerts = []) => {
     const coming = items.filter(item => item.kind === 2 && item.date && item.time)
       .map(item => ({ id: item.id, title: item.title, at: new Date(`${item.date}T${item.time}:00`).getTime() }))
-      .filter(entry => entry.at > Date.now()).sort((a, b) => a.at - b.at).slice(0, 60);
+      .concat(alerts).filter(entry => entry.at > Date.now()).sort((a, b) => a.at - b.at).slice(0, 60);
     const list = JSON.stringify(coming);
     if (list === sent) return;
     sent = list;
     phone.setReminders(list);
+  };
+
+  let widget = "";
+  window.ownNotedWidget = data => {
+    const text = JSON.stringify(data);
+    if (text === widget) return;
+    widget = text;
+    phone.setWidget(text);
+  };
+  window.ownNotedPinWidget = () => phone.pinWidget() === true;
+  window.ownNotedLock = { on: () => phone.lockOn() === true, set: on => ask("setLock", on) };
+  window.ownNotedFolder = {
+    folder: () => phone.backupFolder() || "",
+    choose: () => ask("chooseBackupFolder"),
+    forget: () => phone.forgetBackupFolder(),
+    async save(snapshot) {
+      const text = JSON.stringify(snapshot), size = 1 << 19;
+      for (let from = 0, to; from < text.length; from = to) {
+        to = Math.min(text.length, from + size);
+        // Never cut one letter in two.
+        if (to < text.length && /[\uD800-\uDBFF]/.test(text[to - 1])) to++;
+        const fault = phone.addBackup(from === 0, text.slice(from, to));
+        if (fault) throw Error(fault);
+        await new Promise(resolve => setTimeout(resolve));
+      }
+      const now = new Date(), time = [now.getHours(), now.getMinutes(), now.getSeconds()].map(part => String(part).padStart(2, "0")).join("");
+      await ask("finishBackup", `OwnNoted-auto-${iso(now)}-${time}.json`);
+    },
   };
 
   const files = new Map();

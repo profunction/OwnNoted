@@ -98,6 +98,17 @@ function settingsGroups() {
           settingsSearch.value = "";
           renderWorkspaceSettings();
         })],
+      ...(window.ownNotedLock ? [["应用锁", "打开应用时要用指纹或手机密码。离开超过一分钟会再锁上。", () => {
+        const on = ownNotedLock.on();
+        return button(on ? "关掉应用锁" : "打开应用锁", async () => {
+          let message = "已保存";
+          try { await ownNotedLock.set(!on); } catch (error) { message = error.message === "none" ? "请先在手机设置里设好锁屏密码或指纹。" : "没有验证成功，设置没有改。"; }
+          renderWorkspaceSettings();
+          settingsStatus.textContent = tr(message);
+        });
+      }], ["桌面小组件", "不用打开应用，就看到今天的安排。", () => button("放到桌面", () => {
+        if (!ownNotedPinWidget()) settingsStatus.textContent = tr("请长按手机桌面，选「小组件」，再找 OwnNoted。");
+      })]] : []),
     ] },
     { id: "notes", label: "笔记", rows: [
       ["翻页方向", "", () => settingsChoice("翻页方向", [["horizontal", "左右翻页"], ["vertical", "上下翻页"]],
@@ -109,12 +120,25 @@ function settingsGroups() {
     ] },
     { id: "planning", label: "学习与时间表", rows: [
       ["时间表", "打开月历，点日期进入当天。", () => button("打开月历", () => leaveSettings(showWorkspaceCalendar))],
+      ["记账", "对语音助手说「午餐 12 块」就能记下。", () => button("打开记账", () => leaveSettings(openExpenses))],
+      ["没做完的事", "打勾，或移到明天。", () => button("看一看", () => leaveSettings(openCarryOver))],
+      ...(window.ownNotedReminders ? [["早上提醒", "告诉你今天有什么。"], ["晚上提醒", "告诉你还有什么没做完。"]].map(([title, detail], index) => {
+        const part = ["morning", "evening"][index];
+        return [title, detail, () => settingsChoice(title, alertChoices[part].map(time => [time, time || "关掉"]), alertTime(part), value => { if (saveSetting("OwnNoted.alert." + part, value)) render(); })];
+      }) : []),
       ["书架", "阅读公版书籍或查工作类型。", () => button("打开书架", () => leaveSettings(() => show(11)))],
       ["时间模板", "", () => button("选用时间模板", () => leaveSettings(openDayTemplates))],
     ] },
     { id: "storage", label: "导入与备份", rows: [
       ["Markdown", "从文本文件新建可编辑的笔记。", () => markdownTemplateImport(settingsStatus, () => workspaceSettings.close())],
       ["Word、PDF 和文字文件", "读成可以编辑的笔记。图片不会带进来。", () => button("选文件", () => chooseFile(".docx,.pdf,.txt,.md,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf,text/plain", file => importDocument(file, settingsStatus)))],
+      ...(folderBackup ? [["自动备份到文件夹", folderBackup.folder() ? `${tr("现在的文件夹：")}${folderBackup.folder()}` : "每天存一份到手机文件夹，保留最近 10 天。文件没有加密。", () => {
+        const controls = element("div", "", "feature-links");
+        controls.append(button(folderBackup.folder() ? "换文件夹" : "选文件夹", chooseBackupFolder));
+        if (folderBackup.folder()) controls.append(button("现在备份", async () => { settingsStatus.textContent = tr(await backupToFolder(true) ? "备份好了" : "备份失败，请换一个文件夹再试。"); }),
+          button("停止", () => { folderBackup.forget(); renderWorkspaceSettings(); }));
+        return controls;
+      }]] : []),
       ["备份与回收站", "导出或恢复工作区，找回删除的记录。", () => button("备份与回收站", () => leaveSettings(manageWorkspaceData))],
     ] },
     { id: "connections", label: "连接", rows: [
@@ -320,7 +344,7 @@ function workspaceOverview(main, status) {
   }, "message-square"));
   form.append(prompt, actions);
   intro.append(element("p", date, "workspace-date"), element("h2", tr("我的工作台")), form);
-  main.append(intro);
+  main.append(intro, ...workspaceToday());
   const cards = element("div", "", "workspace-grid");
   const quick = element("section", "", "workspace-card");
   quick.append(element("h3", tr("常用操作")));

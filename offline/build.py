@@ -48,7 +48,7 @@ out.write_text(html.replace('__CONNECT__',relays)+packed)
 phone=dist/'android'
 shutil.rmtree(phone,ignore_errors=True)
 (phone/'extras').mkdir(parents=True)
-(phone/'index.html').write_text(html.replace('__CONNECT__','https://appassets.androidplatform.net/extras/ '+relays))
+(phone/'index.html').write_text(html.replace('__CONNECT__','https://appassets.androidplatform.net/extras/ https://appassets.androidplatform.net/shared/ '+relays))
 for f in extras: shutil.copy(f,phone/'extras'/f.name)
 with zipfile.ZipFile(dist/'OwnNoted-Offline.zip','w',zipfile.ZIP_DEFLATED) as z:
  z.write(out,out.name)

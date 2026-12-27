@@ -11,6 +11,7 @@ import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
+import android.provider.DocumentsContract;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -18,6 +19,8 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.DocumentsContract;
 import android.util.Log;
+import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.view.WindowInsets;
@@ -29,13 +32,23 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.Toast;
+
+import org.json.JSONObject;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -43,7 +56,8 @@ import java.util.regex.Pattern;
 public class MainActivity extends Activity {
     // A fixed secure address keeps the saved notes in the same place across updates.
     private static final String HOST = "appassets.androidplatform.net";
-    private static final int OPEN_FILE = 1, SAVE_FILE = 2, MICROPHONE = 3, NOTICES = 4, OLDEST_BROWSER = 105;
+    static final String REVIEW = "com.profunction.ownnoted.REVIEW";
+    private static final int OPEN_FILE = 1, SAVE_FILE = 2, MICROPHONE = 3, NOTICES = 4, FOLDER = 5, OLDEST_BROWSER = 105;
     private WebView page;
     private PhoneBridge bridge;
     private ValueCallback<Uri[]> chosenFiles;
@@ -54,6 +68,14 @@ public class MainActivity extends Activity {
     private Ear ear;
     private String waitingLanguage;
     private Listener.Result waitingResult;
+    // Kept while the process lives, so that a rebuilt screen does not ask again.
+    private static boolean opened;
+    private static long leftAt;
+    private Lock lock;
+    private View cover;
+    private boolean locked, waitForTap, reviewWanted;
+    private Consumer<Boolean> folderResult;
+    private Intent shared;
     private boolean pageReady, jarvisWanted, askedForNotices, asking;
 
     @Override
@@ -61,8 +83,9 @@ public class MainActivity extends Activity {
         super.onCreate(saved);
         listener = new Listener(this);
         ear = new Ear(this);
+        lock = new Lock(this);
         // A screen that Android rebuilds keeps its old intent, which must not open the microphone again.
-        jarvisWanted = saved == null && asksForJarvis(getIntent());
+        if (saved == null) keepWishes(getIntent());
         if (!browserIsRecent()) {
             // The page needs features that an old WebView lacks. Explain instead of showing a blank screen.
             askForNewerBrowser();
@@ -88,7 +111,12 @@ public class MainActivity extends Activity {
                 return WindowInsets.CONSUMED;
             });
         }
+        cover = makeCover();
+        frame.addView(cover);
         setContentView(frame);
+        hideFromRecents();
+        if (Lock.on(this) && !(opened && SystemClock.elapsedRealtime() - leftAt < 60000)) lockNow();
+        else opened = true;
         WebSettings settings = page.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -109,6 +137,14 @@ public class MainActivity extends Activity {
                     }
                 }
                 String path = String.valueOf(request.getUrl().getPath());
+                if (path.matches("/shared/\\d+")) {
+                    try {
+                        return new WebResourceResponse("application/octet-stream", null,
+                                Files.newInputStream(new File(getCacheDir(), path.substring(1).replace('/', '-')).toPath()));
+                    } catch (IOException missing) {
+                        Log.w("OwnNoted", "Nothing shared at " + path);
+                    }
+                }
                 if (path.matches("/extras/[\\w.-]+")) {
                     try {
                         return new WebResourceResponse("application/octet-stream", null, getAssets().open(path.substring(1)));
@@ -122,7 +158,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 pageReady = true;
-                showJarvis();
+                showWishes();
             }
 
             @Override
@@ -288,23 +324,178 @@ public class MainActivity extends Activity {
         return "com.profunction.ownnoted.JARVIS".equals(action) || Intent.ACTION_ASSIST.equals(action);
     }
 
-    private void showJarvis() {
-        if (!pageReady || !jarvisWanted || !resumed) return;
-        jarvisWanted = false;
-        page.evaluateJavascript("typeof openJarvis === 'function' && void openJarvis(true)", null);
+    private void keepWishes(Intent intent) {
+        String action = intent == null ? null : intent.getAction();
+        jarvisWanted = asksForJarvis(intent);
+        reviewWanted = REVIEW.equals(action);
+        if (Intent.ACTION_SEND.equals(action) || Intent.ACTION_SEND_MULTIPLE.equals(action)) shared = intent;
+    }
+
+    /** What was asked from outside, once the page is there and unlocked. */
+    private void showWishes() {
+        if (!pageReady || !resumed || locked) return;
+        if (jarvisWanted) page.evaluateJavascript("typeof openJarvis === 'function' && void openJarvis(true)", null);
+        if (reviewWanted) page.evaluateJavascript("typeof openCarryOver === 'function' && void openCarryOver()", null);
+        jarvisWanted = reviewWanted = false;
+        if (shared == null) return;
+        Intent received = shared;
+        shared = null;
+        new Thread(() -> readShared(received)).start();
+    }
+
+    private void readShared(Intent received) {
+        List<Uri> pictures = new ArrayList<>();
+        String words = "";
+        try {
+            // Another app fills these, so nothing about them is certain.
+            CharSequence text = received.getCharSequenceExtra(Intent.EXTRA_TEXT);
+            String subject = received.getStringExtra(Intent.EXTRA_SUBJECT);
+            words = text == null ? "" : text.toString();
+            if (subject != null && !words.contains(subject)) words = (subject + "\n" + words).trim();
+            if (Intent.ACTION_SEND_MULTIPLE.equals(received.getAction())) {
+                List<Uri> list = received.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
+                if (list != null) pictures.addAll(list);
+            } else if (received.getParcelableExtra(Intent.EXTRA_STREAM) instanceof Uri) {
+                pictures.add(received.getParcelableExtra(Intent.EXTRA_STREAM));
+            }
+        } catch (RuntimeException odd) {
+            Log.w("OwnNoted", "The shared content could not be read", odd);
+        }
+        int kept = 0;
+        for (Uri picture : pictures) {
+            // Never this app's own files.
+            if (kept == 6 || picture == null || !"content".equals(picture.getScheme())) continue;
+            File target = new File(getCacheDir(), "shared-" + kept);
+            try (InputStream input = getContentResolver().openInputStream(picture)) {
+                if (input == null) continue;
+                Files.copy(input, target.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                kept++;
+            } catch (IOException | RuntimeException unreadable) {
+                Log.w("OwnNoted", "A shared picture could not be read", unreadable);
+            }
+        }
+        String script = "typeof receiveShared === 'function' && void receiveShared(" + JSONObject.quote(words.substring(0, Math.min(words.length(), 200000))) + "," + kept + ")";
+        runOnUiThread(() -> { if (!isDestroyed()) page.evaluateJavascript(script, null); });
+    }
+
+    private View makeCover() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundColor(Color.WHITE);
+        box.setClickable(true);
+        ImageView mark = new ImageView(this);
+        mark.setImageResource(R.mipmap.ic_launcher);
+        int size = (int) (72 * getResources().getDisplayMetrics().density);
+        box.addView(mark, new LinearLayout.LayoutParams(size, size));
+        Button open = new Button(this);
+        open.setText("解锁 / Unlock");
+        open.setOnClickListener(view -> askToUnlock());
+        box.addView(open, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        box.setVisibility(View.GONE);
+        return box;
+    }
+
+    private void lockNow() {
+        locked = true;
+        opened = waitForTap = false;
+        cover.setVisibility(View.VISIBLE);
+        page.setVisibility(View.INVISIBLE);
+    }
+
+    private void askToUnlock() {
+        if (!locked || lock.busy()) return;
+        if (!Lock.on(this)) {
+            unlocked();
+            return;
+        }
+        lock.ask(passed -> {
+            if (passed) unlocked();
+            else waitForTap = true;
+        });
+    }
+
+    private void unlocked() {
+        locked = false;
+        opened = true;
+        cover.setVisibility(View.GONE);
+        page.setVisibility(View.VISIBLE);
+        if (resumed) page.evaluateJavascript("window.jarvisResumed && jarvisResumed()", null);
+        showWishes();
+    }
+
+    private void hideFromRecents() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) setRecentsScreenshotEnabled(!Lock.on(this));
+    }
+
+    /** Both switching on and switching off need the owner of the phone. */
+    void setLock(boolean on, Listener.Result result) {
+        if (!Lock.possible(this)) {
+            result.end(false, "none");
+            return;
+        }
+        lock.ask(passed -> {
+            if (passed) {
+                Lock.set(this, on);
+                hideFromRecents();
+                TodayWidget.refresh(this);
+            }
+            result.end(passed, passed ? "" : "refused");
+        });
+    }
+
+    void chooseFolder(Consumer<Boolean> result) {
+        if (folderResult != null) folderResult.accept(false);
+        folderResult = result;
+        try {
+            startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+                    // Android refuses the top folder and Download, so the picker starts where one tap is enough.
+                    .putExtra(DocumentsContract.EXTRA_INITIAL_URI, Uri.parse("content://com.android.externalstorage.documents/document/primary%3ADocuments")), FOLDER);
+        } catch (ActivityNotFoundException none) {
+            folderResult = null;
+            result.accept(false);
+            say("找不到文件应用 / No file app found");
+        }
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (page != null && !locked && !lock.busy() && Lock.on(this) && SystemClock.elapsedRealtime() - leftAt > 60000 && leftAt > 0) lockNow();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (!locked) leftAt = SystemClock.elapsedRealtime();
     }
 
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        jarvisWanted = asksForJarvis(intent);
-        showJarvis();
+        keepWishes(intent);
+        showWishes();
     }
 
     @Override
     protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        if (request == Lock.REQUEST) lock.end(result == RESULT_OK);
+        if (request == FOLDER) {
+            boolean kept = false;
+            if (result == RESULT_OK && data != null && data.getData() != null) {
+                try {
+                    new Backups(this).keepFolder(data.getData());
+                    kept = true;
+                } catch (SecurityException refused) {
+                    Log.w("OwnNoted", "This folder cannot be used", refused);
+                }
+            }
+            Consumer<Boolean> waiting = folderResult;
+            folderResult = null;
+            if (waiting != null) waiting.accept(kept);
+        }
         if (request == OPEN_FILE && chosenFiles != null) {
             Uri[] files = null;
             if (result == RESULT_OK && data != null) {
@@ -399,6 +590,10 @@ public class MainActivity extends Activity {
             finish();
             return;
         }
+        if (locked) {
+            moveTaskToBack(true);
+            return;
+        }
         page.evaluateJavascript("typeof phoneBack === 'function' && phoneBack()", handled -> {
             if (!"true".equals(handled)) moveTaskToBack(true);
         });
@@ -408,8 +603,13 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         resumed = true;
-        if (page != null) page.evaluateJavascript("window.jarvisResumed && jarvisResumed()", null);
-        showJarvis();
+        if (page == null) return;
+        if (locked) {
+            if (!waitForTap) askToUnlock();
+            return;
+        }
+        page.evaluateJavascript("window.jarvisResumed && jarvisResumed()", null);
+        showWishes();
     }
 
     @Override
@@ -423,6 +623,7 @@ public class MainActivity extends Activity {
             finishMeeting();
             page.evaluateJavascript("window.jarvisPaused && jarvisPaused()", null);
         }
+        if (!asking && !locked) page.evaluateJavascript("typeof backupWhenLeaving === 'function' && void backupWhenLeaving()", null);
         page.evaluateJavascript("typeof flushNotebook === 'function' && void flushNotebook()", null);
     }
 

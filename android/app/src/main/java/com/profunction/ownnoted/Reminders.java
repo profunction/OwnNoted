@@ -41,7 +41,8 @@ public class Reminders extends BroadcastReceiver {
 
     private static PendingIntent ring(Context context, JSONObject entry) throws JSONException {
         Intent intent = new Intent(context, Reminders.class).setAction("ring:" + entry.getString("id"))
-                .putExtra("title", entry.getString("title"));
+                .putExtra("title", entry.getString("title"))
+                .putExtra("text", entry.optString("text", "OwnNoted")).putExtra("open", entry.optString("open"));
         return PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
@@ -69,10 +70,14 @@ public class Reminders extends BroadcastReceiver {
         }
         NotificationManager notices = context.getSystemService(NotificationManager.class);
         notices.createNotificationChannel(new NotificationChannel(CHANNEL, "日程提醒 / Reminders", NotificationManager.IMPORTANCE_HIGH));
-        PendingIntent open = PendingIntent.getActivity(context, 0, new Intent(context, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
+        PendingIntent open = PendingIntent.getActivity(context, 0, new Intent(context, MainActivity.class)
+                .setAction("review".equals(intent.getStringExtra("open")) ? MainActivity.REVIEW : Intent.ACTION_MAIN), PendingIntent.FLAG_IMMUTABLE);
+        String text = intent.getStringExtra("text");
+        TodayWidget.refresh(context);
         notices.notify(action.hashCode(), new Notification.Builder(context, CHANNEL)
                 .setSmallIcon(R.drawable.notice_mark).setColor(context.getColor(R.color.brand))
-                .setContentTitle(intent.getStringExtra("title")).setContentText("OwnNoted")
+                .setContentTitle(intent.getStringExtra("title")).setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setCategory(Notification.CATEGORY_REMINDER).setContentIntent(open).setAutoCancel(true).build());
     }
 }

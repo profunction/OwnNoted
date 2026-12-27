@@ -654,3 +654,25 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 .book:has(#noteCover:not([hidden]) .cover-calm) .bn-editor [data-content-type="heading"][data-level="2"] .bn-inline-content { font-size: 17px; }
 .book:has(#noteCover:not([hidden]) .cover-calm) .bn-editor .bn-block-content[data-background-color] { border-radius: 4px; }
 .template-style button { padding-inline: 14px; }
+/* Spending and unfinished things. */
+.money-head { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.money-head button { min-width: 44px; min-height: 44px; font-size: 20px; }
+.money-sums { display: flex; gap: 8px; margin: 10px 0; }
+.money-sums > div { flex: 1; min-width: 0; display: grid; gap: 2px; padding: 10px 9px; border: 1px solid var(--border); border-radius: 12px; }
+.money-sums b { font-size: 15px; overflow-wrap: anywhere; }
+.money-row > b { justify-self: end; }
+.money-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.money-form > * { width: 100%; min-width: 0; min-height: 44px; margin: 0; box-sizing: border-box; }
+.money-form .primary { grid-column: 1 / -1; }
+.money-list h4 { margin: 14px 0 2px; font-size: 13px; }
+.money-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.money-row > span { overflow-wrap: anywhere; }
+.money-row select { width: auto; justify-self: start; min-height: 38px; }
+.money-row button { justify-self: end; min-height: 38px; }
+.money-sign { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.money-sign select { width: auto; }
+.carry-row { padding: 11px 0; border-bottom: 1px solid var(--border); }
+.carry-row b, .carry-row small { display: block; overflow-wrap: anywhere; }
+.carry-row button { min-height: 42px; }
+.today-card { margin-bottom: 10px; }
+.today-card p { margin: 4px 0 10px; overflow-wrap: anywhere; }

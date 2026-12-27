@@ -243,6 +243,102 @@ const QUESTION = /[吗呢]$|什么|怎么|为何|如何|几点|多少|哪[里个
 const NOT_NEW = /^(?:取消|删|不用|不要|不对|别(?!忘)|翻译|cancel|postpone|delete|remove|move|reschedule|change|translate|don'?t)|不用提醒|不要提醒|推到|刚才|改到|改成|推迟|延后|提前到|昨天|昨晚|前天|上个?(?:周|星期|礼拜|月)|yesterday|\blast (?:week|month|night|\w+day)|每(?:天|日|周|晚|个|隔|月|年)|\bevery\b|\bdaily\b|周末/i;
 // Something that already happened is not a plan.
 const PAST = /(?:取消|不开)了?$|[吃喝去见买看做开付交]了(?!吧|就)|\d (?:percent|per cent)\b/i;
+
+// "午餐 12 块" is money spent. Returns null unless every part of the sentence is one.
+const moneyNumber = text => {
+  if (/^[\d.]+$/.test(text)) return Number(text);
+  let total = 0, digit = 0, unit = 1;
+  for (const letter of text) {
+    if (letter in jarvisDigits) { digit = jarvisDigits[letter]; if (!digit) unit = 1; continue; }
+    unit = { 十: 10, 百: 100, 千: 1000, 万: 10000 }[letter];
+    if (unit === 10000) { total = (total + digit) * unit; } else total += (digit || 1) * unit;
+    digit = 0;
+  }
+  // "三千五" is 3500.
+  return total + digit * (unit > 10 && total ? unit / 10 : 1);
+};
+const SPENT = /花了?|用了|付了|给了|记一?笔|记账|\b(?:spent|paid)\b/i, EARNED = /收到|收入|进账|工资|薪水|赚了|发薪|\b(?:received|earned|salary|income)\b/i;
+const NOT_MONEY = /[想省借欠涨跌第]|如果|方法|建议|预算|目标|价钱|价格|报价|房价|打折|优惠|平均|每|多少|提醒|记得|别忘|[要该去]交|要付|需要|应该|^我?(?:还|只)?(?:有|剩)|\b(?:save|budget|worth|owes?|remind|should|need|if|price|costs?|have)\b/i;
+const CURRENCY = "(?:令吉|马币|新币|人民币|dollars?|bucks|ringgit|sgd|myr|rm)";
+const MONEY = new RegExp(`(?:\\bRM|S?\\$|¥)\\s*(\\d+(?:\\.\\d{1,2})?)|(\\d+(?:\\.\\d{1,2})?|[零〇一二两三四五六七八九十百千万]{1,9})\\s*(?:${CURRENCY}(?![a-z])|(块钱?|元|圆)(?:(半)|(\\d{1,2}|[一二两三四五六七八九])(?:毛|角)?(?![\\d点块个.]))?钱?)`, "gi");
+function jarvisMoney(sentence, now) {
+  const text = sentence.replace(/(\d),(?=\d{3}(?!\d))/g, "$1").replace(/(\d)点(\d{1,2})(?=\s*(?:块|元|圆|令吉|新币|马币))/g, "$1.$2")
+    .replace(/([一二两三四五六七八九十]+)点([一二三四五六七八九])(?=\s*(?:块|元|圆|令吉|新币|马币))/g, (_, whole, part) => `${moneyNumber(whole)}.${jarvisDigits[part]}`);
+  if (NOT_MONEY.test(text) || QUESTION.test(text) || /^(?:取消|删|不|改|别|翻译|搜|找|查|打开|cancel|delete|translate|search|find|open)/i.test(text)) return null;
+  const parts = [];
+  for (const part of text.split(/[，,、；;。\n]+|还有|然后|\band\b/i)) {
+    const amounts = [...part.matchAll(MONEY)];
+    // "早餐5块午餐12块" has a cut after each amount.
+    if (amounts.length < 2 || !part.slice(0, amounts[0].index).trim()) { parts.push(part); continue; }
+    let from = 0;
+    for (const match of amounts) { parts.push(part.slice(from, match.index + match[0].length)); from = match.index + match[0].length; }
+    if (part.slice(from).trim()) parts[parts.length - 1] += part.slice(from);
+  }
+  const entries = [], today = iso(now), before = days => iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() - days));
+  let day = today;
+  for (const part of parts) {
+    if (!part.trim()) continue;
+    let rest = part;
+    rest = rest.replace(/前天|昨[天晚]|yesterday/i, word => { day = before(word === "前天" ? 2 : 1); return " "; });
+    const amounts = [...rest.matchAll(MONEY)], spent = SPENT.test(rest);
+    let amount, found = amounts[0];
+    if (amounts.length > 1) return null;
+    if (found) {
+      amount = moneyNumber(found[1] || found[2]) + (found[4] ? 0.5 : found[5] ? jarvisExtra(found[5]) : 0);
+      const after = rest.slice(found.index + found[0].length);
+      // "两块面包" counts pieces, unless the sentence says that it was paid.
+      if (!spent && /^块/.test(found[3] || "") && !/钱$/.test(found[0]) && !found[4] && !found[5] && /^\s*\p{Script=Han}/u.test(after) && !/^\s*(?:吃|买|坐|搭|打车|喝|给|加油|的$|了?$)/.test(after)) return null;
+    } else {
+      found = rest.match(/(?:花了?|用了|付了|记账|\b(?:spent|paid))\s*(\d+(?:\.\d{1,2})?)(?![\d点:：年月日号个分小天次])(?!\s*(?:hours?|minutes?|days?|am|pm)\b)/i);
+      if (!found) return null;
+      amount = Number(found[1]);
+      found = { index: found.index, 0: found[0] };
+    }
+    rest = rest.slice(0, found.index) + " " + rest.slice(found.index + found[0].length);
+    const when = jarvisWhen(rest, now);
+    if (when.minute !== null || when.date > today || !(amount > 0) || amount > 1e8) return null;
+    if (when.date) day = when.date;
+    const income = EARNED.test(rest);
+    const title = jarvisTitle(when.title.replace(/总共|一共|花了?|用了|付了|给了|记一?笔|记账|收到了?|\b(?:i|spent|paid|received|earned|for|on|today)\b/gi, " ")).replace(/^[了是:：]\s*|\s*[了是:：]$/g, "").trim();
+    if (title.length > 24 || !title && !spent && !income) return null;
+    entries.push({ title, amount: Math.round(amount * 100) / 100, date: day, income });
+  }
+  return entries.length ? { type: "expense", entries } : null;
+}
+const jarvisExtra = text => text.length === 2 ? Number(text) / 100 : (jarvisDigits[text] ?? Number(text)) / 10;
+function jarvisSpending(text, now) {
+  if (/^(?:打开|看看?|查看|open|show(?: me)?)\s*(?:我的|my |the )?(?:记账|账本|账单|支出|开销|expenses?|spending)(?:表|本)?$/i.test(text) || /^(?:记账|账本|expenses?)$/i.test(text)) return { type: "expenses" };
+  if (!/(?:花了?|用了|支出|开销|消费|花费).{0,6}(?:多少|几多)|多少.{0,4}(?:花|用)了?|how much.*spen[dt]|(?:今天|昨天|周|星期|礼拜|月)的?(?:总)?(?:支出|开销|花费|消费)$|(?:spent|spending) (?:today|this (?:week|month)|last month)$/i.test(text)) return null;
+  if (/时间|小时|分钟|\b(?:time|hours?)\b/i.test(text)) return null;
+  const range = /今天|today/i.test(text) ? "today" : /昨天|yesterday/i.test(text) ? "yesterday" : /上个?月|last month/i.test(text) ? "lastMonth" : /周|星期|礼拜|week/i.test(text) ? "week" : "month";
+  return { type: "spent", range };
+}
+
+// "把9点半做工改到10点", "开会推迟半小时" and "move the meeting to 4 pm".
+function jarvisWhich(words, now) {
+  const when = jarvisWhen(words.replace(/^\s*(?:the|my)\b/i, " "), now);
+  const query = jarvisTitle(when.title.replace(/刚才|那个|这个|那[条场]|这[条场]|(?:不对|不是)|提醒我|^\s*它|\b(?:the|my|it|that)\b/gi, " ").replace(/的(?:安排|日程|行程|时间)?\s*$|(?:安排|日程|行程)\s*$/, " "));
+  return { query: /^的?$/.test(query) ? "" : query, date: when.dated ? when.date : "", minute: when.minute, bare: when.bare };
+}
+function jarvisMove(text, now) {
+  const plain = text.replace(/^(?:取消|不对|不是|cancel)\s*(?=.+(?:改|换|移|推迟|提前)[到成])/i, "").replace(/\s*(?:吧|好了|才对)$/, "");
+  const step = plain.match(new RegExp(`^(?:把|将)?(.*?)[\\s，,]*(推迟|延后|延迟|往后推|提前|提早)(?:多)?\\s*(半|一刻钟|${spokenNumber})\\s*个?(半)?(分钟|小时|钟头|天)?$`)) ||
+    plain.match(/^(?:postpone|delay|push(?: back)?|(move) (?:up|forward))\s+(.+?) by (\d+|an?|half an) (minutes?|hours?|days?)$/i);
+  if (step) {
+    const english = /by/i.test(step[0]) && !/[推延提]/.test(step[0]);
+    const [words, sooner, count, half, unit] = english ? [step[2], Boolean(step[1]), step[3], "", step[4]] : [step[1], /提/.test(step[2]), step[3], step[5], step[6]];
+    if (count !== "一刻钟" && !unit) return null;
+    const amount = (count === "一刻钟" ? 15 : /^(?:半|half an)$/i.test(count) ? 0.5 : /^an?$/i.test(count) ? 1 : jarvisNumber(count)) + (half ? 0.5 : 0);
+    const minutes = amount * (count === "一刻钟" || /分钟|minute/i.test(unit) ? 1 : /天|day/i.test(unit) ? 1440 : 60);
+    return { type: "move", ...jarvisWhich(words, now), shift: Math.round(sooner ? -minutes : minutes) };
+  }
+  const match = plain.match(/^(?:把|将)?(.*?)(?:的时间|时间)?[\s，,]*(?:改|换|移|挪|调|推迟|推|延后|延迟|提前|提早)(?:到|成|为|在)\s*(.+)$/) ||
+    plain.match(/^(?:move|reschedule|change|postpone|push|shift|bring forward)\s+(.+?)\s+(?:to|until|till)\s+(.+)$/i);
+  if (!match) return null;
+  const to = jarvisWhen(/^\d{1,2}$/.test(match[2]) ? "at " + match[2] : match[2], now);
+  if (to.minute === null && !to.dated || jarvisTitle(to.title.replace(/开始|再/g, " "))) return null;
+  return { type: "move", ...jarvisWhich(match[1], now), to: { date: to.dated ? to.date : "", minute: to.minute, bare: to.bare, duration: to.duration } };
+}
 function understandJarvis(spoken, now = new Date()) {
   let text = toSimplified(spoken).trim()
     .replace(/^(?:嘿|嗨|哈喽|喂|hey|hi|ok|okay)?[\s,，]*(?:jarvis|贾维斯|加维斯|佳维斯)[\s,，。.!！]*/i, "")
@@ -251,6 +347,9 @@ function understandJarvis(spoken, now = new Date()) {
   if (polite) text = text.replace(/吗$/, "");
   if (!text) return { type: "hello" };
   let match;
+  // "记一下午餐12块" is money too.
+  const spending = jarvisSpending(text, now) || !REMIND_START.test(text) && jarvisMoney(text.replace(/^(?:记一?下|记录(?:一下)?|note)\s*(?=.)/i, ""), now);
+  if (spending) return spending;
   if ((match = text.match(NOTE))) return { type: "note", title: match[1].trim() };
   const asked = REMIND_START.test(text), plan = !asked && !NOT_NEW.test(text) && jarvisPlanWords(text, spoken, now);
   if (plan) return plan;
@@ -267,6 +366,14 @@ function understandJarvis(spoken, now = new Date()) {
     const when = jarvisWhen(match[1], now);
     const query = jarvisTitle(when.title.replace(/^\s*(?:the|my)\b|提醒我|这?那?[个条](?=$)|的?(?:笔记|待办|安排|日程)(?=\s*$)|^\s*(?:笔记|待办|安排|日程)(?=.)|\b(?:note|task|event)s?\b/gi, " "));
     return { type: "delete", query, date: when.date };
+  }
+  // Which one of a series is meant is unclear, so those are left to the person.
+  const series = /每(?:天|日|周|个|星期|礼拜|月|年)|\bevery\b/i.test(text);
+  const move = !series && jarvisMove(text, now);
+  if (move) return move;
+  if (!series && !asked && (match = text.match(/^(?:取消|cancel)\s*(?:掉|了)?\s*(.+)$/i) || text.match(/^(?:把)?(.+?)(?:取消|不开)了?$/)) && !/[，,]/.test(match[1])) {
+    const which = jarvisWhich(match[1], now);
+    if (which.query || which.date || which.minute !== null) return { type: "delete", ...which, only: "schedule" };
   }
   if (/^(?:取消|cancel)/i.test(text)) return { type: "unknown", text, change: true };
   if (!asked && /(?:什么|哪些).*待办|待办.*(?:什么|哪些)|(?:看看|读一?下?).*待办|(?:什么|哪些)\s*tasks?|what.*(?:to-?dos?|to do\b|tasks)/i.test(text)) return { type: "todos" };
