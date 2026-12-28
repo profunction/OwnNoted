@@ -264,7 +264,7 @@ async function route(req) {
   headers.set("Cache-Control", "no-store");
   headers.set(
     "Content-Security-Policy",
-    `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' ${relays} https://cdn.jsdelivr.net/npm/@fawazahmed0/ https://latest.currency-api.pages.dev https://tiles.openfreemap.org https://photon.komoot.io https://*.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'`,
+    `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' ${relays} https://cdn.jsdelivr.net/npm/@fawazahmed0/ https://latest.currency-api.pages.dev https://tiles.openfreemap.org https://photon.komoot.io https://raw.githubusercontent.com/GITenberg/ https://*.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'`,
   );
   return new Response(response.body, { headers });
 }

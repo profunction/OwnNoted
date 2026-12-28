@@ -1096,3 +1096,11 @@ button.bookshelf-cover.has-art strong { margin: 4px 0 auto !important; text-shad
 .dark-theme .home-languages button { color: #c7d2ee; }
 .dark-theme .home-languages button[aria-pressed="true"] { background: #38507f; color: #fff; }
 @media (max-width: 680px) { .home-languages { width: auto; } .home-languages button { flex: 1; min-height: 42px; } }
+
+.more-books h2 { margin: 0; font-size: 18px; }
+.more-books p { margin: 4px 0 10px; color: var(--muted); font-size: 14px; }
+.more-subjects { display: flex; flex-wrap: wrap; gap: 8px; }
+.more-subjects button { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 13px; border-radius: 20px; font-size: 14px; }
+.more-subjects small { opacity: .7; font-size: 12px; }
+.book-place .book-remove { min-height: 36px; justify-self: start; padding: 4px 12px; font-size: 13px; }
+.more-of-them { grid-column: 1 / -1; justify-self: center; min-height: 44px; }

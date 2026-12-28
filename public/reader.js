@@ -35,7 +35,7 @@ async function openShelfBook(book) {
   const run = ++openingRun;
   let pages;
   try { pages = book.pages ? await book.pages() : JSON.parse(await unpackText(`book-${book.id}`)); }
-  catch { $("sync").textContent = tr("无法打开这本书，请更新浏览器后再试。"); return; }
+  catch (error) { console.error(error); $("sync").textContent = tr("无法打开这本书，请更新浏览器后再试。"); return false; }
   if (run !== openingRun) return;
   currentBook = book;
   bookPages = pages;
@@ -54,7 +54,7 @@ async function openShelfBook(book) {
 function recentBooks() {
   let ids = [];
   try { ids = JSON.parse(localStorage.getItem("OwnNoted.readingLast")) || []; } catch {}
-  return [...myBooks, ...bookshelfBooks].filter(book => ids.includes(book.id)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+  return everyBook().filter(book => ids.includes(book.id)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
 }
 const bookPlace = book => { try { return Number(localStorage.getItem(`OwnNoted.reading.${book.id}`)) || 0; } catch { return 0; } };
 function rememberBook() {

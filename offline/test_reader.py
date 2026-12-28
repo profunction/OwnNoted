@@ -115,7 +115,7 @@ with sync_playwright() as playwright:
     assert page.evaluate("bookshelfBooks.every(book => bookReason(book)) && bestBooks.every(id => bookshelfBooks.some(book => book.id === id))")
     # Old editions lend their covers and plates; every picture opens.
     expect(page.locator(".bookshelf-cover.has-cover").first).to_be_attached()
-    assert page.evaluate("bookPictures.then(found => Object.keys(found).length > 50 && Object.keys(found).every(id => bookshelfBooks.some(book => book.id === id)))")
+    assert page.evaluate("bookPictures['book-covers.json'].then(found => Object.keys(found).length >= 168 && Object.keys(found).every(id => bookshelfBooks.some(book => book.id === id)))")
     page.wait_for_function("() => [...document.querySelectorAll('.has-cover img, .has-plate img')].length > 50")
     page.locator(".book-shelf").filter(has=page.get_by_role("heading", name="诗词")).locator(".bookshelf-cover").first.click()
     expect(page.locator("#bookText")).not_to_be_empty()

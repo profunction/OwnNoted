@@ -78,6 +78,9 @@ function renderBookshelf() {
     filter.setAttribute("aria-label", tr("书籍类别"));
     filter.add(new Option(tr("全部类别"), ""));
     for (const [key, names] of Object.entries(bookSubjects)) filter.add(new Option(libraryText(names), key));
+    filter.add(new Option(tr("更多的书"), "more"));
+    for (const key of new Set(moreBooks.map(book => book.category))) filter.add(new Option(`${tr("更多的书")} · ${libraryText(bookSubjects[key])}`, "more:" + key));
+    filter.add(new Option(tr("已下载"), "saved"));
     filter.value = bookSubject;
     const importing = element("div", "", "feature-links"), importStatus = element("small", "");
     importStatus.setAttribute("role", "status");
@@ -86,10 +89,16 @@ function renderBookshelf() {
     const books = element("div", "", "bookshelf-books");
     const status = element("p", "", "career-status");
     status.setAttribute("role", "status");
+    let key = "", shown = 60;
     const update = () => {
       const words = bookQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const matches = [...myBooks, ...bookshelfBooks].filter(book => (!bookSubject || book.category === bookSubject) &&
-        words.every(word => `${book.zh} ${book.title} ${book.author} ${bookReason(book)}`.toLowerCase().includes(word)));
+      const [kind, moreKind] = bookSubject.split(":");
+      const fits = book => !kind || (kind === "more" ? book.more && (!moreKind || book.category === moreKind) : kind === "saved" ? savedMore.has(moreKey(book)) : book.category === kind);
+      const matches = everyBook().filter(book => fits(book) && words.every(word => `${book.zh} ${book.title} ${book.author} ${bookReason(book)}`.toLowerCase().includes(word)));
+      // The books in the app first, then those to download, in the language of the app first.
+      const own = book => Number(book.lang === (appLanguage === "zh-CN" ? "zh" : "en"));
+      matches.sort((a, b) => Number(Boolean(a.more)) - Number(Boolean(b.more)) || (a.more ? own(b) - own(a) : 0));
+      if (key !== bookQuery + "\n" + bookSubject) { key = bookQuery + "\n" + bookSubject; shown = 60; }
       if (!bookQuery.trim() && !bookSubject) {
         books.className = "bookshelf-shelves";
         books.replaceChildren(...bookShelves(key => { bookSubject = filter.value = key; update(); panel.scrollIntoView({ block: "start" }); }));
@@ -97,24 +106,31 @@ function renderBookshelf() {
         return;
       }
       books.className = "bookshelf-books";
-      books.replaceChildren(...matches.map(bookOnShelf));
+      books.replaceChildren(...matches.slice(0, shown).map(bookOnShelf));
+      if (matches.length > shown) books.append(button("再看更多", () => { const at = shown; shown += 60; update(); books.children[at]?.querySelector("button").focus({ preventScroll: true }); }, "more-of-them"));
       status.textContent = copyForLanguage(`${matches.length} 本书`, `${matches.length} books`, `${matches.length} buku`);
     };
     search.oninput = () => { bookQuery = search.value; update(); };
     filter.onchange = () => { bookSubject = filter.value; update(); };
     update();
     const links = element("p", "", "bookshelf-sources");
-    links.append(shelfLink("GITenberg", bookshelfResources.gitBooks), shelfLink("OpenStax 教科书", bookshelfResources.openstax));
+    links.append(shelfLink("GITenberg", bookshelfResources.gitBooks), shelfLink("OpenStax 教科书", bookshelfResources.openstax), shelfLink("Standard Ebooks", "https://standardebooks.org/ebooks"),
+      element("small", tr("封面是旧书原来的封面和插图，或同一时期的名画、国画和老照片，后者不是那本书原来的封面。")));
     panel.append(form, importing, status, books, links);
   }
   $("content").replaceChildren(panel);
 }
 
 // Covers and plates printed in the old editions. The shelf is there at once; the pictures follow.
-let bookPictures;
+// Those of the books to download are in a file for each subject.
+const bookPictures = {};
+function picturesOf(book) {
+  const name = book.more ? `more-covers-${book.category}.json` : "book-covers.json";
+  bookPictures[name] ||= extraBytes(name).then(bytes => JSON.parse(new TextDecoder().decode(bytes)));
+  bookPictures[name].catch(error => { console.error(error); delete bookPictures[name]; });
+  return bookPictures[name];
+}
 function putPicture(control, book) {
-  bookPictures ||= extraBytes("book-covers.json").then(bytes => JSON.parse(new TextDecoder().decode(bytes)));
-  bookPictures.catch(error => { console.error(error); bookPictures = undefined; });
   const put = (whole, address) => {
     const picture = element("img");
     picture.alt = "";
@@ -122,10 +138,11 @@ function putPicture(control, book) {
     picture.onload = () => { control.classList.add(whole === 2 ? "has-art" : whole ? "has-cover" : "has-plate"); control.prepend(picture); };
   };
   if (book.picture) put(true, book.picture);
-  else if (!book.mine) bookPictures.then(found => { if (Object.hasOwn(found, book.id)) put(found[book.id][0], "data:image/webp;base64," + found[book.id][1]); }).catch(() => {});
+  else if (!book.mine) picturesOf(book).then(found => { if (Object.hasOwn(found, book.id)) put(found[book.id][0], "data:image/webp;base64," + found[book.id][1]); }).catch(() => {});
 }
 // A book of one's own can be taken off the shelf again.
 function bookOnShelf(book) {
+  if (book.more) return moreOnShelf(book);
   if (!book.mine) {
     const place = element("div", "", "book-place");
     place.append(bookCover(book), element("small", bookReason(book)));
@@ -165,6 +182,7 @@ function bookShelves(openSubject) {
   find.append(element("summary", tr("找今年出版的书")), element("p", tr("今年出版的书大多有版权，应用不能放全文。可以在这里免费借、下载或购买；没有加密的 EPUB 可以用「加入我的电子书」放进书架。")), places);
   out.push(find);
   out.push(shelf(tr("先看这几本"), bestBooks.map(id => bookOnShelf(all.find(book => book.id === id)))));
+  out.push(moreShelf(openSubject));
   const order = ["mine", "business", "process", "world", "logic", "economics", "fiction", "easy", "philosophy", "poetry", "memoir", "economics", "speaking", ...Object.keys(bookSubjects)];
   for (const key of new Set(order)) {
     if (key === "new") continue;

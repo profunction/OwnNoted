@@ -128,6 +128,13 @@ js("openExpenses(); 1")
 wait("document.querySelector('#moneyPage .money-bar') && innerWidth >= document.documentElement.scrollWidth", 10)
 print("Rates and spending page OK:", rated)
 
+# A book from the longer list, over the real network, kept on the phone and taken off again.
+js("window.fetched = null; { const book = moreBooks.find(entry => entry.id === '1022'); morePages(book).then(pages => { fetched = [pages.length, /walking|saunter/i.test(pages.join(' ')), savedMore.has(moreKey(book))]; }, error => { fetched = [String(error)]; }); } 1")
+wait("window.fetched !== null", 95)
+print("Book:", js("fetched"))
+assert js("fetched[0] > 5 && fetched[1] && fetched[2]")
+js("inMyBooks('readwrite', (_, pages) => pages.delete('more-1022')); 1")
+
 # Publishing a short video: the phone's own picker opens, and leaving it is answered.
 js("window.sent = null; ownNotedShareVideo('words').then(done => { sent = done; }); 1")
 until(lambda: "documentsui" in adb("shell", "dumpsys", "activity", "activities").split("ResumedActivity", 1)[-1][:400], "The video picker did not open")

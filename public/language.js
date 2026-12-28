@@ -1392,6 +1392,16 @@ const translations = new Map([
   ["保存图文课", "Save lesson", "Simpan pelajaran"],
   ["请填写主题、课程名称和内容", "Enter a topic, title and lesson content", "Masukkan topik, tajuk dan kandungan"],
   ["请同时填写复习问题和答案", "Enter both the review question and its answer", "Masukkan soalan ulang kaji dan jawapannya"],
+  ["按一下下载", "Tap to download", "Ketik untuk muat turun"],
+  ["已下载，离线可看", "Downloaded, works offline", "Dimuat turun, boleh luar talian"],
+  ["正在下载…", "Downloading…", "Sedang memuat turun…"],
+  ["下载不成功。请检查网络，再按一次。", "The download failed. Check the connection and tap again.", "Muat turun gagal. Semak sambungan dan ketik lagi."],
+  ["删除下载", "Remove download", "Buang muat turun"],
+  ["更多的书", "More books", "Lebih banyak buku"],
+  ["已下载", "Downloaded", "Dimuat turun"],
+  ["按一下才下载，下载后没有网络也能看。上面推荐的书已经在应用里。", "A book is downloaded when you tap it and can then be read without a connection. The recommended books above are already in the app.", "Buku dimuat turun apabila anda mengetiknya dan kemudian boleh dibaca tanpa sambungan. Buku disyorkan di atas sudah ada dalam aplikasi."],
+  ["再看更多", "Show more", "Tunjuk lagi"],
+  ["封面是旧书原来的封面和插图，或同一时期的名画、国画和老照片，后者不是那本书原来的封面。", "The pictures are the books' own old covers and plates, or paintings and photographs of the same period that were not on the original book.", "Gambar ialah kulit dan ilustrasi asal buku lama, atau lukisan dan foto daripada zaman yang sama yang bukan kulit asal buku itu."],
 ].map(([source, en, ms]) => [source, { en, ms }]));
 
 const supportedLanguages = { "zh-CN": "zh-CN", en: "en-GB", ms: "ms-MY" };

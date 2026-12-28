@@ -60,7 +60,7 @@ OwnNoted 0.5.8 桌面版适用于 macOS 13 及以上。Apple Silicon 选择 arm6
 
 ### 工作、便签和书架
 
-「当天目标」的工作清单按日期单独保存，点「便签」可新增多张便签，给它们命名、换色或拖动。书架收录 162 本公版全文和 8 本近年仍在更新的开放书（微软与 DAIR.AI 的 MIT 教材、GitHub 的 CC BY 4.0《开源指南》，用 `offline/books/build_new_books.py` 更新），可按书名、作者和类别查找，每个职业页都列出相关书籍和免费的现代教材。从书架可继续打开原课程和复习。书籍来自 [Project Gutenberg](https://www.gutenberg.org/) 的 [GITenberg](https://www.gitenberg.org/) 镜像，封面和插图取自这些公版书的旧版本（清单在 `offline/books/covers.json`），阅读器会优先选系统里音质较好的本机声音，也可以自选声音和语速。桌面版另带离线自然语音，中文用 Matcha，英文用 Piper 的 Cori 声音。
+「当天目标」的工作清单按日期单独保存，点「便签」可新增多张便签，给它们命名、换色或拖动。书架另有 830 本可按需从 GITenberg 下载（清单见 `offline/books/more-books.json`；封面来自旧书、Standard Ebooks 选用的公版名画（CC0）和旧书里的画与照片，出处见 `offline/books/covers.json`），应用内收录 162 本公版全文和 8 本近年仍在更新的开放书（微软与 DAIR.AI 的 MIT 教材、GitHub 的 CC BY 4.0《开源指南》，用 `offline/books/build_new_books.py` 更新），可按书名、作者和类别查找，每个职业页都列出相关书籍和免费的现代教材。从书架可继续打开原课程和复习。书籍来自 [Project Gutenberg](https://www.gutenberg.org/) 的 [GITenberg](https://www.gitenberg.org/) 镜像，封面和插图取自这些公版书的旧版本（清单在 `offline/books/covers.json`），阅读器会优先选系统里音质较好的本机声音，也可以自选声音和语速。桌面版另带离线自然语音，中文用 Matcha，英文用 Piper 的 Cori 声音。
 
 阅读器可切换原文、双语对照和译文。《论语》和《道德经》内置 James Legge 的公版英译。其他书在桌面版由本机 Ollama 翻译，在电脑版 Chrome 138 或以上由浏览器内置的本机翻译处理，译过的页面会保存。中文书可用 OpenCC 转成简体。点英文单词可查 [ECDICT](https://github.com/skywind3000/ECDICT) 释义并加入复习卡，选中文字可存为笔记。书籍数据由 `offline/books/build_books.py` 生成。
 

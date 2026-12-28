@@ -7,7 +7,7 @@ const featurePages = {
   projects: ["项目", "folder", "每个项目的进展，分开记", () => `${projects().length} ${tr("项目")}`],
   study: ["课程复习", "graduation-cap", "每天一点点，记得更牢", () => `${dueCards().length} ${tr("今日复习")}`],
   advice: ["AI 目标建议", "target", "先做哪一件，让 AI 帮你排"],
-  books: ["书架", "book-open", "每天读一点", () => `${bookshelfBooks.length} ${tr("本书")}`],
+  books: ["书架", "book-open", "每天读一点", () => `${bookshelfBooks.length + moreBooks.length} ${tr("本书")}`],
   chat: ["问我的笔记", "message-square", "从你自己的笔记里找答案"],
   meetings: ["会议", "users", "录下来，最后帮你总结"],
   resources: ["模板", "library", "选一个，马上开始写"],

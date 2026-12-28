@@ -1,0 +1,7661 @@
+[
+{
+"id": "25297",
+"title": "Diary of a Madman",
+"zh": "狂人日记",
+"author": "鲁迅",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_25297"
+},
+{
+"id": "25332",
+"title": "The True Story of Ah Q",
+"zh": "阿Q正传",
+"author": "鲁迅",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_25332"
+},
+{
+"id": "24042",
+"title": "Wandering",
+"zh": "彷徨",
+"author": "鲁迅",
+"lang": "zh",
+"category": "fiction",
+"repo": "--_24042"
+},
+{
+"id": "25242",
+"title": "Wild Grass",
+"zh": "野草",
+"author": "鲁迅",
+"lang": "zh",
+"category": "poetry",
+"repo": "--_25242"
+},
+{
+"id": "25346",
+"title": "Mixed Accents (essays)",
+"zh": "南腔北调集",
+"author": "鲁迅",
+"lang": "zh",
+"category": "essays",
+"repo": "-----_25346"
+},
+{
+"id": "25559",
+"title": "A Brief History of Chinese Fiction",
+"zh": "中国小说史略",
+"author": "鲁迅",
+"lang": "zh",
+"category": "history",
+"repo": "------_25559"
+},
+{
+"id": "24110",
+"title": "Notes on Travels in Europe",
+"zh": "欧游杂记",
+"author": "朱自清",
+"lang": "zh",
+"category": "travel",
+"repo": "----_24110"
+},
+{
+"id": "23983",
+"title": "The Lone Swan",
+"zh": "断鸿零雁记",
+"author": "苏曼殊",
+"lang": "zh",
+"category": "fiction",
+"repo": "-----_23983"
+},
+{
+"id": "25521",
+"title": "Jade Pear Spirit",
+"zh": "玉梨魂",
+"author": "徐枕亚",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_25521"
+},
+{
+"id": "25260",
+"title": "Harvest",
+"zh": "丰收",
+"author": "叶紫",
+"lang": "zh",
+"category": "fiction",
+"repo": "--_25260"
+},
+{
+"id": "25128",
+"title": "A Flower in a Sinful Sea",
+"zh": "孽海花",
+"author": "曾朴",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_25128"
+},
+{
+"id": "23850",
+"title": "The Travels of Lao Can",
+"zh": "老残游记",
+"author": "刘鹗",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_23850"
+},
+{
+"id": "24138",
+"title": "Officialdom Unmasked",
+"zh": "官场现形记",
+"author": "李伯元",
+"lang": "zh",
+"category": "fiction",
+"repo": "-----_24138"
+},
+{
+"id": "25379",
+"title": "A Short History of Civilization",
+"zh": "文明小史",
+"author": "李伯元",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_25379"
+},
+{
+"id": "24099",
+"title": "Strange Events Witnessed over Twenty Years",
+"zh": "二十年目睹之怪现状",
+"author": "吴趼人",
+"lang": "zh",
+"category": "fiction",
+"repo": "Er-Shih-Nian-Mu-Du-Guai-Sian-Jhuang_24099"
+},
+{
+"id": "24113",
+"title": "The Strange Case of Nine Murders",
+"zh": "九命奇冤",
+"author": "吴趼人",
+"lang": "zh",
+"category": "mystery",
+"repo": "Jiu-Ming-Qi-Yuan_24113"
+},
+{
+"id": "23865",
+"title": "The Sea of Regret",
+"zh": "恨海",
+"author": "吴趼人",
+"lang": "zh",
+"category": "fiction",
+"repo": "--_23865"
+},
+{
+"id": "23827",
+"title": "A Muddled World",
+"zh": "胡涂世界",
+"author": "吴趼人",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_23827"
+},
+{
+"id": "26872",
+"title": "The Sing-song Girls of Shanghai",
+"zh": "海上花列传",
+"author": "韩邦庆",
+"lang": "zh",
+"category": "fiction",
+"repo": "-----_26872"
+},
+{
+"id": "24079",
+"title": "The Business World Unmasked",
+"zh": "商界现形记",
+"author": "天赘生",
+"lang": "zh",
+"category": "economics",
+"repo": "-----_24079"
+},
+{
+"id": "25377",
+"title": "Flowers in the Mirror",
+"zh": "镜花缘",
+"author": "李汝珍",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_25377"
+},
+{
+"id": "25376",
+"title": "The Three Heroes and Five Gallants",
+"zh": "三侠五义",
+"author": "石玉昆",
+"lang": "zh",
+"category": "mystery",
+"repo": "----_25376"
+},
+{
+"id": "23825",
+"title": "The Cases of Judge Shi",
+"zh": "施公案",
+"author": "佚名",
+"lang": "zh",
+"category": "mystery",
+"repo": "Shi-Gong-Chuan_23825"
+},
+{
+"id": "26970",
+"title": "The Cases of Judge Peng",
+"zh": "彭公案",
+"author": "贪梦道人",
+"lang": "zh",
+"category": "mystery",
+"repo": "---_26970"
+},
+{
+"id": "52280",
+"title": "Bright Mirror Court Cases",
+"zh": "明镜公案",
+"author": "佚名",
+"lang": "zh",
+"category": "mystery",
+"repo": "Ming-jing-gong-an_52280"
+},
+{
+"id": "51828",
+"title": "Strange Tales from a Chinese Studio",
+"zh": "聊斋志异",
+"author": "蒲松龄",
+"lang": "zh",
+"category": "fiction",
+"repo": "Liao-zhai-zhi-yi_51828"
+},
+{
+"id": "25245",
+"title": "What the Master Would Not Discuss",
+"zh": "子不语",
+"author": "袁枚",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_25245"
+},
+{
+"id": "23817",
+"title": "Notes from the Thatched Study",
+"zh": "阅微草堂笔记",
+"author": "纪昀",
+"lang": "zh",
+"category": "fiction",
+"repo": "------_23817"
+},
+{
+"id": "25362",
+"title": "In Search of the Supernatural",
+"zh": "搜神记",
+"author": "干宝",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_25362"
+},
+{
+"id": "24141",
+"title": "Stories to Caution the World",
+"zh": "警世通言",
+"author": "冯梦龙",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_24141"
+},
+{
+"id": "24239",
+"title": "Stories to Awaken the World",
+"zh": "醒世恒言",
+"author": "冯梦龙",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_24239"
+},
+{
+"id": "26729",
+"title": "Slapping the Table in Amazement II",
+"zh": "二刻拍案惊奇",
+"author": "凌濛初",
+"lang": "zh",
+"category": "fiction",
+"repo": "------_26729"
+},
+{
+"id": "24230",
+"title": "Marvellous Tales Old and New",
+"zh": "今古奇观",
+"author": "抱瓮老人",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_24230"
+},
+{
+"id": "25349",
+"title": "Chronicles of the Eastern Zhou Kingdoms",
+"zh": "东周列国志",
+"author": "冯梦龙",
+"lang": "zh",
+"category": "fiction",
+"repo": "-----_25349"
+},
+{
+"id": "23835",
+"title": "Romance of the Sui and Tang",
+"zh": "隋唐演义",
+"author": "褚人获",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_23835"
+},
+{
+"id": "23824",
+"title": "Tales of the Tang",
+"zh": "说唐",
+"author": "佚名",
+"lang": "zh",
+"category": "fiction",
+"repo": "--_23824"
+},
+{
+"id": "27145",
+"title": "The End of the Tang and the Five Dynasties",
+"zh": "残唐五代史演义传",
+"author": "罗贯中",
+"lang": "zh",
+"category": "fiction",
+"repo": "--------_27145"
+},
+{
+"id": "23842",
+"title": "Generals of the Yang Family",
+"zh": "杨家将",
+"author": "熊大木",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_23842"
+},
+{
+"id": "25229",
+"title": "The Flying Dragon",
+"zh": "飞龙全传",
+"author": "吴璇",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_25229"
+},
+{
+"id": "25350",
+"title": "Quelling the Bandits",
+"zh": "荡寇志",
+"author": "俞万春",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_25350"
+},
+{
+"id": "25217",
+"title": "Water Margin: The Sequel",
+"zh": "水浒后传",
+"author": "陈忱",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_25217"
+},
+{
+"id": "27332",
+"title": "Later Journey to the West",
+"zh": "后西游记",
+"author": "佚名",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_27332"
+},
+{
+"id": "25248",
+"title": "Quelling the Demons' Revolt",
+"zh": "平妖传",
+"author": "罗贯中",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_25248"
+},
+{
+"id": "27216",
+"title": "The Demon Slayer",
+"zh": "斩鬼传",
+"author": "刘璋",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_27216"
+},
+{
+"id": "24327",
+"title": "What Classic Is This?",
+"zh": "何典",
+"author": "张南庄",
+"lang": "zh",
+"category": "fiction",
+"repo": "--_24327"
+},
+{
+"id": "25327",
+"title": "Tale of Heroic Sons and Daughters",
+"zh": "儿女英雄传",
+"author": "文康",
+"lang": "zh",
+"category": "fiction",
+"repo": "-----_25327"
+},
+{
+"id": "26161",
+"title": "A Marriage to Awaken the World",
+"zh": "醒世姻缘",
+"author": "西周生",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_26161"
+},
+{
+"id": "27414",
+"title": "The Fortunate Union",
+"zh": "好逑传",
+"author": "名教中人",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_27414"
+},
+{
+"id": "23877",
+"title": "The Two Fair Cousins",
+"zh": "玉娇梨",
+"author": "天花藏主人",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_23877"
+},
+{
+"id": "24224",
+"title": "The Four Talents",
+"zh": "平山冷燕",
+"author": "天花藏主人",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_24224"
+},
+{
+"id": "27107",
+"title": "The Tale of Jin, Yun and Qiao",
+"zh": "金云翘传",
+"author": "青心才人",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_27107"
+},
+{
+"id": "25328",
+"title": "Idle Talk under the Bean Arbour",
+"zh": "豆棚闲话",
+"author": "艾衲居士",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_25328"
+},
+{
+"id": "23907",
+"title": "Silent Operas",
+"zh": "无声戏",
+"author": "李渔",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_23907"
+},
+{
+"id": "25187",
+"title": "Traces of Flowers and Moon",
+"zh": "花月痕",
+"author": "魏秀仁",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_25187"
+},
+{
+"id": "23938",
+"title": "The Story of Mulan",
+"zh": "木兰奇女传",
+"author": "佚名",
+"lang": "zh",
+"category": "fiction",
+"repo": "-----_23938"
+},
+{
+"id": "24154",
+"title": "A Fool Tells His Dreams",
+"zh": "痴人说梦记",
+"author": "旅生",
+"lang": "zh",
+"category": "fiction",
+"repo": "-----_24154"
+},
+{
+"id": "25192",
+"title": "Six Records of a Floating Life",
+"zh": "浮生六记",
+"author": "沈复",
+"lang": "zh",
+"category": "memoir",
+"repo": "----_25192"
+},
+{
+"id": "23915",
+"title": "The Curly-Bearded Hero",
+"zh": "虬髯客传",
+"author": "杜光庭",
+"lang": "zh",
+"category": "fiction",
+"repo": "----_23915"
+},
+{
+"id": "24051",
+"title": "The Story of Li Wa",
+"zh": "李娃传",
+"author": "白行简",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_24051"
+},
+{
+"id": "52238",
+"title": "The World in a Pillow",
+"zh": "枕中记",
+"author": "沈既济",
+"lang": "zh",
+"category": "fiction",
+"repo": "Zhen-Zhong-Ji_52238"
+},
+{
+"id": "24068",
+"title": "Prince Dan of Yan",
+"zh": "燕丹子",
+"author": "佚名",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_24068"
+},
+{
+"id": "25214",
+"title": "Tales of Swordsmen",
+"zh": "剑侠传",
+"author": "王世贞",
+"lang": "zh",
+"category": "fiction",
+"repo": "---_25214"
+},
+{
+"id": "23906",
+"title": "Romance of the Western Chamber",
+"zh": "西厢记",
+"author": "王实甫",
+"lang": "zh",
+"category": "plays",
+"repo": "---_23906"
+},
+{
+"id": "23849",
+"title": "The Peony Pavilion",
+"zh": "牡丹亭",
+"author": "汤显祖",
+"lang": "zh",
+"category": "plays",
+"repo": "---_23849"
+},
+{
+"id": "24234",
+"title": "The Peach Blossom Fan",
+"zh": "桃花扇",
+"author": "孔尚任",
+"lang": "zh",
+"category": "plays",
+"repo": "---_24234"
+},
+{
+"id": "52276",
+"title": "The Injustice to Dou E",
+"zh": "窦娥冤",
+"author": "关汉卿",
+"lang": "zh",
+"category": "plays",
+"repo": "Dou-E-yuan_52276"
+},
+{
+"id": "52199",
+"title": "Autumn in the Han Palace",
+"zh": "汉宫秋",
+"author": "马致远",
+"lang": "zh",
+"category": "plays",
+"repo": "Han-Gong-Qiu_52199"
+},
+{
+"id": "25246",
+"title": "The Lute",
+"zh": "琵琶记",
+"author": "高明",
+"lang": "zh",
+"category": "plays",
+"repo": "---_25246"
+},
+{
+"id": "24193",
+"title": "The Swallow Letter",
+"zh": "燕子笺",
+"author": "阮大铖",
+"lang": "zh",
+"category": "plays",
+"repo": "---_24193"
+},
+{
+"id": "27119",
+"title": "The Paired Fish",
+"zh": "比目鱼",
+"author": "李渔",
+"lang": "zh",
+"category": "plays",
+"repo": "---_27119"
+},
+{
+"id": "23873",
+"title": "The Book of Songs",
+"zh": "诗经",
+"author": "佚名",
+"lang": "zh",
+"category": "poetry",
+"repo": "--_23873"
+},
+{
+"id": "25324",
+"title": "New Songs from the Jade Terrace",
+"zh": "玉台新咏",
+"author": "徐陵",
+"lang": "zh",
+"category": "poetry",
+"repo": "----_25324"
+},
+{
+"id": "24316",
+"title": "Among the Flowers",
+"zh": "花间集",
+"author": "赵崇祚",
+"lang": "zh",
+"category": "poetry",
+"repo": "---_24316"
+},
+{
+"id": "24169",
+"title": "Poems of Li Bai",
+"zh": "李太白集",
+"author": "李白",
+"lang": "zh",
+"category": "poetry",
+"repo": "----_24169"
+},
+{
+"id": "25352",
+"title": "Song of Everlasting Regret",
+"zh": "长恨歌",
+"author": "白居易",
+"lang": "zh",
+"category": "poetry",
+"repo": "---_25352"
+},
+{
+"id": "25247",
+"title": "Poems of Li Shangyin",
+"zh": "李义山诗集",
+"author": "李商隐",
+"lang": "zh",
+"category": "poetry",
+"repo": "-----_25247"
+},
+{
+"id": "25417",
+"title": "Selected Poems of Li He",
+"zh": "李贺诗选",
+"author": "李贺",
+"lang": "zh",
+"category": "poetry",
+"repo": "----_25417"
+},
+{
+"id": "24028",
+"title": "Lyrics of Su Dongpo",
+"zh": "东坡乐府",
+"author": "苏轼",
+"lang": "zh",
+"category": "poetry",
+"repo": "----_24028"
+},
+{
+"id": "25367",
+"title": "Lyrics of Li Qingzhao",
+"zh": "漱玉词",
+"author": "李清照",
+"lang": "zh",
+"category": "poetry",
+"repo": "---_25367"
+},
+{
+"id": "24733",
+"title": "Selected Lyrics of Xin Qiji",
+"zh": "辛弃疾词选",
+"author": "辛弃疾",
+"lang": "zh",
+"category": "poetry",
+"repo": "-----_24733"
+},
+{
+"id": "25228",
+"title": "Lyrics of Liu Yong",
+"zh": "乐章集",
+"author": "柳永",
+"lang": "zh",
+"category": "poetry",
+"repo": "---_25228"
+},
+{
+"id": "25218",
+"title": "Lyrics of Ouyang Xiu",
+"zh": "六一词",
+"author": "欧阳修",
+"lang": "zh",
+"category": "poetry",
+"repo": "---_25218"
+},
+{
+"id": "26873",
+"title": "Lyrics of Chen Liang",
+"zh": "龙川词",
+"author": "陈亮",
+"lang": "zh",
+"category": "poetry",
+"repo": "---_26873"
+},
+{
+"id": "25194",
+"title": "Lyrics of Nalan Xingde",
+"zh": "饮水词集",
+"author": "纳兰性德",
+"lang": "zh",
+"category": "poetry",
+"repo": "----_25194"
+},
+{
+"id": "24041",
+"title": "Rhapsody on the Luo River Goddess",
+"zh": "洛神赋",
+"author": "曹植",
+"lang": "zh",
+"category": "poetry",
+"repo": "---_24041"
+},
+{
+"id": "23822",
+"title": "The Literary Mind and the Carving of Dragons",
+"zh": "文心雕龙",
+"author": "刘勰",
+"lang": "zh",
+"category": "essays",
+"repo": "----_23822"
+},
+{
+"id": "24112",
+"title": "Remarks on Lyrics in the Human World",
+"zh": "人间词话",
+"author": "王国维",
+"lang": "zh",
+"category": "essays",
+"repo": "----_24112"
+},
+{
+"id": "25289",
+"title": "Canglang's Remarks on Poetry",
+"zh": "沧浪诗话",
+"author": "严羽",
+"lang": "zh",
+"category": "essays",
+"repo": "----_25289"
+},
+{
+"id": "25460",
+"title": "Grades of Poetry",
+"zh": "诗品",
+"author": "钟嵘",
+"lang": "zh",
+"category": "essays",
+"repo": "--_25460"
+},
+{
+"id": "52206",
+"title": "Remarks on Poetry from the Sui Garden",
+"zh": "随园诗话",
+"author": "袁枚",
+"lang": "zh",
+"category": "essays",
+"repo": "Sui-yuan-shi-hua_52206"
+},
+{
+"id": "25391",
+"title": "Oubei's Remarks on Poetry",
+"zh": "瓯北诗话",
+"author": "赵翼",
+"lang": "zh",
+"category": "essays",
+"repo": "----_25391"
+},
+{
+"id": "25225",
+"title": "Finest of Ancient Prose",
+"zh": "古文观止",
+"author": "吴楚材、吴调侯",
+"lang": "zh",
+"category": "essays",
+"repo": "----_25225"
+},
+{
+"id": "24040",
+"title": "Vegetable Roots Discourse",
+"zh": "菜根谭",
+"author": "洪自诚",
+"lang": "zh",
+"category": "essays",
+"repo": "------_24040"
+},
+{
+"id": "25381",
+"title": "Quiet Dream Shadows",
+"zh": "幽梦影",
+"author": "张潮",
+"lang": "zh",
+"category": "essays",
+"repo": "---_25381"
+},
+{
+"id": "25380",
+"title": "Pleasant Diversions",
+"zh": "闲情偶寄",
+"author": "李渔",
+"lang": "zh",
+"category": "essays",
+"repo": "----_25380"
+},
+{
+"id": "25558",
+"title": "Groaning Words",
+"zh": "呻吟语",
+"author": "吕坤",
+"lang": "zh",
+"category": "essays",
+"repo": "---_25558"
+},
+{
+"id": "24037",
+"title": "Family Instructions of Master Yan",
+"zh": "颜氏家训",
+"author": "颜之推",
+"lang": "zh",
+"category": "mind",
+"repo": "----_24037"
+},
+{
+"id": "23816",
+"title": "Zhu's Maxims on Running a Home",
+"zh": "朱子治家格言",
+"author": "朱用纯",
+"lang": "zh",
+"category": "mind",
+"repo": "------_23816"
+},
+{
+"id": "25160",
+"title": "Three Character Classic",
+"zh": "三字经",
+"author": "王应麟",
+"lang": "zh",
+"category": "children",
+"repo": "---_25160"
+},
+{
+"id": "25196",
+"title": "Hundred Family Surnames",
+"zh": "百家姓",
+"author": "佚名",
+"lang": "zh",
+"category": "children",
+"repo": "---_25196"
+},
+{
+"id": "23912",
+"title": "Thousand Character Classic",
+"zh": "千字文",
+"author": "周兴嗣",
+"lang": "zh",
+"category": "children",
+"repo": "---_23912"
+},
+{
+"id": "23823",
+"title": "Rules for Children",
+"zh": "弟子规",
+"author": "李毓秀",
+"lang": "zh",
+"category": "children",
+"repo": "---_23823"
+},
+{
+"id": "52269",
+"title": "Treasury of Knowledge for Children",
+"zh": "幼学琼林",
+"author": "程允升",
+"lang": "zh",
+"category": "children",
+"repo": "You-Xue-Qiong-Lin_52269"
+},
+{
+"id": "24232",
+"title": "The Classic of Filial Piety",
+"zh": "孝经",
+"author": "佚名",
+"lang": "zh",
+"category": "philosophy",
+"repo": "--_24232"
+},
+{
+"id": "24178",
+"title": "Mencius",
+"zh": "孟子",
+"author": "孟子",
+"lang": "zh",
+"category": "philosophy",
+"repo": "--_24178"
+},
+{
+"id": "24039",
+"title": "Laozi (Dao De Jing)",
+"zh": "老子",
+"author": "老子",
+"lang": "zh",
+"category": "philosophy",
+"repo": "--_24039"
+},
+{
+"id": "24048",
+"title": "The Book of Rites",
+"zh": "礼记",
+"author": "佚名",
+"lang": "zh",
+"category": "philosophy",
+"repo": "--_24048"
+},
+{
+"id": "25263",
+"title": "The Rites of Zhou",
+"zh": "周礼",
+"author": "佚名",
+"lang": "zh",
+"category": "philosophy",
+"repo": "--_25263"
+},
+{
+"id": "25169",
+"title": "Guanyinzi",
+"zh": "关尹子",
+"author": "尹喜",
+"lang": "zh",
+"category": "philosophy",
+"repo": "---_25169"
+},
+{
+"id": "25366",
+"title": "Shenzi",
+"zh": "慎子",
+"author": "慎到",
+"lang": "zh",
+"category": "philosophy",
+"repo": "--_25366"
+},
+{
+"id": "27017",
+"title": "Yinwenzi",
+"zh": "尹文子",
+"author": "尹文",
+"lang": "zh",
+"category": "philosophy",
+"repo": "---_27017"
+},
+{
+"id": "26876",
+"title": "Wenzi",
+"zh": "文子",
+"author": "佚名",
+"lang": "zh",
+"category": "philosophy",
+"repo": "--_26876"
+},
+{
+"id": "25374",
+"title": "The Kong Family Masters",
+"zh": "孔丛子",
+"author": "孔鲋",
+"lang": "zh",
+"category": "philosophy",
+"repo": "---_25374"
+},
+{
+"id": "25696",
+"title": "The Master Who Embraces Simplicity",
+"zh": "抱朴子",
+"author": "葛洪",
+"lang": "zh",
+"category": "philosophy",
+"repo": "---_25696"
+},
+{
+"id": "25385",
+"title": "Luxuriant Dew of the Spring and Autumn",
+"zh": "春秋繁露",
+"author": "董仲舒",
+"lang": "zh",
+"category": "philosophy",
+"repo": "----_25385"
+},
+{
+"id": "23814",
+"title": "New Writings",
+"zh": "新书",
+"author": "贾谊",
+"lang": "zh",
+"category": "philosophy",
+"repo": "----_23814"
+},
+{
+"id": "23945",
+"title": "New Prefaces",
+"zh": "新序",
+"author": "刘向",
+"lang": "zh",
+"category": "philosophy",
+"repo": "--_23945"
+},
+{
+"id": "23909",
+"title": "Illustrations of the Songs",
+"zh": "韩诗外传",
+"author": "韩婴",
+"lang": "zh",
+"category": "philosophy",
+"repo": "----_23909"
+},
+{
+"id": "27291",
+"title": "Discourses of Wang Tong",
+"zh": "中说",
+"author": "王通",
+"lang": "zh",
+"category": "philosophy",
+"repo": "-----_27291"
+},
+{
+"id": "25249",
+"title": "Reflections on Things at Hand",
+"zh": "近思录",
+"author": "朱熹、吕祖谦",
+"lang": "zh",
+"category": "philosophy",
+"repo": "---_25249"
+},
+{
+"id": "25360",
+"title": "The Meaning of Terms in Mencius",
+"zh": "孟子字义疏证",
+"author": "戴震",
+"lang": "zh",
+"category": "philosophy",
+"repo": "------_25360"
+},
+{
+"id": "23855",
+"title": "Waiting for the Dawn",
+"zh": "明夷待访录",
+"author": "黄宗羲",
+"lang": "zh",
+"category": "philosophy",
+"repo": "-----_23855"
+},
+{
+"id": "23844",
+"title": "The Platform Sutra",
+"zh": "六祖坛经",
+"author": "惠能",
+"lang": "zh",
+"category": "philosophy",
+"repo": "----_23844"
+},
+{
+"id": "24098",
+"title": "The Diamond Sutra",
+"zh": "金刚经",
+"author": "鸠摩罗什译",
+"lang": "zh",
+"category": "philosophy",
+"repo": "--------_24098"
+},
+{
+"id": "25298",
+"title": "Yulizi (fables)",
+"zh": "郁离子",
+"author": "刘基",
+"lang": "zh",
+"category": "philosophy",
+"repo": "---_25298"
+},
+{
+"id": "24038",
+"title": "Master Sun's Mathematical Manual",
+"zh": "孙子算经",
+"author": "佚名",
+"lang": "zh",
+"category": "science",
+"repo": "----_24038"
+},
+{
+"id": "26979",
+"title": "The Sea Island Mathematical Manual",
+"zh": "海岛算经",
+"author": "刘徽",
+"lang": "zh",
+"category": "science",
+"repo": "----_26979"
+},
+{
+"id": "27292",
+"title": "Dream Pool Essays",
+"zh": "梦溪笔谈",
+"author": "沈括",
+"lang": "zh",
+"category": "science",
+"repo": "----_27292"
+},
+{
+"id": "24272",
+"title": "Treatise on Cold Damage",
+"zh": "伤寒论",
+"author": "张仲景",
+"lang": "zh",
+"category": "science",
+"repo": "---_24272"
+},
+{
+"id": "26888",
+"title": "Essentials of Materia Medica",
+"zh": "本草备要",
+"author": "汪昂",
+"lang": "zh",
+"category": "science",
+"repo": "----_26888"
+},
+{
+"id": "23949",
+"title": "The Classic of Tea",
+"zh": "茶经",
+"author": "陆羽",
+"lang": "zh",
+"category": "home",
+"repo": "--_23949"
+},
+{
+"id": "25167",
+"title": "The Methods of the Sima",
+"zh": "司马法",
+"author": "司马穰苴",
+"lang": "zh",
+"category": "mind",
+"repo": "---_25167"
+},
+{
+"id": "25288",
+"title": "Classic of Mountains and Seas",
+"zh": "山海经",
+"author": "佚名",
+"lang": "zh",
+"category": "travel",
+"repo": "---_25288"
+},
+{
+"id": "23876",
+"title": "Travels of Xu Xiake",
+"zh": "徐霞客游记",
+"author": "徐弘祖",
+"lang": "zh",
+"category": "travel",
+"repo": "-----_23876"
+},
+{
+"id": "23981",
+"title": "Overall Survey of the Ocean's Shores",
+"zh": "瀛涯胜览",
+"author": "马欢",
+"lang": "zh",
+"category": "travel",
+"repo": "----_23981"
+},
+{
+"id": "23982",
+"title": "Marvellous Visions from the Star Raft",
+"zh": "星槎胜览",
+"author": "费信",
+"lang": "zh",
+"category": "travel",
+"repo": "----_23982"
+},
+{
+"id": "27165",
+"title": "Searching for West Lake in Dreams",
+"zh": "西湖梦寻",
+"author": "张岱",
+"lang": "zh",
+"category": "travel",
+"repo": "----_27165"
+},
+{
+"id": "24137",
+"title": "Dreams of Splendour of the Eastern Capital",
+"zh": "东京梦华录",
+"author": "孟元老",
+"lang": "zh",
+"category": "history",
+"repo": "-----_24137"
+},
+{
+"id": "24136",
+"title": "The Zuo Tradition",
+"zh": "左传",
+"author": "左丘明",
+"lang": "zh",
+"category": "history",
+"repo": "--_24136"
+},
+{
+"id": "23911",
+"title": "Discourses of the States",
+"zh": "国语",
+"author": "左丘明",
+"lang": "zh",
+"category": "history",
+"repo": "--_23911"
+},
+{
+"id": "23841",
+"title": "Book of Han",
+"zh": "汉书",
+"author": "班固",
+"lang": "zh",
+"category": "history",
+"repo": "--_23841"
+},
+{
+"id": "25606",
+"title": "Records of the Three Kingdoms",
+"zh": "三国志",
+"author": "陈寿",
+"lang": "zh",
+"category": "history",
+"repo": "---_25606"
+},
+{
+"id": "25252",
+"title": "Essentials of Government of the Zhenguan Reign",
+"zh": "贞观政要",
+"author": "吴兢",
+"lang": "zh",
+"category": "history",
+"repo": "----_25252"
+},
+{
+"id": "25131",
+"title": "Annals of Wu and Yue",
+"zh": "吴越春秋",
+"author": "赵晔",
+"lang": "zh",
+"category": "history",
+"repo": "----_25131"
+},
+{
+"id": "24111",
+"title": "Bamboo Annals",
+"zh": "竹书纪年",
+"author": "佚名",
+"lang": "zh",
+"category": "history",
+"repo": "----_24111"
+},
+{
+"id": "24058",
+"title": "The Tale of King Mu",
+"zh": "穆天子传",
+"author": "郭璞注",
+"lang": "zh",
+"category": "history",
+"repo": "----_24058"
+},
+{
+"id": "24047",
+"title": "A New Account of the Tales of the World",
+"zh": "世说新语",
+"author": "刘义庆",
+"lang": "zh",
+"category": "history",
+"repo": "----_24047"
+},
+{
+"id": "25280",
+"title": "New Tales of the Great Tang",
+"zh": "大唐新语",
+"author": "刘肃",
+"lang": "zh",
+"category": "history",
+"repo": "----_25280"
+},
+{
+"id": "25262",
+"title": "Record of Daily Knowledge",
+"zh": "日知录",
+"author": "顾炎武",
+"lang": "zh",
+"category": "history",
+"repo": "---_25262"
+},
+{
+"id": "25557",
+"title": "A General History of Taiwan (selection)",
+"zh": "台湾通史：唐山过海的故事",
+"author": "连横",
+"lang": "zh",
+"category": "history",
+"repo": "------13--------_25557"
+},
+{
+"id": "27403",
+"title": "Unofficial Records of the Qing",
+"zh": "清代野记",
+"author": "坐观老人",
+"lang": "zh",
+"category": "history",
+"repo": "----_27403"
+},
+{
+"id": "24114",
+"title": "Dongpo's Forest of Jottings",
+"zh": "东坡志林",
+"author": "苏轼",
+"lang": "zh",
+"category": "essays",
+"repo": "----_24114"
+},
+{
+"id": "27122",
+"title": "Notes from the Old Scholar's Hut",
+"zh": "老学庵笔记",
+"author": "陆游",
+"lang": "zh",
+"category": "essays",
+"repo": "-----_27122"
+},
+{
+"id": "24228",
+"title": "Biographies of Exemplary Women",
+"zh": "列女传",
+"author": "刘向",
+"lang": "zh",
+"category": "memoir",
+"repo": "---_24228"
+},
+{
+"id": "23948",
+"title": "Lives of Lofty Scholars",
+"zh": "高士传",
+"author": "皇甫谧",
+"lang": "zh",
+"category": "memoir",
+"repo": "---_23948"
+},
+{
+"id": "25414",
+"title": "Lives of the Immortals",
+"zh": "列仙传",
+"author": "刘向",
+"lang": "zh",
+"category": "memoir",
+"repo": "---_25414"
+},
+{
+"id": "51620",
+"title": "Erya, the First Chinese Dictionary",
+"zh": "尔雅",
+"author": "佚名",
+"lang": "zh",
+"category": "speaking",
+"repo": "Erya_51620"
+},
+{
+"id": "804",
+"title": "A Sentimental Journey Through France and Italy",
+"zh": "多情客游记",
+"author": "Laurence Sterne",
+"lang": "en",
+"category": "fiction",
+"repo": "A-Sentimental-Journey-Through-France-and-Italy_804"
+},
+{
+"id": "996",
+"title": "Don Quixote",
+"zh": "堂吉诃德",
+"author": "Miguel de Cervantes Saavedra",
+"lang": "en",
+"category": "fiction",
+"repo": "Don-Quixote_996"
+},
+{
+"id": "1237",
+"title": "Father Goriot",
+"zh": "高老头",
+"author": "Honoré de Balzac",
+"lang": "en",
+"category": "fiction",
+"repo": "Father-Goriot_1237"
+},
+{
+"id": "1399",
+"title": "Anna Karenina",
+"zh": "安娜·卡列尼娜",
+"author": "Leo Tolstoy",
+"lang": "en",
+"category": "fiction",
+"repo": "Anna-Karenina_1399"
+},
+{
+"id": "217",
+"title": "Sons and Lovers",
+"zh": "儿子与情人",
+"author": "D. H. Lawrence",
+"lang": "en",
+"category": "fiction",
+"repo": "Sons-and-Lovers_217"
+},
+{
+"id": "829",
+"title": "Gulliver's Travels",
+"zh": "格列佛游记",
+"author": "Jonathan Swift",
+"lang": "en",
+"category": "fiction",
+"repo": "Gulliver-s-Travels_829"
+},
+{
+"id": "215",
+"title": "The Call of the Wild",
+"zh": "野性的呼唤",
+"author": "Jack London",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Call-of-the-Wild_215"
+},
+{
+"id": "6593",
+"title": "History of Tom Jones, a Foundling",
+"zh": "汤姆·琼斯",
+"author": "Henry Fielding",
+"lang": "en",
+"category": "fiction",
+"repo": "History-of-Tom-Jones-a-Foundling_6593"
+},
+{
+"id": "689",
+"title": "The Kreutzer Sonata and Other Stories",
+"zh": "克莱采奏鸣曲及其他故事",
+"author": "Leo Tolstoy",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Kreutzer-Sonata-and-Other-Stories_689"
+},
+{
+"id": "402",
+"title": "Penrod",
+"zh": "彭罗德",
+"author": "Booth Tarkington",
+"lang": "en",
+"category": "fiction",
+"repo": "Penrod_402"
+},
+{
+"id": "145",
+"title": "Middlemarch",
+"zh": "米德尔马契",
+"author": "George Eliot",
+"lang": "en",
+"category": "fiction",
+"repo": "Middlemarch_145"
+},
+{
+"id": "2413",
+"title": "Madame Bovary",
+"zh": "包法利夫人",
+"author": "Gustave Flaubert",
+"lang": "en",
+"category": "fiction",
+"repo": "Madame-Bovary_2413"
+},
+{
+"id": "219",
+"title": "Heart of Darkness",
+"zh": "黑暗的心",
+"author": "Joseph Conrad",
+"lang": "en",
+"category": "fiction",
+"repo": "Heart-of-Darkness_219"
+},
+{
+"id": "768",
+"title": "Wuthering Heights",
+"zh": "呼啸山庄",
+"author": "Emily Brontë",
+"lang": "en",
+"category": "fiction",
+"repo": "Wuthering-Heights_768"
+},
+{
+"id": "62",
+"title": "A Princess of Mars",
+"zh": "火星公主",
+"author": "Edgar Rice Burroughs",
+"lang": "en",
+"category": "fiction",
+"repo": "A-Princess-of-Mars_62"
+},
+{
+"id": "82",
+"title": "Ivanhoe: A Romance",
+"zh": "艾凡赫",
+"author": "Walter Scott",
+"lang": "en",
+"category": "fiction",
+"repo": "Ivanhoe--A-Romance_82"
+},
+{
+"id": "308",
+"title": "Three Men in a Boat",
+"zh": "三怪客泛舟记",
+"author": "Jerome K. Jerome",
+"lang": "en",
+"category": "fiction",
+"repo": "Three-Men-in-a-Boat_308"
+},
+{
+"id": "601",
+"title": "The Monk: A Romance",
+"zh": "修道士",
+"author": "M. G. Lewis",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Monk--A-Romance_601"
+},
+{
+"id": "1257",
+"title": "The Three Musketeers",
+"zh": "三个火枪手",
+"author": "Alexandre Dumas",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Three-Musketeers_1257"
+},
+{
+"id": "1329",
+"title": "A Voyage to Arcturus",
+"zh": "大角星之旅",
+"author": "David Lindsay",
+"lang": "en",
+"category": "fiction",
+"repo": "A-Voyage-to-Arcturus_1329"
+},
+{
+"id": "60",
+"title": "The Scarlet Pimpernel",
+"zh": "红花侠",
+"author": "Emmuska Orczy Orczy",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Scarlet-Pimpernel_60"
+},
+{
+"id": "95",
+"title": "The Prisoner of Zenda",
+"zh": "曾达的囚徒",
+"author": "Anthony Hope",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Prisoner-of-Zenda_95"
+},
+{
+"id": "159",
+"title": "The Island of Doctor Moreau",
+"zh": "莫罗博士的岛",
+"author": "H. G. Wells",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Island-of-Doctor-Moreau_159"
+},
+{
+"id": "792",
+"title": "Wieland; Or, The Transformation: An American Tale",
+"zh": "威兰",
+"author": "Charles Brockden Brown",
+"lang": "en",
+"category": "fiction",
+"repo": "Wieland--Or-The-Transformation--An-American-Tale_792"
+},
+{
+"id": "73",
+"title": "The Red Badge of Courage: An Episode of the American Civil War",
+"zh": "红色英勇勋章",
+"author": "Stephen Crane",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Red-Badge-of-Courage_73"
+},
+{
+"id": "599",
+"title": "Vanity Fair",
+"zh": "名利场",
+"author": "William Makepeace Thackeray",
+"lang": "en",
+"category": "fiction",
+"repo": "Vanity-Fair_599"
+},
+{
+"id": "2610",
+"title": "Notre-Dame De Paris",
+"zh": "巴黎圣母院",
+"author": "Victor Hugo",
+"lang": "en",
+"category": "fiction",
+"repo": "Notre-Dame-De-Paris_2610"
+},
+{
+"id": "2527",
+"title": "The Sorrows of Young Werther",
+"zh": "少年维特的烦恼",
+"author": "Johann Wolfgang von Goethe",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Sorrows-of-Young-Werther_2527"
+},
+{
+"id": "3155",
+"title": "She",
+"zh": "她",
+"author": "H. Rider Haggard",
+"lang": "en",
+"category": "fiction",
+"repo": "She_3155"
+},
+{
+"id": "1290",
+"title": "Salammbo",
+"zh": "萨朗波",
+"author": "Gustave Flaubert",
+"lang": "en",
+"category": "fiction",
+"repo": "Salammbo_1290"
+},
+{
+"id": "1965",
+"title": "Captain Blood",
+"zh": "铁血船长",
+"author": "Rafael Sabatini",
+"lang": "en",
+"category": "fiction",
+"repo": "Captain-Blood_1965"
+},
+{
+"id": "2600",
+"title": "War and Peace",
+"zh": "战争与和平",
+"author": "Leo Tolstoy",
+"lang": "en",
+"category": "fiction",
+"repo": "War-and-Peace_2600"
+},
+{
+"id": "135",
+"title": "Les Misérables",
+"zh": "悲惨世界",
+"author": "Victor Hugo",
+"lang": "en",
+"category": "fiction",
+"repo": "Les-Mis-rables_135"
+},
+{
+"id": "203",
+"title": "Uncle Tom's Cabin",
+"zh": "汤姆叔叔的小屋",
+"author": "Harriet Beecher Stowe",
+"lang": "en",
+"category": "fiction",
+"repo": "Uncle-Tom-s-Cabin_203"
+},
+{
+"id": "2166",
+"title": "King Solomon's Mines",
+"zh": "所罗门王的宝藏",
+"author": "H. Rider Haggard",
+"lang": "en",
+"category": "fiction",
+"repo": "King-Solomon-s-Mines_2166"
+},
+{
+"id": "1906",
+"title": "Erewhon; Or, Over the Range",
+"zh": "埃瑞璜",
+"author": "Samuel Butler",
+"lang": "en",
+"category": "fiction",
+"repo": "Erewhon--Or-Over-the-Range_1906"
+},
+{
+"id": "2160",
+"title": "The Expedition of Humphry Clinker",
+"zh": "汉弗莱·克林克",
+"author": "T. Smollett",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Expedition-of-Humphry-Clinker_2160"
+},
+{
+"id": "1947",
+"title": "Scaramouche: A Romance of the French Revolution",
+"zh": "美人如玉剑如虹",
+"author": "Rafael Sabatini",
+"lang": "en",
+"category": "fiction",
+"repo": "Scaramouche--A-Romance-of-the-French-Revolution_1947"
+},
+{
+"id": "2276",
+"title": "The Private Memoirs and Confessions of a Justified Sinner",
+"zh": "罪人忏悔录",
+"author": "James Hogg",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Private-Memoirs-and-Confessions-of-a-Justified-Sinner_2276"
+},
+{
+"id": "2590",
+"title": "Guy Mannering",
+"zh": "盖伊·曼纳林",
+"author": "Walter Scott",
+"lang": "en",
+"category": "fiction",
+"repo": "Guy-Mannering_2590"
+},
+{
+"id": "32",
+"title": "Herland",
+"zh": "她乡",
+"author": "Charlotte Perkins Gilman",
+"lang": "en",
+"category": "fiction",
+"repo": "Herland_32"
+},
+{
+"id": "1156",
+"title": "Babbitt",
+"zh": "巴比特",
+"author": "Sinclair Lewis",
+"lang": "en",
+"category": "fiction",
+"repo": "Babbitt_1156"
+},
+{
+"id": "589",
+"title": "Catriona",
+"zh": "卡特琳娜",
+"author": "Robert Louis Stevenson",
+"lang": "en",
+"category": "fiction",
+"repo": "Catriona_589"
+},
+{
+"id": "605",
+"title": "Pellucidar",
+"zh": "佩鲁西达",
+"author": "Edgar Rice Burroughs",
+"lang": "en",
+"category": "fiction",
+"repo": "Pellucidar_605"
+},
+{
+"id": "850",
+"title": "Tom Grogan",
+"zh": "汤姆·格罗根",
+"author": "Francis Hopkinson Smith",
+"lang": "en",
+"category": "fiction",
+"repo": "Tom-Grogan_850"
+},
+{
+"id": "910",
+"title": "White Fang",
+"zh": "白牙",
+"author": "Jack London",
+"lang": "en",
+"category": "fiction",
+"repo": "White-Fang_910"
+},
+{
+"id": "1081",
+"title": "Dead Souls",
+"zh": "死魂灵",
+"author": "Nikolai Vasilevich Gogol",
+"lang": "en",
+"category": "fiction",
+"repo": "Dead-Souls_1081"
+},
+{
+"id": "1261",
+"title": "Betty Zane",
+"zh": "贝蒂·赞恩",
+"author": "Zane Grey",
+"lang": "en",
+"category": "fiction",
+"repo": "Betty-Zane_1261"
+},
+{
+"id": "502",
+"title": "Desert Gold",
+"zh": "沙漠黄金",
+"author": "Zane Grey",
+"lang": "en",
+"category": "fiction",
+"repo": "Desert-Gold_502"
+},
+{
+"id": "543",
+"title": "Main Street",
+"zh": "大街",
+"author": "Sinclair Lewis",
+"lang": "en",
+"category": "fiction",
+"repo": "Main-Street_543"
+},
+{
+"id": "718",
+"title": "Tono-Bungay",
+"zh": "托诺-邦盖",
+"author": "H. G. Wells",
+"lang": "en",
+"category": "fiction",
+"repo": "Tono-Bungay_718"
+},
+{
+"id": "938",
+"title": "Good Indian",
+"zh": "好印第安人",
+"author": "B. M. Bower",
+"lang": "en",
+"category": "fiction",
+"repo": "Good-Indian_938"
+},
+{
+"id": "966",
+"title": "Maid Marian",
+"zh": "少女玛丽安",
+"author": "Thomas Love Peacock",
+"lang": "en",
+"category": "fiction",
+"repo": "Maid-Marian_966"
+},
+{
+"id": "1204",
+"title": "Cabin Fever",
+"zh": "小屋热",
+"author": "B. M. Bower",
+"lang": "en",
+"category": "fiction",
+"repo": "Cabin-Fever_1204"
+},
+{
+"id": "388",
+"title": "The Crossing",
+"zh": "渡口",
+"author": "Winston Churchill",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Crossing_388"
+},
+{
+"id": "611",
+"title": "Prester John",
+"zh": "祭司王约翰",
+"author": "John Buchan",
+"lang": "en",
+"category": "fiction",
+"repo": "Prester-John_611"
+},
+{
+"id": "1231",
+"title": "On the Track",
+"zh": "在路上（劳森）",
+"author": "Henry Lawson",
+"lang": "en",
+"category": "fiction",
+"repo": "On-the-Track_1231"
+},
+{
+"id": "1377",
+"title": "The Talisman",
+"zh": "护身符",
+"author": "Walter Scott",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Talisman_1377"
+},
+{
+"id": "349",
+"title": "The Harvester",
+"zh": "采药人",
+"author": "Gene Stratton-Porter",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Harvester_349"
+},
+{
+"id": "765",
+"title": "The Moon Pool",
+"zh": "月池",
+"author": "Abraham Merritt",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Moon-Pool_765"
+},
+{
+"id": "139",
+"title": "The Lost World",
+"zh": "失落的世界",
+"author": "Arthur Conan Doyle",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Lost-World_139"
+},
+{
+"id": "1386",
+"title": "Lady Baltimore",
+"zh": "巴尔的摩夫人",
+"author": "Owen Wister",
+"lang": "en",
+"category": "fiction",
+"repo": "Lady-Baltimore_1386"
+},
+{
+"id": "68",
+"title": "Warlord of Mars",
+"zh": "火星军阀",
+"author": "Edgar Rice Burroughs",
+"lang": "en",
+"category": "fiction",
+"repo": "Warlord-of-Mars_68"
+},
+{
+"id": "96",
+"title": "The Monster Men",
+"zh": "怪物人",
+"author": "Edgar Rice Burroughs",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Monster-Men_96"
+},
+{
+"id": "126",
+"title": "The Poison Belt",
+"zh": "有毒地带",
+"author": "Arthur Conan Doyle",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Poison-Belt_126"
+},
+{
+"id": "157",
+"title": "Daddy-Long-Legs",
+"zh": "长腿叔叔",
+"author": "Jean Webster",
+"lang": "en",
+"category": "fiction",
+"repo": "Daddy-Long-Legs_157"
+},
+{
+"id": "339",
+"title": "Old Indian Days",
+"zh": "印第安旧日",
+"author": "Charles Alexander Eastman",
+"lang": "en",
+"category": "fiction",
+"repo": "Old-Indian-Days_339"
+},
+{
+"id": "384",
+"title": "The Lost Prince",
+"zh": "失落的王子",
+"author": "Frances Hodgson Burnett",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Lost-Prince_384"
+},
+{
+"id": "965",
+"title": "The Black Tulip",
+"zh": "黑郁金香",
+"author": "Alexandre Dumas",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Black-Tulip_965"
+},
+{
+"id": "1460",
+"title": "The Black Dwarf",
+"zh": "黑侏儒",
+"author": "Walter Scott",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Black-Dwarf_1460"
+},
+{
+"id": "64",
+"title": "The Gods of Mars",
+"zh": "火星众神",
+"author": "Edgar Rice Burroughs",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Gods-of-Mars_64"
+},
+{
+"id": "121",
+"title": "Northanger Abbey",
+"zh": "诺桑觉寺",
+"author": "Jane Austen",
+"lang": "en",
+"category": "fiction",
+"repo": "Northanger-Abbey_121"
+},
+{
+"id": "298",
+"title": "The Market-Place",
+"zh": "市场",
+"author": "Harold Frederic",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Market-Place_298"
+},
+{
+"id": "508",
+"title": "Twice-Told Tales",
+"zh": "重讲一遍的故事",
+"author": "Nathaniel Hawthorne",
+"lang": "en",
+"category": "fiction",
+"repo": "Twice-Told-Tales_508"
+},
+{
+"id": "604",
+"title": "Gulliver of Mars",
+"zh": "格列佛游火星",
+"author": "Edwin Lester Linden Arnold",
+"lang": "en",
+"category": "fiction",
+"repo": "Gulliver-of-Mars_604"
+},
+{
+"id": "711",
+"title": "Allan Quatermain",
+"zh": "艾伦·夸特曼",
+"author": "H. Rider Haggard",
+"lang": "en",
+"category": "fiction",
+"repo": "Allan-Quatermain_711"
+},
+{
+"id": "90",
+"title": "The Son of Tarzan",
+"zh": "泰山之子",
+"author": "Edgar Rice Burroughs",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Son-of-Tarzan_90"
+},
+{
+"id": "389",
+"title": "The Great God Pan",
+"zh": "大神潘",
+"author": "Arthur Machen",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Great-God-Pan_389"
+},
+{
+"id": "766",
+"title": "David Copperfield",
+"zh": "大卫·科波菲尔",
+"author": "Charles Dickens",
+"lang": "en",
+"category": "fiction",
+"repo": "David-Copperfield_766"
+},
+{
+"id": "903",
+"title": "The White Company",
+"zh": "白衣纵队",
+"author": "Arthur Conan Doyle",
+"lang": "en",
+"category": "fiction",
+"repo": "The-White-Company_903"
+},
+{
+"id": "968",
+"title": "Martin Chuzzlewit",
+"zh": "马丁·翟述伟",
+"author": "Charles Dickens",
+"lang": "en",
+"category": "fiction",
+"repo": "Martin-Chuzzlewit_968"
+},
+{
+"id": "78",
+"title": "Tarzan of the Apes",
+"zh": "人猿泰山",
+"author": "Edgar Rice Burroughs",
+"lang": "en",
+"category": "fiction",
+"repo": "Tarzan-of-the-Apes_78"
+},
+{
+"id": "149",
+"title": "The Lost Continent",
+"zh": "失落的大陆",
+"author": "Edgar Rice Burroughs",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Lost-Continent_149"
+},
+{
+"id": "284",
+"title": "The House of Mirth",
+"zh": "欢乐之家",
+"author": "Edith Wharton",
+"lang": "en",
+"category": "fiction",
+"repo": "The-House-of-Mirth_284"
+},
+{
+"id": "327",
+"title": "The Princess Aline",
+"zh": "艾琳公主",
+"author": "Richard Harding Davis",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Princess-Aline_327"
+},
+{
+"id": "369",
+"title": "The Outlaw of Torn",
+"zh": "托恩的法外之徒",
+"author": "Edgar Rice Burroughs",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Outlaw-of-Torn_369"
+},
+{
+"id": "538",
+"title": "Jean of the Lazy A",
+"zh": "懒 A 牧场的琼",
+"author": "B. M. Bower",
+"lang": "en",
+"category": "fiction",
+"repo": "Jean-of-the-Lazy-A_538"
+},
+{
+"id": "583",
+"title": "The Woman in White",
+"zh": "白衣女人",
+"author": "Wilkie Collins",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Woman-in-White_583"
+},
+{
+"id": "1059",
+"title": "The World Set Free",
+"zh": "获得自由的世界",
+"author": "H. G. Wells",
+"lang": "en",
+"category": "fiction",
+"repo": "The-World-Set-Free_1059"
+},
+{
+"id": "1206",
+"title": "The Flying U Ranch",
+"zh": "飞 U 牧场",
+"author": "B. M. Bower",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Flying-U-Ranch_1206"
+},
+{
+"id": "1259",
+"title": "Twenty Years After",
+"zh": "二十年后",
+"author": "Alexandre Dumas",
+"lang": "en",
+"category": "fiction",
+"repo": "Twenty-Years-After_1259"
+},
+{
+"id": "1313",
+"title": "Over the Sliprails",
+"zh": "围栏那边",
+"author": "Henry Lawson",
+"lang": "en",
+"category": "fiction",
+"repo": "Over-the-Sliprails_1313"
+},
+{
+"id": "1400",
+"title": "Great Expectations",
+"zh": "远大前程",
+"author": "Charles Dickens",
+"lang": "en",
+"category": "fiction",
+"repo": "Great-Expectations_1400"
+},
+{
+"id": "403",
+"title": "Soldiers of Fortune",
+"zh": "命运的士兵",
+"author": "Richard Harding Davis",
+"lang": "en",
+"category": "fiction",
+"repo": "Soldiers-of-Fortune_403"
+},
+{
+"id": "580",
+"title": "The Pickwick Papers",
+"zh": "匹克威克外传",
+"author": "Charles Dickens",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Pickwick-Papers_580"
+},
+{
+"id": "1472",
+"title": "In a German Pension",
+"zh": "在德国公寓里",
+"author": "Katherine Mansfield",
+"lang": "en",
+"category": "fiction",
+"repo": "In-a-German-Pension_1472"
+},
+{
+"id": "541",
+"title": "The Age of Innocence",
+"zh": "纯真年代",
+"author": "Edith Wharton",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Age-of-Innocence_541"
+},
+{
+"id": "778",
+"title": "Five Children and It",
+"zh": "五个孩子和沙精",
+"author": "E. Nesbit",
+"lang": "en",
+"category": "fiction",
+"repo": "Five-Children-and-It_778"
+},
+{
+"id": "1461",
+"title": "A Legend of Montrose",
+"zh": "蒙特罗斯传奇",
+"author": "Walter Scott",
+"lang": "en",
+"category": "fiction",
+"repo": "A-Legend-of-Montrose_1461"
+},
+{
+"id": "696",
+"title": "The Castle of Otranto",
+"zh": "奥特朗托城堡",
+"author": "Horace Walpole",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Castle-of-Otranto_696"
+},
+{
+"id": "904",
+"title": "Her Father's Daughter",
+"zh": "她父亲的女儿",
+"author": "Gene Stratton-Porter",
+"lang": "en",
+"category": "fiction",
+"repo": "Her-Father-s-Daughter_904"
+},
+{
+"id": "1077",
+"title": "The Mirror of Kong Ho",
+"zh": "孔何的镜子",
+"author": "Ernest Bramah",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Mirror-of-Kong-Ho_1077"
+},
+{
+"id": "1268",
+"title": "The Mysterious Island",
+"zh": "神秘岛",
+"author": "Jules Verne",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Mysterious-Island_1268"
+},
+{
+"id": "332",
+"title": "The Burial of the Guns",
+"zh": "埋葬火炮",
+"author": "Thomas Nelson Page",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Burial-of-the-Guns_332"
+},
+{
+"id": "479",
+"title": "Little Lord Fauntleroy",
+"zh": "小勋爵",
+"author": "Frances Hodgson Burnett",
+"lang": "en",
+"category": "fiction",
+"repo": "Little-Lord-Fauntleroy_479"
+},
+{
+"id": "775",
+"title": "When the Sleeper Wakes",
+"zh": "当睡者醒来时",
+"author": "H. G. Wells",
+"lang": "en",
+"category": "fiction",
+"repo": "When-the-Sleeper-Wakes_775"
+},
+{
+"id": "1076",
+"title": "The Wallet of Kai Lung",
+"zh": "凯龙的钱包",
+"author": "Ernest Bramah",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Wallet-of-Kai-Lung_1076"
+},
+{
+"id": "460",
+"title": "The Dawn of a To-morrow",
+"zh": "明日的黎明",
+"author": "Frances Hodgson Burnett",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Dawn-of-a-To-morrow_460"
+},
+{
+"id": "471",
+"title": "The Bride of Lammermoor",
+"zh": "拉美莫尔的新娘",
+"author": "Walter Scott",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Bride-of-Lammermoor_471"
+},
+{
+"id": "1267",
+"title": "Kai Lung's Golden Hours",
+"zh": "凯龙的黄金时光",
+"author": "Ernest Bramah",
+"lang": "en",
+"category": "fiction",
+"repo": "Kai-Lung-s-Golden-Hours_1267"
+},
+{
+"id": "1480",
+"title": "Tom Brown's School Days",
+"zh": "汤姆·布朗的求学时代",
+"author": "Thomas Hughes",
+"lang": "en",
+"category": "fiction",
+"repo": "Tom-Brown-s-School-Days_1480"
+},
+{
+"id": "154",
+"title": "The Rise of Silas Lapham",
+"zh": "赛拉斯·拉帕姆的发迹",
+"author": "William Dean Howells",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Rise-of-Silas-Lapham_154"
+},
+{
+"id": "175",
+"title": "The Phantom of the Opera",
+"zh": "歌剧魅影",
+"author": "Gaston Leroux",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Phantom-of-the-Opera_175"
+},
+{
+"id": "1036",
+"title": "Joe Wilson and His Mates",
+"zh": "乔·威尔逊和伙伴们",
+"author": "Henry Lawson",
+"lang": "en",
+"category": "fiction",
+"repo": "Joe-Wilson-and-His-Mates_1036"
+},
+{
+"id": "1078",
+"title": "The Scouts of the Valley",
+"zh": "山谷侦察兵",
+"author": "Joseph A. Altsheler",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Scouts-of-the-Valley_1078"
+},
+{
+"id": "286",
+"title": "Laddie: A True Blue Story",
+"zh": "拉迪",
+"author": "Gene Stratton-Porter",
+"lang": "en",
+"category": "fiction",
+"repo": "Laddie--a-true-blue-story_286"
+},
+{
+"id": "555",
+"title": "The Unbearable Bassington",
+"zh": "难忍的巴辛顿",
+"author": "Saki",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Unbearable-Bassington_555"
+},
+{
+"id": "1013",
+"title": "The First Men in the Moon",
+"zh": "最早登上月球的人",
+"author": "H. G. Wells",
+"lang": "en",
+"category": "fiction",
+"repo": "The-First-Men-in-the-Moon_1013"
+},
+{
+"id": "1299",
+"title": "The Heritage of the Sioux",
+"zh": "苏族的遗产",
+"author": "B. M. Bower",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Heritage-of-the-Sioux_1299"
+},
+{
+"id": "1300",
+"title": "Riders of the Purple Sage",
+"zh": "紫艾草骑士",
+"author": "Zane Grey",
+"lang": "en",
+"category": "fiction",
+"repo": "Riders-of-the-Purple-Sage_1300"
+},
+{
+"id": "1014",
+"title": "The Lure of the Dim Trails",
+"zh": "迷途的诱惑",
+"author": "B. M. Bower",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Lure-of-the-Dim-Trails_1014"
+},
+{
+"id": "1188",
+"title": "The Lair of the White Worm",
+"zh": "白蛇之穴",
+"author": "Bram Stoker",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Lair-of-the-White-Worm_1188"
+},
+{
+"id": "472",
+"title": "The House Behind the Cedars",
+"zh": "雪松后的房子",
+"author": "Charles W. Chesnutt",
+"lang": "en",
+"category": "fiction",
+"repo": "The-House-Behind-the-Cedars_472"
+},
+{
+"id": "1366",
+"title": "The Cloister and the Hearth",
+"zh": "患难与忠诚",
+"author": "Charles Reade",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Cloister-and-the-Hearth_1366"
+},
+{
+"id": "133",
+"title": "The Damnation of Theron Ware",
+"zh": "塞伦·韦尔的沉沦",
+"author": "Harold Frederic",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Damnation-of-Theron-Ware_133"
+},
+{
+"id": "1441",
+"title": "The Story of an African Farm",
+"zh": "一个非洲农场的故事",
+"author": "Olive Schreiner",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Story-of-an-African-Farm_1441"
+},
+{
+"id": "77",
+"title": "The House of the Seven Gables",
+"zh": "七个尖角阁的老宅",
+"author": "Nathaniel Hawthorne",
+"lang": "en",
+"category": "fiction",
+"repo": "The-House-of-the-Seven-Gables_77"
+},
+{
+"id": "652",
+"title": "Rasselas, Prince of Abyssinia",
+"zh": "拉塞拉斯",
+"author": "Samuel Johnson",
+"lang": "en",
+"category": "fiction",
+"repo": "Rasselas-Prince-of-Abyssinia_652"
+},
+{
+"id": "450",
+"title": "Susan Lenox: Her Fall and Rise",
+"zh": "苏珊·伦诺克斯的沉浮",
+"author": "David Graham Phillips",
+"lang": "en",
+"category": "fiction",
+"repo": "Susan-Lenox--Her-Fall-and-Rise_450"
+},
+{
+"id": "624",
+"title": "Looking Backward, 2000 to 1887",
+"zh": "回顾：2000—1887",
+"author": "Edward Bellamy",
+"lang": "en",
+"category": "fiction",
+"repo": "Looking-Backward-2000-to-1887_624"
+},
+{
+"id": "932",
+"title": "The Fall of the House of Usher",
+"zh": "厄舍府的倒塌",
+"author": "Edgar Allan Poe",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Fall-of-the-House-of-Usher_932"
+},
+{
+"id": "1095",
+"title": "The Light of the Western Stars",
+"zh": "西部星光",
+"author": "Zane Grey",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Light-of-the-Western-Stars_1095"
+},
+{
+"id": "1312",
+"title": "Selected Stories of Bret Harte",
+"zh": "布勒特·哈特短篇选",
+"author": "Bret Harte",
+"lang": "en",
+"category": "fiction",
+"repo": "Selected-Stories-of-Bret-Harte_1312"
+},
+{
+"id": "974",
+"title": "The Secret Agent: A Simple Tale",
+"zh": "间谍",
+"author": "Joseph Conrad",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Secret-Agent--A-Simple-Tale_974"
+},
+{
+"id": "1327",
+"title": "Elizabeth and Her German Garden",
+"zh": "伊丽莎白和她的德国花园",
+"author": "Elizabeth Von Arnim",
+"lang": "en",
+"category": "fiction",
+"repo": "Elizabeth-and-Her-German-Garden_1327"
+},
+{
+"id": "840",
+"title": "Lorna Doone: A Romance of Exmoor",
+"zh": "洛娜·杜恩",
+"author": "R. D. Blackmore",
+"lang": "en",
+"category": "fiction",
+"repo": "Lorna-Doone--A-Romance-of-Exmoor_840"
+},
+{
+"id": "375",
+"title": "An Occurrence at Owl Creek Bridge",
+"zh": "鹰溪桥上",
+"author": "Ambrose Bierce",
+"lang": "en",
+"category": "fiction",
+"repo": "An-Occurrence-at-Owl-Creek-Bridge_375"
+},
+{
+"id": "169",
+"title": "The Well at the World's End: A Tale",
+"zh": "世界尽头的井",
+"author": "William Morris",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Well-at-the-World-s-End-A-Tale_169"
+},
+{
+"id": "1262",
+"title": "The Heritage of the Desert: A Novel",
+"zh": "沙漠的遗产",
+"author": "Zane Grey",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Heritage-of-the-Desert--A-Novel_1262"
+},
+{
+"id": "1429",
+"title": "The Garden Party, and Other Stories",
+"zh": "园会",
+"author": "Katherine Mansfield",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Garden-Party-and-Other-Stories_1429"
+},
+{
+"id": "1477",
+"title": "The Toys of Peace, and Other Papers",
+"zh": "和平的玩具",
+"author": "Saki",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Toys-of-Peace-and-Other-Papers_1477"
+},
+{
+"id": "1484",
+"title": "The Four Horsemen of the Apocalypse",
+"zh": "启示录四骑士",
+"author": "Vicente Blasco Ibáñez",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Four-Horsemen-of-the-Apocalypse_1484"
+},
+{
+"id": "164",
+"title": "Twenty Thousand Leagues under the Sea",
+"zh": "海底两万里",
+"author": "Jules Verne",
+"lang": "en",
+"category": "fiction",
+"repo": "Twenty-Thousand-Leagues-under-the-Sea_164"
+},
+{
+"id": "1390",
+"title": "The Jimmyjohn Boss, and Other Stories",
+"zh": "吉米约翰老板",
+"author": "Owen Wister",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Jimmyjohn-Boss-and-Other-Stories_1390"
+},
+{
+"id": "1184",
+"title": "The Count of Monte Cristo, Illustrated",
+"zh": "基督山伯爵",
+"author": "Alexandre Dumas",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Count-of-Monte-Cristo_1184"
+},
+{
+"id": "1396",
+"title": "Rienzi, the Last of the Roman Tribunes",
+"zh": "黎恩济",
+"author": "Edward Bulwer Lytton Lytton",
+"lang": "en",
+"category": "fiction",
+"repo": "Rienzi-the-Last-of-the-Roman-Tribunes_1396"
+},
+{
+"id": "307",
+"title": "Three Elephant Power, and Other Stories",
+"zh": "三象之力",
+"author": "A. B. Paterson",
+"lang": "en",
+"category": "fiction",
+"repo": "Three-Elephant-Power-and-Other-Stories_307"
+},
+{
+"id": "456",
+"title": "The Door in the Wall, and Other Stories",
+"zh": "墙中之门",
+"author": "H. G. Wells",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Door-in-the-Wall-and-Other-Stories_456"
+},
+{
+"id": "644",
+"title": "The Haunted Man and the Ghost's Bargain",
+"zh": "着魔的人",
+"author": "Charles Dickens",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Haunted-Man-and-the-Ghost-s-Bargain_644"
+},
+{
+"id": "1298",
+"title": "The Virginian: A Horseman of the Plains",
+"zh": "弗吉尼亚人",
+"author": "Owen Wister",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Virginian--A-Horseman-of-the-Plains_1298"
+},
+{
+"id": "160",
+"title": "The Awakening, and Selected Short Stories",
+"zh": "觉醒",
+"author": "Kate Chopin",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Awakening-and-Selected-Short-Stories_160"
+},
+{
+"id": "561",
+"title": "The Further Adventures of Robinson Crusoe",
+"zh": "鲁滨逊漂流续记",
+"author": "Daniel Defoe",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Further-Adventures-of-Robinson-Crusoe_561"
+},
+{
+"id": "864",
+"title": "The Master of Ballantrae: A Winter's Tale",
+"zh": "巴伦特雷的少爷",
+"author": "Robert Louis Stevenson",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Master-of-Ballantrae--A-Winter-s-Tale_864"
+},
+{
+"id": "86",
+"title": "A Connecticut Yankee in King Arthur's Court",
+"zh": "康州美国佬在亚瑟王朝",
+"author": "Mark Twain",
+"lang": "en",
+"category": "fiction",
+"repo": "A-Connecticut-Yankee-in-King-Arthur-s-Court_86"
+},
+{
+"id": "512",
+"title": "Mosses from an Old Manse, and Other Stories",
+"zh": "古屋青苔",
+"author": "Nathaniel Hawthorne",
+"lang": "en",
+"category": "fiction",
+"repo": "Mosses-from-an-Old-Manse-and-Other-Stories_512"
+},
+{
+"id": "528",
+"title": "Joe the Hotel Boy; Or, Winning out by Pluck",
+"zh": "旅馆少年乔",
+"author": "Horatio Alger",
+"lang": "en",
+"category": "fiction",
+"repo": "Joe-the-Hotel-Boy--Or-Winning-out-by-Pluck_528"
+},
+{
+"id": "1083",
+"title": "The Arrow of Gold: A Story Between Two Notes",
+"zh": "金箭",
+"author": "Joseph Conrad",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Arrow-of-Gold--A-Story-Between-Two-Notes_1083"
+},
+{
+"id": "940",
+"title": "The Last of the Mohicans; A narrative of 1757",
+"zh": "最后的莫希干人",
+"author": "James Fenimore Cooper",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Last-of-the-Mohicans--A-narrative-of-1757_940"
+},
+{
+"id": "1027",
+"title": "The Lone Star Ranger: A Romance of the Border",
+"zh": "孤星骑警",
+"author": "Zane Grey",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Lone-Star-Ranger--A-Romance-of-the-Border_1027"
+},
+{
+"id": "83",
+"title": "From the Earth to the Moon; and, Round the Moon",
+"zh": "从地球到月球",
+"author": "Jules Verne",
+"lang": "en",
+"category": "fiction",
+"repo": "From-the-Earth-to-the-Moon--and-Round-the-Moon_83"
+},
+{
+"id": "678",
+"title": "The Cricket on the Hearth: A Fairy Tale of Home",
+"zh": "炉边蟋蟀",
+"author": "Charles Dickens",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Cricket-on-the-Hearth--A-Fairy-Tale-of-Home_678"
+},
+{
+"id": "1458",
+"title": "Dream Life and Real Life: A Little African Story",
+"zh": "梦中生活与真实生活",
+"author": "Olive Schreiner",
+"lang": "en",
+"category": "fiction",
+"repo": "Dream-Life-and-Real-Life--A-Little-African-Story_1458"
+},
+{
+"id": "1353",
+"title": "Off on a Comet! a Journey through Planetary Space",
+"zh": "太阳系历险记",
+"author": "Jules Verne",
+"lang": "en",
+"category": "fiction",
+"repo": "Off-on-a-Comet--a-Journey-through-Planetary-Space_1353"
+},
+{
+"id": "385",
+"title": "The Redheaded Outfield, and Other Baseball Stories",
+"zh": "红发外野手",
+"author": "Zane Grey",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Redheaded-Outfield-and-Other-Baseball-Stories_385"
+},
+{
+"id": "1079",
+"title": "The Life and Opinions of Tristram Shandy, Gentleman",
+"zh": "项狄传",
+"author": "Laurence Sterne",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Life-and-Opinions-of-Tristram-Shandy-Gentleman_1079"
+},
+{
+"id": "322",
+"title": "St. Ives: Being the Adventures of a French Prisoner in England",
+"zh": "圣艾夫斯",
+"author": "Robert Louis Stevenson",
+"lang": "en",
+"category": "fiction",
+"repo": "St.-Ives--Being-the-Adventures-of-a-French-Prisoner-in-England_322"
+},
+{
+"id": "158",
+"title": "Emma",
+"zh": "爱玛",
+"author": "Jane Austen",
+"lang": "en",
+"category": "fiction",
+"repo": "Emma_158"
+},
+{
+"id": "401",
+"title": "Blix",
+"zh": "布利克斯",
+"author": "Frank Norris",
+"lang": "en",
+"category": "fiction",
+"repo": "Blix_401"
+},
+{
+"id": "773",
+"title": "Lord Arthur Savile's Crime; The Portrait of Mr. W.H., and Other Stories",
+"zh": "亚瑟·萨维尔勋爵的罪行",
+"author": "Oscar Wilde",
+"lang": "en",
+"category": "fiction",
+"repo": "Lord-Arthur-Savile-s-Crime--The-Portrait-of-Mr.-W.H.-and-Other-Stories_773"
+},
+{
+"id": "1437",
+"title": "Juana",
+"zh": "胡安娜",
+"author": "Honoré de Balzac",
+"lang": "en",
+"category": "fiction",
+"repo": "Juana_1437"
+},
+{
+"id": "166",
+"title": "Summer",
+"zh": "夏天",
+"author": "Edith Wharton",
+"lang": "en",
+"category": "fiction",
+"repo": "Summer_166"
+},
+{
+"id": "343",
+"title": "Fables",
+"zh": "寓言（史蒂文森）",
+"author": "Robert Louis Stevenson",
+"lang": "en",
+"category": "fiction",
+"repo": "Fables_343"
+},
+{
+"id": "1223",
+"title": "Ursula",
+"zh": "于絮尔·弥罗埃",
+"author": "Honoré de Balzac",
+"lang": "en",
+"category": "fiction",
+"repo": "Ursula_1223"
+},
+{
+"id": "1387",
+"title": "Mother",
+"zh": "母亲（威斯特）",
+"author": "Owen Wister",
+"lang": "en",
+"category": "fiction",
+"repo": "Mother_1387"
+},
+{
+"id": "1439",
+"title": "Dreams",
+"zh": "梦（施赖纳）",
+"author": "Olive Schreiner",
+"lang": "en",
+"category": "fiction",
+"repo": "Dreams_1439"
+},
+{
+"id": "491",
+"title": "Rezanov",
+"zh": "列扎诺夫",
+"author": "Gertrude Franklin Horn Atherton",
+"lang": "en",
+"category": "fiction",
+"repo": "Rezanov_491"
+},
+{
+"id": "1142",
+"title": "Typhoon",
+"zh": "台风",
+"author": "Joseph Conrad",
+"lang": "en",
+"category": "fiction",
+"repo": "Typhoon_1142"
+},
+{
+"id": "1195",
+"title": "Glasses",
+"zh": "眼镜",
+"author": "Henry James",
+"lang": "en",
+"category": "fiction",
+"repo": "Glasses_1195"
+},
+{
+"id": "1389",
+"title": "Gobseck",
+"zh": "高布赛克",
+"author": "Honoré de Balzac",
+"lang": "en",
+"category": "fiction",
+"repo": "Gobseck_1389"
+},
+{
+"id": "1438",
+"title": "No Name",
+"zh": "无名氏",
+"author": "Wilkie Collins",
+"lang": "en",
+"category": "fiction",
+"repo": "No-Name_1438"
+},
+{
+"id": "283",
+"title": "The Reef",
+"zh": "暗礁",
+"author": "Edith Wharton",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Reef_283"
+},
+{
+"id": "394",
+"title": "Cranford",
+"zh": "克兰福德",
+"author": "Elizabeth Cleghorn Gaskell",
+"lang": "en",
+"category": "fiction",
+"repo": "Cranford_394"
+},
+{
+"id": "478",
+"title": "The Cost",
+"zh": "代价",
+"author": "David Graham Phillips",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Cost_478"
+},
+{
+"id": "1160",
+"title": "The Game",
+"zh": "拳赛",
+"author": "Jack London",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Game_1160"
+},
+{
+"id": "1291",
+"title": "Herodias",
+"zh": "希罗底",
+"author": "Gustave Flaubert",
+"lang": "en",
+"category": "fiction",
+"repo": "Herodias_1291"
+},
+{
+"id": "1374",
+"title": "Vendetta",
+"zh": "复仇（巴尔扎克）",
+"author": "Honoré de Balzac",
+"lang": "en",
+"category": "fiction",
+"repo": "Vendetta_1374"
+},
+{
+"id": "297",
+"title": "The Flirt",
+"zh": "调情者",
+"author": "Booth Tarkington",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Flirt_297"
+},
+{
+"id": "494",
+"title": "To-morrow",
+"zh": "明天",
+"author": "Joseph Conrad",
+"lang": "en",
+"category": "fiction",
+"repo": "To-morrow_494"
+},
+{
+"id": "860",
+"title": "Baby Mine",
+"zh": "我的宝贝",
+"author": "Margaret Mayo",
+"lang": "en",
+"category": "fiction",
+"repo": "Baby-Mine_860"
+},
+{
+"id": "1032",
+"title": "The Pupil",
+"zh": "学生",
+"author": "Henry James",
+"lang": "en",
+"category": "fiction",
+"repo": "The-Pupil_1032"
+},
+{
+"id": "2554",
+"title": "Crime and Punishment",
+"zh": "罪与罚",
+"author": "Fyodor Dostoyevsky",
+"lang": "en",
+"category": "mystery",
+"repo": "Crime-and-Punishment_2554"
+},
+{
+"id": "559",
+"title": "Greenmantle",
+"zh": "绿斗篷",
+"author": "John Buchan",
+"lang": "en",
+"category": "mystery",
+"repo": "Greenmantle_559"
+},
+{
+"id": "155",
+"title": "The Moonstone",
+"zh": "月亮宝石",
+"author": "Wilkie Collins",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Moonstone_155"
+},
+{
+"id": "560",
+"title": "Mr. Standfast",
+"zh": "坚定先生",
+"author": "John Buchan",
+"lang": "en",
+"category": "mystery",
+"repo": "Mr-Standfast_560"
+},
+{
+"id": "244",
+"title": "A Study in Scarlet",
+"zh": "血字的研究",
+"author": "Arthur Conan Doyle",
+"lang": "en",
+"category": "mystery",
+"repo": "A-Study-in-Scarlet_244"
+},
+{
+"id": "305",
+"title": "The Count's Millions",
+"zh": "伯爵的百万财产",
+"author": "Emile Gaboriau",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Count-s-Millions_305"
+},
+{
+"id": "558",
+"title": "The Thirty-Nine Steps",
+"zh": "三十九级台阶",
+"author": "John Buchan",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Thirty-Nine-Steps_558"
+},
+{
+"id": "706",
+"title": "The Amateur Cracksman",
+"zh": "业余神偷拉菲兹",
+"author": "E. W. Hornung",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Amateur-Cracksman_706"
+},
+{
+"id": "1167",
+"title": "A Strange Disappearance",
+"zh": "离奇失踪",
+"author": "Anna Katharine Green",
+"lang": "en",
+"category": "mystery",
+"repo": "A-Strange-Disappearance_1167"
+},
+{
+"id": "481",
+"title": "In the Bishop's Carriage",
+"zh": "在主教的马车里",
+"author": "Miriam Michelson",
+"lang": "en",
+"category": "mystery",
+"repo": "In-the-Bishop-s-Carriage_481"
+},
+{
+"id": "223",
+"title": "The Wisdom of Father Brown",
+"zh": "布朗神父的智慧",
+"author": "G. K. Chesterton",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Wisdom-of-Father-Brown_223"
+},
+{
+"id": "547",
+"title": "Baron Trigault's Vengeance",
+"zh": "特里戈男爵的复仇",
+"author": "Emile Gaboriau",
+"lang": "en",
+"category": "mystery",
+"repo": "Baron-Trigault-s-Vengeance_547"
+},
+{
+"id": "108",
+"title": "The Return of Sherlock Holmes",
+"zh": "福尔摩斯归来记",
+"author": "Arthur Conan Doyle",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Return-of-Sherlock-Holmes_108"
+},
+{
+"id": "204",
+"title": "The Innocence of Father Brown",
+"zh": "布朗神父的清白",
+"author": "G. K. Chesterton",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Innocence-of-Father-Brown_204"
+},
+{
+"id": "707",
+"title": "Raffles: Further Adventures of the Amateur Cracksman",
+"zh": "拉菲兹再探",
+"author": "E. W. Hornung",
+"lang": "en",
+"category": "mystery",
+"repo": "Raffles--Further-Adventures-of-the-Amateur-Cracksman_707"
+},
+{
+"id": "1314",
+"title": "The Malefactor",
+"zh": "作恶者",
+"author": "E. Phillips Oppenheim",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Malefactor_1314"
+},
+{
+"id": "431",
+"title": "The Fortune Hunter",
+"zh": "淘金者",
+"author": "David Graham Phillips",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Fortune-Hunter_431"
+},
+{
+"id": "93",
+"title": "Tom Sawyer, Detective",
+"zh": "汤姆·索亚侦探记",
+"author": "Mark Twain",
+"lang": "en",
+"category": "mystery",
+"repo": "Tom-Sawyer-Detective_93"
+},
+{
+"id": "1447",
+"title": "The Illustrious Prince",
+"zh": "显赫的王子",
+"author": "E. Phillips Oppenheim",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Illustrious-Prince_1447"
+},
+{
+"id": "1442",
+"title": "The Kingdom of the Blind",
+"zh": "盲人王国",
+"author": "E. Phillips Oppenheim",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Kingdom-of-the-Blind_1442"
+},
+{
+"id": "1218",
+"title": "The Adventures of Jimmie Dale",
+"zh": "吉米·戴尔历险记",
+"author": "Frank L. Packard",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Adventures-of-Jimmie-Dale_1218"
+},
+{
+"id": "738",
+"title": "The Puzzle of Dickens's Last Plot",
+"zh": "狄更斯最后之谜",
+"author": "Andrew Lang",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Puzzle-of-Dickens-s-Last-Plot_738"
+},
+{
+"id": "170",
+"title": "The Haunted Hotel: A Mystery of Modern Venice",
+"zh": "闹鬼的旅馆",
+"author": "Wilkie Collins",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Haunted-Hotel--A-Mystery-of-Modern-Venice_170"
+},
+{
+"id": "2451",
+"title": "Caught in the Net",
+"zh": "落网",
+"author": "Emile Gaboriau",
+"lang": "en",
+"category": "mystery",
+"repo": "Caught-in-the-Net_2451"
+},
+{
+"id": "1563",
+"title": "The Crystal Stopper",
+"zh": "水晶瓶塞",
+"author": "Maurice Leblanc",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Crystal-Stopper_1563"
+},
+{
+"id": "1748",
+"title": "Other People's Money",
+"zh": "别人的钱",
+"author": "Emile Gaboriau",
+"lang": "en",
+"category": "mystery",
+"repo": "Other-People-s-Money_1748"
+},
+{
+"id": "2736",
+"title": "The Champdoce Mystery",
+"zh": "尚多塞之谜",
+"author": "Emile Gaboriau",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Champdoce-Mystery_2736"
+},
+{
+"id": "1703",
+"title": "Dead Men Tell No Tales",
+"zh": "死人不会说话",
+"author": "E. W. Hornung",
+"lang": "en",
+"category": "mystery",
+"repo": "Dead-Men-Tell-No-Tales_1703"
+},
+{
+"id": "1686",
+"title": "The Secret of the Night",
+"zh": "夜的秘密",
+"author": "Gaston Leroux",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Secret-of-the-Night_1686"
+},
+{
+"id": "1685",
+"title": "The Mystery of the Yellow Room",
+"zh": "黄色房间的秘密",
+"author": "Gaston Leroux",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Mystery-of-the-Yellow-Room_1685"
+},
+{
+"id": "2688",
+"title": "The Clue of the Twisted Candle",
+"zh": "扭曲的蜡烛",
+"author": "Edgar Wallace",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Clue-of-the-Twisted-Candle_2688"
+},
+{
+"id": "2861",
+"title": "The Sleuth of St. James's Square",
+"zh": "圣詹姆斯广场的侦探",
+"author": "Melville Davisson Post",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Sleuth-of-St.-James-s-Square_2861"
+},
+{
+"id": "1695",
+"title": "The Man Who Was Thursday: A Nightmare",
+"zh": "代号星期四",
+"author": "G. K. Chesterton",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Man-Who-Was-Thursday--A-Nightmare_1695"
+},
+{
+"id": "2287",
+"title": "Havoc",
+"zh": "浩劫",
+"author": "E. Phillips Oppenheim",
+"lang": "en",
+"category": "mystery",
+"repo": "Havoc_2287"
+},
+{
+"id": "1718",
+"title": "Manalive",
+"zh": "活着的人",
+"author": "G. K. Chesterton",
+"lang": "en",
+"category": "mystery",
+"repo": "Manalive_1718"
+},
+{
+"id": "1626",
+"title": "After Dark",
+"zh": "天黑以后",
+"author": "Wilkie Collins",
+"lang": "en",
+"category": "mystery",
+"repo": "After-Dark_1626"
+},
+{
+"id": "2014",
+"title": "The Lodger",
+"zh": "房客",
+"author": "Marie Belloc Lowndes",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Lodger_2014"
+},
+{
+"id": "2883",
+"title": "The Gold Bag",
+"zh": "金色手袋",
+"author": "Carolyn Wells",
+"lang": "en",
+"category": "mystery",
+"repo": "The-Gold-Bag_2883"
+},
+{
+"id": "1857",
+"title": "Initials Only",
+"zh": "只有首字母",
+"author": "Anna Katharine Green",
+"lang": "en",
+"category": "mystery",
+"repo": "Initials-Only_1857"
+},
+{
+"id": "1741",
+"title": "The White Moll",
+"zh": "白莫尔",
+"author": "Frank L. Packard",
+"lang": "en",
+"category": "mystery",
+"repo": "The-White-Moll_1741"
+},
+{
+"id": "76",
+"title": "Adventures of Huckleberry Finn",
+"zh": "哈克贝利·费恩历险记",
+"author": "Mark Twain",
+"lang": "en",
+"category": "children",
+"repo": "Adventures-of-Huckleberry-Finn_76"
+},
+{
+"id": "1597",
+"title": "Andersen's Fairy Tales",
+"zh": "安徒生童话",
+"author": "H. C. Andersen",
+"lang": "en",
+"category": "children",
+"repo": "Andersen-s-Fairy-Tales_1597"
+},
+{
+"id": "421",
+"title": "Kidnapped",
+"zh": "绑架",
+"author": "Robert Louis Stevenson",
+"lang": "en",
+"category": "children",
+"repo": "Kidnapped_421"
+},
+{
+"id": "271",
+"title": "Black Beauty",
+"zh": "黑骏马",
+"author": "Anna Sewell",
+"lang": "en",
+"category": "children",
+"repo": "Black-Beauty_271"
+},
+{
+"id": "209",
+"title": "The Turn of the Screw",
+"zh": "螺丝在拧紧",
+"author": "Henry James",
+"lang": "en",
+"category": "children",
+"repo": "The-Turn-of-the-Screw_209"
+},
+{
+"id": "289",
+"title": "The Wind in the Willows",
+"zh": "柳林风声",
+"author": "Kenneth Grahame",
+"lang": "en",
+"category": "children",
+"repo": "The-Wind-in-the-Willows_289"
+},
+{
+"id": "12",
+"title": "Through the Looking-Glass",
+"zh": "爱丽丝镜中奇遇记",
+"author": "Lewis Carroll",
+"lang": "en",
+"category": "children",
+"repo": "Through-the-Looking-Glass_12"
+},
+{
+"id": "33",
+"title": "The Scarlet Letter",
+"zh": "红字",
+"author": "Nathaniel Hawthorne",
+"lang": "en",
+"category": "children",
+"repo": "The-Scarlet-Letter_33"
+},
+{
+"id": "41",
+"title": "The Legend of Sleepy Hollow",
+"zh": "沉睡谷传奇",
+"author": "Washington Irving",
+"lang": "en",
+"category": "children",
+"repo": "The-Legend-of-Sleepy-Hollow_41"
+},
+{
+"id": "507",
+"title": "Adam Bede",
+"zh": "亚当·比德",
+"author": "George Eliot",
+"lang": "en",
+"category": "children",
+"repo": "Adam-Bede_507"
+},
+{
+"id": "1448",
+"title": "Heidi",
+"zh": "海蒂",
+"author": "Johanna Spyri",
+"lang": "en",
+"category": "children",
+"repo": "Heidi_1448"
+},
+{
+"id": "1450",
+"title": "Pollyanna",
+"zh": "波丽安娜",
+"author": "Eleanor H. Porter",
+"lang": "en",
+"category": "children",
+"repo": "Pollyanna_1450"
+},
+{
+"id": "238",
+"title": "Dear Enemy",
+"zh": "亲爱的敌人",
+"author": "Jean Webster",
+"lang": "en",
+"category": "children",
+"repo": "Dear-Enemy_238"
+},
+{
+"id": "440",
+"title": "Just David",
+"zh": "只有大卫",
+"author": "Eleanor H. Porter",
+"lang": "en",
+"category": "children",
+"repo": "Just-David_440"
+},
+{
+"id": "486",
+"title": "Ozma of Oz",
+"zh": "奥兹国的奥兹玛",
+"author": "L. Frank Baum",
+"lang": "en",
+"category": "children",
+"repo": "Ozma-of-Oz_486"
+},
+{
+"id": "506",
+"title": "The Shuttle",
+"zh": "班船",
+"author": "Frances Hodgson Burnett",
+"lang": "en",
+"category": "children",
+"repo": "The-Shuttle_506"
+},
+{
+"id": "296",
+"title": "The Cash Boy",
+"zh": "送款男孩",
+"author": "Horatio Alger",
+"lang": "en",
+"category": "children",
+"repo": "The-Cash-Boy_296"
+},
+{
+"id": "163",
+"title": "Flower Fables",
+"zh": "花的寓言",
+"author": "Louisa May Alcott",
+"lang": "en",
+"category": "children",
+"repo": "Flower-Fables_163"
+},
+{
+"id": "956",
+"title": "Tik-Tok of Oz",
+"zh": "奥兹国的滴答人",
+"author": "L. Frank Baum",
+"lang": "en",
+"category": "children",
+"repo": "Tik-Tok-of-Oz_956"
+},
+{
+"id": "337",
+"title": "Indian Boyhood",
+"zh": "印第安少年",
+"author": "Charles Alexander Eastman",
+"lang": "en",
+"category": "children",
+"repo": "Indian-Boyhood_337"
+},
+{
+"id": "485",
+"title": "The Road to Oz",
+"zh": "通往奥兹国的路",
+"author": "L. Frank Baum",
+"lang": "en",
+"category": "children",
+"repo": "The-Road-to-Oz_485"
+},
+{
+"id": "47",
+"title": "Anne of Avonlea",
+"zh": "少女安妮",
+"author": "L. M. Montgomery",
+"lang": "en",
+"category": "children",
+"repo": "Anne-of-Avonlea_47"
+},
+{
+"id": "236",
+"title": "The Jungle Book",
+"zh": "丛林之书",
+"author": "Rudyard Kipling",
+"lang": "en",
+"category": "children",
+"repo": "The-Jungle-Book_236"
+},
+{
+"id": "316",
+"title": "The Golden Road",
+"zh": "黄金之路",
+"author": "L. M. Montgomery",
+"lang": "en",
+"category": "children",
+"repo": "The-Golden-Road_316"
+},
+{
+"id": "419",
+"title": "The Magic of Oz",
+"zh": "奥兹国的魔法",
+"author": "L. Frank Baum",
+"lang": "en",
+"category": "children",
+"repo": "The-Magic-of-Oz_419"
+},
+{
+"id": "153",
+"title": "Jude the Obscure",
+"zh": "无名的裘德",
+"author": "Thomas Hardy",
+"lang": "en",
+"category": "children",
+"repo": "Jude-the-Obscure_153"
+},
+{
+"id": "976",
+"title": "Tanglewood Tales",
+"zh": "探戈林故事",
+"author": "Nathaniel Hawthorne",
+"lang": "en",
+"category": "children",
+"repo": "Tanglewood-Tales_976"
+},
+{
+"id": "671",
+"title": "Phil, the Fiddler",
+"zh": "小提琴手菲尔",
+"author": "Horatio Alger",
+"lang": "en",
+"category": "children",
+"repo": "Phil-the-Fiddler_671"
+},
+{
+"id": "1033",
+"title": "Rose o' the River",
+"zh": "河畔的罗丝",
+"author": "Kate Douglas Smith Wiggin",
+"lang": "en",
+"category": "children",
+"repo": "Rose-O-the-River_1033"
+},
+{
+"id": "51",
+"title": "Anne of the Island",
+"zh": "安妮在大学",
+"author": "L. M. Montgomery",
+"lang": "en",
+"category": "children",
+"repo": "Anne-of-the-Island_51"
+},
+{
+"id": "697",
+"title": "The Light Princess",
+"zh": "轻轻公主",
+"author": "George MacDonald",
+"lang": "en",
+"category": "children",
+"repo": "The-Light-Princess_697"
+},
+{
+"id": "503",
+"title": "The Blue Fairy Book",
+"zh": "蓝色童话",
+"author": "Andrew Lang",
+"lang": "en",
+"category": "children",
+"repo": "The-Blue-Fairy-Book_503"
+},
+{
+"id": "557",
+"title": "Puck of Pook's Hill",
+"zh": "普克山的帕克",
+"author": "Rudyard Kipling",
+"lang": "en",
+"category": "children",
+"repo": "Puck-of-Pook-s-Hill_557"
+},
+{
+"id": "957",
+"title": "The Scarecrow of Oz",
+"zh": "奥兹国的稻草人",
+"author": "L. Frank Baum",
+"lang": "en",
+"category": "children",
+"repo": "The-Scarecrow-of-Oz_957"
+},
+{
+"id": "19",
+"title": "The Song of Hiawatha",
+"zh": "海华沙之歌",
+"author": "Henry Wadsworth Longfellow",
+"lang": "en",
+"category": "children",
+"repo": "The-Song-of-Hiawatha_19"
+},
+{
+"id": "44",
+"title": "The Song of the Lark",
+"zh": "云雀之歌",
+"author": "Willa Cather",
+"lang": "en",
+"category": "children",
+"repo": "The-Song-of-the-Lark_44"
+},
+{
+"id": "754",
+"title": "The Story of Mankind",
+"zh": "人类的故事",
+"author": "Hendrik Willem Van Loon",
+"lang": "en",
+"category": "children",
+"repo": "The-Story-of-Mankind_754"
+},
+{
+"id": "982",
+"title": "The Book of Nonsense",
+"zh": "胡诌诗集",
+"author": "Edward Lear",
+"lang": "en",
+"category": "children",
+"repo": "The-Book-of-Nonsense_982"
+},
+{
+"id": "1098",
+"title": "The Turmoil: A Novel",
+"zh": "骚动",
+"author": "Booth Tarkington",
+"lang": "en",
+"category": "children",
+"repo": "The-Turmoil--A-Novel_1098"
+},
+{
+"id": "640",
+"title": "The Yellow Fairy Book",
+"zh": "黄色童话",
+"author": "Andrew Lang",
+"lang": "en",
+"category": "children",
+"repo": "The-Yellow-Fairy-Book_640"
+},
+{
+"id": "641",
+"title": "The Violet Fairy Book",
+"zh": "紫罗兰童话",
+"author": "Andrew Lang",
+"lang": "en",
+"category": "children",
+"repo": "The-Violet-Fairy-Book_641"
+},
+{
+"id": "1354",
+"title": "Chronicles of Avonlea",
+"zh": "安维利镇记事",
+"author": "L. M. Montgomery",
+"lang": "en",
+"category": "children",
+"repo": "Chronicles-of-Avonlea_1354"
+},
+{
+"id": "293",
+"title": "Paul Prescott's Charge",
+"zh": "保罗的考验",
+"author": "Horatio Alger",
+"lang": "en",
+"category": "children",
+"repo": "Paul-Prescott-s-Charge_293"
+},
+{
+"id": "399",
+"title": "Cast Upon the Breakers",
+"zh": "随波逐流的少年",
+"author": "Horatio Alger",
+"lang": "en",
+"category": "children",
+"repo": "Cast-Upon-the-Breakers_399"
+},
+{
+"id": "496",
+"title": "The Little Lame Prince",
+"zh": "跛脚小王子",
+"author": "Dinah Maria Mulock Craik",
+"lang": "en",
+"category": "children",
+"repo": "The-Little-Lame-Prince_496"
+},
+{
+"id": "544",
+"title": "Anne's House of Dreams",
+"zh": "安妮的梦中小屋",
+"author": "L. M. Montgomery",
+"lang": "en",
+"category": "children",
+"repo": "Anne-s-House-of-Dreams_544"
+},
+{
+"id": "709",
+"title": "The Princess and Curdie",
+"zh": "公主与柯迪",
+"author": "George MacDonald",
+"lang": "en",
+"category": "children",
+"repo": "The-Princess-and-Curdie_709"
+},
+{
+"id": "837",
+"title": "The Story of the Amulet",
+"zh": "护身符的故事",
+"author": "E. Nesbit",
+"lang": "en",
+"category": "children",
+"repo": "The-Story-of-the-Amulet_837"
+},
+{
+"id": "873",
+"title": "A House of Pomegranates",
+"zh": "石榴之屋",
+"author": "Oscar Wilde",
+"lang": "en",
+"category": "children",
+"repo": "A-House-of-Pomegranates_873"
+},
+{
+"id": "1375",
+"title": "New Chronicles of Rebecca",
+"zh": "丽贝卡新纪事",
+"author": "Kate Douglas Smith Wiggin",
+"lang": "en",
+"category": "children",
+"repo": "New-Chronicles-of-Rebecca_1375"
+},
+{
+"id": "498",
+"title": "Rebecca of Sunnybrook Farm",
+"zh": "太阳溪农场的丽贝卡",
+"author": "Kate Douglas Smith Wiggin",
+"lang": "en",
+"category": "children",
+"repo": "Rebecca-of-Sunnybrook-Farm_498"
+},
+{
+"id": "836",
+"title": "The Phoenix and the Carpet",
+"zh": "凤凰与魔毯",
+"author": "E. Nesbit",
+"lang": "en",
+"category": "children",
+"repo": "The-Phoenix-and-the-Carpet_836"
+},
+{
+"id": "708",
+"title": "The Princess and the Goblin",
+"zh": "公主与妖怪",
+"author": "George MacDonald",
+"lang": "en",
+"category": "children",
+"repo": "The-Princess-and-the-Goblin_708"
+},
+{
+"id": "74",
+"title": "The Adventures of Tom Sawyer",
+"zh": "汤姆·索亚历险记",
+"author": "Mark Twain",
+"lang": "en",
+"category": "children",
+"repo": "The-Adventures-of-Tom-Sawyer_74"
+},
+{
+"id": "501",
+"title": "The Story of Doctor Dolittle",
+"zh": "杜立德医生的故事",
+"author": "Hugh Lofting",
+"lang": "en",
+"category": "children",
+"repo": "The-Story-of-Doctor-Dolittle_501"
+},
+{
+"id": "1391",
+"title": "Penelope's Irish Experiences",
+"zh": "佩内洛普游爱尔兰",
+"author": "Kate Douglas Smith Wiggin",
+"lang": "en",
+"category": "children",
+"repo": "Penelope-s-Irish-Experiences_1391"
+},
+{
+"id": "1154",
+"title": "The Voyages of Doctor Dolittle",
+"zh": "杜立德医生航海记",
+"author": "Hugh Lofting",
+"lang": "en",
+"category": "children",
+"repo": "The-Voyages-of-Doctor-Dolittle_1154"
+},
+{
+"id": "902",
+"title": "The Happy Prince, and Other Tales",
+"zh": "快乐王子",
+"author": "Oscar Wilde",
+"lang": "en",
+"category": "children",
+"repo": "The-Happy-Prince-and-Other-Tales_902"
+},
+{
+"id": "964",
+"title": "The Merry Adventures of Robin Hood",
+"zh": "罗宾汉奇遇记",
+"author": "Howard Pyle",
+"lang": "en",
+"category": "children",
+"repo": "The-Merry-Adventures-of-Robin-Hood_964"
+},
+{
+"id": "582",
+"title": "A Collection of Beatrix Potter Stories",
+"zh": "彼得兔故事集",
+"author": "Beatrix Potter",
+"lang": "en",
+"category": "children",
+"repo": "A-Collection-of-Beatrix-Potter-Stories_582"
+},
+{
+"id": "110",
+"title": "Tess of the d'Urbervilles: A Pure Woman",
+"zh": "德伯家的苔丝",
+"author": "Thomas Hardy",
+"lang": "en",
+"category": "children",
+"repo": "Tess-of-the-d-Urbervilles--a-Pure-Woman_110"
+},
+{
+"id": "646",
+"title": "The Coral Island: A Tale of the Pacific Ocean",
+"zh": "珊瑚岛",
+"author": "R. M. Ballantyne",
+"lang": "en",
+"category": "children",
+"repo": "The-Coral-Island-A-Tale-of-the-Pacific-Ocean_646"
+},
+{
+"id": "677",
+"title": "The Heroes; Or, Greek Fairy Tales for My Children",
+"zh": "希腊英雄故事",
+"author": "Charles Kingsley",
+"lang": "en",
+"category": "children",
+"repo": "The-Heroes--Or-Greek-Fairy-Tales-for-My-Children_677"
+},
+{
+"id": "1015",
+"title": "The Oregon Trail: Sketches of Prairie and Rocky-Mountain Life",
+"zh": "俄勒冈小道",
+"author": "Francis Parkman",
+"lang": "en",
+"category": "children",
+"repo": "The-Oregon-Trail--Sketches-of-Prairie-and-Rocky-Mountain-Life_1015"
+},
+{
+"id": "137",
+"title": "Sara Crewe; Or, What Happened at Miss Minchin's Boarding School",
+"zh": "莎拉·克鲁",
+"author": "Frances Hodgson Burnett",
+"lang": "en",
+"category": "children",
+"repo": "Sara-Crewe--Or-What-Happened-at-Miss-Minchin-s-Boarding-School_137"
+},
+{
+"id": "794",
+"title": "The Wouldbegoods: Being the Further Adventures of the Treasure Seekers",
+"zh": "想做好孩子",
+"author": "E. Nesbit",
+"lang": "en",
+"category": "children",
+"repo": "The-Wouldbegoods--Being-the-Further-Adventures-of-the-Treasure-Seekers_794"
+},
+{
+"id": "484",
+"title": "Poor and Proud; Or, The Fortunes of Katy Redburn: A Story for Young Folks",
+"zh": "贫穷而自豪",
+"author": "Oliver Optic",
+"lang": "en",
+"category": "children",
+"repo": "Poor-and-Proud-Or-The-Fortunes-of-Katy-Redburn-A-Story-for-Young-Folks_484"
+},
+{
+"id": "111",
+"title": "Freckles",
+"zh": "雀斑少年",
+"author": "Gene Stratton-Porter",
+"lang": "en",
+"category": "children",
+"repo": "Freckles_111"
+},
+{
+"id": "1367",
+"title": "Findelkind",
+"zh": "芬德尔金德",
+"author": "Ouida",
+"lang": "en",
+"category": "children",
+"repo": "Findelkind_1367"
+},
+{
+"id": "2266",
+"title": "King Lear",
+"zh": "李尔王",
+"author": "William Shakespeare",
+"lang": "en",
+"category": "plays",
+"repo": "King-Lear_2266"
+},
+{
+"id": "1524",
+"title": "Hamlet, Prince of Denmark",
+"zh": "哈姆莱特",
+"author": "William Shakespeare",
+"lang": "en",
+"category": "plays",
+"repo": "Hamlet-Prince-of-Denmark_1524"
+},
+{
+"id": "887",
+"title": "Intentions",
+"zh": "意图集",
+"author": "Oscar Wilde",
+"lang": "en",
+"category": "plays",
+"repo": "Intentions_887"
+},
+{
+"id": "885",
+"title": "An Ideal Husband",
+"zh": "理想丈夫",
+"author": "Oscar Wilde",
+"lang": "en",
+"category": "plays",
+"repo": "An-Ideal-Husband_885"
+},
+{
+"id": "994",
+"title": "Riders to the Sea",
+"zh": "骑马下海的人",
+"author": "J. M. Synge",
+"lang": "en",
+"category": "plays",
+"repo": "Riders-to-the-Sea_994"
+},
+{
+"id": "854",
+"title": "A Woman of No Importance",
+"zh": "无足轻重的女人",
+"author": "Oscar Wilde",
+"lang": "en",
+"category": "plays",
+"repo": "A-Woman-of-No-Importance_854"
+},
+{
+"id": "1097",
+"title": "Mrs. Warren's Profession",
+"zh": "华伦夫人的职业",
+"author": "Bernard Shaw",
+"lang": "en",
+"category": "plays",
+"repo": "Mrs.-Warren-s-Profession_1097"
+},
+{
+"id": "1050",
+"title": "The Dark Lady of the Sonnets",
+"zh": "十四行诗里的黑夫人",
+"author": "Bernard Shaw",
+"lang": "en",
+"category": "plays",
+"repo": "The-Dark-Lady-of-the-Sonnets_1050"
+},
+{
+"id": "844",
+"title": "The Importance of Being Earnest: A Trivial Comedy for Serious People",
+"zh": "不可儿戏",
+"author": "Oscar Wilde",
+"lang": "en",
+"category": "plays",
+"repo": "The-Importance-of-Being-Earnest--A-Trivial-Comedy-for-Serious-People_844"
+},
+{
+"id": "943",
+"title": "Misalliance",
+"zh": "错配",
+"author": "Bernard Shaw",
+"lang": "en",
+"category": "plays",
+"repo": "Misalliance_943"
+},
+{
+"id": "554",
+"title": "The Contrast",
+"zh": "对比",
+"author": "Royall Tyler",
+"lang": "en",
+"category": "plays",
+"repo": "The-Contrast_554"
+},
+{
+"id": "1254",
+"title": "Cyrano de Bergerac",
+"zh": "西哈诺",
+"author": "Edmond Rostand",
+"lang": "en",
+"category": "plays",
+"repo": "Cyrano-De-Bergerac_1254"
+},
+{
+"id": "875",
+"title": "The Duchess of Padua",
+"zh": "帕多瓦公爵夫人",
+"author": "Oscar Wilde",
+"lang": "en",
+"category": "plays",
+"repo": "The-Duchess-of-Padua_875"
+},
+{
+"id": "1292",
+"title": "The Way of the World",
+"zh": "如此世道",
+"author": "William Congreve",
+"lang": "en",
+"category": "plays",
+"repo": "The-Way-of-the-World_1292"
+},
+{
+"id": "1328",
+"title": "The Tinker's Wedding",
+"zh": "补锅匠的婚礼",
+"author": "J. M. Synge",
+"lang": "en",
+"category": "plays",
+"repo": "The-Tinker-s-Wedding_1328"
+},
+{
+"id": "790",
+"title": "Lady Windermere's Fan",
+"zh": "温夫人的扇子",
+"author": "Oscar Wilde",
+"lang": "en",
+"category": "plays",
+"repo": "Lady-Windermere-s-Fan_790"
+},
+{
+"id": "1244",
+"title": "Love for Love: A Comedy",
+"zh": "以爱换爱",
+"author": "William Congreve",
+"lang": "en",
+"category": "plays",
+"repo": "Love-for-Love--a-Comedy_1244"
+},
+{
+"id": "1192",
+"title": "The Old Bachelor: A Comedy",
+"zh": "老光棍",
+"author": "William Congreve",
+"lang": "en",
+"category": "plays",
+"repo": "The-Old-Bachelor--a-Comedy_1192"
+},
+{
+"id": "1191",
+"title": "The Double-Dealer: A Comedy",
+"zh": "两面派",
+"author": "William Congreve",
+"lang": "en",
+"category": "plays",
+"repo": "The-Double-Dealer--A-Comedy_1191"
+},
+{
+"id": "1945",
+"title": "Egmont",
+"zh": "埃格蒙特",
+"author": "Johann Wolfgang von Goethe",
+"lang": "en",
+"category": "plays",
+"repo": "Egmont_1945"
+},
+{
+"id": "1533",
+"title": "Macbeth",
+"zh": "麦克白",
+"author": "William Shakespeare",
+"lang": "en",
+"category": "plays",
+"repo": "Macbeth_1533"
+},
+{
+"id": "1753",
+"title": "Swan Song",
+"zh": "天鹅之歌",
+"author": "Anton Pavlovich Chekhov",
+"lang": "en",
+"category": "plays",
+"repo": "Swan-Song_1753"
+},
+{
+"id": "2543",
+"title": "Polyeucte",
+"zh": "波利厄克特",
+"author": "Pierre Corneille",
+"lang": "en",
+"category": "plays",
+"repo": "Polyeucte_2543"
+},
+{
+"id": "2250",
+"title": "Richard II",
+"zh": "理查二世",
+"author": "William Shakespeare",
+"lang": "en",
+"category": "plays",
+"repo": "Richard-II_2250"
+},
+{
+"id": "575",
+"title": "The Essays or Counsels, Civil and Moral",
+"zh": "培根随笔",
+"author": "Francis Bacon",
+"lang": "en",
+"category": "essays",
+"repo": "The-Essays-or-Counsels-Civil-and-Moral_575"
+},
+{
+"id": "855",
+"title": "Clocks",
+"zh": "时钟",
+"author": "Jerome K. Jerome",
+"lang": "en",
+"category": "essays",
+"repo": "Clocks_855"
+},
+{
+"id": "1434",
+"title": "Essays",
+"zh": "梅内尔随笔",
+"author": "Alice Meynell",
+"lang": "en",
+"category": "essays",
+"repo": "Essays_1434"
+},
+{
+"id": "1022",
+"title": "Walking",
+"zh": "散步",
+"author": "Henry David Thoreau",
+"lang": "en",
+"category": "essays",
+"repo": "Walking_1022"
+},
+{
+"id": "857",
+"title": "Evergreens",
+"zh": "常青树",
+"author": "Jerome K. Jerome",
+"lang": "en",
+"category": "essays",
+"repo": "Evergreens_857"
+},
+{
+"id": "858",
+"title": "Stage-Land",
+"zh": "舞台国",
+"author": "Jerome K. Jerome",
+"lang": "en",
+"category": "essays",
+"repo": "Stage-Land_858"
+},
+{
+"id": "319",
+"title": "The Ways of Men",
+"zh": "人情世态",
+"author": "Eliot Gregory",
+"lang": "en",
+"category": "essays",
+"repo": "The-Ways-of-Men_319"
+},
+{
+"id": "625",
+"title": "Ponkapog Papers",
+"zh": "庞卡波格随笔",
+"author": "Thomas Bailey Aldrich",
+"lang": "en",
+"category": "essays",
+"repo": "Ponkapog-Papers_625"
+},
+{
+"id": "1205",
+"title": "The Colour of Life",
+"zh": "生命的色彩",
+"author": "Alice Meynell",
+"lang": "en",
+"category": "essays",
+"repo": "The-Colour-of-Life_1205"
+},
+{
+"id": "379",
+"title": "Worldly Ways & Byways",
+"zh": "世俗之路",
+"author": "Eliot Gregory",
+"lang": "en",
+"category": "essays",
+"repo": "Worldly-Ways--amp--Byways_379"
+},
+{
+"id": "880",
+"title": "My Garden Acquaintance",
+"zh": "我园中的相识",
+"author": "James Russell Lowell",
+"lang": "en",
+"category": "essays",
+"repo": "My-Garden-Acquaintance_880"
+},
+{
+"id": "1462",
+"title": "Some Roundabout Papers",
+"zh": "迂回随笔",
+"author": "William Makepeace Thackeray",
+"lang": "en",
+"category": "essays",
+"repo": "Some-Roundabout-Papers_1462"
+},
+{
+"id": "70",
+"title": "What Is Man? and Other Essays",
+"zh": "人是什么",
+"author": "Mark Twain",
+"lang": "en",
+"category": "essays",
+"repo": "What-Is-Man--and-Other-Essays_70"
+},
+{
+"id": "1295",
+"title": "Ceres' Runaway, and Other Essays",
+"zh": "刻瑞斯的逃走",
+"author": "Alice Meynell",
+"lang": "en",
+"category": "essays",
+"repo": "Ceres-Runaway-and-Other-Essays_1295"
+},
+{
+"id": "849",
+"title": "The Idle Thoughts of an Idle Fellow",
+"zh": "懒人闲思录",
+"author": "Jerome K. Jerome",
+"lang": "en",
+"category": "essays",
+"repo": "The-Idle-Thoughts-of-an-Idle-Fellow_849"
+},
+{
+"id": "1276",
+"title": "The Rhythm of Life, and Other Essays",
+"zh": "生命的节奏",
+"author": "Alice Meynell",
+"lang": "en",
+"category": "essays",
+"repo": "The-Rhythm-of-Life-and-Other-Essays_1276"
+},
+{
+"id": "742",
+"title": "Editorials from the Hearst Newspapers",
+"zh": "赫斯特报社论集",
+"author": "Arthur Brisbane",
+"lang": "en",
+"category": "essays",
+"repo": "Editorials-from-the-Hearst-Newspapers_742"
+},
+{
+"id": "1309",
+"title": "The Spirit of Place, and Other Essays",
+"zh": "地方的精神",
+"author": "Alice Meynell",
+"lang": "en",
+"category": "essays",
+"repo": "The-Spirit-of-Place-and-Other-Essays_1309"
+},
+{
+"id": "623",
+"title": "The Battle of the Books, and other Short Pieces",
+"zh": "书的战争",
+"author": "Jonathan Swift",
+"lang": "en",
+"category": "essays",
+"repo": "The-Battle-of-the-Books-and-other-Short-Pieces_623"
+},
+{
+"id": "2944",
+"title": "Essays — First Series",
+"zh": "爱默生随笔（一）",
+"author": "Ralph Waldo Emerson",
+"lang": "en",
+"category": "essays",
+"repo": "Essays---First-Series_2944"
+},
+{
+"id": "2945",
+"title": "Essays — Second Series",
+"zh": "爱默生随笔（二）",
+"author": "Ralph Waldo Emerson",
+"lang": "en",
+"category": "essays",
+"repo": "Essays---Second-Series_2945"
+},
+{
+"id": "3107",
+"title": "As We Go",
+"zh": "一路走来",
+"author": "Charles Dudley Warner",
+"lang": "en",
+"category": "essays",
+"repo": "As-We-Go_3107"
+},
+{
+"id": "3118",
+"title": "Equality",
+"zh": "平等",
+"author": "Charles Dudley Warner",
+"lang": "en",
+"category": "essays",
+"repo": "Equality_3118"
+},
+{
+"id": "2385",
+"title": "Gala-Days",
+"zh": "欢庆的日子",
+"author": "Gail Hamilton",
+"lang": "en",
+"category": "essays",
+"repo": "Gala-Days_2385"
+},
+{
+"id": "3134",
+"title": "Backlog Studies",
+"zh": "炉边随想",
+"author": "Charles Dudley Warner",
+"lang": "en",
+"category": "essays",
+"repo": "Backlog-Studies_3134"
+},
+{
+"id": "342",
+"title": "Margaret Ogilvy",
+"zh": "玛格丽特·奥格尔维",
+"author": "J. M. Barrie",
+"lang": "en",
+"category": "history",
+"repo": "Margaret-Ogilvy_342"
+},
+{
+"id": "338",
+"title": "Old Indian Legends",
+"zh": "古老的印第安传说",
+"author": "Zitkala-Sa",
+"lang": "en",
+"category": "history",
+"repo": "Old-Indian-Legends_338"
+},
+{
+"id": "1209",
+"title": "History of the Conquest of Peru",
+"zh": "秘鲁征服史",
+"author": "William Hickling Prescott",
+"lang": "en",
+"category": "history",
+"repo": "History-of-the-Conquest-of-Peru_1209"
+},
+{
+"id": "6",
+"title": "Give Me Liberty or Give Me Death",
+"zh": "不自由，毋宁死",
+"author": "Patrick Henry",
+"lang": "en",
+"category": "history",
+"repo": "Give-Me-Liberty-or-Give-Me-Death_6"
+},
+{
+"id": "99",
+"title": "Collected Articles of Frederick Douglass",
+"zh": "道格拉斯文集",
+"author": "Frederick Douglass",
+"lang": "en",
+"category": "history",
+"repo": "Collected-Articles-of-Frederick-Douglass_99"
+},
+{
+"id": "340",
+"title": "The Soul of the Indian: An Interpretation",
+"zh": "印第安人的灵魂",
+"author": "Charles Alexander Eastman",
+"lang": "en",
+"category": "history",
+"repo": "The-Soul-of-the-Indian--An-Interpretation_340"
+},
+{
+"id": "1470",
+"title": "The Fall of the Moghul Empire of Hindustan",
+"zh": "印度莫卧儿帝国的衰亡",
+"author": "H. G. Keene",
+"lang": "en",
+"category": "history",
+"repo": "The-Fall-of-the-Moghul-Empire-of-Hindustan_1470"
+},
+{
+"id": "606",
+"title": "Indian Why Stories: Sparks from War Eagle's Lodge-Fire",
+"zh": "印第安“为什么”故事",
+"author": "Frank Bird Linderman",
+"lang": "en",
+"category": "history",
+"repo": "Indian-Why-Stories--Sparks-from-War-Eagle-s-Lodge-Fire_606"
+},
+{
+"id": "1",
+"title": "The Declaration of Independence of the United States of America",
+"zh": "美国独立宣言",
+"author": "Thomas Jefferson",
+"lang": "en",
+"category": "history",
+"repo": "United-States-Declaration-of-Independence_1"
+},
+{
+"id": "1349",
+"title": "Russia",
+"zh": "俄国",
+"author": "Donald Mackenzie Wallace",
+"lang": "en",
+"category": "history",
+"repo": "Russia_1349"
+},
+{
+"id": "147",
+"title": "Common Sense",
+"zh": "常识",
+"author": "Thomas Paine",
+"lang": "en",
+"category": "history",
+"repo": "Common-Sense_147"
+},
+{
+"id": "906",
+"title": "Abraham Lincoln",
+"zh": "亚伯拉罕·林肯（洛厄尔）",
+"author": "James Russell Lowell",
+"lang": "en",
+"category": "history",
+"repo": "Abraham-Lincoln_906"
+},
+{
+"id": "756",
+"title": "Arizona Sketches",
+"zh": "亚利桑那素描",
+"author": "J. A. Munk",
+"lang": "en",
+"category": "history",
+"repo": "Arizona-Sketches_756"
+},
+{
+"id": "1335",
+"title": "The Ancien Régime",
+"zh": "旧制度（金斯利）",
+"author": "Charles Kingsley",
+"lang": "en",
+"category": "history",
+"repo": "The-Ancien-R-gime_1335"
+},
+{
+"id": "1409",
+"title": "The Soul of the Far East",
+"zh": "远东的灵魂",
+"author": "Percival Lowell",
+"lang": "en",
+"category": "history",
+"repo": "The-Soul-of-the-Far-East_1409"
+},
+{
+"id": "1360",
+"title": "Historical Lectures and Essays",
+"zh": "历史讲演与随笔",
+"author": "Charles Kingsley",
+"lang": "en",
+"category": "history",
+"repo": "Historical-Lectures-and-Essays_1360"
+},
+{
+"id": "889",
+"title": "Two Years in the Forbidden City",
+"zh": "清宫二年记",
+"author": "Princess Der Ling",
+"lang": "en",
+"category": "history",
+"repo": "Two-Years-in-the-Forbidden-City_889"
+},
+{
+"id": "1301",
+"title": "The French Revolution: A History",
+"zh": "法国革命史（卡莱尔）",
+"author": "Thomas Carlyle",
+"lang": "en",
+"category": "history",
+"repo": "The-French-Revolution--A-History_1301"
+},
+{
+"id": "566",
+"title": "The History of the Thirty Years' War",
+"zh": "三十年战争史",
+"author": "Friedrich Schiller",
+"lang": "en",
+"category": "history",
+"repo": "The-History-of-the-Thirty-Years-War_566"
+},
+{
+"id": "1346",
+"title": "The Eighteenth Brumaire of Louis Bonaparte",
+"zh": "路易·波拿巴的雾月十八日",
+"author": "Karl Marx",
+"lang": "en",
+"category": "history",
+"repo": "The-Eighteenth-Brumaire-of-Louis-Bonaparte_1346"
+},
+{
+"id": "3050",
+"title": "Notes of a War Correspondent",
+"zh": "战地记者笔记",
+"author": "Richard Harding Davis",
+"lang": "en",
+"category": "history",
+"repo": "Notes-of-a-War-Correspondent_3050"
+},
+{
+"id": "2645",
+"title": "The Second Funeral of Napoleon",
+"zh": "拿破仑的第二次葬礼",
+"author": "William Makepeace Thackeray",
+"lang": "en",
+"category": "history",
+"repo": "The-Second-Funeral-of-Napoleon_2645"
+},
+{
+"id": "1479",
+"title": "A Vanished Arcadia: Being Some Account of the Jesuits in Paraguay 1607-1767",
+"zh": "消失的阿卡迪亚",
+"author": "R. B. Cunninghame Graham",
+"lang": "en",
+"category": "history",
+"repo": "A-Vanished-Arcadia-Being-Some-Account-of-the-Jesuits-in-Paraguay-1607-1767_1479"
+},
+{
+"id": "24538",
+"title": "1914",
+"zh": "1914 年",
+"author": "John Denton Pinkstone French",
+"lang": "en",
+"category": "history",
+"repo": "1914_24538"
+},
+{
+"id": "2096",
+"title": "A Smaller History of Greece: from the Earliest Times to the Roman Conquest",
+"zh": "希腊简史",
+"author": "William Smith",
+"lang": "en",
+"category": "history",
+"repo": "A-Smaller-History-of-Greece--from-the-Earliest-Times-to-the-Roman-Conquest_2096"
+},
+{
+"id": "2482",
+"title": "New York",
+"zh": "纽约",
+"author": "James Fenimore Cooper",
+"lang": "en",
+"category": "history",
+"repo": "New-York_2482"
+},
+{
+"id": "2418",
+"title": "Oldport Days",
+"zh": "奥德波特的日子",
+"author": "Thomas Wentworth Higginson",
+"lang": "en",
+"category": "history",
+"repo": "Oldport-Days_2418"
+},
+{
+"id": "11212",
+"title": "Modern India",
+"zh": "现代印度",
+"author": "William Eleroy Curtis",
+"lang": "en",
+"category": "history",
+"repo": "Modern-India_11212"
+},
+{
+"id": "16444",
+"title": "Indian Unrest",
+"zh": "印度的动荡",
+"author": "Valentine Chirol",
+"lang": "en",
+"category": "history",
+"repo": "Indian-Unrest_16444"
+},
+{
+"id": "17968",
+"title": "Boer Politics",
+"zh": "布尔人的政治",
+"author": "Yves Guyot",
+"lang": "en",
+"category": "history",
+"repo": "Boer-Politics_17968"
+},
+{
+"id": "2577",
+"title": "The Ancient Regime",
+"zh": "旧制度（泰纳）",
+"author": "Hippolyte Taine",
+"lang": "en",
+"category": "history",
+"repo": "The-Ancient-Regime_2577"
+},
+{
+"id": "3130",
+"title": "Captain John Smith",
+"zh": "约翰·史密斯船长",
+"author": "Charles Dudley Warner",
+"lang": "en",
+"category": "history",
+"repo": "Captain-John-Smith_3130"
+},
+{
+"id": "15586",
+"title": "India, Old and New",
+"zh": "印度今昔",
+"author": "Valentine Chirol",
+"lang": "en",
+"category": "history",
+"repo": "India-Old-and-New_15586"
+},
+{
+"id": "17987",
+"title": "The Mound Builders",
+"zh": "筑丘人",
+"author": "George Bryce",
+"lang": "en",
+"category": "history",
+"repo": "The-Mound-Builders_17987"
+},
+{
+"id": "2331",
+"title": "History of Phoenicia",
+"zh": "腓尼基史",
+"author": "George Rawlinson",
+"lang": "en",
+"category": "history",
+"repo": "History-of-Phoenicia_2331"
+},
+{
+"id": "1932",
+"title": "Early Kings of Norway",
+"zh": "挪威早期诸王",
+"author": "Thomas Carlyle",
+"lang": "en",
+"category": "history",
+"repo": "Early-Kings-of-Norway_1932"
+},
+{
+"id": "2156",
+"title": "China and the Manchus",
+"zh": "中国与满人",
+"author": "Herbert Allen Giles",
+"lang": "en",
+"category": "history",
+"repo": "China-and-the-Manchus_2156"
+},
+{
+"id": "27995",
+"title": "The History of London",
+"zh": "伦敦史",
+"author": "Walter Besant",
+"lang": "en",
+"category": "history",
+"repo": "The-History-of-London_27995"
+},
+{
+"id": "1861",
+"title": "An Old Town By the Sea",
+"zh": "海边老镇",
+"author": "Thomas Bailey Aldrich",
+"lang": "en",
+"category": "history",
+"repo": "An-Old-Town-By-the-Sea_1861"
+},
+{
+"id": "7960",
+"title": "Early European History",
+"zh": "早期欧洲史",
+"author": "Hutton Webster",
+"lang": "en",
+"category": "history",
+"repo": "Early-European-History_7960"
+},
+{
+"id": "10891",
+"title": "Algonquin Indian Tales",
+"zh": "阿尔冈昆印第安故事",
+"author": "Egerton Ryerson Young",
+"lang": "en",
+"category": "history",
+"repo": "Algonquin-Indian-Tales_10891"
+},
+{
+"id": "2272",
+"title": "The Discovery of Guiana",
+"zh": "圭亚那探险记",
+"author": "Walter Raleigh",
+"lang": "en",
+"category": "history",
+"repo": "The-Discovery-of-Guiana_2272"
+},
+{
+"id": "6624",
+"title": "Ancient China Simplified",
+"zh": "古代中国浅说",
+"author": "Edward Harper Parker",
+"lang": "en",
+"category": "history",
+"repo": "Ancient-China-Simplified_6624"
+},
+{
+"id": "11138",
+"title": "Comic History of England",
+"zh": "滑稽英国史",
+"author": "Bill Nye",
+"lang": "en",
+"category": "history",
+"repo": "Comic-History-of-England_11138"
+},
+{
+"id": "13833",
+"title": "Blackfeet Indian Stories",
+"zh": "黑脚印第安故事",
+"author": "George Bird Grinnell",
+"lang": "en",
+"category": "history",
+"repo": "Blackfeet-Indian-Stories_13833"
+},
+{
+"id": "43607",
+"title": "Builders of United Italy",
+"zh": "意大利统一的缔造者",
+"author": "Rupert Sargent Holland",
+"lang": "en",
+"category": "history",
+"repo": "Builders-of-United-Italy_43607"
+},
+{
+"id": "1039",
+"title": "Missionary Travels and Researches in South Africa",
+"zh": "南非传教旅行记",
+"author": "David Livingstone",
+"lang": "en",
+"category": "travel",
+"repo": "Missionary-Travels-and-Researches-in-South-Africa_1039"
+},
+{
+"id": "983",
+"title": "Tour through the Eastern Counties of England, 1722",
+"zh": "英格兰东部游记",
+"author": "Daniel Defoe",
+"lang": "en",
+"category": "travel",
+"repo": "Tour-through-the-Eastern-Counties-of-England-1722_983"
+},
+{
+"id": "1371",
+"title": "Astoria; Or, Anecdotes of an Enterprise Beyond the Rocky Mountains",
+"zh": "阿斯托里亚",
+"author": "Washington Irving",
+"lang": "en",
+"category": "travel",
+"repo": "Astoria--Or-Anecdotes-of-an-Enterprise-Beyond-the-Rocky-Mountains_1371"
+},
+{
+"id": "977",
+"title": "American Notes",
+"zh": "美国札记",
+"author": "Rudyard Kipling",
+"lang": "en",
+"category": "travel",
+"repo": "American-Notes_977"
+},
+{
+"id": "769",
+"title": "The Book of Tea",
+"zh": "茶之书",
+"author": "Kakuzo Okakura",
+"lang": "en",
+"category": "travel",
+"repo": "The-Book-of-Tea_769"
+},
+{
+"id": "886",
+"title": "Letters from the Cape",
+"zh": "好望角来信",
+"author": "Lucie Duff Gordon",
+"lang": "en",
+"category": "travel",
+"repo": "Letters-from-the-Cape_886"
+},
+{
+"id": "1436",
+"title": "A Voyage to Abyssinia",
+"zh": "阿比西尼亚之旅",
+"author": "Jerónimo Lobo",
+"lang": "en",
+"category": "travel",
+"repo": "A-Voyage-to-Abyssinia_1436"
+},
+{
+"id": "365",
+"title": "The Land of Little Rain",
+"zh": "少雨的土地",
+"author": "Mary Hunter Austin",
+"lang": "en",
+"category": "travel",
+"repo": "The-Land-of-Little-Rain_365"
+},
+{
+"id": "755",
+"title": "A Lady's Life in the Rocky Mountains",
+"zh": "一位女士在落基山的生活",
+"author": "Isabella L. Bird",
+"lang": "en",
+"category": "travel",
+"repo": "A-Lady-s-Life-in-the-Rocky-Mountains_755"
+},
+{
+"id": "648",
+"title": "Wild Wales: Its People, Language and Scenery",
+"zh": "狂野威尔士",
+"author": "George Borrow",
+"lang": "en",
+"category": "travel",
+"repo": "Wild-Wales-Its-People-Language-and-Scenery_648"
+},
+{
+"id": "2055",
+"title": "Two Years Before the Mast",
+"zh": "桅杆前的两年",
+"author": "Richard Henry Dana",
+"lang": "en",
+"category": "travel",
+"repo": "Two-Years-Before-the-Mast_2055"
+},
+{
+"id": "1936",
+"title": "Letters from England, 1846-1849",
+"zh": "英国来信",
+"author": "Elizabeth Davis Bancroft",
+"lang": "en",
+"category": "travel",
+"repo": "Letters-from-England-1846-1849_1936"
+},
+{
+"id": "1049",
+"title": "Vanished Arizona: Recollections of the Army Life by a New England Woman",
+"zh": "消逝的亚利桑那",
+"author": "Martha Summerhayes",
+"lang": "en",
+"category": "travel",
+"repo": "Vanished-Arizona--Recollections-of-the-Army-Life-by-a-New-England-Woman_1049"
+},
+{
+"id": "326",
+"title": "Steep Trails California, Utah, Nevada, Washington, Oregon, the Grand Canyon",
+"zh": "陡峭的山径",
+"author": "John Muir",
+"lang": "en",
+"category": "travel",
+"repo": "Steep-Trails--13-California-Utah-Nevada-Washington-Oregon-the-Grand-Canyon_326"
+},
+{
+"id": "2064",
+"title": "A Journey to the Western Islands of Scotland",
+"zh": "苏格兰西部群岛之旅",
+"author": "Samuel Johnson",
+"lang": "en",
+"category": "travel",
+"repo": "A-Journey-to-the-Western-Islands-of-Scotland_2064"
+},
+{
+"id": "2660",
+"title": "Early Australian Voyages: Pelsart, Tasman, Dampier",
+"zh": "早期澳洲航行记",
+"author": "John Pinkerton",
+"lang": "en",
+"category": "travel",
+"repo": "Early-Australian-Voyages--Pelsart-Tasman-Dampier_2660"
+},
+{
+"id": "24551",
+"title": "Oxford",
+"zh": "牛津",
+"author": "F. D. How",
+"lang": "en",
+"category": "travel",
+"repo": "Oxford_24551"
+},
+{
+"id": "3128",
+"title": "Saunterings",
+"zh": "漫步记",
+"author": "Charles Dudley Warner",
+"lang": "en",
+"category": "travel",
+"repo": "Saunterings_3128"
+},
+{
+"id": "2067",
+"title": "Beasts, Men and Gods",
+"zh": "野兽、人与神",
+"author": "Ferdynand Antoni Ossendowski",
+"lang": "en",
+"category": "travel",
+"repo": "Beasts-Men-and-Gods_2067"
+},
+{
+"id": "27250",
+"title": "What I Saw in America",
+"zh": "我在美国的见闻",
+"author": "G. K. Chesterton",
+"lang": "en",
+"category": "travel",
+"repo": "What-I-Saw-in-America_27250"
+},
+{
+"id": "31344",
+"title": "Mathematical Geography",
+"zh": "数学地理",
+"author": "Willis E. Johnson",
+"lang": "en",
+"category": "travel",
+"repo": "Mathematical-Geography_31344"
+},
+{
+"id": "2159",
+"title": "A Little Tour in France",
+"zh": "法国小游记",
+"author": "Henry James",
+"lang": "en",
+"category": "travel",
+"repo": "A-Little-Tour-in-France_2159"
+},
+{
+"id": "16183",
+"title": "In Indian Mexico (1908)",
+"zh": "在印第安人的墨西哥",
+"author": "Frederick Starr",
+"lang": "en",
+"category": "travel",
+"repo": "In-Indian-Mexico--1908-_16183"
+},
+{
+"id": "36069",
+"title": "Explorers and Travellers",
+"zh": "探险家与旅行家",
+"author": "A. W. Greely",
+"lang": "en",
+"category": "travel",
+"repo": "Explorers-and-Travellers_36069"
+},
+{
+"id": "45899",
+"title": "Studies of Travel: Italy",
+"zh": "意大利旅行研究",
+"author": "Edward A. Freeman",
+"lang": "en",
+"category": "travel",
+"repo": "Studies-of-Travel--Italy_45899"
+},
+{
+"id": "5249",
+"title": "Travels in England in 1782",
+"zh": "1782 年英国游记",
+"author": "Karl Philipp Moritz",
+"lang": "en",
+"category": "travel",
+"repo": "Travels-in-England-in-1782_5249"
+},
+{
+"id": "2311",
+"title": "Travels through France and Italy",
+"zh": "法国与意大利游记",
+"author": "T. Smollett",
+"lang": "en",
+"category": "travel",
+"repo": "Travels-through-France-and-Italy_2311"
+},
+{
+"id": "22749",
+"title": "From Edinburgh to India & Burmah",
+"zh": "从爱丁堡到印度和缅甸",
+"author": "W. G. Burn Murdoch",
+"lang": "en",
+"category": "travel",
+"repo": "From-Edinburgh-to-India--amp--Burmah_22749"
+},
+{
+"id": "2036",
+"title": "Eight Years' Wanderings in Ceylon",
+"zh": "锡兰漫游八年",
+"author": "Samuel White Baker",
+"lang": "en",
+"category": "travel",
+"repo": "Eight-Years-Wanderings-in-Ceylon_2036"
+},
+{
+"id": "2605",
+"title": "Noto: An Unexplored Corner of Japan",
+"zh": "能登：日本未知的一角",
+"author": "Percival Lowell",
+"lang": "en",
+"category": "travel",
+"repo": "Noto-An-Unexplored-Corner-of-Japan_2605"
+},
+{
+"id": "10765",
+"title": "Thrilling Adventures by Land and Sea",
+"zh": "陆海惊险故事",
+"author": "James O. Brayman",
+"lang": "en",
+"category": "travel",
+"repo": "Thrilling-Adventures-by-Land-and-Sea_10765"
+},
+{
+"id": "24818",
+"title": "Sketches of Travel in Normandy and Maine",
+"zh": "诺曼底与曼恩游记",
+"author": "Edward A. Freeman",
+"lang": "en",
+"category": "travel",
+"repo": "Sketches-of-Travel-in-Normandy-and-Maine_24818"
+},
+{
+"id": "2394",
+"title": "The Grand Canyon of Arizona: How to See It",
+"zh": "亚利桑那大峡谷",
+"author": "George Wharton James",
+"lang": "en",
+"category": "travel",
+"repo": "The-Grand-Canyon-of-Arizona-How-to-See-It_2394"
+},
+{
+"id": "1894",
+"title": "Visit to Iceland and the Scandinavian North",
+"zh": "冰岛与北欧之旅",
+"author": "Ida Pfeiffer",
+"lang": "en",
+"category": "travel",
+"repo": "Visit-to-Iceland-and-the-Scandinavian-North_1894"
+},
+{
+"id": "1863",
+"title": "Notes on a Journey from Cornhill to Grand Cairo",
+"zh": "从康希尔到开罗",
+"author": "William Makepeace Thackeray",
+"lang": "en",
+"category": "travel",
+"repo": "Notes-on-a-Journey-from-Cornhill-to-Grand-Cairo_1863"
+},
+{
+"id": "15483",
+"title": "Rambles and Recollections of an Indian Official",
+"zh": "一位印度官员的漫忆",
+"author": "William Sleeman",
+"lang": "en",
+"category": "travel",
+"repo": "Rambles-and-Recollections-of-an-Indian-Official_15483"
+},
+{
+"id": "18495",
+"title": "The Drama of the Forests: Romance and Adventure",
+"zh": "森林的戏剧",
+"author": "Arthur Heming",
+"lang": "en",
+"category": "travel",
+"repo": "The-Drama-of-the-Forests--Romance-and-Adventure_18495"
+},
+{
+"id": "39615",
+"title": "The Life and Adventures of Bruce, the African Traveller",
+"zh": "非洲旅行家布鲁斯",
+"author": "Francis Bond Head",
+"lang": "en",
+"category": "travel",
+"repo": "The-Life-and-Adventures-of-Bruce-the-African-Traveller_39615"
+},
+{
+"id": "23066",
+"title": "The Prairie Traveler: A Hand-book for Overland Expeditions",
+"zh": "草原旅行手册",
+"author": "Randolph Barnes Marcy",
+"lang": "en",
+"category": "travel",
+"repo": "The-Prairie-Traveler--13-A-Hand-book-for-Overland-Expeditions_23066"
+},
+{
+"id": "21218",
+"title": "Mayfair, Belgravia, and Bayswater The Fascination of London",
+"zh": "伦敦：梅费尔与贝斯沃特",
+"author": "G. E. Mitton",
+"lang": "en",
+"category": "travel",
+"repo": "Mayfair-Belgravia-and-BayswaterThe-Fascination-of-London_21218"
+},
+{
+"id": "1265",
+"title": "Queen Victoria",
+"zh": "维多利亚女王传",
+"author": "Lytton Strachey",
+"lang": "en",
+"category": "memoir",
+"repo": "Queen-Victoria_1265"
+},
+{
+"id": "412",
+"title": "John Jacob Astor",
+"zh": "约翰·雅各布·阿斯特",
+"author": "Elbert Hubbard",
+"lang": "en",
+"category": "memoir",
+"repo": "John-Jacob-Astor_412"
+},
+{
+"id": "202",
+"title": "My Bondage and My Freedom",
+"zh": "我的奴役与我的自由",
+"author": "Frederick Douglass",
+"lang": "en",
+"category": "memoir",
+"repo": "My-Bondage-and-My-Freedom_202"
+},
+{
+"id": "947",
+"title": "The Life of Horatio, Lord Nelson",
+"zh": "纳尔逊传",
+"author": "Robert Southey",
+"lang": "en",
+"category": "memoir",
+"repo": "The-Life-of-Horatio-Lord-Nelson_947"
+},
+{
+"id": "336",
+"title": "Indian Heroes and Great Chieftains",
+"zh": "印第安英雄与酋长",
+"author": "Charles Alexander Eastman",
+"lang": "en",
+"category": "memoir",
+"repo": "Indian-Heroes-and-Great-Chieftains_336"
+},
+{
+"id": "813",
+"title": "Reminiscences of Tolstoy, by His Son",
+"zh": "儿子回忆托尔斯泰",
+"author": "Ilia Lvovich Tolstoi",
+"lang": "en",
+"category": "memoir",
+"repo": "Reminiscences-of-Tolstoy-by-His-Son_813"
+},
+{
+"id": "405",
+"title": "Adventures and Letters of Richard Harding Davis",
+"zh": "理查德·哈丁·戴维斯书信",
+"author": "Richard Harding Davis",
+"lang": "en",
+"category": "memoir",
+"repo": "Adventures-and-Letters-of-Richard-Harding-Davis_405"
+},
+{
+"id": "590",
+"title": "Robert Louis Stevenson: A Record, an Estimate, and a Memorial",
+"zh": "史蒂文森评传",
+"author": "Alexander H. Japp",
+"lang": "en",
+"category": "memoir",
+"repo": "Robert-Louis-Stevenson--A-Record-an-Estimate-and-a-Memorial_590"
+},
+{
+"id": "1337",
+"title": "Shelley",
+"zh": "雪莱（沃特洛）",
+"author": "Sydney Waterlow",
+"lang": "en",
+"category": "memoir",
+"repo": "Shelley_1337"
+},
+{
+"id": "318",
+"title": "John Barleycorn",
+"zh": "约翰·巴利科恩",
+"author": "Jack London",
+"lang": "en",
+"category": "memoir",
+"repo": "John-Barleycorn_318"
+},
+{
+"id": "1336",
+"title": "Shelley: An Essay",
+"zh": "雪莱（汤普森）",
+"author": "Francis Thompson",
+"lang": "en",
+"category": "memoir",
+"repo": "Shelley--an-essay_1336"
+},
+{
+"id": "1066",
+"title": "William the Conqueror",
+"zh": "征服者威廉",
+"author": "Edward A. Freeman",
+"lang": "en",
+"category": "memoir",
+"repo": "William-the-Conqueror_1066"
+},
+{
+"id": "1085",
+"title": "Life of John Sterling",
+"zh": "约翰·斯特林传",
+"author": "Thomas Carlyle",
+"lang": "en",
+"category": "memoir",
+"repo": "Life-of-John-Sterling_1085"
+},
+{
+"id": "656",
+"title": "Life of Robert Browning",
+"zh": "罗伯特·勃朗宁传",
+"author": "William Sharp",
+"lang": "en",
+"category": "memoir",
+"repo": "Life-of-Robert-Browning_656"
+},
+{
+"id": "1037",
+"title": "The Life of John Bunyan",
+"zh": "约翰·班扬传",
+"author": "Edmund Venables",
+"lang": "en",
+"category": "memoir",
+"repo": "The-Life-of-John-Bunyan_1037"
+},
+{
+"id": "1491",
+"title": "Letters to Dead Authors",
+"zh": "致已故作家的信",
+"author": "Andrew Lang",
+"lang": "en",
+"category": "memoir",
+"repo": "Letters-to-Dead-Authors_1491"
+},
+{
+"id": "843",
+"title": "The Life of Francis Marion",
+"zh": "弗朗西斯·马里恩传",
+"author": "William Gilmore Simms",
+"lang": "en",
+"category": "memoir",
+"repo": "The-Life-of-Francis-Marion_843"
+},
+{
+"id": "712",
+"title": "Thomas Jefferson, a Character Sketch",
+"zh": "托马斯·杰斐逊小传",
+"author": "Edward Sylvester Ellis",
+"lang": "en",
+"category": "memoir",
+"repo": "Thomas-Jefferson-a-Character-Sketch_712"
+},
+{
+"id": "838",
+"title": "Jasmin: Barber, Poet, Philanthropist",
+"zh": "理发师诗人雅斯曼",
+"author": "Samuel Smiles",
+"lang": "en",
+"category": "memoir",
+"repo": "Jasmin-Barber-Poet-Philanthropist_838"
+},
+{
+"id": "138",
+"title": "George Sand: Some Aspects of Her Life and Writings",
+"zh": "乔治·桑的生活与作品",
+"author": "René Doumic",
+"lang": "en",
+"category": "memoir",
+"repo": "George-Sand--Some-Aspects-of-Her-Life-and-Writings_138"
+},
+{
+"id": "2447",
+"title": "Eminent Victorians",
+"zh": "维多利亚名人传",
+"author": "Lytton Strachey",
+"lang": "en",
+"category": "memoir",
+"repo": "Eminent-Victorians_2447"
+},
+{
+"id": "3029",
+"title": "Real Soldiers of Fortune",
+"zh": "真实的冒险军人",
+"author": "Richard Harding Davis",
+"lang": "en",
+"category": "memoir",
+"repo": "Real-Soldiers-of-Fortune_3029"
+},
+{
+"id": "523",
+"title": "Court Life in China: The Capital, Its Officials and People",
+"zh": "中国宫廷生活",
+"author": "Isaac Taylor Headland",
+"lang": "en",
+"category": "memoir",
+"repo": "Court-Life-in-China--The-Capital-Its-Officials-and-People_523"
+},
+{
+"id": "2044",
+"title": "The Education of Henry Adams",
+"zh": "亨利·亚当斯的教育",
+"author": "Henry Adams",
+"lang": "en",
+"category": "memoir",
+"repo": "The-Education-of-Henry-Adams_2044"
+},
+{
+"id": "1815",
+"title": "The Boys' Life of Abraham Lincoln",
+"zh": "少年读林肯传",
+"author": "Helen Nicolay",
+"lang": "en",
+"category": "memoir",
+"repo": "The-Boys-Life-of-Abraham-Lincoln_1815"
+},
+{
+"id": "2040",
+"title": "Confessions of an English Opium-Eater",
+"zh": "一个英国瘾君子的自白",
+"author": "Thomas De Quincey",
+"lang": "en",
+"category": "memoir",
+"repo": "Confessions-of-an-English-Opium-Eater_2040"
+},
+{
+"id": "2386",
+"title": "Theodore Roosevelt: An Intimate Biography",
+"zh": "西奥多·罗斯福",
+"author": "William Roscoe Thayer",
+"lang": "en",
+"category": "memoir",
+"repo": "Theodore-Roosevelt-An-Intimate-Biography_2386"
+},
+{
+"id": "1702",
+"title": "Little Masterpieces of Autobiography: Actors",
+"zh": "演员自传选",
+"author": "George Iles",
+"lang": "en",
+"category": "memoir",
+"repo": "Little-Masterpieces-of-Autobiography-Actors_1702"
+},
+{
+"id": "1560",
+"title": "The San Francisco Calamity by Earthquake and Fire",
+"zh": "旧金山大地震",
+"author": "Charles Morris",
+"lang": "en",
+"category": "memoir",
+"repo": "The-San-Francisco-Calamity-by-Earthquake-and-Fire_1560"
+},
+{
+"id": "2323",
+"title": "Recollections and Letters of General Robert E. Lee",
+"zh": "罗伯特·李书信回忆录",
+"author": "Robert E. Lee",
+"lang": "en",
+"category": "memoir",
+"repo": "Recollections-and-Letters-of-General-Robert-E.-Lee_2323"
+},
+{
+"id": "26131",
+"title": "James Watt",
+"zh": "瓦特传",
+"author": "Andrew Carnegie",
+"lang": "en",
+"category": "memoir",
+"repo": "James-Watt_26131"
+},
+{
+"id": "14992",
+"title": "The Life of Froude",
+"zh": "弗劳德传",
+"author": "Herbert W. Paul",
+"lang": "en",
+"category": "memoir",
+"repo": "The-Life-of-Froude_14992"
+},
+{
+"id": "944",
+"title": "The Voyage of the Beagle",
+"zh": "比格尔号航海记",
+"author": "Charles Darwin",
+"lang": "en",
+"category": "science",
+"repo": "The-Voyage-of-the-Beagle_944"
+},
+{
+"id": "97",
+"title": "Flatland: A Romance of Many Dimensions",
+"zh": "平面国",
+"author": "Edwin Abbott Abbott",
+"lang": "en",
+"category": "science",
+"repo": "Flatland--a-romance-of-many-dimensions_97"
+},
+{
+"id": "1216",
+"title": "Reflections on the Decline of Science in England, and on Some of Its Causes",
+"zh": "论英国科学的衰落",
+"author": "Charles Babbage",
+"lang": "en",
+"category": "science",
+"repo": "Reflections-on-the-Decline-of-Science-in-England-and-on-Some-of-Its-Causes_1216"
+},
+{
+"id": "1331",
+"title": "ABC's of Science",
+"zh": "科学入门 ABC",
+"author": "Charles A. Oliver",
+"lang": "en",
+"category": "science",
+"repo": "ABC-s-of-Science_1331"
+},
+{
+"id": "414",
+"title": "The Pageant of Summer",
+"zh": "夏日盛景",
+"author": "Richard Jefferies",
+"lang": "en",
+"category": "science",
+"repo": "The-Pageant-of-Summer_414"
+},
+{
+"id": "1043",
+"title": "The Story of Evolution",
+"zh": "进化的故事",
+"author": "Joseph McCabe",
+"lang": "en",
+"category": "science",
+"repo": "The-Story-of-Evolution_1043"
+},
+{
+"id": "1225",
+"title": "Faraday as a Discoverer",
+"zh": "发现者法拉第",
+"author": "John Tyndall",
+"lang": "en",
+"category": "science",
+"repo": "Faraday-as-a-Discoverer_1225"
+},
+{
+"id": "1408",
+"title": "The Natural History of Selborne",
+"zh": "塞耳彭自然史",
+"author": "Gilbert White",
+"lang": "en",
+"category": "science",
+"repo": "The-Natural-History-of-Selborne_1408"
+},
+{
+"id": "1315",
+"title": "Autobiography and Selected Essays",
+"zh": "赫胥黎自传与文选",
+"author": "Thomas Henry Huxley",
+"lang": "en",
+"category": "science",
+"repo": "Autobiography-and-Selected-Essays_1315"
+},
+{
+"id": "2938",
+"title": "Yeast",
+"zh": "酵母",
+"author": "Thomas Henry Huxley",
+"lang": "en",
+"category": "science",
+"repo": "Yeast_2938"
+},
+{
+"id": "2284",
+"title": "Animal Heroes",
+"zh": "动物英雄",
+"author": "Ernest Thompson Seton",
+"lang": "en",
+"category": "science",
+"repo": "Animal-Heroes_2284"
+},
+{
+"id": "2884",
+"title": "The Mason-Bees",
+"zh": "石蜂",
+"author": "Jean-Henri Fabre",
+"lang": "en",
+"category": "science",
+"repo": "The-Mason-Bees_2884"
+},
+{
+"id": "1227",
+"title": "The Expression of the Emotions in Man and Animals",
+"zh": "人和动物的感情表达",
+"author": "Charles Darwin",
+"lang": "en",
+"category": "science",
+"repo": "The-Expression-of-the-Emotions-in-Man-and-Animals_1227"
+},
+{
+"id": "1887",
+"title": "The Life of the Spider",
+"zh": "蜘蛛的生活",
+"author": "Jean-Henri Fabre",
+"lang": "en",
+"category": "science",
+"repo": "The-Life-of-the-Spider_1887"
+},
+{
+"id": "2927",
+"title": "The Darwinian Hypothesis",
+"zh": "达尔文的假说",
+"author": "Thomas Henry Huxley",
+"lang": "en",
+"category": "science",
+"repo": "The-Darwinian-Hypothesis_2927"
+},
+{
+"id": "1909",
+"title": "Darwin and Modern Science",
+"zh": "达尔文与现代科学",
+"author": "A. C. Seward",
+"lang": "en",
+"category": "science",
+"repo": "Darwin-and-Modern-Science_1909"
+},
+{
+"id": "3031",
+"title": "Wild Animals I Have Known",
+"zh": "我所知道的野生动物",
+"author": "Ernest Thompson Seton",
+"lang": "en",
+"category": "science",
+"repo": "Wild-Animals-I-Have-Known_3031"
+},
+{
+"id": "2089",
+"title": "On the Reception of the 'Origin of Species'",
+"zh": "《物种起源》的反响",
+"author": "Thomas Henry Huxley",
+"lang": "en",
+"category": "science",
+"repo": "On-the-Reception-of-the-Origin-of-Species-_2089"
+},
+{
+"id": "2485",
+"title": "The Movements and Habits of Climbing Plants",
+"zh": "攀援植物的运动和习性",
+"author": "Charles Darwin",
+"lang": "en",
+"category": "science",
+"repo": "The-Movements-and-Habits-of-Climbing-Plants_2485"
+},
+{
+"id": "3163",
+"title": "Birds and Bees, Sharp Eyes, and Other Papers",
+"zh": "鸟与蜜蜂",
+"author": "John Burroughs",
+"lang": "en",
+"category": "science",
+"repo": "Birds-and-Bees-Sharp-Eyes-and-Other-Papers_3163"
+},
+{
+"id": "2929",
+"title": "The Origin of Species From 'The Westminster Review', April 1860",
+"zh": "评《物种起源》",
+"author": "Thomas Henry Huxley",
+"lang": "en",
+"category": "science",
+"repo": "The-Origin-of-Species--13-From-The-Westminster-Review-April-1860_2929"
+},
+{
+"id": "2690",
+"title": "Coral Reefs",
+"zh": "珊瑚礁",
+"author": "Charles Darwin",
+"lang": "en",
+"category": "science",
+"repo": "Coral-Reefs_2690"
+},
+{
+"id": "10251",
+"title": "Town Geology",
+"zh": "城镇地质学",
+"author": "Charles Kingsley",
+"lang": "en",
+"category": "science",
+"repo": "Town-Geology_10251"
+},
+{
+"id": "33063",
+"title": "Plane Geometry",
+"zh": "平面几何",
+"author": "G. A. Wentworth",
+"lang": "en",
+"category": "science",
+"repo": "Plane-Geometry_33063"
+},
+{
+"id": "25292",
+"title": "In Nesting Time",
+"zh": "筑巢时节",
+"author": "Olive Thorne Miller",
+"lang": "en",
+"category": "science",
+"repo": "In-Nesting-Time_25292"
+},
+{
+"id": "35261",
+"title": "A New Astronomy",
+"zh": "新天文学",
+"author": "David P. Todd",
+"lang": "en",
+"category": "science",
+"repo": "A-New-Astronomy_35261"
+},
+{
+"id": "2298",
+"title": "Great Astronomers",
+"zh": "伟大的天文学家",
+"author": "Robert S. Ball",
+"lang": "en",
+"category": "science",
+"repo": "Great-Astronomers_2298"
+},
+{
+"id": "26346",
+"title": "Our Bird Comrades",
+"zh": "我们的鸟类伙伴",
+"author": "Leander S. Keyser",
+"lang": "en",
+"category": "science",
+"repo": "Our-Bird-Comrades_26346"
+},
+{
+"id": "26500",
+"title": "Anecdotes of Dogs",
+"zh": "狗的趣闻",
+"author": "Edward Jesse",
+"lang": "en",
+"category": "science",
+"repo": "Anecdotes-of-Dogs_26500"
+},
+{
+"id": "27285",
+"title": "The Foot-path Way",
+"zh": "小径漫步",
+"author": "Bradford Torrey",
+"lang": "en",
+"category": "science",
+"repo": "The-Foot-path-Way_27285"
+},
+{
+"id": "6605",
+"title": "Unconscious Memory",
+"zh": "无意识的记忆",
+"author": "Samuel Butler",
+"lang": "en",
+"category": "science",
+"repo": "Unconscious-Memory_6605"
+},
+{
+"id": "4511",
+"title": "The Life of the Bee",
+"zh": "蜜蜂的生活",
+"author": "Maurice Maeterlinck",
+"lang": "en",
+"category": "science",
+"repo": "The-Life-of-the-Bee_4511"
+},
+{
+"id": "22101",
+"title": "Wood Folk at School",
+"zh": "林中学校",
+"author": "William J. Long",
+"lang": "en",
+"category": "science",
+"repo": "Wood-Folk-at-School_22101"
+},
+{
+"id": "28613",
+"title": "Pioneers of Science",
+"zh": "科学先驱",
+"author": "Oliver Lodge",
+"lang": "en",
+"category": "science",
+"repo": "Pioneers-of-Science_28613"
+},
+{
+"id": "8172",
+"title": "History of Astronomy",
+"zh": "天文学史",
+"author": "George Forbes",
+"lang": "en",
+"category": "science",
+"repo": "History-of-Astronomy_8172"
+},
+{
+"id": "10836",
+"title": "The Algebra of Logic",
+"zh": "逻辑代数",
+"author": "Louis Couturat",
+"lang": "en",
+"category": "science",
+"repo": "The-Algebra-of-Logic_10836"
+},
+{
+"id": "25267",
+"title": "Astronomy for Amateurs",
+"zh": "大众天文学",
+"author": "Camille Flammarion",
+"lang": "en",
+"category": "science",
+"repo": "Astronomy-for-Amateurs_25267"
+},
+{
+"id": "15636",
+"title": "The Future of Astronomy",
+"zh": "天文学的未来",
+"author": "Edward C. Pickering",
+"lang": "en",
+"category": "science",
+"repo": "The-Future-of-Astronomy_15636"
+},
+{
+"id": "31061",
+"title": "A History of Mathematics",
+"zh": "数学史",
+"author": "Florian Cajori",
+"lang": "en",
+"category": "science",
+"repo": "A-History-of-Mathematics_31061"
+},
+{
+"id": "10773",
+"title": "Ancient and Modern Physics",
+"zh": "古今物理学",
+"author": "Thomas E. Willson",
+"lang": "en",
+"category": "science",
+"repo": "Ancient-and-Modern-Physics_10773"
+},
+{
+"id": "35937",
+"title": "Are the Planets Inhabited?",
+"zh": "行星上有人吗",
+"author": "E. Walter Maunder",
+"lang": "en",
+"category": "science",
+"repo": "Are-the-Planets-Inhabited-_35937"
+},
+{
+"id": "36670",
+"title": "The First Steps in Algebra",
+"zh": "代数入门",
+"author": "G. A. Wentworth",
+"lang": "en",
+"category": "science",
+"repo": "The-First-Steps-in-Algebra_36670"
+},
+{
+"id": "17384",
+"title": "The Foundations of Geometry",
+"zh": "几何基础",
+"author": "David Hilbert",
+"lang": "en",
+"category": "science",
+"repo": "The-Foundations-of-Geometry_17384"
+},
+{
+"id": "32000",
+"title": "An Introduction to Astronomy",
+"zh": "天文学导论",
+"author": "Forest Ray Moulton",
+"lang": "en",
+"category": "science",
+"repo": "An-Introduction-to-Astronomy_32000"
+},
+{
+"id": "13447",
+"title": "Philosophy and Fun of Algebra",
+"zh": "代数的哲学与乐趣",
+"author": "Mary Everest Boole",
+"lang": "en",
+"category": "science",
+"repo": "Philosophy-and-Fun-of-Algebra_13447"
+},
+{
+"id": "26556",
+"title": "Myths and Marvels of Astronomy",
+"zh": "天文学的神话与奇迹",
+"author": "Richard A. Proctor",
+"lang": "en",
+"category": "science",
+"repo": "Myths-and-Marvels-of-Astronomy_26556"
+},
+{
+"id": "41568",
+"title": "An Introduction to Mathematics",
+"zh": "数学导论",
+"author": "Alfred North Whitehead",
+"lang": "en",
+"category": "science",
+"repo": "An-Introduction-to-Mathematics_41568"
+},
+{
+"id": "14474",
+"title": "The Chemical History of a Candle",
+"zh": "蜡烛的化学史",
+"author": "Michael Faraday",
+"lang": "en",
+"category": "science",
+"repo": "The-Chemical-History-of-a-Candle_14474"
+},
+{
+"id": "3772",
+"title": "The Student's Elements of Geology",
+"zh": "地质学基础",
+"author": "Charles Lyell",
+"lang": "en",
+"category": "science",
+"repo": "The-Student-s-Elements-of-Geology_3772"
+},
+{
+"id": "1440",
+"title": "Woman and Labour",
+"zh": "妇女与劳动",
+"author": "Olive Schreiner",
+"lang": "en",
+"category": "mind",
+"repo": "Woman-and-Labour_1440"
+},
+{
+"id": "477",
+"title": "Criminal Sociology",
+"zh": "犯罪社会学",
+"author": "Enrico Ferri",
+"lang": "en",
+"category": "mind",
+"repo": "Criminal-Sociology_477"
+},
+{
+"id": "448",
+"title": "The Psychology of Revolution",
+"zh": "革命心理学",
+"author": "Gustave Le Bon",
+"lang": "en",
+"category": "mind",
+"repo": "The-Psychology-of-Revolution_448"
+},
+{
+"id": "446",
+"title": "A Book of Remarkable Criminals",
+"zh": "著名罪犯录",
+"author": "H. B. Irving",
+"lang": "en",
+"category": "mind",
+"repo": "A-Book-of-Remarkable-Criminals_446"
+},
+{
+"id": "1347",
+"title": "A New Philosophy: Henri Bergson",
+"zh": "新哲学：柏格森",
+"author": "Edouard Le Roy",
+"lang": "en",
+"category": "mind",
+"repo": "A-New-Philosophy--Henri-Bergson_1347"
+},
+{
+"id": "1016",
+"title": "On the Improvement of the Understanding",
+"zh": "知性改进论",
+"author": "Benedictus de Spinoza",
+"lang": "en",
+"category": "mind",
+"repo": "On-the-Improvement-of-the-Understanding_1016"
+},
+{
+"id": "10378",
+"title": "Autobiography",
+"zh": "约翰·穆勒自传",
+"author": "John Stuart Mill",
+"lang": "en",
+"category": "mind",
+"repo": "Autobiography_10378"
+},
+{
+"id": "1233",
+"title": "The Origin and Nature of the Emotions; Miscellaneous Papers",
+"zh": "情绪的起源与本质",
+"author": "George Washington Crile",
+"lang": "en",
+"category": "mind",
+"repo": "Origin-and-Nature-of-Emotions_1233"
+},
+{
+"id": "1271",
+"title": "Bygone Beliefs: Being a Series of Excursions in the Byways of Thought",
+"zh": "过去的信仰",
+"author": "H. Stanley Redgrove",
+"lang": "en",
+"category": "mind",
+"repo": "Bygone-Beliefs--being-a-series-of-excursions-in-the-byways-of-thought_1271"
+},
+{
+"id": "1320",
+"title": "Criminal Psychology: A Manual for Judges, Practitioners, and Students",
+"zh": "犯罪心理学",
+"author": "Hans Gross",
+"lang": "en",
+"category": "mind",
+"repo": "Criminal-Psychology--a-manual-for-judges-practitioners-and-students_1320"
+},
+{
+"id": "852",
+"title": "Democracy and Education: An Introduction to the Philosophy of Education",
+"zh": "民主主义与教育",
+"author": "John Dewey",
+"lang": "en",
+"category": "mind",
+"repo": "Democracy-and-Education--An-Introduction-to-the-Philosophy-of-Education_852"
+},
+{
+"id": "1187",
+"title": "War of the Classes",
+"zh": "阶级之战",
+"author": "Jack London",
+"lang": "en",
+"category": "mind",
+"repo": "War-of-the-Classes_1187"
+},
+{
+"id": "1420",
+"title": "London's Underworld",
+"zh": "伦敦底层",
+"author": "Thomas Holmes",
+"lang": "en",
+"category": "mind",
+"repo": "London-s-Underworld_1420"
+},
+{
+"id": "1140",
+"title": "Latter-Day Pamphlets",
+"zh": "当代小册子",
+"author": "Thomas Carlyle",
+"lang": "en",
+"category": "mind",
+"repo": "Latter-Day-Pamphlets_1140"
+},
+{
+"id": "988",
+"title": "The Education of the Child",
+"zh": "儿童教育",
+"author": "Ellen Key",
+"lang": "en",
+"category": "mind",
+"repo": "The-Education-of-the-Child_988"
+},
+{
+"id": "455",
+"title": "The University of Hard Knocks",
+"zh": "磨难大学",
+"author": "Ralph Albert Parlette",
+"lang": "en",
+"category": "mind",
+"repo": "The-University-of-Hard-Knocks_455"
+},
+{
+"id": "908",
+"title": "Treatise on Parents and Children",
+"zh": "论父母与子女",
+"author": "Bernard Shaw",
+"lang": "en",
+"category": "mind",
+"repo": "Treatise-on-Parents-and-Children_908"
+},
+{
+"id": "71",
+"title": "On the Duty of Civil Disobedience",
+"zh": "论公民的不服从",
+"author": "Henry David Thoreau",
+"lang": "en",
+"category": "mind",
+"repo": "On-the-Duty-of-Civil-Disobedience_71"
+},
+{
+"id": "475",
+"title": "In Darkest England, and the Way Out",
+"zh": "最黑暗的英国及其出路",
+"author": "William Booth",
+"lang": "en",
+"category": "mind",
+"repo": "In-Darkest-England-and-the-Way-Out_475"
+},
+{
+"id": "2434",
+"title": "New Atlantis",
+"zh": "新大西岛",
+"author": "Francis Bacon",
+"lang": "en",
+"category": "mind",
+"repo": "New-Atlantis_2434"
+},
+{
+"id": "27942",
+"title": "A System Of Logic, Ratiocinative And Inductive",
+"zh": "逻辑体系",
+"author": "John Stuart Mill",
+"lang": "en",
+"category": "mind",
+"repo": "A-System-Of-Logic-Ratiocinative-And-Inductive_27942"
+},
+{
+"id": "1325",
+"title": "Twenty Years at Hull House; with Autobiographical Notes",
+"zh": "赫尔大厦二十年",
+"author": "Jane Addams",
+"lang": "en",
+"category": "mind",
+"repo": "Twenty-Years-at-Hull-House--with-autobiographical-notes_1325"
+},
+{
+"id": "2162",
+"title": "Anarchism and Other Essays",
+"zh": "无政府主义及其他",
+"author": "Emma Goldman",
+"lang": "en",
+"category": "mind",
+"repo": "Anarchism-and-Other-Essays_2162"
+},
+{
+"id": "1998",
+"title": "Thus Spake Zarathustra: A Book for All and None",
+"zh": "查拉图斯特拉如是说",
+"author": "Friedrich Wilhelm Nietzsche",
+"lang": "en",
+"category": "mind",
+"repo": "Thus-Spake-Zarathustra--A-Book-for-All-and-None_1998"
+},
+{
+"id": "2352",
+"title": "Eurasia",
+"zh": "欧亚国",
+"author": "Christopher Evans",
+"lang": "en",
+"category": "mind",
+"repo": "Eurasia_2352"
+},
+{
+"id": "2541",
+"title": "Character",
+"zh": "品格",
+"author": "Samuel Smiles",
+"lang": "en",
+"category": "mind",
+"repo": "Character_2541"
+},
+{
+"id": "3053",
+"title": "Signs of Change",
+"zh": "变革的征兆",
+"author": "William Morris",
+"lang": "en",
+"category": "mind",
+"repo": "Signs-of-Change_3053"
+},
+{
+"id": "2033",
+"title": "The Unknown Guest",
+"zh": "未知的客人",
+"author": "Maurice Maeterlinck",
+"lang": "en",
+"category": "mind",
+"repo": "The-Unknown-Guest_2033"
+},
+{
+"id": "2816",
+"title": "The City of the Sun",
+"zh": "太阳城",
+"author": "Tommaso Campanella",
+"lang": "en",
+"category": "mind",
+"repo": "The-City-of-the-Sun_2816"
+},
+{
+"id": "1632",
+"title": "A Book of Scoundrels",
+"zh": "恶棍列传",
+"author": "Charles Whibley",
+"lang": "en",
+"category": "mind",
+"repo": "A-Book-of-Scoundrels_1632"
+},
+{
+"id": "4754",
+"title": "The Philosophy of Despair",
+"zh": "绝望的哲学",
+"author": "David Starr Jordan",
+"lang": "en",
+"category": "mind",
+"repo": "The-Philosophy-of-Despair_4754"
+},
+{
+"id": "2801",
+"title": "The Commonwealth of Oceana",
+"zh": "大洋国",
+"author": "James Harrington",
+"lang": "en",
+"category": "mind",
+"repo": "The-Commonwealth-of-Oceana_2801"
+},
+{
+"id": "9304",
+"title": "Initiation into Philosophy",
+"zh": "哲学入门",
+"author": "Émile Faguet",
+"lang": "en",
+"category": "mind",
+"repo": "Initiation-into-Philosophy_9304"
+},
+{
+"id": "20220",
+"title": "The Mind and Its Education",
+"zh": "心智与教育",
+"author": "George Herbert Betts",
+"lang": "en",
+"category": "mind",
+"repo": "The-Mind-and-Its-Education_20220"
+},
+{
+"id": "4280",
+"title": "The Critique of Pure Reason",
+"zh": "纯粹理性批判",
+"author": "Immanuel Kant",
+"lang": "en",
+"category": "mind",
+"repo": "The-Critique-of-Pure-Reason_4280"
+},
+{
+"id": "7370",
+"title": "Second Treatise of Government",
+"zh": "政府论（下篇）",
+"author": "John Locke",
+"lang": "en",
+"category": "mind",
+"repo": "Second-Treatise-of-Government_7370"
+},
+{
+"id": "16406",
+"title": "An Introduction to Philosophy",
+"zh": "哲学导论",
+"author": "George Stuart Fullerton",
+"lang": "en",
+"category": "mind",
+"repo": "An-Introduction-to-Philosophy_16406"
+},
+{
+"id": "25172",
+"title": "Moral Principles in Education",
+"zh": "教育中的道德原则",
+"author": "John Dewey",
+"lang": "en",
+"category": "mind",
+"repo": "Moral-Principles-in-Education_25172"
+},
+{
+"id": "1575",
+"title": "The Foundations of Personality",
+"zh": "人格的基础",
+"author": "Abraham Myerson",
+"lang": "en",
+"category": "mind",
+"repo": "The-Foundations-of-Personality_1575"
+},
+{
+"id": "18440",
+"title": "Logic: Deductive and Inductive",
+"zh": "逻辑：演绎与归纳",
+"author": "Carveth Read",
+"lang": "en",
+"category": "mind",
+"repo": "LogicDeductive-and-Inductive_18440"
+},
+{
+"id": "34721",
+"title": "The Lighter Side of School Life",
+"zh": "校园生活的轻松一面",
+"author": "Ian Hay",
+"lang": "en",
+"category": "mind",
+"repo": "The-Lighter-Side-of-School-Life_34721"
+},
+{
+"id": "15221",
+"title": "A New Conscience and an Ancient Evil",
+"zh": "新的良知与古老的恶",
+"author": "Jane Addams",
+"lang": "en",
+"category": "mind",
+"repo": "A-New-Conscience-and-an-Ancient-Evil_15221"
+},
+{
+"id": "15759",
+"title": "Crowds A Moving-Picture of Democracy",
+"zh": "群众：民主的活动画",
+"author": "Gerald Stanley Lee",
+"lang": "en",
+"category": "mind",
+"repo": "CrowdsA-Moving-Picture-of-Democracy_15759"
+},
+{
+"id": "22364",
+"title": "The Philosophy of the Moral Feelings",
+"zh": "道德情感的哲学",
+"author": "John Abercrombie",
+"lang": "en",
+"category": "mind",
+"repo": "The-Philosophy-of-the-Moral-Feelings_22364"
+},
+{
+"id": "14357",
+"title": "Rudolph Eucken: a philosophy of life",
+"zh": "奥伊肯的生命哲学",
+"author": "Abel J. Jones",
+"lang": "en",
+"category": "mind",
+"repo": "Rudolph-Eucken---a-philosophy-of-life_14357"
+},
+{
+"id": "444",
+"title": "System of Economical Contradictions; Or, The Philosophy of Misery",
+"zh": "贫困的哲学",
+"author": "P.-J. Proudhon",
+"lang": "en",
+"category": "economics",
+"repo": "System-of-Economical-Contradictions-Or-The-Philosophy-of-Misery_444"
+},
+{
+"id": "360",
+"title": "What is Property? An Inquiry into the Principle of Right and of Government",
+"zh": "什么是所有权",
+"author": "P.-J. Proudhon",
+"lang": "en",
+"category": "economics",
+"repo": "What-is-Property--An-Inquiry-into-the-Principle-of-Right-and-of-Government_360"
+},
+{
+"id": "1297",
+"title": "The Iron Puddler: My Life in the Rolling Mills and What Came of It",
+"zh": "炼铁工人",
+"author": "James J. Davis",
+"lang": "en",
+"category": "economics",
+"repo": "The-Iron-Puddler--My-Life-in-the-Rolling-Mills-and-What-Came-of-It_1297"
+},
+{
+"id": "13045",
+"title": "War-Time Financial Problems",
+"zh": "战时财政问题",
+"author": "Hartley Withers",
+"lang": "en",
+"category": "economics",
+"repo": "War-Time-Financial-Problems_13045"
+},
+{
+"id": "38841",
+"title": "The Commercial Restraints of Ireland",
+"zh": "爱尔兰的商业限制",
+"author": "John Hely-Hutchinson",
+"lang": "en",
+"category": "economics",
+"repo": "The-Commercial-Restraints-of-Ireland_38841"
+},
+{
+"id": "29493",
+"title": "Government Ownership of Railroads, and War Taxation",
+"zh": "铁路国有与战争税",
+"author": "Otto H. Kahn",
+"lang": "en",
+"category": "economics",
+"repo": "Government-Ownership-of-Railroads-and-War-Taxation_29493"
+},
+{
+"id": "12004",
+"title": "Essays on some unsettled Questions of Political Economy",
+"zh": "政治经济学未决问题",
+"author": "John Stuart Mill",
+"lang": "en",
+"category": "economics",
+"repo": "Essays-on-some-unsettled-Questions-of-Political-Economy_12004"
+},
+{
+"id": "17299",
+"title": "Fifty Years of Railway Life in England, Scotland and Ireland",
+"zh": "铁路生涯五十年",
+"author": "Joseph Tatlow",
+"lang": "en",
+"category": "economics",
+"repo": "Fifty-Years-of-Railway-Life-in-England-Scotland-and-Ireland_17299"
+},
+{
+"id": "21660",
+"title": "An Introduction to the Industrial and Social History of England",
+"zh": "英国工业社会史导论",
+"author": "Edward Potts Cheyney",
+"lang": "en",
+"category": "economics",
+"repo": "An-Introduction-to-the-Industrial-and-Social-History-of-England_21660"
+},
+{
+"id": "26601",
+"title": "Gambia",
+"zh": "冈比亚邮票",
+"author": "Frederick John Melville",
+"lang": "en",
+"category": "economics",
+"repo": "Gambia_26601"
+},
+{
+"id": "32497",
+"title": "The Alphabet of Economic Science; Elements of the Theory of Value or Worth",
+"zh": "经济学入门 ABC",
+"author": "Philip H. Wicksteed",
+"lang": "en",
+"category": "economics",
+"repo": "The-Alphabet-of-Economic-Science--Elements-of-the-Theory-of-Value-or-Worth_32497"
+},
+{
+"id": "29256",
+"title": "High Finance",
+"zh": "高级金融",
+"author": "Otto H. Kahn",
+"lang": "en",
+"category": "economics",
+"repo": "High-Finance_29256"
+},
+{
+"id": "13271",
+"title": "Rides on Railways",
+"zh": "铁路旅行",
+"author": "Samuel Sidney",
+"lang": "en",
+"category": "economics",
+"repo": "Rides-on-Railways_13271"
+},
+{
+"id": "44145",
+"title": "Economic Sophisms",
+"zh": "经济学诡辩",
+"author": "Frédéric Bastiat",
+"lang": "en",
+"category": "economics",
+"repo": "Economic-Sophisms_44145"
+},
+{
+"id": "17196",
+"title": "Life of Adam Smith",
+"zh": "亚当·斯密传",
+"author": "John Rae",
+"lang": "en",
+"category": "economics",
+"repo": "Life-of-Adam-Smith_17196"
+},
+{
+"id": "34463",
+"title": "How to Invest Money",
+"zh": "如何投资",
+"author": "George Garr Henry",
+"lang": "en",
+"category": "economics",
+"repo": "How-to-Invest-Money_34463"
+},
+{
+"id": "11424",
+"title": "The Trade Union Woman",
+"zh": "工会女工",
+"author": "Alice Henry",
+"lang": "en",
+"category": "economics",
+"repo": "The-Trade-Union-Woman_11424"
+},
+{
+"id": "11774",
+"title": "International Finance",
+"zh": "国际金融",
+"author": "Hartley Withers",
+"lang": "en",
+"category": "economics",
+"repo": "International-Finance_11774"
+},
+{
+"id": "30731",
+"title": "Industrial Conspiracies",
+"zh": "产业阴谋",
+"author": "Clarence Darrow",
+"lang": "en",
+"category": "economics",
+"repo": "Industrial-Conspiracies_30731"
+},
+{
+"id": "40975",
+"title": "Life in a Railway Factory",
+"zh": "铁路工厂的生活",
+"author": "Alfred Williams",
+"lang": "en",
+"category": "economics",
+"repo": "Life-in-a-Railway-Factory_40975"
+},
+{
+"id": "4529",
+"title": "Biographies of Working Men",
+"zh": "工人传记",
+"author": "Grant Allen",
+"lang": "en",
+"category": "economics",
+"repo": "Biographies-of-Working-Men_4529"
+},
+{
+"id": "15962",
+"title": "Essays on Political Economy",
+"zh": "政治经济学论文集",
+"author": "Frédéric Bastiat",
+"lang": "en",
+"category": "economics",
+"repo": "Essays-on-Political-Economy_15962"
+},
+{
+"id": "44396",
+"title": "Child Labor in City Streets",
+"zh": "城市街头童工",
+"author": "Edward Nicholas Clopper",
+"lang": "en",
+"category": "economics",
+"repo": "Child-Labor-in-City-Streets_44396"
+},
+{
+"id": "29276",
+"title": "Morals in Trade and Commerce",
+"zh": "商业道德",
+"author": "Frank B. Anderson",
+"lang": "en",
+"category": "economics",
+"repo": "Morals-in-Trade-and-Commerce_29276"
+},
+{
+"id": "37290",
+"title": "The life and teaching of Karl Marx",
+"zh": "马克思的生平与学说",
+"author": "Max Beer",
+"lang": "en",
+"category": "economics",
+"repo": "The-life-and-teaching-of-Karl-Marx_37290"
+},
+{
+"id": "8436",
+"title": "Speculations from Political Economy",
+"zh": "政治经济学随想",
+"author": "Charles Baron Clarke",
+"lang": "en",
+"category": "economics",
+"repo": "Speculations-from-Political-Economy_8436"
+},
+{
+"id": "29881",
+"title": "Morals of Economic Internationalism",
+"zh": "国际经济的道德",
+"author": "J. A. Hobson",
+"lang": "en",
+"category": "economics",
+"repo": "Morals-of-Economic-Internationalism_29881"
+},
+{
+"id": "33088",
+"title": "Putnam's Handy Law Book for the Layman",
+"zh": "大众法律手册",
+"author": "Albert Sidney Bolles",
+"lang": "en",
+"category": "economics",
+"repo": "Putnam-s-Handy-Law-Book-for-the-Layman_33088"
+},
+{
+"id": "45092",
+"title": "The Post Office of India and Its Story",
+"zh": "印度邮政史",
+"author": "Geoffrey Clarke",
+"lang": "en",
+"category": "economics",
+"repo": "The-Post-Office-of-India-and-its-Story_45092"
+},
+{
+"id": "45188",
+"title": "The International Development of China",
+"zh": "实业计划",
+"author": "Yat-sen Sun",
+"lang": "en",
+"category": "economics",
+"repo": "The-International-Development-of-China_45188"
+},
+{
+"id": "167",
+"title": "American Hand Book of the Daguerreotype",
+"zh": "美国银版摄影手册",
+"author": "S. D. Humphrey",
+"lang": "en",
+"category": "making",
+"repo": "American-Hand-Book-of-the-Daguerreotype_167"
+},
+{
+"id": "168",
+"title": "The History and Practice of the Art of Photography",
+"zh": "摄影艺术的历史与实践",
+"author": "Henry Hunt Snelling",
+"lang": "en",
+"category": "making",
+"repo": "The-History-and-Practice-of-the-Art-of-Photography_168"
+},
+{
+"id": "814",
+"title": "Hunting Sketches",
+"zh": "狩猎素描",
+"author": "Anthony Trollope",
+"lang": "en",
+"category": "making",
+"repo": "Hunting-Sketches_814"
+},
+{
+"id": "683",
+"title": "The Compleat Angler",
+"zh": "钓客清话",
+"author": "Izaak Walton",
+"lang": "en",
+"category": "making",
+"repo": "The-Compleat-Angler_683"
+},
+{
+"id": "1378",
+"title": "The Land of Footprints",
+"zh": "足迹之地",
+"author": "Stewart Edward White",
+"lang": "en",
+"category": "making",
+"repo": "The-Land-of-Footprints_1378"
+},
+{
+"id": "979",
+"title": "Heroes of the Telegraph",
+"zh": "电报英雄",
+"author": "John Munro",
+"lang": "en",
+"category": "making",
+"repo": "Heroes-of-the-Telegraph_979"
+},
+{
+"id": "819",
+"title": "The History of the Telephone",
+"zh": "电话的历史",
+"author": "Herbert Newton Casson",
+"lang": "en",
+"category": "making",
+"repo": "The-History-of-the-Telephone_819"
+},
+{
+"id": "725",
+"title": "Men of Invention and Industry",
+"zh": "发明与工业人物",
+"author": "Samuel Smiles",
+"lang": "en",
+"category": "making",
+"repo": "Men-of-Invention-and-Industry_725"
+},
+{
+"id": "476",
+"title": "James Nasmyth, Engineer: An Autobiography",
+"zh": "工程师内史密斯自传",
+"author": "James Nasmyth",
+"lang": "en",
+"category": "making",
+"repo": "James-Nasmyth-Engineer-An-Autobiography_476"
+},
+{
+"id": "404",
+"title": "Industrial Biography: Iron Workers and Tool Makers",
+"zh": "工业传记",
+"author": "Samuel Smiles",
+"lang": "en",
+"category": "making",
+"repo": "Industrial-Biography--Iron-Workers-and-Tool-Makers_404"
+},
+{
+"id": "861",
+"title": "The Dominion of the Air: The Story of Aerial Navigation",
+"zh": "征服天空",
+"author": "John M. Bacon",
+"lang": "en",
+"category": "making",
+"repo": "The-Dominion-of-the-Air--The-Story-of-Aerial-Navigation_861"
+},
+{
+"id": "19408",
+"title": "The Amateur Garden",
+"zh": "业余园艺",
+"author": "George Washington Cable",
+"lang": "en",
+"category": "making",
+"repo": "The-Amateur-Garden_19408"
+},
+{
+"id": "17514",
+"title": "The Garden, You, and I",
+"zh": "花园、你和我",
+"author": "Mabel Osgood Wright",
+"lang": "en",
+"category": "making",
+"repo": "The-Garden-You-and-I_17514"
+},
+{
+"id": "25244",
+"title": "Aviation in Peace and War",
+"zh": "航空的和平与战争",
+"author": "Frederick Hugh Sykes",
+"lang": "en",
+"category": "making",
+"repo": "Aviation-in-Peace-and-War_25244"
+},
+{
+"id": "24671",
+"title": "Making a Garden of Perennials",
+"zh": "多年生花园",
+"author": "W. C. Egan",
+"lang": "en",
+"category": "making",
+"repo": "Making-a-Garden-of-Perennials_24671"
+},
+{
+"id": "21708",
+"title": "Up in the Clouds: Balloon Voyages",
+"zh": "云上气球",
+"author": "R. M. Ballantyne",
+"lang": "en",
+"category": "making",
+"repo": "Up-in-the-Clouds--Balloon-Voyages_21708"
+},
+{
+"id": "24931",
+"title": "Elements of Agricultural Chemistry",
+"zh": "农业化学基础",
+"author": "Thomas Anderson",
+"lang": "en",
+"category": "making",
+"repo": "Elements-of-Agricultural-Chemistry_24931"
+},
+{
+"id": "35916",
+"title": "A History of the Growth of the Steam-Engine",
+"zh": "蒸汽机发展史",
+"author": "Robert Henry Thurston",
+"lang": "en",
+"category": "making",
+"repo": "A-History-of-the-Growth-of-the-Steam-Engine_35916"
+},
+{
+"id": "19465",
+"title": "Draining for Profit, and Draining for Health",
+"zh": "农田排水",
+"author": "George E. Waring",
+"lang": "en",
+"category": "making",
+"repo": "Draining-for-Profit-and-Draining-for-Health_19465"
+},
+{
+"id": "25155",
+"title": "How to Draw a Straight Line: A Lecture on Linkages",
+"zh": "如何画一条直线",
+"author": "A. B. Kempe",
+"lang": "en",
+"category": "making",
+"repo": "How-to-Draw-a-Straight-Line--A-Lecture-on-Linkages_25155"
+},
+{
+"id": "21254",
+"title": "In Africa: Hunting Adventures in the Big Game Country",
+"zh": "在非洲打猎",
+"author": "John T. McCutcheon",
+"lang": "en",
+"category": "making",
+"repo": "In-AfricaHunting-Adventures-in-the-Big-Game-Country_21254"
+},
+{
+"id": "3810",
+"title": "The Man-Eaters of Tsavo, and Other East African Adventures",
+"zh": "察沃的食人狮",
+"author": "J. H. Patterson",
+"lang": "en",
+"category": "making",
+"repo": "The-Man-Eaters-of-Tsavo-and-Other-East-African-Adventures_3810"
+},
+{
+"id": "25278",
+"title": "Amateur Gardencraft: A Book for the Home-Maker and Garden Lover",
+"zh": "家庭园艺",
+"author": "Eben E. Rexford",
+"lang": "en",
+"category": "making",
+"repo": "Amateur-Gardencraft--A-Book-for-the-Home-Maker-and-Garden-Lover_25278"
+},
+{
+"id": "4924",
+"title": "Dry-Farming: A System of Agriculture for Countries under a Low Rainfall",
+"zh": "旱作农业",
+"author": "John Andreas Widtsoe",
+"lang": "en",
+"category": "making",
+"repo": "Dry-Farming-A-System-of-Agriculture-for-Countries-under-a-Low-Rainfall_4924"
+},
+{
+"id": "24579",
+"title": "Woodcraft",
+"zh": "林中求生术",
+"author": "George Washington Sears",
+"lang": "en",
+"category": "making",
+"repo": "Woodcraft_24579"
+},
+{
+"id": "38782",
+"title": "Inventors",
+"zh": "发明家",
+"author": "Philip Gengembre Hubert",
+"lang": "en",
+"category": "making",
+"repo": "Inventors_38782"
+},
+{
+"id": "52825",
+"title": "Petroleum",
+"zh": "石油",
+"author": "Albert Lidgett",
+"lang": "en",
+"category": "making",
+"repo": "Petroleum_52825"
+},
+{
+"id": "53288",
+"title": "Seat Weaving",
+"zh": "编织椅面",
+"author": "L. Day Perry",
+"lang": "en",
+"category": "making",
+"repo": "Seat-Weaving_53288"
+},
+{
+"id": "26052",
+"title": "James B. Eads",
+"zh": "工程师伊兹传",
+"author": "Louis How",
+"lang": "en",
+"category": "making",
+"repo": "James-B.-Eads_26052"
+},
+{
+"id": "45946",
+"title": "A-B-C of Gardening",
+"zh": "园艺 ABC",
+"author": "Eben E. Rexford",
+"lang": "en",
+"category": "making",
+"repo": "ABC-of-Gardening_45946"
+},
+{
+"id": "39483",
+"title": "Farm Boys and Girls",
+"zh": "农家孩子",
+"author": "William A. McKeever",
+"lang": "en",
+"category": "making",
+"repo": "Farm-Boys-and-Girls_39483"
+},
+{
+"id": "42517",
+"title": "Historic Inventions",
+"zh": "历史上的发明",
+"author": "Rupert Sargent Holland",
+"lang": "en",
+"category": "making",
+"repo": "Historic-Inventions_42517"
+},
+{
+"id": "45541",
+"title": "The Art of Inventing",
+"zh": "发明的艺术",
+"author": "Edwin J. Prindle",
+"lang": "en",
+"category": "making",
+"repo": "The-Art-of-Inventing_45541"
+},
+{
+"id": "38758",
+"title": "Story of the Aeroplane",
+"zh": "飞机的故事",
+"author": "C. B. Galbreath",
+"lang": "en",
+"category": "making",
+"repo": "Story-of-the-Aeroplane_38758"
+},
+{
+"id": "44341",
+"title": "Minimum Gauge Railways",
+"zh": "小轨距铁路",
+"author": "Arthur Percival Heywood",
+"lang": "en",
+"category": "making",
+"repo": "Minimum-Gauge-Railways_44341"
+},
+{
+"id": "45599",
+"title": "A Woman's Hardy Garden",
+"zh": "一位女士的耐寒花园",
+"author": "Helena Rutherfurd Ely",
+"lang": "en",
+"category": "making",
+"repo": "A-Woman-s-Hardy-Garden_45599"
+},
+{
+"id": "38829",
+"title": "Garden-Craft Old and New",
+"zh": "园艺今昔",
+"author": "John Dando Sedding",
+"lang": "en",
+"category": "making",
+"repo": "Garden-Craft-Old-and-New_38829"
+},
+{
+"id": "4525",
+"title": "The Farm That Won't Wear Out",
+"zh": "地力不竭的农场",
+"author": "Cyril G. Hopkins",
+"lang": "en",
+"category": "making",
+"repo": "The-Farm-That-Won-t-Wear-Out_4525"
+},
+{
+"id": "39049",
+"title": "Old-Time Gardens, Newly Set Forth",
+"zh": "旧时花园",
+"author": "Alice Morse Earle",
+"lang": "en",
+"category": "making",
+"repo": "Old-Time-GardensNewly-Set-Forth_39049"
+},
+{
+"id": "42344",
+"title": "My Airships; The Story of My Life",
+"zh": "我的飞船",
+"author": "Alberto Santos-Dumont",
+"lang": "en",
+"category": "making",
+"repo": "My-AirshipsThe-Story-of-My-Life_42344"
+},
+{
+"id": "43965",
+"title": "Invention: The Master-key to Progress",
+"zh": "发明：进步的钥匙",
+"author": "Bradley A. Fiske",
+"lang": "en",
+"category": "making",
+"repo": "InventionThe-Master-key-to-Progress_43965"
+},
+{
+"id": "16594",
+"title": "A Short History of English Agriculture",
+"zh": "英国农业简史",
+"author": "W. H. R. Curtler",
+"lang": "en",
+"category": "making",
+"repo": "A-Short-History-of-English-Agriculture_16594"
+},
+{
+"id": "26801",
+"title": "Village Improvements and Farm Villages",
+"zh": "乡村改良",
+"author": "George E. Waring",
+"lang": "en",
+"category": "making",
+"repo": "Village-Improvements-and-Farm-Villages_26801"
+},
+{
+"id": "31243",
+"title": "Twentieth Century Inventions: A Forecast",
+"zh": "二十世纪发明展望",
+"author": "George Sutherland",
+"lang": "en",
+"category": "making",
+"repo": "Twentieth-Century-Inventions--A-Forecast_31243"
+},
+{
+"id": "40190",
+"title": "Science and Practice in Farm Cultivation",
+"zh": "农作的科学与实践",
+"author": "James Buckman",
+"lang": "en",
+"category": "making",
+"repo": "Science-and-Practice-in-Farm-Cultivation_40190"
+},
+{
+"id": "1451",
+"title": "The Art of Lawn Tennis",
+"zh": "草地网球的艺术",
+"author": "William T. Tilden",
+"lang": "en",
+"category": "home",
+"repo": "The-Art-of-Lawn-Tennis_1451"
+},
+{
+"id": "26311",
+"title": "Choice Cookery",
+"zh": "精选烹饪",
+"author": "Catherine Owen",
+"lang": "en",
+"category": "home",
+"repo": "Choice-Cookery_26311"
+},
+{
+"id": "13015",
+"title": "Tales of Old Japan",
+"zh": "日本古老故事",
+"author": "Algernon Bertram Freeman-Mitford Redesdale",
+"lang": "en",
+"category": "home",
+"repo": "Tales-of-Old-Japan_13015"
+},
+{
+"id": "37680",
+"title": "The Myrtle Reed Cook Book",
+"zh": "默特尔·里德食谱",
+"author": "Myrtle Reed",
+"lang": "en",
+"category": "home",
+"repo": "The-Myrtle-Reed-Cook-Book_37680"
+},
+{
+"id": "6429",
+"title": "Many Ways for Cooking Eggs",
+"zh": "鸡蛋的多种做法",
+"author": "S. T. Rorer",
+"lang": "en",
+"category": "home",
+"repo": "Many-Ways-for-Cooking-Eggs_6429"
+},
+{
+"id": "15250",
+"title": "Myths and Legends of China",
+"zh": "中国神话与传说",
+"author": "E. T. C. Werner",
+"lang": "en",
+"category": "home",
+"repo": "Myths-and-Legends-of-China_15250"
+},
+{
+"id": "6745",
+"title": "Miss Parloa's New Cook Book",
+"zh": "帕洛亚小姐新食谱",
+"author": "Maria Parloa",
+"lang": "en",
+"category": "home",
+"repo": "Miss-Parloa-s-New-Cook-Book_6745"
+},
+{
+"id": "13493",
+"title": "The American Frugal Housewife",
+"zh": "节俭的美国主妇",
+"author": "Lydia Maria Child",
+"lang": "en",
+"category": "home",
+"repo": "The-American-Frugal-Housewife_13493"
+},
+{
+"id": "10136",
+"title": "The Book of Household Management",
+"zh": "比顿夫人家政大全",
+"author": "Mrs. Beeton",
+"lang": "en",
+"category": "home",
+"repo": "The-Book-of-Household-Management_10136"
+},
+{
+"id": "31982",
+"title": "Dressed Game and Poultry à la Mode",
+"zh": "野味与家禽菜式",
+"author": "Mrs. De Salis",
+"lang": "en",
+"category": "home",
+"repo": "Dressed-Game-and-Poultry---la-Mode_31982"
+},
+{
+"id": "12519",
+"title": "The Virginia Housewife Or Methodical Cook",
+"zh": "弗吉尼亚主妇食谱",
+"author": "Mary Randolph",
+"lang": "en",
+"category": "home",
+"repo": "The-Virginia-Housewife--13-Or-Methodical-Cook_12519"
+},
+{
+"id": "28681",
+"title": "The Cook's Oracle; and Housekeeper's Manual",
+"zh": "厨师的神谕",
+"author": "William Kitchiner",
+"lang": "en",
+"category": "home",
+"repo": "The-Cook-s-Oracle--and-Housekeeper-s-Manual_28681"
+},
+{
+"id": "29982",
+"title": "Culture and Cooking; Or, Art in the Kitchen",
+"zh": "文化与烹饪",
+"author": "Catherine Owen",
+"lang": "en",
+"category": "home",
+"repo": "Culture-and-CookingArt-in-the-Kitchen_29982"
+},
+{
+"id": "22114",
+"title": "A Plain Cookery Book for the Working Classes",
+"zh": "劳动阶层简易食谱",
+"author": "Charles Elmé Francatelli",
+"lang": "en",
+"category": "home",
+"repo": "A-Plain-Cookery-Book-for-the-Working-Classes_22114"
+},
+{
+"id": "14594",
+"title": "Cassell's Vegetarian Cookery A Manual of Cheap and Wholesome Diet",
+"zh": "卡塞尔素食食谱",
+"author": "A. G. Payne",
+"lang": "en",
+"category": "home",
+"repo": "Cassell-s-Vegetarian-Cookery--13-A-Manual-of-Cheap-and-Wholesome-Diet_14594"
+},
+{
+"id": "9101",
+"title": "Domestic Cookery, Useful Receipts, and Hints to Young Housekeepers",
+"zh": "家庭烹饪与持家",
+"author": "Elizabeth E. Lea",
+"lang": "en",
+"category": "home",
+"repo": "Domestic-Cookery-Useful-Receipts-and-Hints-to-Young-Housekeepers_9101"
+},
+{
+"id": "30441",
+"title": "Canned Fruit, Preserves, and Jellies: Household Methods of Preparation",
+"zh": "水果罐头、果酱与果冻",
+"author": "Maria Parloa",
+"lang": "en",
+"category": "home",
+"repo": "Canned-Fruit-Preserves-and-Jellies--Household-Methods-of-PreparationU.S.-Department-of-Agricu__30441"
+},
+{
+"id": "51780",
+"title": "The Olive",
+"zh": "橄榄",
+"author": "K. G. Bitting",
+"lang": "en",
+"category": "home",
+"repo": "The-Olive_51780"
+},
+{
+"id": "15616",
+"title": "Hero Tales",
+"zh": "英雄故事",
+"author": "James Baldwin",
+"lang": "en",
+"category": "home",
+"repo": "Hero-Tales_15616"
+},
+{
+"id": "18542",
+"title": "How to Cook Fish",
+"zh": "如何煮鱼",
+"author": "Myrtle Reed",
+"lang": "en",
+"category": "home",
+"repo": "How-to-Cook-Fish_18542"
+},
+{
+"id": "51762",
+"title": "Manx Fairy Tales",
+"zh": "马恩岛童话",
+"author": "Sophia Morrison",
+"lang": "en",
+"category": "home",
+"repo": "Manx-Fairy-Tales_51762"
+},
+{
+"id": "53040",
+"title": "The Art of Living",
+"zh": "生活的艺术",
+"author": "Robert Grant",
+"lang": "en",
+"category": "home",
+"repo": "The-Art-of-Living_53040"
+},
+{
+"id": "33870",
+"title": "Chess Fundamentals",
+"zh": "国际象棋基础",
+"author": "José Raúl Capablanca",
+"lang": "en",
+"category": "home",
+"repo": "Chess-Fundamentals_33870"
+},
+{
+"id": "41795",
+"title": "Tales of Northumbria",
+"zh": "诺森布里亚故事",
+"author": "Howard Pease",
+"lang": "en",
+"category": "home",
+"repo": "Tales-of-Northumbria_41795"
+},
+{
+"id": "23634",
+"title": "Italian Popular Tales",
+"zh": "意大利民间故事",
+"author": "Thomas Frederick Crane",
+"lang": "en",
+"category": "home",
+"repo": "Italian-Popular-Tales_23634"
+},
+{
+"id": "38120",
+"title": "Bridge Axioms and Laws",
+"zh": "桥牌法则",
+"author": "J. B. Elwell",
+"lang": "en",
+"category": "home",
+"repo": "Bridge-Axioms-and-Laws_38120"
+},
+{
+"id": "1487",
+"title": "The Perfect Wagnerite: A Commentary on the Niblung's Ring",
+"zh": "完美的瓦格纳信徒",
+"author": "Bernard Shaw",
+"lang": "en",
+"category": "music",
+"repo": "The-Perfect-Wagnerite--A-Commentary-on-the-Niblung-s-Ring_1487"
+},
+{
+"id": "2176",
+"title": "Seven Discourses on Art",
+"zh": "艺术七讲",
+"author": "Joshua Reynolds",
+"lang": "en",
+"category": "music",
+"repo": "Seven-Discourses-on-Art_2176"
+},
+{
+"id": "4386",
+"title": "Life of Chopin",
+"zh": "肖邦传",
+"author": "Franz Liszt",
+"lang": "en",
+"category": "music",
+"repo": "Life-of-Chopin_4386"
+},
+{
+"id": "16459",
+"title": "Musical Memories",
+"zh": "音乐回忆录",
+"author": "Camille Saint-Saëns",
+"lang": "en",
+"category": "music",
+"repo": "Musical-Memories_16459"
+},
+{
+"id": "2648",
+"title": "George Cruikshank",
+"zh": "乔治·克鲁克香克",
+"author": "William Makepeace Thackeray",
+"lang": "en",
+"category": "music",
+"repo": "George-Cruikshank_2648"
+},
+{
+"id": "26151",
+"title": "The Tapestry Book",
+"zh": "挂毯之书",
+"author": "Helen Churchill Candee",
+"lang": "en",
+"category": "music",
+"repo": "The-Tapestry-Book_26151"
+},
+{
+"id": "16467",
+"title": "Musicians of To-Day",
+"zh": "当代音乐家",
+"author": "Romain Rolland",
+"lang": "en",
+"category": "music",
+"repo": "Musicians-of-To-Day_16467"
+},
+{
+"id": "51700",
+"title": "Gift Card Designing",
+"zh": "贺卡设计",
+"author": "Pedro J. Lemos",
+"lang": "en",
+"category": "music",
+"repo": "Gift-Card-Designing_51700"
+},
+{
+"id": "20571",
+"title": "Woman's Work in Music",
+"zh": "音乐中的女性",
+"author": "Arthur Elson",
+"lang": "en",
+"category": "music",
+"repo": "Woman-s-Work-in-Music_20571"
+},
+{
+"id": "3751",
+"title": "The Psychology of Beauty",
+"zh": "美的心理学",
+"author": "Ethel Puffer Howes",
+"lang": "en",
+"category": "music",
+"repo": "The-Psychology-of-Beauty_3751"
+},
+{
+"id": "26388",
+"title": "A Humorous History of England",
+"zh": "幽默英国史",
+"author": "Charles Harrison",
+"lang": "en",
+"category": "music",
+"repo": "A-Humorous-History-of-England_26388"
+},
+{
+"id": "2589",
+"title": "The Experiences of a Bandmaster",
+"zh": "乐队指挥的经历",
+"author": "John Philip Sousa",
+"lang": "en",
+"category": "music",
+"repo": "The-Experiences-of-a-Bandmaster_2589"
+},
+{
+"id": "18560",
+"title": "Chopin and Other Musical Essays",
+"zh": "肖邦及其他音乐随笔",
+"author": "Henry T. Finck",
+"lang": "en",
+"category": "music",
+"repo": "Chopin-and-Other-Musical-Essays_18560"
+},
+{
+"id": "19138",
+"title": "Resonance in Singing and Speaking",
+"zh": "歌唱与说话的共鸣",
+"author": "Thomas Fillebrown",
+"lang": "en",
+"category": "music",
+"repo": "Resonance-in-Singing-and-Speaking_19138"
+},
+{
+"id": "31799",
+"title": "Sketch of a New Esthetic of Music",
+"zh": "新音乐美学草案",
+"author": "Ferruccio Busoni",
+"lang": "en",
+"category": "music",
+"repo": "Sketch-of-a-New-Esthetic-of-Music_31799"
+},
+{
+"id": "28056",
+"title": "Music and Some Highly Musical People",
+"zh": "音乐与音乐人才",
+"author": "James M. Trotter",
+"lang": "en",
+"category": "music",
+"repo": "Music-and-Some-Highly-Musical-People_28056"
+},
+{
+"id": "2901",
+"title": "Studies and Essays: Censorship and Art",
+"zh": "审查制度与艺术",
+"author": "John Galsworthy",
+"lang": "en",
+"category": "music",
+"repo": "Studies-and-Essays--Censorship-and-Art_2901"
+},
+{
+"id": "18900",
+"title": "A Text-Book of the History of Painting",
+"zh": "绘画史教程",
+"author": "John Charles Van Dyke",
+"lang": "en",
+"category": "music",
+"repo": "A-Text-Book-of-the-History-of-Painting_18900"
+},
+{
+"id": "2398",
+"title": "The Renaissance: Studies in Art and Poetry",
+"zh": "文艺复兴",
+"author": "Walter Pater",
+"lang": "en",
+"category": "music",
+"repo": "The-Renaissance--Studies-in-Art-and-Poetry_2398"
+},
+{
+"id": "20139",
+"title": "Old Fogy: His Musical Opinions and Grotesques",
+"zh": "老顽固的音乐见解",
+"author": "James Huneker",
+"lang": "en",
+"category": "music",
+"repo": "Old-Fogy--His-Musical-Opinions-and-Grotesques_20139"
+},
+{
+"id": "15604",
+"title": "Piano Mastery: Talks with Master Pianists and Teachers",
+"zh": "钢琴大师谈艺",
+"author": "Harriette Brower",
+"lang": "en",
+"category": "music",
+"repo": "Piano-Mastery--Talks-with-Master-Pianists-and-Teachers_15604"
+},
+{
+"id": "15535",
+"title": "Violin Mastery: Talks with Master Violinists and Teachers",
+"zh": "小提琴大师谈艺",
+"author": "Frederick Herman Martens",
+"lang": "en",
+"category": "music",
+"repo": "Violin-Mastery--Talks-with-Master-Violinists-and-Teachers_15535"
+},
+{
+"id": "17244",
+"title": "French Art: Classic and Contemporary Painting and Sculpture",
+"zh": "法国艺术",
+"author": "W. C. Brownell",
+"lang": "en",
+"category": "music",
+"repo": "French-ArtClassic-and-Contemporary-Painting-and-Sculpture_17244"
+},
+{
+"id": "30412",
+"title": "On the Execution of Music, and Principally of Ancient Music",
+"zh": "论音乐的演奏",
+"author": "Camille Saint-Saëns",
+"lang": "en",
+"category": "music",
+"repo": "On-the-Execution-of-Music-and-Principally-of-Ancient-Music_30412"
+},
+{
+"id": "13291",
+"title": "The World's Great Men of Music: Story-Lives of Master Musicians",
+"zh": "世界伟大音乐家",
+"author": "Harriette Brower",
+"lang": "en",
+"category": "music",
+"repo": "The-World-s-Great-Men-of-Music--Story-Lives-of-Master-Musicians_13291"
+},
+{
+"id": "25063",
+"title": "The Beggar's Opera; to Which is Prefixed the Musick to Each Song",
+"zh": "乞丐歌剧",
+"author": "John Gay",
+"lang": "en",
+"category": "music",
+"repo": "The-Beggar-s-Opera--to-Which-is-Prefixed-the-Musick-to-Each-Song_25063"
+},
+{
+"id": "12648",
+"title": "The Beautiful Necessity Seven Essays on Theosophy and Architecture",
+"zh": "美的必然",
+"author": "Claude Fayette Bragdon",
+"lang": "en",
+"category": "music",
+"repo": "The-Beautiful-Necessity--13-Seven-Essays-on-Theosophy-and-Architecture_12648"
+},
+{
+"id": "15369",
+"title": "Old Scores and New Readings: Discussions on Music & Certain Musicians",
+"zh": "旧谱新读",
+"author": "John F. Runciman",
+"lang": "en",
+"category": "music",
+"repo": "Old-Scores-and-New-Readings--Discussions-on-Music--amp--Certain-Musicians_15369"
+},
+{
+"id": "22793",
+"title": "The Standard Oratorios Their Stories, Their Music, And Their Composers",
+"zh": "经典清唱剧",
+"author": "George P. Upton",
+"lang": "en",
+"category": "music",
+"repo": "The-Standard-OratoriosTheir-Stories-Their-Music-And-Their-Composers_22793"
+},
+{
+"id": "25073",
+"title": "Overbeck",
+"zh": "奥韦尔贝克",
+"author": "J. Beavington Atkinson",
+"lang": "en",
+"category": "music",
+"repo": "Overbeck_25073"
+},
+{
+"id": "33589",
+"title": "Architecture",
+"zh": "建筑",
+"author": "N. D'Anvers",
+"lang": "en",
+"category": "music",
+"repo": "Architecture_33589"
+},
+{
+"id": "41743",
+"title": "Pintoricchio",
+"zh": "平图里基奥",
+"author": "Evelyn March Phillipps",
+"lang": "en",
+"category": "music",
+"repo": "PintoricchioThe-Great-Masters-in-Painting-and-Sculpture_41743"
+},
+{
+"id": "8162",
+"title": "Modern Painting",
+"zh": "现代绘画",
+"author": "George Augustus Moore",
+"lang": "en",
+"category": "music",
+"repo": "Modern-Painting_8162"
+}
+]
