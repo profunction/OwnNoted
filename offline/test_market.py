@@ -116,6 +116,8 @@ with sync_playwright() as playwright:
     dialog.get_by_role("button", name="放进榜单 (2)").tap()
     expect(line.filter(has_text="Hair clip")).to_contain_text("新上榜")
     expect(line.filter(has_text="Lip gloss")).not_to_contain_text("新上榜")
+    boxes = [box.bounding_box() for box in creator.locator(".market-filters select").all()]
+    assert len(boxes) == 3 and min(box["width"] for box in boxes) > 90 and len({round(box["y"]) for box in boxes}) == 1, boxes
     if shots: page.screenshot(path=f"{shots}/k3.png")
     creator.get_by_label("价格", exact=True).select_option("20")
     expect(line).to_have_count(1)
