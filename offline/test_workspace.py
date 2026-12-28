@@ -1,5 +1,8 @@
 """Exercise the new home, resources, settings, and durable conversations."""
+import functools
+import http.server
 import os
+import threading
 from pathlib import Path
 
 import in_chinese
@@ -72,8 +75,6 @@ def check_workspace(page, touch=False):
     settings.get_by_label("外观").select_option("light")
     settings.get_by_label("打开应用时").select_option("10")
     activate(settings.get_by_role("button", name="关闭"))
-    # Chromium hands a setting on a moment later; a reload in the same instant can overtake it.
-    page.wait_for_timeout(700)
     page.reload()
     expect(workspace.get_by_role("heading", name="我的工作台")).to_be_visible()
     activate(workspace.get_by_role("button", name="对话", exact=True))
@@ -98,7 +99,12 @@ if __name__ == "__main__":
         page = browser.new_page(has_touch=True, is_mobile=True)
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.goto(os.getenv("TEST_URL", Path("dist/OwnNoted.html").resolve().as_uri()))
+        # Served from an address, as in the Android and desktop apps. Opened straight from a file, Chromium now and then
+        # forgets the settings of a page (not its notes) when it is loaded again.
+        serve = functools.partial(http.server.SimpleHTTPRequestHandler, directory="dist")
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), serve)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        page.goto(os.getenv("TEST_URL", f"http://127.0.0.1:{server.server_port}/OwnNoted.html"))
         check_workspace(page, touch=True)
         assert not errors, errors
         print("Verified the workspace, searchable templates, notes, chats, custom assistants, preferences and mobile layout.")
