@@ -102,6 +102,7 @@ HTMLDialogElement.prototype.showModal = function () {
 
 // The Android app asks this first. False means there is nothing left to go back to.
 function phoneBack() {
+  if (endTour()) return true;
   const top = openedDialogs.findLast(dialog => dialog.open);
   if (top) {
     const typed = [...typedFields(top)].some(field => field.value.trim() && field.value !== openedValues.get(field));

@@ -155,6 +155,28 @@ with sync_playwright() as playwright:
             page.locator(".driver-popover-next-btn").click()
             page.wait_for_timeout(150)
         expect(page.locator(".driver-popover")).to_have_count(0)
+
+        # Using the button the tour points at ends the tour, and the window it opens can be closed again.
+        page.evaluate("startTour()")
+        for _ in range(8):
+            if page.locator("#globalFind.driver-active-element").count(): break
+            page.locator(".driver-popover-next-btn").click()
+            page.wait_for_timeout(450)
+        page.locator("#globalFind").click()
+        opened = page.locator("dialog[open]")
+        expect(opened).to_have_count(1)
+        expect(page.locator(".driver-popover")).to_have_count(0)
+        opened.get_by_role("button", name="×").or_(opened.get_by_role("button", name="关闭")).first.click()
+        expect(opened).to_have_count(0)
+        # A window that opens by itself, such as an alarm, is not locked either. Back leaves the tour too.
+        page.evaluate("startTour()")
+        expect(page.locator(".driver-popover")).to_have_count(1)
+        page.evaluate("libraryDialog.showModal()")
+        expect(page.locator(".driver-popover")).to_have_count(0)
+        page.evaluate("libraryDialog.close(); startTour()")
+        expect(page.locator(".driver-popover")).to_have_count(1)
+        assert page.evaluate("phoneBack()")
+        expect(page.locator(".driver-popover")).to_have_count(0)
     assert not page.evaluate("window.bad")
     assert not errors, errors
     browser.close()

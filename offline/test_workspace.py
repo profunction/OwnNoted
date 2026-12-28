@@ -72,6 +72,8 @@ def check_workspace(page, touch=False):
     settings.get_by_label("外观").select_option("light")
     settings.get_by_label("打开应用时").select_option("10")
     activate(settings.get_by_role("button", name="关闭"))
+    # Chromium hands a setting on a moment later; a reload in the same instant can overtake it.
+    page.wait_for_timeout(700)
     page.reload()
     expect(workspace.get_by_role("heading", name="我的工作台")).to_be_visible()
     activate(workspace.get_by_role("button", name="对话", exact=True))
