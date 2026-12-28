@@ -62,7 +62,12 @@ def back():
 
 def connect():
     for _ in range(60):
-        pid = subprocess.run(["adb", "shell", "pidof", APP], capture_output=True, timeout=90).stdout.decode().strip()
+        try:
+            pid = subprocess.run(["adb", "shell", "pidof", APP], capture_output=True, timeout=30).stdout.decode().strip()
+        except subprocess.TimeoutExpired:
+            # The emulator's shell hung, whatever the app does. Said aloud, and asked again.
+            print("The emulator did not answer")
+            continue
         if pid:
             adb("forward", "tcp:9222", f"localabstract:webview_devtools_remote_{pid}")
             try:
