@@ -10,9 +10,9 @@ const learningProjects = {
   "stocks-candles": {
     name: "Lightweight Charts", repo: "tradingview/lightweight-charts", license: "Apache-2.0",
     exercise: [
-      "课里的图用这个开源库绘制。把鼠标移到任意一根 K 线上，沿着实体和影线找出开、高、低、收四个价格。",
-      "This library draws the chart in this lesson. Hover over a candle and use its body and wicks to find its open, high, low, and close.",
-      "Pustaka ini melukis carta pelajaran. Halakan tetikus pada lilin dan kenal pasti harga buka, tinggi, rendah dan tutup.",
+      "打开教程里的示例图，选一根 K 线，沿着实体和影线找出开、高、低、收四个价格。",
+      "Open a sample chart in the tutorial, pick a candle, and use its body and wicks to find its open, high, low, and close.",
+      "Buka carta contoh dalam tutorial, pilih satu lilin dan kenal pasti harga buka, tinggi, rendah dan tutup.",
     ],
   },
   "ai-tokens": {

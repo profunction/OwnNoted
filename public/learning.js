@@ -1,5 +1,3 @@
-let lessonChart;
-
 function lessonCard(lesson) {
   return (state.cards || []).find(card => card.lessonId === lesson.id);
 }
@@ -36,7 +34,7 @@ function lessonProjectLink(label, url) {
   return link;
 }
 
-function renderLessonProject(project, lesson, candles = lessonCandles) {
+function renderLessonProject(project, lesson) {
   const card = element("section", "", "lesson-project-card");
   const detail = element("div");
   const heading = element("h3", project.name);
@@ -53,9 +51,6 @@ function renderLessonProject(project, lesson, candles = lessonCandles) {
     if (file) actions.append(button("下载练习文件", () => downloadProjectFile(file)));
     if (topicId === "stocks-candles") {
       actions.append(lessonProjectLink(tr("TradingAI Windows 测试包"), tradingAILearningDownload));
-      actions.append(button("导出图表样例", () => downloadProjectFile([
-        "Lightweight-Charts-sample.json", "application/json", JSON.stringify(candles, null, 2),
-      ])));
     }
     if (task) actions.append(button("复制练习", async () => {
       try {
@@ -172,81 +167,16 @@ function renderLearningShelf() {
   $("content").append(shelf);
 }
 
-function disposeLessonChart() {
-  lessonChart?.remove();
-  lessonChart = undefined;
-}
-
-libraryDialog.addEventListener("close", disposeLessonChart);
-
-const lessonCandles = [
-  { time: "2025-05-06", open: 44, high: 47, low: 42, close: 46 },
-  { time: "2025-05-07", open: 46, high: 48, low: 41, close: 43 },
-  { time: "2025-05-08", open: 43, high: 46, low: 40, close: 45 },
-  { time: "2025-05-09", open: 45, high: 48, low: 44, close: 47 },
-  { time: "2025-05-12", open: 47, high: 51, low: 46, close: 50 },
-];
-
-function candleExample(data = lessonCandles) {
-  const dark = document.documentElement.classList.contains("dark-theme");
-  const canvas = element("div", "", "lesson-chart");
-  canvas.setAttribute("aria-label", tr("K 线图示例"));
-  const wrap = element("figure", "", "lesson-chart-wrap");
-  const credit = document.createElement("a");
-  credit.href = "https://www.tradingview.com/";
-  credit.target = "_blank";
-  credit.rel = "noopener noreferrer";
-  credit.textContent = "TradingView Lightweight Charts™ · © 2025 TradingView, Inc.";
-  wrap.append(canvas, element("figcaption", tr("示例数据")), credit);
-  return {
-    wrap,
-    mount() {
-      lessonChart = LightweightCharts.createChart(canvas, {
-        autoSize: true,
-        height: 172,
-        layout: {
-          background: { color: dark ? "#17243a" : "#f5f7fb" },
-          textColor: dark ? "#c8d4ed" : "#4e6082",
-          attributionLogo: false,
-        },
-        grid: {
-          vertLines: { color: dark ? "#273858" : "#e6ebf2" },
-          horzLines: { color: dark ? "#273858" : "#e6ebf2" },
-        },
-        timeScale: { borderVisible: false },
-      });
-      const candles = lessonChart.addSeries(LightweightCharts.CandlestickSeries, {
-        upColor: "#237d68", wickUpColor: "#237d68", borderUpColor: "#237d68",
-        downColor: "#bf5249", wickDownColor: "#bf5249", borderDownColor: "#bf5249",
-      });
-      candles.setData(data);
-      if (data[0]?.volume !== undefined) {
-        const volume = lessonChart.addSeries(LightweightCharts.HistogramSeries, {
-          priceScaleId: "", priceFormat: { type: "volume" }, color: "#778dce",
-        });
-        volume.priceScale().applyOptions({ scaleMargins: { top: 0.78, bottom: 0 } });
-        candles.priceScale().applyOptions({ scaleMargins: { top: 0.08, bottom: 0.3 } });
-        volume.setData(data.map(row => ({ time: row.time, value: row.volume })));
-      }
-      lessonChart.timeScale().fitContent();
-    },
-  };
-}
-
 function showLesson(lesson) {
-  disposeLessonChart();
-  const chart = lesson.id === "stocks-candles" ? candleExample() : undefined;
   const intro = element("section", "", "lesson-intro");
   intro.append(lessonImage(lesson, "lesson-hero"), element("p", lessonText(lesson.explanation)));
   if (lesson.example) {
     const label = lesson.exampleLabel ? lessonText(lesson.exampleLabel) + "  " : "";
     intro.append(element("p", label + lesson.example, "lesson-example"));
   }
-  if (chart) intro.append(chart.wrap);
 
   const lessonTools = element("div", "", "lesson-tools");
   lessonTools.append(button("请 AI 辅导这节课", () => openLessonTutor(lesson)));
-  if (lesson.id === "english-coffee") lessonTools.append(button("3D 英文咖啡馆", showCafePractice, "primary"));
   if (lesson.custom) {
     lessonTools.append(button("编辑图文课", () => showLessonEditor(lesson)),
       button("删除图文课", async () => {
@@ -262,7 +192,6 @@ function showLesson(lesson) {
   const feedback = element("p", "", "lesson-feedback");
   feedback.setAttribute("role", "status");
   const review = button("加入复习卡", () => {
-    disposeLessonChart();
     showCardEditor(null, lessonCard(lesson), lessonText(lesson.question), lessonText(lesson.answer), lesson.id);
   }, "primary lesson-review");
   review.hidden = true;
@@ -287,7 +216,6 @@ function showLesson(lesson) {
   quiz.hidden = !lesson.question;
   const project = lessonProject(lesson);
   dialogContent(lessonText(lesson.title), lessonTools, intro, ...(project ? [renderLessonProject(project, lesson)] : []), quiz);
-  chart?.mount();
   libraryDialog.scrollTop = 0;
 }
 
@@ -304,7 +232,6 @@ function lessonField(form, label, value, options = {}) {
 }
 
 function showLessonEditor(existing, defaultTopic = "") {
-  disposeLessonChart();
   const form = element("form", "", "lesson-editor");
   const topic = lessonField(form, "学习主题", existing?.topic || defaultTopic, {
     required: true, maxLength: 60,

@@ -58,8 +58,6 @@ def check_learning_shelf(page):
         page.keyboard.press("Escape")
 
     tiles.filter(has_text="看懂一根 K 线").click()
-    expect(modal.get_by_text("示例数据", exact=True)).to_be_visible()
-    expect(modal.locator(".lesson-chart canvas").first).to_be_visible()
     trading_ai = modal.get_by_role("link", name="TradingAI Windows 测试包")
     expect(trading_ai).to_be_visible()
     expect(trading_ai).to_have_attribute("href", "https://github.com/profunction/TradingAI/actions/runs/50958248103/artifacts/17504143876")
@@ -135,4 +133,4 @@ if __name__ == "__main__":
         page.locator(".fc").wait_for()
         check_learning_shelf(page)
         assert not errors, errors
-        print("Verified 12 illustrated lessons, interactive sample OHLC chart, quiz, FSRS card, custom subject, image and reload.")
+        print("Verified 12 illustrated lessons, quiz, FSRS card, custom subject, image and reload.")

@@ -541,7 +541,12 @@ function jarvisExamples() {
     example.onclick = () => { interruptJarvis(); handleJarvis(text); };
     return example;
   }));
-  jarvisLog.replaceChildren(row);
+  // The longer conversations about a note or a whole day have their own pages.
+  const more = element("div", "", "jarvis-examples jarvis-more");
+  for (const [label, page] of [[jarvisSay("问我的笔记", "Ask about a note"), () => openNoteAssistant(view === 1 ? notebookSelection : "")], [jarvisSay("当天目标建议", "Advice for the day"), () => show(9)]]) {
+    more.append(button(label, () => { jarvisDialog.close(); page(); }));
+  }
+  jarvisLog.replaceChildren(row, more);
 }
 // The sky is only a picture. Speaking starts with the microphone.
 $("jarvisMic").onclick = () => {

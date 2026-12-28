@@ -1,5 +1,7 @@
 """Verify the market ranking: reading copied lists and files, ordering, growth, choosing a product and undo."""
+import io
 import os
+import zipfile
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
@@ -71,6 +73,64 @@ with sync_playwright() as playwright:
     expect(creator.locator(".money-bar [aria-current]")).to_have_text("选品")
     expect(creator.locator(".money-row")).to_contain_text("Lip gloss")
     assert page.evaluate("[state.products[0].price, state.products[0].rate, state.products[0].sold]") == [20, 10, 1500]
+
+    # Videos, creators and shops have rankings of their own, read by their headings, also from an Excel file.
+    page.evaluate("openCreator('market')")
+    creator.get_by_label("搜索").fill("")
+    boards = creator.locator(".market-boards")
+    boards.get_by_role("button", name="达人").tap()
+    paste("hello\nworld")
+    expect(page.locator("#libraryStatus")).to_contain_text("连标题")
+    dialog.get_by_label("榜单的文字").fill("Rank\tCreator ID\tCreator\tFollowers\tItems sold\tRevenue\tCategory\n1\t77\t@mia.home\t1.2M\t3,400\tRM88.5K\tBeauty\n2\t78\t@ali\t40K\t900\tRM120K\tFood")
+    dialog.get_by_role("button", name="读取文字").tap()
+    dialog.get_by_role("button", name="放进榜单 (2)").tap()
+    expect(line.first).to_contain_text("@ali")
+    creator.get_by_label("排序").select_option("followers")
+    expect(line.first).to_contain_text("@mia.home")
+    creator.get_by_label("类别").select_option("Food")
+    expect(line).to_have_count(1)
+    line.first.tap()
+    expect(dialog.get_by_role("link", name="在 TikTok 看")).to_have_attribute("href", "https://www.tiktok.com/@ali")
+    dialog.get_by_role("button", name="关闭").first.tap()
+    boards.get_by_role("button", name="爆款视频").tap()
+    book = io.BytesIO()
+    with zipfile.ZipFile(book, "w") as sheet:
+        words = ["Video Description", "Creator", "Views", "Item Sold", "GMV", "3 days with this lip gloss", "@mia.home"]
+        sheet.writestr("xl/sharedStrings.xml", '<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' + "".join(f"<si><t>{word}</t></si>" for word in words) + "</sst>")
+        sheet.writestr("xl/worksheets/sheet1.xml", '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1">' + "".join(f'<c r="{column}1" t="s"><v>{at}</v></c>' for at, column in enumerate("ABDEF")) + '</row><row r="2"><c r="A2" t="s"><v>5</v></c><c r="B2" t="s"><v>6</v></c><c r="D2"><v>250000</v></c><c r="F2"><v>9100.5</v></c></row></sheetData></worksheet>')
+    creator.get_by_role("button", name="放进新的榜单").tap()
+    with page.expect_file_chooser() as chooser: dialog.get_by_role("button", name="选 Excel 或 CSV 文件").tap()
+    chooser.value.set_files({"name": "videos.xlsx", "mimeType": "application/octet-stream", "buffer": book.getvalue()})
+    dialog.get_by_role("button", name="放进榜单 (1)").tap()
+    page.wait_for_function("() => state.market.some(entry => entry.kind === 'video')")
+    assert page.evaluate("(({views, sold, value, creator}) => [views, sold, value, creator])(state.market.find(entry => entry.kind === 'video'))") == [250000, 0, 9100.5, "@mia.home"]
+    line.first.tap()
+    dialog.get_by_role("button", name="记成拍片想法").tap()
+    expect(creator.locator(".money-bar [aria-current]")).to_have_text("视频")
+    expect(creator.locator(".money-row")).to_contain_text("3 days with this lip gloss")
+
+    # Products: the trend over several lists, new arrivals, price and category.
+    page.evaluate("""() => { marketBoard = 'product'; marketOrder = 'sold'; openCreator('market');
+      return change(data => { for (const entry of data.market) { entry.date = '2026-01-05'; entry.created = +new Date('2026-01-05'); entry.log = [['2026-01-04', 900, 1], ['2026-01-05', 1500, 1]]; } }).then(renderCreator); }""")
+    paste("Product name\tPrice\tUnits sold\tRevenue\tShop\tCategory\nLip gloss\tRM20\t4K\tRM80,000\tMia\tBeauty\nHair clip\tRM5\t2K\tRM10K\tMia\tHair")
+    dialog.get_by_role("button", name="放进榜单 (2)").tap()
+    expect(line.filter(has_text="Hair clip")).to_contain_text("新上榜")
+    expect(line.filter(has_text="Lip gloss")).not_to_contain_text("新上榜")
+    if shots: page.screenshot(path=f"{shots}/k3.png")
+    creator.get_by_label("价格", exact=True).select_option("20")
+    expect(line).to_have_count(1)
+    line.first.tap()
+    expect(dialog.locator(".chart-panel")).to_contain_text("走势")
+    assert page.evaluate("state.market.find(entry => entry.name === 'Lip gloss').log.map(step => step[1])") == [900, 1500, 4000]
+    page.wait_for_timeout(300)
+    if shots: page.screenshot(path=f"{shots}/k4.png")
+    dialog.get_by_role("button", name="关闭").first.tap()
+    creator.get_by_label("价格", exact=True).select_option("")
+    creator.get_by_role("button", name="自己加一个").tap()
+    dialog.get_by_label("名称").fill("Fan")
+    dialog.get_by_role("button", name="保存").tap()
+    page.wait_for_function("() => state.market.some(entry => entry.name === 'Fan' && entry.kind === 'product' && entry.region === 'MY')")
+    page.evaluate("marketWords = 'lip'; openCreator('market')")
 
     # Singapore has its own list, in its own money.
     page.evaluate("openCreator('market')")

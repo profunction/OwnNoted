@@ -251,7 +251,7 @@ function createWindow(options) {
     },
   });
   browser.webContents.setWindowOpenHandler(({ url }) => {
-    const external = url === ollamaDownload || url === "https://www.tradingview.com/" || learningExternalLinks.has(url) || bookshelfExternalLinks.has(url) || /^https:\/\/(?:www\.google\.com\/maps\/dir\/\?api=1&destination=|waze\.com\/ul\?ll=)[^\s"<>]{1,300}$|^https:\/\/(?:openfreemap\.org\/?|www\.openmaptiles\.org\/?|www\.openstreetmap\.org\/copyright|maplibre\.org\/?)$/.test(url)
+    const external = url === ollamaDownload || /^https:\/\/www\.tiktok\.com\/(?:@[\w.]{2,24}|search\?q=[^\s"<>]{1,400})$/.test(url) || learningExternalLinks.has(url) || bookshelfExternalLinks.has(url) || /^https:\/\/(?:www\.google\.com\/maps\/dir\/\?api=1&destination=|waze\.com\/ul\?ll=)[^\s"<>]{1,300}$|^https:\/\/(?:openfreemap\.org\/?|www\.openmaptiles\.org\/?|www\.openstreetmap\.org\/copyright|maplibre\.org\/?)$/.test(url)
       ? url : learningRepository(url)?.url;
     if (external) {
       shell.openExternal(external).catch(console.error);

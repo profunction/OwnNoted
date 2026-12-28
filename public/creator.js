@@ -118,10 +118,10 @@ function creatorAccountPage() {
 }
 
 // One form for a video, a product or an account.
-function creatorForm(title, key, old, fields, extra = []) {
+function creatorForm(title, key, old, fields, extra = [], base = old) {
   const form = element("form", "", "money-form"), save = element("button", tr("保存"), "primary"), actions = element("div", "", "feature-links");
   const read = () => {
-    const made = { ...old, id: old?.id || crypto.randomUUID(), created: old?.created || Date.now() };
+    const made = { ...base, ...old, id: old?.id || crypto.randomUUID(), created: old?.created || Date.now() };
     for (const [name, control] of Object.entries(fields)) made[name] = control.type === "number" ? control.valueAsNumber || 0 : control.value.trim();
     return made;
   };

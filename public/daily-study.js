@@ -1,9 +1,5 @@
 let selectedStudyDate = "";
 const todayStudy = () => selectedStudyDate || iso();
-const volumeLessonCandles = [
-  { time: "2025-05-06", open: 100.5, high: 102, low: 100, close: 101.5, volume: 1000000 },
-  { time: "2025-05-07", open: 101.5, high: 102, low: 100, close: 100.5, volume: 3000000 },
-];
 
 function renderDailyStudy() {
   const date = todayStudy();
@@ -36,7 +32,6 @@ function renderDailyStudy() {
   next.setAttribute("aria-label", tr("下一天"));
   controls.append(previous, dateInput, next, button("今天", () => { selectedStudyDate = ""; render(); }),
     button("今日复习", () => $("learningReview").scrollIntoView({ block: "start" })));
-  controls.append(button("3D 英文咖啡馆", showCafePractice, "cafe-launch"));
   header.append(title, controls);
   const list = element("div", "", "daily-study-list");
   for (const lesson of lessons) {
@@ -54,12 +49,9 @@ function renderDailyStudy() {
 }
 
 function showDailyLesson(lesson, date, startAt = 0) {
-  disposeLessonChart();
   const record = state.dailyLearning?.[date]?.[lesson.id];
   const existingNote = state.items.find(note => note.id === record?.noteId);
   const subject = learningLessons.find(course => course.id === lesson.topicId);
-  const candles = lesson.id === "daily-stocks-candles-1" ? volumeLessonCandles : undefined;
-  const chart = candles ? candleExample(candles) : undefined;
   const title = lessonText(lesson.title);
   const concept = lessonText(lesson.explanation);
   const exampleText = lessonText(lesson.example);
@@ -68,10 +60,9 @@ function showDailyLesson(lesson, date, startAt = 0) {
   article.append(element("p", date + " · " + lessonText(subject.topic), "lesson-topic"));
   const example = element("section", "", "daily-study-step");
   example.append(element("p", exampleText, "lesson-example"));
-  if (chart) example.append(chart.wrap);
   const exercise = element("section", "", "daily-study-step");
   exercise.append(element("p", practice), button("请 AI 辅导这节课", () => openLessonTutor(lesson)),
-    renderLessonProject(learningProjects[lesson.topicId], lesson, candles));
+    renderLessonProject(learningProjects[lesson.topicId], lesson));
   const activity = element("section", "", "daily-study-practice");
   activity.append(element("p", tr("用自己的话写下结果，或记下一个下次要复习的问题。")));
   const tools = element("div", "", "lesson-tools");
@@ -101,7 +92,6 @@ function showDailyLesson(lesson, date, startAt = 0) {
     else $("libraryStatus").textContent = tr("保存失败，请重试");
   }, "primary");
   tools.append(done, button("加入复习卡", () => {
-    disposeLessonChart();
     showCardEditor(existingNote, lessonCard(lesson), title, concept, lesson.id);
   }), button("安排学习时间", () => {
     libraryDialog.close();
@@ -142,7 +132,6 @@ function showDailyLesson(lesson, date, startAt = 0) {
 
   function selectStep(index, focus) {
     activeStep = index;
-    disposeLessonChart();
     for (const [i, control] of stepButtons.entries()) {
       if (i === index) control.setAttribute("aria-current", "step");
       else control.removeAttribute("aria-current");
@@ -153,7 +142,6 @@ function showDailyLesson(lesson, date, startAt = 0) {
     previous.disabled = index === 0;
     next.hidden = index === stages.length - 1;
     libraryDialog.scrollTop = 0;
-    if (index === 1) chart?.mount();
     if (focus) heading.focus({preventScroll: true});
   }
 
