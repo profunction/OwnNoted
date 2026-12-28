@@ -378,7 +378,7 @@ else:
         sweep.location.x = x
         key(sweep, frame, "location")
     dust(70, (3.6, 2, 1.4))
-    camera(mix((.5, -5.2, .35), (0, -6.4, .12)), mix((0, 0, -.08), (0, 0, -.1)), 56, 3.2)
+    camera(mix((.5, -5.2, .35), (0, -6.4, .12)), mix((-.2, 0, -.08), (-.2, 0, -.1)), 56, 3.2)
 
 if "-" in wanted:
     span, _, every = wanted.partition(":")
