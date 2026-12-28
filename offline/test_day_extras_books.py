@@ -1,6 +1,8 @@
 """Verify day-specific lists, persistent sticky positions, books and the speech controls."""
 import os
+import re
 import in_chinese
+from page_server import serve
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -12,9 +14,9 @@ with sync_playwright() as playwright:
     else:
         browser = playwright.chromium.launch(executable_path=os.getenv("CHROME", "/usr/bin/chromium"))
         page = browser.new_page(viewport={"width": 900, "height": 850})
-        url = "http://localhost/OwnNoted.html"
-        page.route(url, lambda route: route.fulfill(path="dist/OwnNoted.html", content_type="text/html"))
-        page.context.set_offline(True)
+        url = serve()
+        # Nothing beyond this computer can be reached.
+        page.context.route(re.compile(r"^https?://(?!localhost)"), lambda route: route.abort())
         page.goto(url)
     page.wait_for_function("() => typeof state === 'object'")
     errors = []
@@ -55,7 +57,8 @@ with sync_playwright() as playwright:
     page.wait_for_function("() => state?.dayExtras?.['2028-06-25']?.stickies.length === 5")
 
     page.locator('nav [data-view="11"]').click()
-    expect(page.locator(".bookshelf-cover")).to_have_count(97)
+    expect(page.locator(".bookshelf-cover").first).to_be_visible()
+    assert page.evaluate("bookshelfBooks.length") == 170
     page.get_by_role("button", name="国富论", exact=False).click()
     expect(page.locator("#bookText")).to_contain_text("WEALTH OF NATIONS", ignore_case=True)
     page.click("#nextBookPage")

@@ -21,9 +21,11 @@ const occupationAliases = {
   "2631": "经济学家 economist ahli ekonomi", "2142": "土木工程师 jurutera awam", "2611": "律师 lawyer peguam",
 };
 const bookSubjects = {
+  new: ["最新的书", "Newest books", "Buku terbaharu"],
   easy: ["容易读的英文", "Easier English", "Inggeris mudah"],
   economics: ["经济", "Economics", "Ekonomi"], memoir: ["传记", "Memoir", "Biografi"],
-  business: ["商业", "Business", "Perniagaan"], speaking: ["沟通", "Communication", "Komunikasi"],
+  business: ["商业思维", "Business thinking", "Pemikiran perniagaan"], process: ["流程与做法", "Process and method", "Proses dan kaedah"],
+  world: ["看懂世界怎样运作", "How the world works", "Bagaimana dunia berfungsi"], logic: ["逻辑与思考", "Logic and thinking", "Logik dan pemikiran"], speaking: ["沟通", "Communication", "Komunikasi"],
   fiction: ["文学", "Fiction", "Fiksyen"], philosophy: ["哲学", "Philosophy", "Falsafah"],
   management: ["管理与公共事务", "Management and public affairs", "Pengurusan dan hal awam"],
   service: ["服务与销售", "Service and sales", "Perkhidmatan dan jualan"],
@@ -40,6 +42,9 @@ const bookSubjects = {
 const libraryText = values => copyForLanguage(...values);
 let bookshelfPage = "books", careerQuery = "", careerGroup = "", careerPage = 0;
 let bookQuery = "", bookSubject = "";
+// Where to begin when you do not know what to read.
+const bestBooks = ["2274", "8581", "1661", "24021", "23839", "60979", "24518", "25168", "37423", "11", "148", "poems-tang", "6435", "445", "24050", "23864"];
+const bookReason = book => libraryText(bookReasons[book.id.replace(/^(new-\w+)-(?:zh|en)$/, "$1")] || ["", "", ""]);
 
 function shelfLink(label, url) {
   const link = element("a", tr(label));
@@ -84,14 +89,15 @@ function renderBookshelf() {
     const update = () => {
       const words = bookQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
       const matches = [...myBooks, ...bookshelfBooks].filter(book => (!bookSubject || book.category === bookSubject) &&
-        words.every(word => `${book.zh} ${book.title} ${book.author}`.toLowerCase().includes(word)));
-      books.replaceChildren(...matches.map(book => {
-        if (!book.mine) return bookCover(book);
-        const place = element("div", "", "my-book"), remove = button("删除", () => removeMyBook(book));
-        remove.setAttribute("aria-label", `${tr("删除")} · ${book.title}`);
-        place.append(bookCover(book), remove);
-        return place;
-      }));
+        words.every(word => `${book.zh} ${book.title} ${book.author} ${bookReason(book)}`.toLowerCase().includes(word)));
+      if (!bookQuery.trim() && !bookSubject) {
+        books.className = "bookshelf-shelves";
+        books.replaceChildren(...bookShelves(key => { bookSubject = filter.value = key; update(); panel.scrollIntoView({ block: "start" }); }));
+        status.textContent = copyForLanguage(`${matches.length} 本书`, `${matches.length} books`, `${matches.length} buku`);
+        return;
+      }
+      books.className = "bookshelf-books";
+      books.replaceChildren(...matches.map(bookOnShelf));
       status.textContent = copyForLanguage(`${matches.length} 本书`, `${matches.length} books`, `${matches.length} buku`);
     };
     search.oninput = () => { bookQuery = search.value; update(); };
@@ -104,12 +110,78 @@ function renderBookshelf() {
   $("content").replaceChildren(panel);
 }
 
+// Covers and plates printed in the old editions. The shelf is there at once; the pictures follow.
+let bookPictures;
+function putPicture(control, book) {
+  bookPictures ||= extraBytes("book-covers.json").then(bytes => JSON.parse(new TextDecoder().decode(bytes)));
+  bookPictures.catch(error => { console.error(error); bookPictures = undefined; });
+  const put = (whole, address) => {
+    const picture = element("img");
+    picture.alt = "";
+    picture.src = address;
+    picture.onload = () => { control.classList.add(whole ? "has-cover" : "has-plate"); control.prepend(picture); };
+  };
+  if (book.picture) put(true, book.picture);
+  else if (!book.mine) bookPictures.then(found => { if (Object.hasOwn(found, book.id)) put(found[book.id][0], "data:image/webp;base64," + found[book.id][1]); }).catch(() => {});
+}
+// A book of one's own can be taken off the shelf again.
+function bookOnShelf(book) {
+  if (!book.mine) {
+    const place = element("div", "", "book-place");
+    place.append(bookCover(book), element("small", bookReason(book)));
+    return place;
+  }
+  const place = element("div", "", "my-book"), remove = button("删除", () => removeMyBook(book));
+  remove.setAttribute("aria-label", `${tr("删除")} · ${book.title}`);
+  place.append(bookCover(book), remove);
+  return place;
+}
+// The first look at the shelf: what was being read, where to begin, then one shelf for each subject.
+function bookShelves(openSubject) {
+  const all = [...myBooks, ...bookshelfBooks], shelf = (name, covers, more) => {
+    const part = element("section", "", "book-shelf"), head = element("div", "", "book-shelf-head"), row = element("div", "", "book-row");
+    head.append(element("h2", name));
+    if (more) head.append(button("看全部", more));
+    row.append(...covers);
+    part.append(head, row);
+    return part;
+  };
+  const withNote = (book, note, share) => {
+    const place = element("div", "", "book-place"), cover = bookCover(book);
+    place.append(cover);
+    if (share !== undefined) { const bar = element("progress"); bar.max = 1; bar.value = share; bar.setAttribute("aria-label", note); place.append(bar); }
+    place.append(element("small", note));
+    return place;
+  };
+  const reading = recentBooks().slice(0, 8), out = [];
+  if (reading.length) out.push(shelf(tr("继续看"), reading.map(book => {
+    const pages = book.size || 0, share = pages ? Math.min(1, (bookPlace(book) + 1) / pages) : undefined;
+    return withNote(book, pages ? `${Math.round(share * 100)}%` : `${tr("第几页")} ${bookPlace(book) + 1}`, share);
+  })));
+  const mine = book => Number(book.lang === appLanguage.slice(0, 2));
+  out.push(shelf(libraryText(bookSubjects.new), all.filter(book => book.category === "new").sort((a, b) => mine(b) - mine(a)).map(bookOnShelf)));
+  const find = element("details", "", "book-find"), places = element("div", "", "book-find-places");
+  places.append(...newBookPlaces.map(([name, address, ...note]) => { const line = element("div"); line.append(shelfLink(name, address), element("small", libraryText(note))); return line; }));
+  find.append(element("summary", tr("找今年出版的书")), element("p", tr("今年出版的书大多有版权，应用不能放全文。可以在这里免费借、下载或购买；没有加密的 EPUB 可以用「加入我的电子书」放进书架。")), places);
+  out.push(find);
+  out.push(shelf(tr("先看这几本"), bestBooks.map(id => bookOnShelf(all.find(book => book.id === id)))));
+  const order = ["mine", "business", "process", "world", "logic", "economics", "fiction", "easy", "philosophy", "poetry", "memoir", "economics", "speaking", ...Object.keys(bookSubjects)];
+  for (const key of new Set(order)) {
+    if (key === "new") continue;
+    const found = all.filter(book => book.category === key);
+    if (found.length) out.push(shelf(libraryText(bookSubjects[key]), found.map(bookOnShelf), found.length > 2 ? () => openSubject(key) : null));
+  }
+  return out;
+}
 const bookTitle = book => appLanguage === "zh-CN" ? book.zh : book.title;
 function bookCover(book) {
   const control = button("", () => openShelfBook(book), "bookshelf-cover");
   control.dataset.subject = book.category;
+  control.dataset.lang = book.lang;
+  control.classList.toggle("has-long-word", /[^\s\u3000-\u9fff-]{11,}/.test(bookTitle(book)));
+  putPicture(control, book);
   control.append(element("span", libraryText(bookSubjects[book.category]), "bookshelf-genre"),
-    element("strong", bookTitle(book)), element("span", [book.author, book.year].filter(Boolean).join(" · ")),
+    element("strong", bookTitle(book)), element("span", [book.author, book.category === "new" ? copyForLanguage(`${book.year} 年更新`, `updated ${book.year}`, `dikemas kini ${book.year}`) : book.year].filter(Boolean).join(" · ")),
     element("span", tr(book.lang === "zh" ? "中文原文" : "英文原文"), "bookshelf-cover-language"));
   return control;
 }
@@ -184,7 +256,7 @@ function showCareer([code, title, tasks]) {
     const list = element("div", "", "career-books");
     for (const book of reading.books) {
       const control = button("", () => openShelfBook(book));
-      control.append(element("strong", bookTitle(book)), element("span", [book.author, book.year].filter(Boolean).join(" · ")));
+      control.append(element("strong", bookTitle(book)), element("span", [book.author, book.category === "new" ? copyForLanguage(`${book.year} 年更新`, `updated ${book.year}`, `dikemas kini ${book.year}`) : book.year].filter(Boolean).join(" · ")));
       list.append(control);
     }
     panel.append(element("h3", tr("可以读的书")), list,

@@ -30,7 +30,11 @@ function advicePayload(date) {
     "Help me plan this day in English. Pick one priority and suggest a first action that fits within 25 minutes. Propose a realistic time block, include a buffer, and identify what can wait. Respect existing events and completed goals. Say when information is missing. The data below describes my plan.",
     "Bantu saya merancang hari ini dalam Bahasa Melayu. Pilih satu keutamaan dan cadangkan tindakan yang boleh dimulakan dalam 25 minit. Cadangkan slot yang munasabah, sediakan masa penampan dan nyatakan perkara yang boleh ditangguhkan. Hormati acara sedia ada dan matlamat siap. Nyatakan jika maklumat tidak mencukupi."
   );
-  const prompt = instructions + "\n\n" + JSON.stringify({
+  const reading = readingFor(date), book = reading ? "\n" + copyForLanguage(
+    `另外请留 ${reading.duration} 分钟读书，我想读：${reading.title.replace(/^读书：/, "")}。`,
+    `Also keep ${reading.duration} minutes for reading. Book: ${reading.title.replace(/^Read: /, "")}.`,
+    `Sediakan juga ${reading.duration} minit untuk membaca. Buku: ${reading.title.replace(/^Baca: /, "")}.`) : "";
+  const prompt = instructions + book + "\n\n" + JSON.stringify({
     [tr("日期")]: date,
     [tr("当天目标")]: goals,
     [tr("当天日程")]: schedule,

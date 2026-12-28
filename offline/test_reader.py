@@ -1,7 +1,9 @@
 """Verify translation, voices, word cards, excerpts, scripts and career reading."""
 import os
+import re
 from pathlib import Path
 import in_chinese
+from page_server import serve
 from playwright.sync_api import expect, sync_playwright
 
 SHOTS = os.getenv("READER_SHOTS")
@@ -53,9 +55,9 @@ def click_word(page, word):
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.getenv("CHROME", "/usr/bin/chromium"))
     page = browser.new_page(viewport={"width": 1000, "height": 850})
-    url = "http://localhost/OwnNoted.html"
-    page.route(url, lambda route: route.fulfill(path="dist/OwnNoted.html", content_type="text/html"))
-    page.context.set_offline(True)
+    url = serve()
+    # Nothing beyond this computer can be reached.
+    page.context.route(re.compile(r"^https?://(?!localhost)"), lambda route: route.abort())
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(url)
@@ -91,6 +93,55 @@ with sync_playwright() as playwright:
     assert page.evaluate("spoken.at(-1).rate") > 1.1
     page.click("#closeBookReader")
 
+    # Old prints read as flowing text: no line breaks inside a sentence, no note of who typed it, and chapters to jump to.
+    page.fill(".career-search input", "")
+    expect(page.locator(".book-shelf h2").first).to_have_text("继续看")
+    expect(page.locator(".book-shelf").first.locator(".bookshelf-cover").first).to_contain_text("论语")
+    assert page.locator(".book-shelf").nth(2).locator(".bookshelf-cover").count() == 16
+    # Books of today come first, with their own headings, source and licence.
+    newest = page.locator(".book-shelf").nth(1)
+    expect(newest.locator("h2")).to_have_text("最新的书")
+    expect(newest.locator(".bookshelf-cover")).to_have_count(8)
+    shot(page, "newest")
+    newest.locator(".bookshelf-cover").first.click()
+    expect(page.locator("#bookText .is-heading").first).to_have_text("AI 智能体简介与智能体应用场景")
+    expect(page.locator("#bookOriginal")).to_have_text("Microsoft · GitHub")
+    page.click("#bookContents")
+    page.locator(".book-contents button").last.click()
+    expect(page.locator("#bookText")).to_contain_text("Permission is hereby granted")
+    page.click("#closeBookReader")
+    page.locator(".book-find summary").click()
+    expect(page.locator(".book-find-places a")).to_have_count(7)
+    assert page.evaluate("bookshelfBooks.every(book => bookReason(book)) && bestBooks.every(id => bookshelfBooks.some(book => book.id === id))")
+    # Old editions lend their covers and plates; every picture opens.
+    expect(page.locator(".bookshelf-cover.has-cover").first).to_be_attached()
+    assert page.evaluate("bookPictures.then(found => Object.keys(found).length > 50 && Object.keys(found).every(id => bookshelfBooks.some(book => book.id === id)))")
+    page.wait_for_function("() => [...document.querySelectorAll('.has-cover img, .has-plate img')].length > 50")
+    page.locator(".book-shelf").filter(has=page.get_by_role("heading", name="诗词")).locator(".bookshelf-cover").first.click()
+    expect(page.locator("#bookText")).not_to_be_empty()
+    page.click("#closeBookReader")
+    open_book(page, "国富论")
+    expect(page.locator("#bookText")).to_contain_text("which it annually consumes, and which consist always")
+    expect(page.get_by_text("Produced by Colin Muir")).to_be_hidden()
+    page.click("#bookContents")
+    page.locator(".book-contents button", has_text="CHAPTER II.").first.click()
+    expect(page.locator("#bookPageNumber")).to_contain_text("7 / 626")
+    expect(page.locator("#bookText .is-heading").first).to_contain_text("CHAPTER II.")
+    page.click("#bookContents")
+    page.get_by_label("跳到第几页").fill("1")
+    page.keyboard.press("Enter")
+    expect(page.locator("#bookPageNumber")).to_contain_text("1 / 626")
+    page.click("#bookLarger")
+    assert page.evaluate("getComputedStyle(document.querySelector('#bookText .book-source')).fontSize") == "20px"
+    page.select_option("#bookPaper", "night")
+    assert page.evaluate("getComputedStyle(bookshelfReader).backgroundColor") == "rgb(20, 22, 27)"
+    shot(page, "night")
+    page.select_option("#bookPaper", "paper")
+    # Verse keeps its lines, and notes in square brackets for the printer go.
+    assert page.evaluate("flowingText('Twinkle, twinkle, little bat!\\nHow I wonder what you are at!', 'en', 70)").count("\n") == 1
+    assert page.evaluate("flowingText('[Illustration: A cat]\\n_One_ day--at last', 'en', 70)") == "One day—at last"
+    page.click("#closeBookReader")
+
     # Machine translation is stored, so a second visit does not translate again.
     open_book(page, "国富论")
     page.select_option("#bookView", "both")
@@ -122,7 +173,7 @@ with sync_playwright() as playwright:
     expect(page.locator("#bookTranslationStatus")).to_contain_text("机器翻译")
     assert page.evaluate("translated.length") == count
     page.select_option("#bookView", "both")
-    expect(page.locator(".book-source").first).to_be_visible()
+    expect(page.locator(".book-paragraph:not([hidden]) > .book-source").first).to_be_visible()
     expect(page.locator("#bookTranslationStatus")).to_contain_text("机器翻译")
 
     click_word(page, "necessaries")

@@ -59,13 +59,23 @@ with sync_playwright() as playwright:
     assert page.evaluate("JSON.stringify(state.items)") == before
 
     say("帮我安排明天")
-    assert "共2件" in say("确认")
+    assert "共3件" in say("确认")
     # The meeting is untouched, nothing overlaps, and the task keeps its text.
-    assert plans() == [["交电费", "09:00", 15], ["开会", "09:30", 60], ["写报告", "10:30", 60]], plans()
+    reading = page.evaluate("readingFor(addDays(iso(), 2)) && state.items.find(item => item.title.startsWith('读书')).title")
+    assert reading.startswith("读书：《") and page.evaluate("state.items.find(item => item.title.startsWith('读书')).body")
+    # One reading a day is enough.
+    assert page.evaluate("readingFor(meetingDay)") is None
+    assert plans() == [["交电费", "09:00", 15], ["开会", "09:30", 60], ["写报告", "10:30", 60], [reading, "19:30", 25]], plans()
     assert page.evaluate("state.items.find(item => item.id === 'a').body") == "第一章"
     assert "已撤销" in say("撤销")
     assert page.evaluate("JSON.stringify(state.items)") == before
 
+    # The book being read comes first, and one named task is planned alone.
+    page.evaluate("localStorage.setItem('OwnNoted.readingLast', JSON.stringify(['445']))")
+    assert "读书：《乌合之众》" in say("帮我安排明天")
+    assert "25 分钟" in page.locator("#jarvisPlan").inner_text()
+    assert "乌合之众" in page.evaluate("advicePayload(meetingDay).prompt")
+    say("不要")
     # A time changed by hand is checked before saving.
     say("明天找两个小时温习")
     field = page.locator("#jarvisPlan input")

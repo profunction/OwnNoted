@@ -1,7 +1,9 @@
 import os
+import re
 from pathlib import Path
 
 import in_chinese
+from page_server import serve
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -34,10 +36,10 @@ with sync_playwright() as p:
         page = browser.new_page(viewport={"width": 820, "height": 900})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    url = os.environ.get("TEST_URL", "http://localhost/OwnNoted.html")
+    url = os.environ.get("TEST_URL") or serve()
     if not cdp and "TEST_URL" not in os.environ:
-        page.route(url, lambda route: route.fulfill(path="dist/OwnNoted.html", content_type="text/html"))
-        page.context.set_offline(True)
+        # Nothing beyond this computer can be reached.
+        page.context.route(re.compile(r"^https?://(?!localhost)"), lambda route: route.abort())
     if cdp:
         page.locator('nav [data-view="0"]').click()
         page.locator('[data-layout="month"]').click()

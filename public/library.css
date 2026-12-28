@@ -482,18 +482,57 @@ main.notes-view.learning-view { width: 94%; max-width: 1200px; }
 .bookshelf-tools { margin-bottom: 16px; }
 .bookshelf-tools button[aria-pressed="true"] { background: #e8eeff; color: #314ca3; }
 .bookshelf-tools #openLearningArchive { margin-inline-start: auto; }
-.bookshelf-books { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 17px; }
-button.bookshelf-cover { position: relative; min-height: 200px; display: grid; align-content: start; gap: 9px;
-  text-align: start; padding: 21px 18px 17px 27px; border: 1px solid #ffffff35; border-inline-start: 9px solid #ffffff26;
-  border-radius: 8px 16px 16px 8px; background: #27427c; color: #fff; box-shadow: 0 7px 15px #253b702c; }
-.bookshelf-cover[data-subject="memoir"] { background: #315966; }
-.bookshelf-cover[data-subject="business"] { background: #5e4b72; }
-.bookshelf-cover[data-subject="speaking"] { background: #3b537f; }
-.bookshelf-cover[data-subject="fiction"] { background: #784a59; }
-.bookshelf-cover[data-subject="philosophy"] { background: #73573f; }
-.bookshelf-cover strong { font-family: Georgia,"Noto Serif CJK SC",serif; font-size: clamp(22px,2.2vw,29px); line-height:1.15; }
-.bookshelf-genre,.bookshelf-cover-language { font-size: 12px; }
-.bookshelf-cover-language { margin-top: 5px; color: #fffde7; }
+.bookshelf-books { display: grid; align-items: start; grid-template-columns: repeat(auto-fill,minmax(138px,1fr)); gap: 20px 16px; }
+/* Cloth covers with a gold rule; the Chinese classics carry the paper title slip of an old thread-bound book. */
+button.bookshelf-cover { --cloth: #27406f; position: relative; width: 100%; aspect-ratio: 3 / 4.25; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 18px 13px 14px 19px; border: 0; border-radius: 4px 9px 9px 4px; color: #fdf8ea; text-align: center; white-space: normal; overflow: hidden; overflow-wrap: anywhere;
+  background: linear-gradient(90deg, #0000004d 0 4px, #ffffff2e 5px 6px, #0000 11px), linear-gradient(135deg, #ffffff1f, #0000 45%, #00000038), var(--cloth);
+  box-shadow: 0 1px 2px #1b233c4d, 0 9px 18px #1b233c33; }
+button.bookshelf-cover::before { content: ""; position: absolute; inset: 8px 7px 8px 13px; border: 1px solid #e2c27fa6; outline: 1px solid #e2c27f4d; outline-offset: -4px; border-radius: 3px; pointer-events: none; }
+.bookshelf-cover:is([data-subject="memoir"], [data-subject="world"], [data-subject="care"], [data-subject="nature"]) { --cloth: #23544f; }
+.bookshelf-cover:is([data-subject="business"], [data-subject="service"], [data-subject="logic"]) { --cloth: #4b3560; }
+.bookshelf-cover:is([data-subject="fiction"], [data-subject="food"]) { --cloth: #6d2f40; }
+.bookshelf-cover:is([data-subject="philosophy"], [data-subject="trades"], [data-subject="process"]) { --cloth: #5c4330; }
+.bookshelf-cover:is([data-subject="easy"], [data-subject="arts"]) { --cloth: #8a4a2c; }
+.bookshelf-cover:is([data-subject="technical"], [data-subject="transport"], [data-subject="safety"]) { --cloth: #37454f; }
+.bookshelf-cover[data-subject="poetry"] { --cloth: #3d5a44; }
+.bookshelf-cover strong { margin: auto 0 !important; font-family: Georgia,"Noto Serif CJK SC","Songti SC",serif; font-size: 17px !important; line-height: 1.24; letter-spacing: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+.bookshelf-cover > span { font-size: 11px; line-height: 1.3; opacity: .92; }
+.bookshelf-genre { color: #edd6a0; }
+.bookshelf-cover[data-lang="zh"] { --cloth: #22405c; }
+.bookshelf-cover[data-lang="zh"]:not(.has-cover) strong { padding: 9px 7px; background: #f7efdb; color: #2a2118; border-radius: 1px; box-shadow: 0 0 0 1px #c9b78c, 0 1px 3px #0005; }
+:lang(zh-CN) .bookshelf-cover[data-lang="zh"]:not(.has-cover) strong { display: block; flex: none; box-sizing: content-box; width: 1em; line-height: 1.22; word-break: break-all; font-size: 17px !important; }
+/* A real old cover fills the book, with its name underneath; a plate from inside sits in a cream mount. */
+button.bookshelf-cover.has-cover { aspect-ratio: auto; justify-content: flex-start; gap: 4px; padding: 0 0 4px; overflow: visible; background: none; box-shadow: none; color: var(--ink); }
+button.bookshelf-cover.has-cover::before { inset: 0 0 auto; aspect-ratio: 3 / 4.25; border: 0; outline: 0; border-radius: 4px 9px 9px 4px; background: linear-gradient(90deg, #00000042 0 3px, #ffffff38 4px 5px, #0000 10px); }
+.bookshelf-cover.has-cover img { width: 100%; aspect-ratio: 3 / 4.25; object-fit: cover; border-radius: 4px 9px 9px 4px; box-shadow: 0 1px 2px #1b233c4d, 0 9px 18px #1b233c33; }
+.bookshelf-cover.has-cover strong { margin: 7px 0 0 !important; font-size: 14.5px !important; -webkit-line-clamp: 2; }
+.bookshelf-cover.has-cover > span { color: var(--muted); }
+.bookshelf-cover.has-cover > :is(.bookshelf-genre, .bookshelf-cover-language) { display: none; }
+.bookshelf-cover.has-plate img { width: 82%; height: 43%; object-fit: contain; padding: 4px; background: #f8f1df; border-radius: 2px; box-shadow: 0 0 0 1px #c9b78c, 0 2px 5px #0005; }
+.bookshelf-cover.has-plate strong { font-size: 14.5px !important; -webkit-line-clamp: 3; }
+.bookshelf-cover.has-plate > :is(.bookshelf-genre, .bookshelf-cover-language) { display: none; }
+.bookshelf-cover[data-subject="new"] { --cloth: linear-gradient(150deg, #2b5fd9, #1b2f6e 60%, #0f1b43); }
+.bookshelf-cover.bookshelf-cover[data-subject="new"][data-lang="zh"]:not(.has-cover) strong { display: -webkit-box; width: auto; padding: 0; background: none; box-shadow: none; color: inherit; word-break: normal; }
+.book-find { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; }
+.book-find summary { cursor: pointer; font-weight: 700; min-height: 28px; }
+.book-find-places { display: grid; gap: 10px; }
+.book-find-places > div { display: grid; gap: 2px; }
+.book-find-places small { color: var(--muted); }
+.bookshelf-shelves { display: grid; gap: 22px; }
+.book-shelf { min-width: 0; }
+.book-shelf-head { display: flex; align-items: center; justify-content: space-between; min-height: 40px; }
+.book-shelf-head h2 { margin: 0; font-size: 18px; }
+.book-shelf-head button { min-height: 38px; background: transparent; color: var(--accent, #435bb5); font-size: 13.5px; }
+.book-row { display: flex; align-items: flex-start; gap: 14px; overflow-x: auto; padding: 4px 4px 18px; scroll-snap-type: x proximity; }
+.book-row > * { flex: 0 0 132px; width: 132px; scroll-snap-align: start; }
+.book-place { display: grid; gap: 7px; align-content: start; }
+.book-place small { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.book-place progress { width: 100%; height: 5px; accent-color: #b8924a; }
+.book-contents { display: grid; }
+.book-contents button { display: flex; justify-content: space-between; gap: 12px; min-height: 46px; padding: 8px 6px; border-radius: 0; border-bottom: 1px solid var(--border); background: transparent; text-align: start; white-space: normal; font-size: 15px; }
+.book-contents button[aria-current] { color: #9a7432; font-weight: 700; }
+.book-contents small { color: var(--muted); }
 .bookshelf-sources { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; }
 .career-search { display: flex; gap: 8px; flex-wrap: wrap; }
 .career-search input { flex: 1 1 270px; min-width: 0; }
@@ -855,3 +894,23 @@ button.place-clear { width: 42px; min-height: 42px; padding: 0; border: 1px soli
 .flow-tools { display: flex; }
 .flow-tools button { width: 38px; min-height: 40px; padding: 0; background: transparent; }
 .flow-form .feature-links { margin-top: 10px; }
+/* The page of a book: flowing text on paper of one's choice. */
+#bookText .book-source, #bookText .book-translation { max-width: 38em; margin-inline: auto; font-size: 1em; text-wrap: pretty; }
+#bookText .book-translation { font-size: .94em; }
+#bookText .is-heading { text-align: center; font-weight: 700; font-size: 1.12em; margin: 1.3em 0 .5em; }
+#bookshelfReader[data-paper="paper"] { background: #faf4e6; color: #33291c; }
+#bookshelfReader[data-paper="white"] { background: #fff; color: #1c2434; }
+#bookshelfReader[data-paper="night"] { background: #14161b; color: #c9c4b8; }
+#bookshelfReader[data-paper] :is(#bookText, #bookText p.book-source, #bookshelfReaderTitle) { color: inherit; }
+#bookshelfReader[data-paper] :is(.book-reader-voice, .book-reader-footer, .book-reader-heading) button { background: transparent; color: inherit; }
+#bookshelfReader[data-paper] .book-reader-voice select { background: transparent; color: inherit; }
+#bookshelfReader[data-paper] .book-reader-voice option { background: #fff; color: #1c2434; }
+#bookshelfReader:is([data-paper="paper"], [data-paper="white"]) .book-translation { color: #315966; }
+#bookshelfReader:is([data-paper="paper"], [data-paper="white"]) .book-paragraph.is-read { background: #f8e3a3; }
+#bookshelfReader:is([data-paper="paper"], [data-paper="white"]) #bookAuthor { color: #66604f; }
+#bookshelfReader[data-paper="night"] .book-translation { color: #9fc0cb; }
+#bookshelfReader[data-paper="night"] .book-paragraph.is-read { background: #433b20; }
+#bookshelfReader[data-paper="night"] #bookAuthor { color: #9a9588; }
+#bookshelfReader[data-paper="night"] .book-reader-footer a { color: #a9bdf5; }
+#wordPanel { background: var(--sheet, #fff); color: var(--ink); }
+.bookshelf-cover.has-long-word strong { font-size: 13.5px !important; }

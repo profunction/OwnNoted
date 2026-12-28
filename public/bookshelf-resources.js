@@ -25,15 +25,20 @@ const marketLinks = {
   MY: [["马来西亚热卖榜", "https://findniche.com/tiktok/trending-products-my"], ["马来西亚店铺榜", "https://findniche.com/tiktok/top-sellers-my"], ["热门标签和音乐", "https://ads.tiktok.com/creative/creativeCenter/trends"]],
   SG: [["新加坡热卖榜", "https://findniche.com/tiktok/trending-products-sg"], ["热门标签和音乐", "https://ads.tiktok.com/creative/creativeCenter/trends"]],
 };
+// Where books of this year can be borrowed, read or bought.
+const newBookPlaces = [
+  ["NLB Mobile", "https://www.nlb.gov.sg/main/services/faqs/NLB-Mobile/get-started-with-libby", "新加坡国家图书馆，会员免费借电子书", "Singapore's National Library: members borrow e-books free", "Perpustakaan Negara Singapura: ahli pinjam e-buku percuma"],
+  ["Perpustakaan Negara Malaysia", "https://www.pnm.gov.my/", "马来西亚国家图书馆，会员免费借电子书", "Malaysia's National Library: members borrow e-books free", "Perpustakaan Negara Malaysia: ahli pinjam e-buku percuma"],
+  ["MIT Press Open Access", "https://mitpress.mit.edu/open-access-at-mit-press/books/", "麻省理工出版社免费公开的书", "Books that MIT Press opens for free", "Buku percuma daripada MIT Press"],
+  ["OAPEN", "https://library.oapen.org/", "可合法免费下载的学术新书", "New academic books, free and legal to download", "Buku akademik baharu, percuma dan sah"],
+  ["Standard Ebooks", "https://standardebooks.org/ebooks", "排版精美的公版书，可下载 EPUB", "Beautifully set public-domain books as EPUB", "Buku domain awam yang disusun cantik"],
+  ["OpenStax", "https://openstax.org/subjects/business", "现代商业教科书，免费看", "Modern business textbooks, free to read", "Buku teks perniagaan moden, percuma"],
+  ["Google Play Books", "https://play.google.com/store/books", "买今年的畅销书", "Buy this year's best sellers", "Beli buku terlaris tahun ini"],
+];
+const newBookSources = ["https://github.com/microsoft/ai-agents-for-beginners", "https://github.com/microsoft/generative-ai-for-beginners", "https://github.com/dair-ai/Prompt-Engineering-Guide", "https://github.com/github/opensource.guide"];
 const gutenbergUrl = id => `https://www.gutenberg.org/ebooks/${id}`;
 if (typeof module === "object" && module.exports) {
-  const bookIds = [
-    "3300", "148", "8581", "16317", "1342", "23839", "7337", "23864", "23950", "23962", "23863", "24264",
-    "2680", "1661", "4507", "1232", "25598", "6435", "35066", "31073", "41510", "43663", "72479", "15327",
-    "59791", "2449", "17307", "474", "12439", "71184", "64754", "53974", "24841", "10865", "51658", "40468",
-    "67166", "44604", "38384", "6935", "70226", "25269", "56344", "34030", "53854", "64281", "28058",
-    "39318", "55474", "21534", "31605", "66331", "59863", "52850", "46435", "26440", "20866", "31105",
-    "63013", "16744", "51813", "18680", "53447", "45287", "19133", "46206", "67569",
-  ];
-  module.exports = new Set([...Object.values(bookshelfResources), ...Object.values(marketLinks).flat().map(([, address]) => address), ...bookIds.map(gutenbergUrl)]);
+  const shelf = require("node:fs").readFileSync(require("node:path").join(__dirname, "bookshelf-books.js"), "utf8");
+  const bookIds = [...shelf.matchAll(/"id": "(\d+)"/g)].map(found => found[1]);
+  module.exports = new Set([...Object.values(bookshelfResources), ...newBookPlaces.map(place => place[1]), ...newBookSources, ...Object.values(marketLinks).flat().map(([, address]) => address), ...bookIds.map(gutenbergUrl)]);
 }

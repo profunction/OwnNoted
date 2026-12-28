@@ -55,18 +55,25 @@ def gutenberg(source, number, repository=None):
     except UnicodeDecodeError:
         text = raw.decode("cp1252", errors="replace")
     text = text.replace("\r\n", "\n").replace("\r", "\n")
+    # Characters the transcriber could not type show as an empty square.
+    text = re.sub("\ufffd+|[\ue000-\uf8ff]", "□", text)
     if "This is a COPYRIGHTED Project Gutenberg" in text:
         raise ValueError(f"{number} is under copyright")
     start = re.search(r"\*\*\* ?START OF.*?\*\*\*", text, re.S)
     text = text[start.end() if start else 0:]
-    end = re.search(r"\*\*\* ?END OF|^End of (the |this )?Project Gutenberg", text, re.M)
-    return text[:end.start()].strip()
+    old = None if start else re.search(r"\*END ?\*?\s*THE SMALL PRINT![^\n]*", text)
+    text = text[old.end() if old else 0:]
+    end = re.search(r"\*\*\* ?END OF|^End of ([Tt]he |this )?Project Gutenberg", text, re.M)
+    return text[:end.start() if end else len(text)].strip()
 
 
 def paragraphs(text, language):
     text = re.sub(r"\n[ \t]+\n", "\n\n", text)
     if language == "en":
         return [part.rstrip() for part in re.split(r"\n{2,}", text) if part.strip()]
+    spaced = r"(?<=[\u3000-\u9fff\uff00-\uffef]) (?=[\u3000-\u9fff\uff00-\uffef])"
+    if len(re.findall(spaced, text)) > len(text) / 5:
+        text = re.sub(spaced, "", text)
     result = []
     for part in re.split(r"\n\s*\n", text):
         # A new indented line starts a paragraph; other line breaks are typesetting.
@@ -225,7 +232,7 @@ def main():
     books = [book for book in existing() if book["id"] not in added]
     for book in catalog:
         parts = paragraphs(gutenberg(source, book["id"]), book["lang"])
-        while book["id"] in trimmed and re.match(r"\s*(?:Produced|Transcribed|E-text|This file was) ", parts[0]):
+        while book["id"] in trimmed and re.match(r"\s*(?:-+$|Produced|Transcribed|E-text|This file was|This etext was|Scanned|<o:>|Emily Ratliff) ?", parts[0]):
             parts.pop(0)
         books.append({**book, "pages": paginate(parts)})
     by_id = {book["id"]: book for book in books}

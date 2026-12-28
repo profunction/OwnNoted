@@ -13,13 +13,14 @@ shots = os.getenv("READER_SHOTS")
 wanted = sys.argv[1:] or ["notes", "books"]
 
 
-def epub(name, chapters):
+def epub(name, chapters, cover=None):
     box = io.BytesIO()
     with zipfile.ZipFile(box, "w") as z:
         z.writestr("META-INF/container.xml", '<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OPS/book.opf"/></rootfiles></container>')
         items = "".join(f'<item id="c{i}" href="text/c%20{i}.xhtml" media-type="application/xhtml+xml"/>' for i in range(len(chapters)))
         spine = "".join(f'<itemref idref="c{i}"/>' for i in range(len(chapters)))
-        z.writestr("OPS/book.opf", f'<package xmlns="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/"><metadata><dc:title>{name}</dc:title><dc:creator>测试作者</dc:creator></metadata><manifest>{items}</manifest><spine>{spine}</spine></package>')
+        z.writestr("OPS/book.opf", f'<package xmlns="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/"><metadata><dc:title>{name}</dc:title><dc:creator>测试作者</dc:creator><meta name="cover" content="pic"/></metadata><manifest><item id="pic" href="cover.png" media-type="image/png"/>{items}</manifest><spine>{spine}</spine></package>')
+        if cover: z.writestr("OPS/cover.png", cover)
         for i, text in enumerate(chapters):
             z.writestr(f"OPS/text/c {i}.xhtml", f'<html xmlns="http://www.w3.org/1999/xhtml"><body><h1>第{i + 1}章</h1><p>{text}</p><script>window.bad = 1</script><img src="x" onerror="window.bad = 1"/></body></html>')
     return box.getvalue()
@@ -112,9 +113,10 @@ with sync_playwright() as playwright:
     if "books" in wanted:
         page.evaluate("show(11)")
         with page.expect_file_chooser() as chooser: page.get_by_role("button", name="＋ 加入我的电子书").click()
-        chooser.value.set_files({"name": "a.epub", "mimeType": "application/epub+zip", "buffer": epub("我的小说", ["春天来了，花开了。" * 300, "结局。"])})
+        chooser.value.set_files({"name": "a.epub", "mimeType": "application/epub+zip", "buffer": epub("我的小说", ["春天来了，花开了。" * 300, "结局。"], page.screenshot())})
         book = page.locator(".my-book")
         expect(book).to_have_count(1)
+        expect(book.locator(".has-cover img")).to_have_count(1)
         shot("my-books")
         book.locator(".bookshelf-cover").click()
         expect(page.locator("#bookText")).to_contain_text("春天来了")
@@ -140,7 +142,7 @@ with sync_playwright() as playwright:
         chooser.value.set_files({"name": "旧书.txt", "mimeType": "text/plain", "buffer": "第一章\r\n从前有座山。".encode("gb18030")})
         expect(book).to_have_count(1)
         page.evaluate("openShelfBook(bookshelfBooks.find(book => book.id === 'poems-tang'))")
-        expect(page.locator("#bookPageNumber")).to_have_text("1 / 366")
+        expect(page.locator("#bookPageNumber")).to_contain_text("1 / 366")
         shot("poem")
         assert page.locator("#bookOriginal").get_attribute("href") == "https://github.com/chinese-poetry/chinese-poetry"
         page.evaluate("bookshelfReader.close()")

@@ -82,6 +82,37 @@ function placeTasks(date, tasks, part) {
   }
   return { date, placed: placed.sort((a, b) => a.minute - b.minute), left };
 }
+// A day plan also keeps 25 minutes for a book: the one being read, or another suggestion each day.
+const READING_MINUTES = 25;
+function bookForDay(date) {
+  const reading = recentBooks().find(book => bookPlace(book) + 1 < (book.size || Infinity));
+  if (reading) return reading;
+  const own = bestBooks.map(id => bookshelfBooks.find(book => book.id === id));
+  return own[Math.floor(dayStart(date) / 864e5) % own.length];
+}
+function readingFor(date) {
+  if (state.items.some(item => item.date === date && /读书|阅读|看书|\bread(?:ing)?\b|membaca/i.test(item.title))) return null;
+  const book = bookForDay(date);
+  return { title: copyForLanguage(`读书：《${bookTitle(book)}》`, `Read: ${bookTitle(book)}`, `Baca: ${bookTitle(book)}`), duration: READING_MINUTES,
+    body: book.mine ? "" : bookReason(book) };
+}
+function addReading(plan, part) {
+  const reading = readingFor(plan.date);
+  if (!reading || plan.placed.some(task => /读书|阅读|看书|\bread(?:ing)?\b|membaca/i.test(task.title))) return;
+  const taken = plan.placed.map(task => [task.minute, task.minute + task.duration]);
+  // The evening suits a book best, otherwise the last free place of the day.
+  const starts = freeSlots(plan.date, part).flatMap(([start, end]) => {
+    const list = [];
+    for (let minute = start; minute + READING_MINUTES <= end; minute += 15) {
+      if (!taken.some(([from, to]) => minute < to && from < minute + READING_MINUTES)) list.push(minute);
+    }
+    return list;
+  });
+  const minute = starts.find(start => start >= 1170) ?? starts.at(-1);
+  if (minute === undefined) return;
+  plan.placed.push({ ...reading, minute });
+  plan.placed.sort((a, b) => a.minute - b.minute);
+}
 function openTasks(date) {
   const planned = new Set(state.items.filter(item => item.date === date && item.time).map(item => item.title));
   const goals = readGoals(state, date).filter(goal => goal.title && !goal.done && !goal.time && !planned.has(goal.title))
@@ -109,6 +140,9 @@ function draftPlan(plan) {
     if (!best || result.placed.length > best.placed.length) best = result;
     if (result.placed.length && !result.left.length) break;
   }
+  const nothing = !best.placed.length && !best.left.length;
+  // Asking for one task gets that task alone.
+  if (whole || plan.tasks.length > 1) addReading(best, plan.part);
   if (!best.placed.length && !best.left.length) {
     return jarvisSay("还没有待办可以排。请告诉我要做什么，例如：写报告、买菜、运动，帮我安排时间。", "There are no tasks to plan yet. Tell me what to do, such as: find time to write the report.");
   }
@@ -118,6 +152,7 @@ function draftPlan(plan) {
   const spoken = best.placed.slice(0, 6).map(task => jarvisSay(`${jarvisTime(hhmm(task.minute))}，${task.title}`, `${hhmm(task.minute)}, ${task.title}`)).join(jarvisSay("；", "; "));
   return jarvisSay(`${jarvisDay(best.date)}可以这样排：${spoken}。`, `Here is a plan for ${jarvisDay(best.date)}: ${spoken}.`) +
     (best.left.length ? jarvisSay(`还有${best.left.length}件排不下，会留在原来的地方。`, ` ${best.left.length} did not fit and stay where they are.`) : "") +
+    (nothing ? jarvisSay("你还没有写待办，所以先留了读书的时间。", " You have no tasks yet, so this keeps time for reading.") : "") +
     jarvisSay("要保存请说「确认」，时间也可以自己改。", " Say confirm to save it, or change the times first.");
 }
 function dropDraft() {
@@ -177,7 +212,7 @@ async function saveDraft() {
       // A task that was finished or deleted in the meantime is left alone.
       if (task.id && index < 0) continue;
       const id = task.id || crypto.randomUUID(), before = index < 0 ? null : data.items[index];
-      const after = before ? { ...before, ...slot } : { id, body: "", created: Date.now(), folder: "", done: "", photos: [], project: "", title: task.title, ...slot };
+      const after = before ? { ...before, ...slot } : { id, body: task.body || "", created: Date.now(), folder: "", done: "", photos: [], project: "", title: task.title, ...slot };
       if (before) data.items[index] = after; else data.items.unshift(after);
       done.push({ id, before, after: JSON.stringify(after) });
     }

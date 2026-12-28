@@ -1,9 +1,9 @@
 const bookshelfReader = $("bookshelfReader");
 const bookVoice = window.speechSynthesis;
 const neuralVoice = "ownnoted-neural";
-const readerPreferences = { view: "original", script: "simplified", rate: "1", zh: "", en: "" };
+const readerPreferences = { view: "original", script: "simplified", rate: "1", zh: "", en: "", size: 18, paper: "paper" };
 try { Object.assign(readerPreferences, JSON.parse(localStorage.getItem("OwnNoted.reader"))); } catch {}
-let currentBook, bookPages = [], bookPage = 0, bookParagraphs = [];
+let currentBook, bookPages = [], bookPage = 0, bookWidth = 0, bookParagraphs = [];
 let openingRun = 0, translationRun = 0, readingRun = 0, stopNeural = () => {};
 let chosenWord, chosenPassage = "";
 
@@ -39,14 +39,57 @@ async function openShelfBook(book) {
   if (run !== openingRun) return;
   currentBook = book;
   bookPages = pages;
+  bookWidth = lineWidths(pages);
   try { bookPage = Math.max(0, Math.min(pages.length - 1, Number(localStorage.getItem(`OwnNoted.reading.${book.id}`)) || 0)); }
   catch { bookPage = 0; }
   $("bookView").value = readerPreferences.view;
   $("bookScript").value = readerPreferences.script;
   $("bookRate").value = readerPreferences.rate;
+  dressBook();
   if (!bookshelfReader.open) bookshelfReader.showModal();
   showBookPage();
 }
+
+// The books that were opened last, newest first.
+function recentBooks() {
+  let ids = [];
+  try { ids = JSON.parse(localStorage.getItem("OwnNoted.readingLast")) || []; } catch {}
+  return [...myBooks, ...bookshelfBooks].filter(book => ids.includes(book.id)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+}
+const bookPlace = book => { try { return Number(localStorage.getItem(`OwnNoted.reading.${book.id}`)) || 0; } catch { return 0; } };
+function rememberBook() {
+  try {
+    localStorage.setItem(`OwnNoted.reading.${currentBook.id}`, String(bookPage));
+    const ids = JSON.parse(localStorage.getItem("OwnNoted.readingLast")) || [];
+    localStorage.setItem("OwnNoted.readingLast", JSON.stringify([currentBook.id, ...ids.filter(id => id !== currentBook.id)].slice(0, 12)));
+  } catch {}
+}
+function dressBook() {
+  bookshelfReader.dataset.paper = $("bookPaper").value = readerPreferences.paper;
+  $("bookText").style.fontSize = `${readerPreferences.size}px`;
+  $("bookSmaller").disabled = readerPreferences.size <= 14;
+  $("bookLarger").disabled = readerPreferences.size >= 30;
+}
+$("bookSmaller").onclick = () => { saveReaderPreference("size", Math.max(14, readerPreferences.size - 2)); dressBook(); };
+$("bookLarger").onclick = () => { saveReaderPreference("size", Math.min(30, readerPreferences.size + 2)); dressBook(); };
+$("bookPaper").onchange = () => { saveReaderPreference("paper", $("bookPaper").value); dressBook(); };
+$("bookContents").onclick = () => {
+  const chapters = bookChapters(bookPages, currentBook.lang), list = element("div", "", "book-contents");
+  const here = chapters.findLastIndex(entry => entry.page <= bookPage);
+  const go = (page, place) => { libraryDialog.close(); bookPage = page; showBookPage(); bookParagraphs[place]?.block.scrollIntoView({ block: "start" }); };
+  list.append(...chapters.slice(0, 400).map((entry, at) => {
+    const line = button("", () => go(entry.page, entry.place));
+    line.append(element("span", currentBook.lang === "zh" ? showChinese(entry.name) : entry.name), element("small", String(entry.page + 1)));
+    if (at === here) line.setAttribute("aria-current", "true");
+    return line;
+  }));
+  const jump = element("label", tr("跳到第几页")), number = element("input");
+  Object.assign(number, { type: "number", min: 1, max: bookPages.length, value: bookPage + 1 });
+  number.onchange = () => { if (number.value) go(Math.max(1, Math.min(bookPages.length, Math.round(Number(number.value)))) - 1, 0); };
+  jump.append(number);
+  dialogContent("目录", jump, chapters.length ? list : element("p", tr("这本书没有章节名，可以直接跳页。")));
+  list.querySelector("[aria-current]")?.scrollIntoView({ block: "center" });
+};
 
 function showBookPage() {
   stopShelfReading();
@@ -54,12 +97,14 @@ function showBookPage() {
   $("bookshelfReaderTitle").textContent = bookTitle(currentBook);
   $("bookAuthor").textContent = currentBook.author;
   $("bookOriginal").hidden = Boolean(currentBook.mine);
-  $("bookOriginal").textContent = currentBook.source ? "chinese-poetry" : "Project Gutenberg";
+  $("bookOriginal").textContent = currentBook.source ? currentBook.sourceName || "chinese-poetry" : "Project Gutenberg";
   $("bookOriginal").href = currentBook.source || gutenbergUrl(currentBook.id);
-  bookParagraphs = splitParagraphs(bookPages[bookPage]).map(source => ({ source, translation: "", pairs: null }));
+  bookParagraphs = splitParagraphs(bookPages[bookPage]).map(text => ({ source: flowingText(text, currentBook.lang, bookWidth), heading: isHeading(text.trim(), currentBook.lang), translation: "", pairs: null }));
   const content = $("bookText");
   content.replaceChildren(...bookParagraphs.map(entry => {
-    const block = element("div", "", "book-paragraph");
+    const block = element("div", "", entry.heading ? "book-paragraph is-heading" : "book-paragraph");
+    // Who typed the text in is told at Project Gutenberg, which every book links to.
+    block.hidden = !entry.source || bookPage === 0 && /^(?:Produced|Transcribed|Scanned|This etext was produced|E-?text prepared|This e-?text was) by\b/i.test(entry.source);
     entry.original = element("p", "", "book-source");
     entry.original.lang = currentBook.lang;
     entry.translated = element("p", "", "book-translation");
@@ -70,10 +115,10 @@ function showBookPage() {
     return block;
   }));
   content.scrollTop = 0;
-  $("bookPageNumber").textContent = `${bookPage + 1} / ${bookPages.length}`;
+  $("bookPageNumber").textContent = `${bookPage + 1} / ${bookPages.length} · ${Math.round((bookPage + 1) / bookPages.length * 100)}%`;
   $("previousBookPage").disabled = bookPage === 0;
   $("nextBookPage").disabled = bookPage === bookPages.length - 1;
-  try { localStorage.setItem(`OwnNoted.reading.${currentBook.id}`, String(bookPage)); } catch {}
+  rememberBook();
   drawBookText();
   listBookVoices();
   translateBookPage();
@@ -112,7 +157,7 @@ function drawBookText() {
 $("previousBookPage").onclick = () => { bookPage--; showBookPage(); };
 $("nextBookPage").onclick = () => { bookPage++; showBookPage(); };
 $("closeBookReader").onclick = () => bookshelfReader.close();
-bookshelfReader.onclose = () => { openingRun++; translationRun++; stopShelfReading(); closeWordPanel(); };
+bookshelfReader.onclose = () => { if (view === 11 && bookshelfPage === "books" && !bookQuery && !bookSubject) renderBookshelf(); openingRun++; translationRun++; stopShelfReading(); closeWordPanel(); };
 $("bookView").onchange = () => {
   saveReaderPreference("view", $("bookView").value);
   stopShelfReading();
@@ -210,6 +255,8 @@ async function translateBookPage() {
       const key = `${engine}:${book.id}:${page}:${index}${lines ? ":lines" : ""}`;
       let result = await savedTranslation(key);
       if (!active()) return;
+      // Sentences that were cut in another way are translated again.
+      if (lines && result.length !== entry.pairs.length) result = "";
       if (!result) {
         if (!translate) {
           status.textContent = tr("正在准备翻译…");

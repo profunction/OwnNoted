@@ -50,7 +50,22 @@ async function readEpub(file) {
       .filter(node => !node.querySelector("h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,td,div")).map(node => node.textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
     pages.push(...bookPagesFrom(parts.length ? parts : [chapter.body.textContent.replace(/\s+/g, " ").trim()].filter(Boolean)));
   }
-  return { title: all(info, "title")[0]?.textContent.trim(), author: all(info, "creator")[0]?.textContent.trim(), pages };
+  // The cover inside the file, made small.
+  let picture;
+  try {
+    const items = all(info, "item"), named = all(info, "meta").find(entry => entry.getAttribute("name") === "cover")?.getAttribute("content");
+    const cover = items.find(entry => /\bcover-image\b/.test(entry.getAttribute("properties"))) || items.find(entry => named && entry.getAttribute("id") === named);
+    if (/^image\/(?:jpeg|png|webp|gif)$/.test(cover?.getAttribute("media-type"))) {
+      const data = await zip.file(decodeURIComponent(new URL(cover.getAttribute("href"), "https://book/" + folder).pathname.slice(1))).async("arraybuffer");
+      const image = await createImageBitmap(new Blob([data], { type: cover.getAttribute("media-type") })), canvas = element("canvas"), scale = Math.min(1, 260 / image.width, 380 / image.height);
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+      image.close();
+      picture = canvas.toDataURL("image/jpeg", .8);
+    }
+  } catch (error) { console.error("This book has no readable cover", error); }
+  return { picture, title: all(info, "title")[0]?.textContent.trim(), author: all(info, "creator")[0]?.textContent.trim(), pages };
 }
 async function textOf(file) {
   const bytes = await file.arrayBuffer();
@@ -67,7 +82,7 @@ function addMyBook(status) {
       if (!book.pages.length) throw Error("Empty");
       const title = (book.title || file.name.replace(/\.[^.]+$/, "")).slice(0, 200), sample = book.pages.slice(0, 20).join("");
       const lang = (sample.match(/\p{Script=Han}/gu) || []).length > sample.length * .2 ? "zh" : "en", id = "mine-" + crypto.randomUUID();
-      await inMyBooks("readwrite", (about, pages) => { about.put({ id, title, zh: title, author: book.author || "", lang, year: "" }); pages.put(book.pages, id); });
+      await inMyBooks("readwrite", (about, pages) => { about.put({ id, title, zh: title, author: book.author || "", lang, year: "", picture: book.picture }); pages.put(book.pages, id); });
       await readMyBooks();
       renderBookshelf();
     } catch (error) {
