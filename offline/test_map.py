@@ -163,6 +163,18 @@ with sync_playwright() as playwright:
         page.evaluate("fetch('https://example.com').then(() => { window.leak = true; }, () => { window.leak = false; })")
         page.wait_for_function("() => window.leak === false")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    # Closed and opened again at once: one window's end is not taken for the other's.
+    page.evaluate("""async () => {
+      document.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
+      await new Promise(done => setTimeout(done, 100));
+      window.ends = [];
+      pickPlace(null).then(() => ends.push(1)); placeDialog.close();
+      pickPlace(null).then(() => ends.push(2));
+      await new Promise(done => setTimeout(done, 1500));
+    }""")
+    assert page.evaluate("[ends.join(), placeDialog.open, Boolean(placeDialog.querySelector('.maplibregl-canvas'))]") == ["1", True, True]
+    page.evaluate("placeDialog.close(); placeDialog.showModal(); placeDialog.close()")
+    page.wait_for_function("() => ends.join() === '1,2'")
     assert not errors, errors
     browser.close()
 print("Map, position, places and directions OK")

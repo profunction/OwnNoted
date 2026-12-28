@@ -79,6 +79,13 @@ async function makeMap(box, trouble) {
   });
   return map;
 }
+// A map can be taken down only once. The graphics part may also have failed on its own before.
+const droppedMaps = new WeakSet();
+function dropMap(map) {
+  if (!map || droppedMaps.has(map)) return;
+  droppedMaps.add(map);
+  try { map.remove(); } catch (error) { console.warn("Map:", error.message); }
+}
 function mapTrouble(retry) {
   const box = element("div", "", "map-trouble");
   box.setAttribute("role", "status");
@@ -132,7 +139,7 @@ function renderMap() {
   document.body.classList.toggle("map-open", view === 14);
   if (view !== 14) {
     stopFollowing();
-    mapShown?.map?.remove();
+    dropMap(mapShown?.map);
     mapShown = null; mapPins = [];
     return mapPage.replaceChildren();
   }
@@ -148,14 +155,14 @@ function buildMapPage() {
   here.note.setAttribute("role", "status");
   here.note.hidden = true;
   const start = () => {
-    const box = element("div", "", "map-box"), trouble = mapTrouble(() => { here.map?.remove(); here.map = here.me = null; mapPins = []; start(); });
+    const box = element("div", "", "map-box"), trouble = mapTrouble(() => { dropMap(here.map); here.map = here.me = null; mapPins = []; start(); });
     const me = button("我的位置", followMe, "map-locate");
     me.prepend(workspaceIcon("locate"));
     here.locate = me;
     here.frame.replaceChildren(box, trouble, me);
     makeMap(box, trouble).then(map => {
       if (!map) return;
-      if (mapShown !== here) return map.remove();
+      if (mapShown !== here) return dropMap(map);
       here.map = map;
       drawMapPlaces(true);
     }).catch(error => { console.warn("Map:", error.message); trouble.hidden = false; });
@@ -311,7 +318,12 @@ function placeField(value, changed = () => {}) {
   return field;
 }
 // The map with a mark in its middle: search, use the phone's position, or move the map. Resolves to a place or null.
+// Closing is reported a moment later. If the window was opened again by then, the report is about the one before.
+let placeFinish = null;
+placeDialog.onclose = () => { if (!placeDialog.open) placeFinish?.(); };
 function pickPlace(now) {
+  if (placeDialog.open) return Promise.resolve(null);
+  placeFinish?.();
   return new Promise(resolve => {
     let map = null, answer = null, me = null;
     const head = element("div", "", "map-pick-head"), frame = element("div", "", "map-frame map-pick"), name = document.createElement("input"), note = element("p", "", "money-hint"), use = button("用这里", () => {
@@ -326,7 +338,7 @@ function pickPlace(now) {
     name.oninput = () => { typed = Boolean(name.value); };
     const move = place => { map?.jumpTo({ center: [place.lon, place.lat], zoom: Math.max(16, map.getZoom()) }); if (place.name) { name.value = place.name; typed = true; } };
     const start = () => {
-      const box = element("div", "", "map-box"), trouble = mapTrouble(() => { map?.remove(); map = me = null; start(); }), mark = element("div", "📍", "map-middle");
+      const box = element("div", "", "map-box"), trouble = mapTrouble(() => { dropMap(map); map = me = null; start(); }), mark = element("div", "📍", "map-middle");
       const mine = button("我的位置", async () => {
         note.textContent = tr("正在找你的位置…");
         try {
@@ -347,7 +359,7 @@ function pickPlace(now) {
       use.disabled = true;
       makeMap(box, trouble).then(made => {
         if (!made) return;
-        if (!placeDialog.open) return made.remove();
+        if (!placeDialog.open) return dropMap(made);
         map = made;
         use.disabled = false;
         if (goodPlace(now)) move(now);
@@ -359,7 +371,7 @@ function pickPlace(now) {
     for (const place of (state.places || []).slice(0, 12)) saved.append(button(`${place.icon || "⭐"} ${place.name}`, () => { answer = { name: place.name, lat: place.lat, lon: place.lon }; placeDialog.close(); }));
     saved.hidden = !saved.children.length;
     placeDialog.replaceChildren(head, saved, search, frame, note, moneyField("地点名称", name), use);
-    placeDialog.onclose = () => { map?.remove(); placeDialog.replaceChildren(); resolve(answer); };
+    placeFinish = () => { placeFinish = null; dropMap(map); map = null; placeDialog.replaceChildren(); resolve(answer); };
     placeDialog.showModal();
     if (mapUsed) start(); else { search.hidden = true; use.disabled = true; frame.append(askForMap(() => { search.hidden = false; start(); })); }
   });
