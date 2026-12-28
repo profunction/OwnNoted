@@ -123,6 +123,8 @@ OwnNoted 0.5.8 桌面版适用于 macOS 13 及以上。Apple Silicon 选择 arm6
 
 首页和侧栏采用 Lucide 0.468.0 图标，工作区使用 MiniSearch 7.1.2 本地索引搜索笔记、项目、目标和复习卡。支持标题排序、前缀、英文轻微拼写错误和中文正文子串。两项依赖均随应用和离线 HTML 打包。 [Lucide](https://github.com/lucide-icons/lucide) · [MiniSearch](https://github.com/lucaong/minisearch)
 
+点子图里的「自己改」使用 Mind Elixir 6.0.4（MIT）。[Mind Elixir](https://github.com/SSShooter/mind-elixir-core)
+
 资源库包括发现、模板、助手、顾问、技能和连接。12 个模板可按工作、学习和生活筛选。自建助手保存名称与提问草稿，启动后可以继续修改问题。对话会存进同一份工作区，可以直接帮你找模板。
 
 从笔记点「AI 助手」，可总结、解释、翻译、生成复习题或整理会议纪要。结果可以保存成新笔记，复习题可先编辑再加入 FSRS。图文课和每日教程提供「请 AI 辅导这节课」，会把课题和练习放进可编辑的对话草稿。Windows 用 Ollama 处理问题，开发服务器用 llama.cpp。只附上明确选择的笔记。单文件 HTML 可先预览提示词和附带的资料，再复制到 ChatGPT 或 DeepSeek 手动发送。

@@ -1,12 +1,14 @@
 package com.profunction.ownnoted;
 
-import android.provider.Settings;
-import android.content.ActivityNotFoundException;
-import android.content.Intent;
 import android.appwidget.AppWidgetManager;
+import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
-import android.os.Bundle;
+import android.content.Intent;
 import android.media.AudioManager;
+import android.os.Bundle;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
+import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
@@ -105,6 +107,16 @@ class PhoneBridge {
     }
 
     /** With the media sound at zero an answer would be read to nobody. */
+    @JavascriptInterface
+    public boolean sideways() {
+        return MainActivity.sideways(app);
+    }
+
+    @JavascriptInterface
+    public void turn(boolean sideways) {
+        onScreen(() -> app.turn(sideways));
+    }
+
     @JavascriptInterface
     public boolean soundOff() {
         return app.getSystemService(AudioManager.class).getStreamVolume(AudioManager.STREAM_MUSIC) == 0;
@@ -288,6 +300,21 @@ class PhoneBridge {
     @JavascriptInterface
     public void shareVideo(String id, String words) {
         onScreen(() -> app.shareVideo(words, sent -> reply(id, true, String.valueOf(sent))));
+    }
+
+    /** Android's own print screen, which also saves a PDF. The page prepares what goes on the paper. */
+    @JavascriptInterface
+    public void print(String id, String title) {
+        onScreen(() -> {
+            try {
+                app.getSystemService(PrintManager.class).print(title, page.createPrintDocumentAdapter(title),
+                        new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build());
+                reply(id, true, "");
+            } catch (RuntimeException none) {
+                Log.w("OwnNoted", "Printing is not available", none);
+                reply(id, false, "print");
+            }
+        });
     }
 
     @JavascriptInterface

@@ -160,6 +160,16 @@ shot("map")
 js("show(0); 1")
 print("Map OK")
 
+# The screen turns with a button, stays that way, and turns back.
+js("OwnNotedAndroid.turn(true); 1")
+wait("innerWidth > innerHeight && OwnNotedAndroid.sideways()", 30)
+js("show(10); openPhoneMenu(); 1")
+wait("document.querySelector('.phone-turn').getBoundingClientRect().bottom < innerHeight", 10)
+shot("sideways")
+js("document.querySelector('.phone-turn').click(); phoneMenu.close(); 1")
+wait("innerHeight > innerWidth && !OwnNotedAndroid.sideways()", 30)
+print("Turning OK")
+
 # A receipt: the phone's own camera opens (or the file window without one), and leaving it is answered.
 front = lambda: adb("shell", "dumpsys", "activity", "activities").split("ResumedActivity", 1)[-1][:400]
 js("window.photo = null; chooseFile('image/jpeg', file => { photo = file.size; }, true); 1")
@@ -173,6 +183,20 @@ for _ in range(6):
 assert js("[photo, typeof state]") == [None, "object"]
 print("Receipt photo OK")
 
+# A note as PDF: Android's own print screen opens with it, and leaving it goes back to the note.
+js("document.body.insertAdjacentHTML('beforeend', '<p id=printPage>PDF</p>'); window.sent = null; ownNotedPrint('PDF').then(() => { sent = true; }, error => { sent = error.message; }); 1")
+wait("window.sent !== null", 30)
+assert js("sent") is True, js("sent")
+until(lambda: "printspooler" in front(), "The print screen did not open")
+print("PDF screen opens:", front().split("u0 ", 1)[-1][:60])
+for _ in range(4):
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(2)
+    if "com.profunction.ownnoted" in front(): break
+assert js("typeof state") == "object"
+js("document.querySelector('#printPage').remove(); 1")
+print("PDF OK")
+
 try:
     start()
     js("window.passed = null; ownNotedLock.set(true).then(() => { passed = true; }, error => { passed = error.message; }); 1")
@@ -182,7 +206,7 @@ try:
     adb("shell", "am", "start", "-n", f"{APP}/.MainActivity", "-a", "android.intent.action.SEND", "-t", "text/plain", "--es", "android.intent.extra.TEXT", "kept-while-locked")
     until(lambda: re.search(r"PIN|passcode|password", screen()), "The start was not locked")
     wait("typeof state === 'object' && Boolean(state)", 60)
-    assert js("document.visibilityState !== 'x' && !document.querySelector('#libraryDialog')?.open") is True, "content was shown behind the lock"
+    assert js("document.visibilityState !== 'x' && !document.querySelector('#libraryDialog')?.open") is True, ("content was shown behind the lock", js("[ownNotedLock.on(), document.querySelector('#libraryDialogBody').innerText.slice(0, 80)]"))
     # Refusing leaves the cover, and its button asks again.
     # The first Back may only close the keyboard.
     for _ in range(4):

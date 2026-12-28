@@ -94,6 +94,7 @@ if (window.OwnNotedAndroid) {
     widget = text;
     phone.setWidget(text);
   };
+  window.ownNotedPrint = title => ask("print", title);
   window.ownNotedShareVideo = words => ask("shareVideo", words).then(value => value === "true");
   window.ownNotedVoiceSettings = () => phone.voiceSettings();
   window.ownNotedPinWidget = () => phone.pinWidget() === true;

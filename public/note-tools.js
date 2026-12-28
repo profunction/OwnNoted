@@ -125,6 +125,130 @@ async function exportWord() {
 }
 $("noteWord").onclick = exportWord;
 
+// PDF files. The device itself makes them, so words stay words: they can be searched and copied, in every language it can show.
+// A tall picture is cut into pieces that fit a page, at the emptiest line near the end of each piece.
+async function printPicture(source) {
+  const image = new Image();
+  image.src = source;
+  await image.decode();
+  const { naturalWidth: width, naturalHeight: height } = image, most = Math.floor(width * 1.36), pieces = [];
+  if (height <= most) { image.alt = ""; return [image]; }
+  const canvas = document.createElement("canvas"), pen = canvas.getContext("2d", { willReadFrequently: true });
+  for (let top = 0; top < height;) {
+    let end = Math.min(height, top + most);
+    if (end < height) {
+      const from = top + Math.floor(most * 0.62), rows = end - from;
+      canvas.width = width;
+      canvas.height = rows;
+      pen.drawImage(image, 0, -from);
+      const pixels = pen.getImageData(0, 0, width, rows).data;
+      let best = Infinity;
+      for (let row = rows - 1; row >= 0; row -= 2) {
+        let ink = 0;
+        for (let at = row * width * 4, last = at + width * 4; at < last; at += 16) if (pixels[at] + pixels[at + 1] + pixels[at + 2] < 640) ink++;
+        if (ink < best) { best = ink; end = from + row; }
+      }
+    }
+    canvas.width = width;
+    canvas.height = end - top;
+    pen.drawImage(image, 0, -top);
+    const piece = new Image();
+    piece.alt = "";
+    piece.src = canvas.toDataURL("image/jpeg", .92);
+    await piece.decode();
+    pieces.push(piece);
+    top = end;
+  }
+  return pieces;
+}
+function printWords(content) {
+  if (typeof content === "string") return [content];
+  return (content || []).flatMap(part => {
+    if (part.content) return printWords(part.content);
+    let words = document.createTextNode(part.text || "");
+    for (const [style, tag] of [["bold", "b"], ["italic", "i"], ["underline", "u"], ["strike", "s"], ["code", "code"]]) if (part.styles?.[style]) {
+      const around = document.createElement(tag);
+      around.append(words);
+      words = around;
+    }
+    return [words];
+  });
+}
+async function printBlocks(page, blocks, level = 0) {
+  let number = 0;
+  for (const block of blocks) {
+    number = block.type === "numberedListItem" ? number + 1 : 0;
+    if (block.type === "table") {
+      const table = document.createElement("table");
+      (block.content?.rows || []).forEach((row, index) => {
+        const line = document.createElement("tr");
+        for (const cell of row.cells) {
+          const box = document.createElement(index < (block.content.headerRows || 0) ? "th" : "td");
+          box.append(...printWords(cell?.content ?? cell).filter(part => part !== ""));
+          line.append(box);
+        }
+        table.append(line);
+      });
+      page.append(table);
+    } else if (block.type === "image") {
+      if (/^data:image\//.test(block.props?.url || "")) page.append(...await printPicture(block.props.url));
+    } else {
+      const line = document.createElement(block.type === "heading" ? `h${Math.min(3, (block.props?.level || 1))}` : "p");
+      const mark = { checkListItem: block.props?.checked ? "☑ " : "☐ ", bulletListItem: "• ", numberedListItem: `${number}. ` }[block.type] || "";
+      line.append(mark, ...printWords(block.content));
+      if (level || mark) line.style.paddingLeft = `${level * 6}mm`;
+      if (block.props?.backgroundColor && block.props.backgroundColor !== "default") line.className = "print-tint";
+      page.append(line);
+    }
+    if (block.children?.length) await printBlocks(page, block.children, level + 1);
+  }
+}
+const pdfName = title => (title || "OwnNoted").replace(/[\\/:*?"<>|\s]+/g, " ").trim().slice(0, 60) || "OwnNoted";
+async function exportPdf(title, fill, status) {
+  status.textContent = tr("正在做 PDF…");
+  document.getElementById("printPage")?.remove();
+  const page = element("div", ""), before = document.title;
+  page.id = "printPage";
+  try {
+    page.append(element("h1", title || tr("无标题")));
+    await fill(page);
+    document.body.append(page);
+    document.body.classList.add("printing");
+    // The name of the page is the name that the system offers for the file.
+    document.title = pdfName(title);
+    if (window.ownNotedPrint) {
+      status.textContent = tr("在打开的画面选「保存为 PDF」。");
+      await window.ownNotedPrint(pdfName(title));
+    } else if (location.protocol === "ownnoted:") {
+      const response = await fetch("/api/pdf", { method: "POST" });
+      if (!response.ok) throw Error("Not made");
+      downloadFile(await response.blob(), pdfName(title) + ".pdf");
+      status.textContent = tr("已保存");
+    } else {
+      status.textContent = tr("在打开的画面选「保存为 PDF」。");
+      window.print();
+    }
+  } catch (error) {
+    console.error(error);
+    status.textContent = tr("无法做成 PDF，请再试一次。");
+  } finally {
+    document.title = before;
+    // Android reads the page while its own screen is open, so there it stays until the next one is made.
+    if (!window.ownNotedPrint) { document.body.classList.remove("printing"); page.remove(); }
+  }
+}
+$("notePdf").onclick = async () => {
+  $("notebookActions").open = false;
+  if (!(await flushNotebook())) return;
+  const item = notebookItem(notebookSelection);
+  if (!item) return;
+  await exportPdf(item.title, async page => {
+    const [, ...rest] = item.richBlocks || [];
+    await printBlocks(page, item.richBlocks ? rest : noteParagraphs(item.body || ""));
+    for (const raw of Object.values(await readPhotos(item.photos || []))) if (raw) page.append(...await printPicture("data:image/jpeg;base64," + raw));
+  }, $("notebookStatus"));
+};
+
 // Turns the HTML that Mammoth makes from a Word file into note blocks.
 function htmlBlocks(html) {
   const page = new DOMParser().parseFromString(html, "text/html"), words = node => node.textContent.replace(/\s+/g, " ").trim(), blocks = [];

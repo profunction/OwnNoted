@@ -798,3 +798,51 @@ button.place-clear { width: 42px; min-height: 42px; padding: 0; border: 1px soli
 #creatorPage .market-links a { flex: 0 0 auto; min-height: 38px; padding: 4px 12px; font-size: 13px; }
 .market-filters input { flex: 1 1 100%; min-height: 42px; }
 #creatorPage .market-filters select { flex: 1 1 0; width: 0; min-width: 0; min-height: 40px; padding: 4px 6px; font-size: 13px; }
+
+/* One line in, a page of ideas out. */
+.idea-form { display: grid; gap: 12px; }
+.idea-form textarea { width: 100%; font-size: 17px; }
+.idea-samples { display: flex; flex-wrap: wrap; gap: 8px; }
+.idea-samples button { min-height: 40px; background: var(--soft-sheet, #e9eeff); padding: 6px 14px; border-radius: 20px; font-size: 14px; }
+.idea-more { display: grid; gap: 8px; }
+.idea-more:empty { display: none; }
+.idea-more label { display: flex; gap: 10px; align-items: flex-start; }
+.idea-more input { width: 20px; height: 20px; flex: none; margin: 2px 0 0; }
+.idea-open { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px; margin-bottom: 12px; }
+.idea-open svg { width: 20px; height: 20px; flex: none; }
+
+/* Charts that follow each other: parts on the left, ideas to press on the right. */
+.idea-board { display: grid; gap: 34px; margin: 14px 0; }
+.idea-chart { position: relative; display: grid; gap: 16px; scroll-margin-top: 12px; }
+.idea-chart + .idea-chart::after { content: "↓"; position: absolute; top: -31px; left: 0; right: 0; text-align: center; font-size: 22px; line-height: 28px; color: var(--muted, #66728a); }
+.idea-film { margin: 0 0 12px; border-radius: 16px; overflow: hidden; background: #141b2b; color: white; text-align: center; }
+.idea-film img { display: block; width: 100%; height: auto; }
+.idea-film figcaption { padding: 8px; font-size: 13.5px; }
+/* A page made only for the PDF. It is never on the screen, and nothing else is on the paper. */
+#printPage { display: none; }
+@media print {
+  @page { size: A4; margin: 16mm 14mm; }
+  html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; background: white !important; }
+  body.printing > :not(#printPage) { display: none !important; }
+  body.printing #printPage { display: block; color: #1d2636; font-size: 11.5pt; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #printPage h1 { margin: 0 0 6mm; font-size: 21pt; line-height: 1.25; }
+  #printPage h2, #printPage h3 { margin: 6mm 0 2mm; font-size: 14.5pt; break-after: avoid; }
+  #printPage h3 { font-size: 12.5pt; }
+  #printPage p { margin: 0 0 2mm; min-height: 1em; white-space: pre-wrap; }
+  #printPage .print-tint { padding: 2mm 3mm; border-radius: 2mm; background: #eef1f7; }
+  #printPage table { width: 100%; margin: 2mm 0 4mm; border-collapse: collapse; table-layout: fixed; }
+  #printPage td, #printPage th { padding: 1.6mm 2mm; border: 0.3mm solid #b9c1d0; vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+  #printPage td:empty { height: 8mm; }
+  #printPage th { background: #eef1f7; }
+  #printPage tr, #printPage img { break-inside: avoid; }
+  #printPage img { display: block; max-width: 100%; max-height: 255mm; margin: 0 auto; }
+}
+.idea-drawing { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 4px 16px #1f26361f; user-select: none; }
+.idea-press { cursor: pointer; outline: none; }
+.idea-press:focus-visible { filter: drop-shadow(0 0 5px #b8924a); }
+.idea-views { margin-top: 10px; }
+.mind-box { height: min(50dvh, 520px); border: 1px solid #c9cfda; border-radius: 12px; overflow: hidden; background: #f7f8fb; color: #1f2a40; }
+.mind-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.mind-tools button { min-height: 40px; padding: 6px 12px; font-size: 14px; }
+.idea-board:has(.mind-box) { gap: 10px; }
+.idea-views button[aria-pressed="true"] { color: var(--ink); font-weight: 700; border-bottom: 3px solid #b8924a; background: transparent; }

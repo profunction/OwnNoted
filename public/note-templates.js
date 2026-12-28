@@ -238,7 +238,9 @@ function noteTemplateGallery(status) {
   search.oninput();
   const toolbar = element("div", "", "template-search-bar");
   toolbar.append(templateStyleChoice(() => { tiles = makeTiles(); search.oninput(); }), search, category, markdownTemplateImport(status));
-  gallery.append(toolbar, grid);
+  const ideas = button("想点子：写一句话，出一份模板", () => openBrainstorm(), "idea-open");
+  ideas.prepend(workspaceIcon("lightbulb"));
+  gallery.append(ideas, toolbar, grid);
   return gallery;
 }
 

@@ -347,6 +347,11 @@ function understandJarvis(spoken, now = new Date()) {
   if (polite) text = text.replace(/吗$/, "");
   if (!text) return { type: "hello" };
   let match;
+  // "我要卖年饼" asks for a page of ideas. With a day or a time in it, it is an entry like any other.
+  if (/^(?:帮我|请)?(?:用)?(?:脑力激荡|头脑风暴|想(?:一?些)?点子|brainstorm)/i.test(text) ||
+    /^(?:我们?)?(?:想要?|要|打算|准备)(?:在.{1,10})?(?:卖(?!完|掉|力|了)|开.{0,6}店|摆摊|做.{0,6}生意|创业).*$|^i(?:'m going| want| plan|'d like)\s+to\s+(?:sell|start a .{0,20}(?:business|shop))\b/i.test(text) && !jarvisWhen(text, now).dated && jarvisWhen(text, now).minute === null) {
+    return { type: "ideas", text };
+  }
   // "记一下午餐12块" is money too.
   const spending = jarvisSpending(text, now) || !REMIND_START.test(text) && jarvisMoney(text.replace(/^(?:记一?下|记录(?:一下)?|note)\s*(?=.)/i, ""), now);
   if (spending) return spending;

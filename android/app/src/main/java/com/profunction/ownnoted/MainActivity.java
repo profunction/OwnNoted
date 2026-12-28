@@ -85,9 +85,20 @@ public class MainActivity extends Activity {
     private Intent shared;
     private boolean pageReady, jarvisWanted, askedForNotices, asking;
 
+    static boolean sideways(android.content.Context context) {
+        return context.getSharedPreferences("screen", MODE_PRIVATE).getBoolean("sideways", false);
+    }
+
+    /** The screen stays the way the person chose, also after the app was closed. */
+    void turn(boolean sideways) {
+        getSharedPreferences("screen", MODE_PRIVATE).edit().putBoolean("sideways", sideways).apply();
+        setRequestedOrientation(sideways ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+    }
+
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        if (sideways(this)) turn(true);
         listener = new Listener(this);
         ear = new Ear(this);
         lock = new Lock(this);

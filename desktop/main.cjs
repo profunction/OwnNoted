@@ -109,6 +109,10 @@ async function route(req) {
     storage.checkpoint(true);
     return json({});
   }
+  if (p === "/api/pdf" && req.method === "POST") {
+    const pdf = await window.webContents.printToPDF({ pageSize: "A4", printBackground: true, preferCSSPageSize: true });
+    return new Response(pdf, { headers: { "Content-Type": "application/pdf", "Cache-Control": "no-store" } });
+  }
   if (p === "/api/backup") return json(storage.snapshot());
   if (p === "/api/backups") return json(storage.backups());
   if (/^\/api\/backups\/\d{13}$/.test(p)) return json(storage.readBackup(p.split("/").at(-1)));

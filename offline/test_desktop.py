@@ -67,6 +67,17 @@ with sync_playwright() as p:
         assert 1 < seconds < 6, (language, seconds)
     print("Desktop offline Chinese and English reading voices passed")
     page.set_viewport_size({"width": 1280, "height": 900})  # In a small window the shelf is behind ☰.
+    # The desktop app makes the PDF itself, without a print window.
+    pdf = page.evaluate("""async () => {
+        document.body.append(Object.assign(document.createElement('div'), { id: 'printPage', textContent: 'PDF 测试' }));
+        document.body.classList.add('printing');
+        const response = await fetch('/api/pdf', { method: 'POST' });
+        document.body.classList.remove('printing');
+        document.querySelector('#printPage').remove();
+        return [response.status, String.fromCharCode(...new Uint8Array(await response.arrayBuffer()).slice(0, 5))];
+    }""")
+    assert pdf == [200, "%PDF-"], pdf
+    print("Desktop PDF passed")
     page.click('nav [data-view="11"]')
     page.click('#openLearningArchive')
     expect(page.locator("#content")).to_contain_text("今日复习")

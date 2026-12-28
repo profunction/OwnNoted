@@ -25,7 +25,7 @@ function phonePage(next) {
 const phoneMenuGroups = [
   ["记下来", [
     ["快速记录", "notebook-pen", () => openQuickCapture()], ["记账", "wallet", () => openExpenses()],
-    ["模板", "library", () => openWorkspaceMode("resources", "templates")], ["白板", "sticky-note", phonePage(5)],
+    ["想点子", "lightbulb", () => openBrainstorm()], ["模板", "library", () => openWorkspaceMode("resources", "templates")], ["白板", "sticky-note", phonePage(5)],
   ]],
   ["安排和回顾", [
     ["任务看板", "list-checks", phonePage(2)], ["专注时钟", "timer", () => { openWorkspaceMode("home"); $("plannerAside").scrollIntoView(); }],
@@ -58,9 +58,20 @@ function phoneMenuTiles() {
     return [element("h3", tr(title)), grid];
   });
 }
+// Turns the screen of the phone. Only the Android app can do that.
+function turnButton() {
+  const phone = window.OwnNotedAndroid, now = phone?.turn && phone.sideways?.();
+  if (typeof now !== "boolean") return [];
+  const turn = button(now ? "手机直放" : "手机横放", () => {
+    phone.turn(!phone.sideways());
+    turn.textContent = tr(phone.sideways() ? "手机直放" : "手机横放");
+  });
+  turn.className = "phone-turn";
+  return [turn];
+}
 function openPhoneMenu() {
   const head = element("div", "", "phone-menu-head");
-  head.append(element("h2", tr("全部功能")), button("关闭", () => phoneMenu.close()));
+  head.append(element("h2", tr("全部功能")), ...turnButton(), button("关闭", () => phoneMenu.close()));
   phoneMenu.replaceChildren(head, ...phoneMenuTiles());
   phoneMenu.showModal();
 }

@@ -55,6 +55,7 @@ function renderNotebookBlocks(item) {
     }
   }
   notebookBlocks.hidden = !key;
+  $("noteIdeasOpen").hidden = !item?.ideas && !item?.mindMap && !item?.richBlocks?.some(block => block.type === "image" && block.props?.name === "OwnNoted idea map");
   $("noteFill").hidden = !key || !tableBlocks(item.richBlocks).length;
   notebookBody.hidden = Boolean(key);
 }

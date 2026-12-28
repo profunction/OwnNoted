@@ -1,5 +1,6 @@
 package com.profunction.ownnoted;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.KeyguardManager;
 import android.content.Context;
@@ -31,8 +32,10 @@ class Lock {
         return context.getSharedPreferences("lock", Context.MODE_PRIVATE).getBoolean("on", false) && possible(context);
     }
 
+    /** Written before anyone is told that the lock is on, so that it holds even if the app is closed at once. */
+    @SuppressLint("ApplySharedPref")
     static void set(Context context, boolean on) {
-        context.getSharedPreferences("lock", Context.MODE_PRIVATE).edit().putBoolean("on", on).apply();
+        context.getSharedPreferences("lock", Context.MODE_PRIVATE).edit().putBoolean("on", on).commit();
     }
 
     boolean busy() {

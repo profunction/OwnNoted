@@ -245,3 +245,19 @@
   .workspace-home.is-overview > .workspace-sidebar { display: none; }
   .home-features > h3:first-child { margin-top: 2px; }
 }
+
+/* A phone held sideways has little height, so the top bar becomes one slim line with the menu in it. */
+#phoneMenu .phone-turn { margin-inline-start: auto; }
+@media (min-width: 681px) and (max-height: 500px) and (pointer: coarse) {
+  header { padding: 5px 12px; flex-wrap: nowrap; gap: 8px; }
+  header > strong { font-size: 0; gap: 0; flex: 0 0 auto; }
+  header > strong i { transform: scale(.75); margin: -4px; }
+  #phoneMenuButton { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; background: transparent; }
+  header nav { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  header nav button { flex: 0 0 auto; min-height: 44px; }
+  #globalFind kbd, #appLanguage, #offlineBackup:not([open]) { display: none; }
+  main { margin-top: 8px; }
+  #phoneMenu { width: min(760px, 96vw); max-height: 94dvh; overflow: auto; }
+  #phoneMenu .phone-menu-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  dialog { max-height: 96dvh; }
+}

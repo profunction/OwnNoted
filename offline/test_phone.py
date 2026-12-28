@@ -29,7 +29,7 @@ with sync_playwright() as playwright:
 
     # The app opens on the home page, and every feature is there.
     features = page.locator(".home-features")
-    expect(features.get_by_role("button")).to_have_count(20)
+    expect(features.get_by_role("button")).to_have_count(21)
     assert page.evaluate("view") == 10
     page.wait_for_timeout(300)
     if os.getenv("READER_SHOTS"): page.screenshot(path=os.environ["READER_SHOTS"] + "/home-phone.png")
@@ -53,7 +53,7 @@ with sync_playwright() as playwright:
     assert add["y"] + add["height"] < page.locator("header nav").bounding_box()["y"]
     page.locator("#phoneMenuButton").tap()
     menu = page.locator("#phoneMenu")
-    expect(menu.get_by_role("button")).to_have_count(21)
+    expect(menu.get_by_role("button")).to_have_count(22)
     menu.get_by_role("button", name="项目", exact=True).tap()
     assert page.evaluate("view === 6 && !phoneMenu.open")
     page.locator("#phoneMenuButton").tap()
