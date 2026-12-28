@@ -239,3 +239,5 @@
 }
 @media (max-width: 680px) { :is(.money-open, .creator-open, .map-open) main { margin-top: 0 !important; } }
 #jarvisDialog .jarvis-hint button { display: block; margin: 8px auto 0; }
+/* The entry form covers the page. A long page behind it is not drawn again each time the keyboard opens. */
+@media (max-width: 680px) { body:has(#editor[open]) main { visibility: hidden; } }
