@@ -65,6 +65,7 @@ function currencyList() {
   currencyNamesFor = appLanguage;
   return currencyNames;
 }
+const currencyFlag = code => currencyList().find(entry => entry.code === code)?.flag || "";
 const rateText = value => new Intl.NumberFormat(appLocale(), value >= 1 ? { maximumFractionDigits: value >= 1000 ? 0 : value >= 100 ? 2 : 4 } : { maximumSignificantDigits: 4 }).format(value);
 function currencySelect(value, label) {
   const control = document.createElement("select");

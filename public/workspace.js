@@ -139,6 +139,7 @@ function settingsGroups() {
           button("停止", () => { folderBackup.forget(); renderWorkspaceSettings(); }));
         return controls;
       }]] : []),
+      ["Google 或其他日历", "选日历导出的 .ics 或 .zip，先看再加入时间表。", () => button("导入日历", () => leaveSettings(importCalendar))],
       ["备份与回收站", "导出或恢复工作区，找回删除的记录。", () => button("备份与回收站", () => leaveSettings(manageWorkspaceData))],
     ] },
     { id: "connections", label: "连接", rows: [

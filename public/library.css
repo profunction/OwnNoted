@@ -656,8 +656,8 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 .template-style button { padding-inline: 14px; }
 /* Spending and unfinished things. */
 /* Spending */
-:root { --spend: #c9302c; --earn: #1766c2; --money-accent: #d8453f; }
-.dark-theme { --spend: #ff8079; --earn: #74b4ff; --money-accent: #e0524c; }
+:root { --spend: #c9302c; --earn: #1766c2; --money-accent: #4a5fd3; }
+.dark-theme { --spend: #ff8079; --earn: #74b4ff; --money-accent: #6478ea; }
 .money-in { color: var(--earn); } .money-out { color: var(--spend); }
 :is(#moneyPage, #creatorPage) { max-width: 760px; margin-inline: auto; position: relative; }
 :is(#moneyPage, #creatorPage)[hidden] { display: none; }
@@ -787,3 +787,13 @@ html, body { overscroll-behavior-x: none; }
 .bill-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
 #moneyPage .bill-quick button { min-height: 44px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; }
 #moneyPage .money-body > button:not(.primary) { min-height: 44px; margin-top: 14px; border: 1px solid var(--border); border-radius: 12px; }
+.money-codes { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0; }
+.money-codes button { flex: 0 0 auto; min-height: 36px; padding: 4px 11px; font-size: 13px; border: 1px solid var(--border); border-radius: 18px; background: transparent; }
+.money-codes button[aria-pressed=true] { border-color: var(--money-accent); color: var(--money-accent); font-weight: 700; }
+.money-codes .money-scan { display: flex; align-items: center; gap: 5px; color: #fff; background: var(--money-accent); border-color: transparent; }
+.money-codes .money-scan svg { width: 17px; height: 17px; }
+.calendar-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.calendar-row > span { display: grid; overflow-wrap: anywhere; }
+.book-pair { padding: 5px 0 9px; border-bottom: 1px solid var(--border); }
+#bookText .book-pair p { margin: 2px 0; line-height: 1.5; }
+.book-pair.is-read { background: #fff3c9; border-radius: 6px; } .dark-theme .book-pair.is-read { background: #4a4224; }

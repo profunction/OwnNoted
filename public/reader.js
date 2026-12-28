@@ -19,6 +19,16 @@ async function unpackText(name) {
 const splitParagraphs = page => page.split(/\n\s*\n/);
 const toSimplified = OpenCC.Converter({ from: "t", to: "cn" });
 const showChinese = text => readerPreferences.script === "simplified" ? toSimplified(text) : text;
+// Sentence by sentence. "Mr." and single letters do not end one.
+function bookSentences(text, language) {
+  const plain = language === "en" ? text.replace(/\s*\n\s*/g, " ").trim() : text.replace(/\s*\n\s*/g, "").trim(), parts = [];
+  for (const { segment } of new Intl.Segmenter(language, { granularity: "sentence" }).segment(plain)) {
+    const last = parts.at(-1);
+    if (last !== undefined && (/(?:^|[\s(“"‘'])(?:Mr|Mrs|Ms|Dr|St|Prof|Rev|Hon|Capt|Col|Gen|No|vol|pp?|[A-Z])\.\s*$/.test(last) || !/[\p{L}\p{N}]/u.test(segment))) parts[parts.length - 1] += segment;
+    else parts.push(segment);
+  }
+  return parts.map(part => part.trim()).filter(Boolean);
+}
 const otherLanguage = language => language === "zh" ? "en" : "zh";
 
 async function openShelfBook(book) {
@@ -46,7 +56,7 @@ function showBookPage() {
   $("bookOriginal").hidden = Boolean(currentBook.mine);
   $("bookOriginal").textContent = currentBook.source ? "chinese-poetry" : "Project Gutenberg";
   $("bookOriginal").href = currentBook.source || gutenbergUrl(currentBook.id);
-  bookParagraphs = splitParagraphs(bookPages[bookPage]).map(source => ({ source, translation: "" }));
+  bookParagraphs = splitParagraphs(bookPages[bookPage]).map(source => ({ source, translation: "", pairs: null }));
   const content = $("bookText");
   content.replaceChildren(...bookParagraphs.map(entry => {
     const block = element("div", "", "book-paragraph");
@@ -54,7 +64,8 @@ function showBookPage() {
     entry.original.lang = currentBook.lang;
     entry.translated = element("p", "", "book-translation");
     entry.translated.lang = otherLanguage(currentBook.lang);
-    block.append(entry.original, entry.translated);
+    entry.lines = element("div");
+    block.append(entry.original, entry.translated, entry.lines);
     entry.block = block;
     return block;
   }));
@@ -68,12 +79,31 @@ function showBookPage() {
   translateBookPage();
 }
 function drawBookText() {
-  const { view } = readerPreferences;
+  const { view } = readerPreferences, zh = currentBook.lang === "zh";
   for (const entry of bookParagraphs) {
-    const zh = currentBook.lang === "zh";
+    const lines = view === "lines" && entry.pairs;
+    entry.lines.hidden = !lines;
+    if (lines) {
+      while (entry.lines.children.length < lines.length) {
+        const pair = element("div", "", "book-pair"), source = element("p", "", "book-source"), translated = element("p", "", "book-translation");
+        source.lang = currentBook.lang;
+        translated.lang = otherLanguage(currentBook.lang);
+        pair.append(source, translated);
+        entry.lines.append(pair);
+      }
+      lines.forEach((pair, index) => {
+        const [source, translated] = entry.lines.children[index].children, text = zh ? showChinese(pair.source) : pair.source;
+        // Text that stays the same keeps a selection that was made in it.
+        if (source.textContent !== text) source.textContent = text;
+        if (translated.textContent !== pair.translation) translated.textContent = pair.translation;
+        pair.block = entry.lines.children[index];
+      });
+      entry.original.hidden = entry.translated.hidden = true;
+      continue;
+    }
     entry.original.textContent = zh ? showChinese(entry.source) : entry.source;
     entry.translated.textContent = entry.translation;
-    entry.translated.hidden = view === "original" || !entry.translation;
+    entry.translated.hidden = view === "original" || view === "lines" || !entry.translation;
     // Keep the original in place until its translation arrives.
     entry.original.hidden = view === "translation" && Boolean(entry.translation);
   }
@@ -156,7 +186,12 @@ async function translateBookPage() {
   const printed = await printedTranslation(book.id);
   if (!active()) return;
   if (printed) {
-    entries.forEach((entry, index) => { entry.translation = printed[page][index]; });
+    entries.forEach((entry, index) => {
+      entry.translation = printed[page][index];
+      // The printed edition is paired by sentence only where both have the same number.
+      const own = bookSentences(entry.source, from), other = bookSentences(entry.translation, to), even = own.length === other.length;
+      entry.pairs = even ? own.map((source, place) => ({ source, translation: other[place] })) : [{ source: entry.source, translation: entry.translation }];
+    });
     drawBookText();
     status.textContent = tr("英译：James Legge（公版）");
     return;
@@ -168,9 +203,11 @@ async function translateBookPage() {
   }
   try {
     let translate;
+    const lines = readerPreferences.view === "lines";
+    if (lines) { for (const entry of entries) entry.pairs ||= bookSentences(entry.source, from).map(source => ({ source, translation: "" })); drawBookText(); }
     for (const [index, entry] of entries.entries()) {
       if (!/\p{L}/u.test(entry.source)) continue;
-      const key = `${engine}:${book.id}:${page}:${index}`;
+      const key = `${engine}:${book.id}:${page}:${index}${lines ? ":lines" : ""}`;
       let result = await savedTranslation(key);
       if (!active()) return;
       if (!result) {
@@ -183,6 +220,16 @@ async function translateBookPage() {
             translate = text => translator.translate(text);
           } else translate = text => localModelTranslation(text, to);
         }
+        if (lines) {
+          for (const pair of entry.pairs) {
+            if (/\p{L}/u.test(pair.source) && !pair.translation) pair.translation = await translate(pair.source);
+            if (!active()) return;
+            drawBookText();
+          }
+          await savedTranslation(key, entry.pairs.map(pair => pair.translation));
+          status.textContent = `${tr("翻译中")} ${index + 1} / ${entries.length}`;
+          continue;
+        }
         const plain = from === "en" ? entry.source.replace(/\s*\n\s*/g, " ").trim() : entry.source;
         const parts = [];
         for (const chunk of textChunks(plain, from, 1200)) {
@@ -193,7 +240,8 @@ async function translateBookPage() {
         await savedTranslation(key, result);
         if (!active()) return;
       }
-      entry.translation = result;
+      if (lines) entry.pairs.forEach((pair, place) => { pair.translation = result[place] || ""; });
+      else entry.translation = result;
       drawBookText();
       status.textContent = `${tr("翻译中")} ${index + 1} / ${entries.length}`;
     }
@@ -361,7 +409,7 @@ function stopShelfReading() {
   readingRun++;
   bookVoice?.cancel();
   stopNeural();
-  for (const entry of bookParagraphs) entry.block?.classList.remove("is-read");
+  for (const block of $("bookText").querySelectorAll(".is-read")) block.classList.remove("is-read");
   $("readBookPage").disabled = false;
   $("pauseBookVoice").disabled = $("stopBookVoice").disabled = true;
   $("pauseBookVoice").textContent = tr("暂停");
@@ -383,10 +431,12 @@ $("pauseBookVoice").onclick = async () => {
 };
 $("readBookPage").onclick = () => {
   stopShelfReading();
-  const translated = readerPreferences.view === "translation";
-  const passages = bookParagraphs.map(entry => ({
-    text: translated ? entry.translation : entry.source, block: entry.block,
-  })).filter(passage => /[\p{L}\p{N}]/u.test(passage.text));
+  const translated = readerPreferences.view === "translation", lines = readerPreferences.view === "lines";
+  // One sentence in each language, in turn.
+  const passages = bookParagraphs.flatMap(entry => lines && entry.pairs ? entry.pairs.flatMap(pair => [
+    { text: pair.source, block: pair.block, language: currentBook.lang },
+    { text: pair.translation, block: pair.block, language: otherLanguage(currentBook.lang) },
+  ]) : [{ text: translated ? entry.translation : entry.source, block: entry.block }]).filter(passage => /[\p{L}\p{N}]/u.test(passage.text));
   if (!passages.length) {
     $("bookVoiceStatus").textContent = tr("请等这一页翻译完再朗读。");
     return;
@@ -394,7 +444,8 @@ $("readBookPage").onclick = () => {
   speakPassages(passages, spokenLanguage());
 };
 
-function speakPassages(passages, language) {
+function speakPassages(passages, main) {
+  const language = main;
   const wanted = readerPreferences[language];
   const neural = desktopAI && (!wanted || wanted === neuralVoice);
   const voices = rankedVoices(language);
@@ -404,17 +455,23 @@ function speakPassages(passages, language) {
       : "找不到此语言的本机声音，请在系统的朗读设置下载声音后再试。");
     return;
   }
-  const run = readingRun;
-  const chunks = passages.flatMap(({ text, block }) => {
+  const run = readingRun, voiceOf = { [language]: voice };
+  for (const { language: other = language } of passages) if (!(other in voiceOf)) {
+    const own = rankedVoices(other), picked = readerPreferences[other];
+    voiceOf[other] = own.find(item => picked && (item.voiceURI || item.name || item.lang) === picked) || own.find(item => item.localService);
+  }
+  // A language without a voice on this device is passed over.
+  const chunks = passages.filter(passage => neural || voiceOf[passage.language || language]).flatMap(({ text, block, language = main }) => {
     const spoken = (language === "zh" ? toSimplified(text) : text.replace(/_/g, "")).replace(/\s*\n\s*/g, language === "zh" ? "" : " ");
     const sentences = new Intl.Segmenter(language, { granularity: "sentence" }).segment(spoken);
     return [...sentences].flatMap(({ segment }) => segment.trim().match(/.{1,210}(?:\s+|$)|.{1,210}/gu) || [])
-      .filter(part => /[\p{L}\p{N}]/u.test(part)).map(part => ({ text: part, block }));
+      .filter(part => /[\p{L}\p{N}]/u.test(part)).map(part => ({ text: part, block, language }));
   });
   const active = () => run === readingRun && bookshelfReader.open;
   const mark = block => {
     if (!block || block.classList.contains("is-read")) return;
-    for (const entry of bookParagraphs) entry.block.classList.toggle("is-read", entry.block === block);
+    for (const old of $("bookText").querySelectorAll(".is-read")) old.classList.remove("is-read");
+    block.classList.add("is-read");
     block.scrollIntoView({ block: "nearest" });
   };
   const fail = () => {
@@ -432,8 +489,9 @@ function speakPassages(passages, language) {
     if (!active()) return;
     if (!chunks[index]) { stopShelfReading(); return; }
     const speech = new SpeechSynthesisUtterance(chunks[index].text);
-    speech.voice = voice;
-    speech.lang = voice.lang;
+    const own = voiceOf[chunks[index].language];
+    speech.voice = own;
+    speech.lang = own.lang;
     speech.rate = Number(readerPreferences.rate);
     speech.onend = () => read(index + 1);
     speech.onerror = fail;
@@ -450,7 +508,7 @@ async function playNeural(chunks, language, active, mark) {
   const load = async chunk => {
     const response = await fetch("/api/speak", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: chunk.text, language, rate: Number(readerPreferences.rate) }),
+      body: JSON.stringify({ text: chunk.text, language: chunk.language, rate: Number(readerPreferences.rate) }),
     });
     if (!response.ok) throw Error("Speech synthesis failed");
     const samples = new Float32Array(await response.arrayBuffer());

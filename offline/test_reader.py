@@ -14,7 +14,7 @@ MOCKS = """() => {
   const voice = (name, lang, localService = true) => ({ name, lang, localService, voiceURI: name });
   speechSynthesis.getVoices = () => [voice('Albert', 'en-US'), voice('Samantha (Enhanced)', 'en-US'),
     voice('Microsoft Sonia Online (Natural)', 'en-GB', false), voice('Sinji', 'zh-HK'), voice('Tingting', 'zh-CN')];
-  speechSynthesis.speak = speech => { spoken.push({ text: speech.text, rate: speech.rate, voice: speech.chosen }); };
+  speechSynthesis.speak = speech => { spoken.push({ text: speech.text, rate: speech.rate, voice: speech.chosen, lang: speech.lang, end: () => speech.onend() }); };
   speechSynthesis.cancel = () => {};
   Object.defineProperty(SpeechSynthesisUtterance.prototype, 'voice', { set(value) { this.chosen = value.name; }, configurable: true });
 }"""
@@ -102,6 +102,28 @@ with sync_playwright() as playwright:
     expect(page.locator("#bookTranslationStatus")).to_contain_text("机器翻译")
     assert page.evaluate("translated.length") == count
 
+    # Sentence by sentence: every sentence is followed by its own translation, and reading aloud takes turns.
+    page.select_option("#bookView", "lines")
+    expect(page.locator("#bookTranslationStatus")).to_contain_text("机器翻译")
+    pairs = page.locator(".book-pair")
+    assert pairs.count() > page.locator(".book-paragraph").count()
+    assert all("译文" in text for text in pairs.locator(".book-translation").all_inner_texts()[1:6])
+    assert page.evaluate("bookSentences('Mr. Utterson met Dr. Lanyon. He smiled.\\nThen J. Smith left!', 'en')") == ["Mr. Utterson met Dr. Lanyon.", "He smiled.", "Then J. Smith left!"]
+    page.click("#readBookPage")
+    page.evaluate("spoken.at(-1).end()")
+    langs = page.evaluate("spoken.slice(-2).map(speech => speech.lang)")
+    assert langs[0] != langs[1], langs
+    page.click("#stopBookVoice")
+    shot(page, "lines")
+    count = page.evaluate("translated.length")
+    page.select_option("#bookView", "both")
+    page.select_option("#bookView", "lines")
+    expect(page.locator("#bookTranslationStatus")).to_contain_text("机器翻译")
+    assert page.evaluate("translated.length") == count
+    page.select_option("#bookView", "both")
+    expect(page.locator(".book-source").first).to_be_visible()
+    expect(page.locator("#bookTranslationStatus")).to_contain_text("机器翻译")
+
     click_word(page, "necessaries")
     expect(page.locator("#wordName")).to_have_text("necessaries")
     expect(page.locator("#wordMeaning")).to_contain_text("必需品")
@@ -113,7 +135,7 @@ with sync_playwright() as playwright:
     card = page.evaluate("state.cards.find(card => card.lessonId === 'word-necessaries')")
     assert "necessaries and conveniencies" in card["question"] and "必需品" in card["answer"]
     page.evaluate("""() => {
-        const node = document.querySelectorAll('.book-source')[4].firstChild;
+        const node = document.querySelectorAll('.book-paragraph > .book-source')[4].firstChild;
         getSelection().setBaseAndExtent(node, 0, node, 30);
     }""")
     expect(page.locator("#savePassage")).to_be_visible()

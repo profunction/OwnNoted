@@ -217,11 +217,16 @@ def dictionary(books, source):
 def main():
     source = Path(sys.argv[1])
     source.mkdir(parents=True, exist_ok=True)
-    catalog = [dict(zip(FIELDS, row)) for row in json.loads((HERE / "catalog.json").read_text())]
+    listed = json.loads((HERE / "catalog.json").read_text())
+    # Later books carry a mark: the credits in front are left out. The others keep them, because pages are saved by number.
+    trimmed = {row[0] for row in listed if row[len(FIELDS):] == [True]}
+    catalog = [dict(zip(FIELDS, row)) for row in listed]
     added = {book["id"] for book in catalog}
     books = [book for book in existing() if book["id"] not in added]
     for book in catalog:
         parts = paragraphs(gutenberg(source, book["id"]), book["lang"])
+        while book["id"] in trimmed and re.match(r"\s*(?:Produced|Transcribed|E-text|This file was) ", parts[0]):
+            parts.pop(0)
         books.append({**book, "pages": paginate(parts)})
     by_id = {book["id"]: book for book in books}
     parallel = {"23839": analects(by_id["23839"], gutenberg(source, *LEGGE_ANALECTS)),

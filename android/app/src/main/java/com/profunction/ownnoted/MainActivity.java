@@ -1,6 +1,8 @@
 package com.profunction.ownnoted;
 
 import android.Manifest;
+import androidx.core.content.FileProvider;
+import android.provider.MediaStore;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
@@ -58,7 +60,7 @@ public class MainActivity extends Activity {
     // A fixed secure address keeps the saved notes in the same place across updates.
     private static final String HOST = "appassets.androidplatform.net";
     static final String REVIEW = "com.profunction.ownnoted.REVIEW";
-    private static final int OPEN_FILE = 1, SAVE_FILE = 2, MICROPHONE = 3, NOTICES = 4, FOLDER = 5, VIDEO = 6, OLDEST_BROWSER = 105;
+    private static final int OPEN_FILE = 1, SAVE_FILE = 2, MICROPHONE = 3, NOTICES = 4, FOLDER = 5, VIDEO = 6, PHOTO = 7, OLDEST_BROWSER = 105;
     private WebView page;
     private PhoneBridge bridge;
     private ValueCallback<Uri[]> chosenFiles;
@@ -195,6 +197,7 @@ public class MainActivity extends Activity {
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams wanted) {
                 if (chosenFiles != null) chosenFiles.onReceiveValue(null);
                 chosenFiles = callback;
+                if (wanted.isCaptureEnabled() && takePhoto()) return true;
                 String[] types = wanted.getAcceptTypes();
                 boolean images = types.length > 0 && types[0].startsWith("image/");
                 Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT)
@@ -212,6 +215,32 @@ public class MainActivity extends Activity {
             }
         });
         page.loadUrl("https://" + HOST + "/index.html");
+    }
+
+    /** One photo at a time, in the cache. The next one takes its place. */
+    private File photoFile() {
+        return new File(getCacheDir(), "photos/receipt.jpg");
+    }
+
+    private Uri photoAddress() {
+        return FileProvider.getUriForFile(this, getPackageName() + ".photos", photoFile());
+    }
+
+    /** The phone's own camera app takes the picture, so OwnNoted needs no camera permission. */
+    private boolean takePhoto() {
+        photoFile().getParentFile().mkdirs();
+        photoFile().delete();
+        try {
+            Uri address = photoAddress();
+            Intent camera = new Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, address)
+                    .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            camera.setClipData(ClipData.newRawUri("", address));
+            startActivityForResult(camera, PHOTO);
+            return true;
+        } catch (ActivityNotFoundException | SecurityException none) {
+            // Without a camera app the file window opens instead.
+            return false;
+        }
     }
 
     void keepPendingFile(byte[] content) throws IOException {
@@ -531,6 +560,11 @@ public class MainActivity extends Activity {
             Consumer<Boolean> waiting = videoResult;
             videoResult = null;
             if (waiting != null) waiting.accept(sent);
+        }
+        if (request == PHOTO && chosenFiles != null) {
+            boolean taken = result == RESULT_OK && photoFile().length() > 0;
+            chosenFiles.onReceiveValue(taken ? new Uri[] {photoAddress()} : null);
+            chosenFiles = null;
         }
         if (request == OPEN_FILE && chosenFiles != null) {
             Uri[] files = null;

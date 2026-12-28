@@ -196,3 +196,43 @@
   #noteFill { font-weight: 700; }
 }
 @media (max-width: 680px), (pointer: coarse) { #notebookActions :is(#turnDirection, label[for=turnDirection]) { display: none; } }
+/* Calm sizes: small shapes, but every control keeps enough room for a finger. */
+@media (max-width: 680px) {
+  :root { --phone-bar: calc(56px + env(safe-area-inset-bottom)); }
+  header { padding: 3px 10px; }
+  header > strong { font-size: 17px; }
+  header nav { padding: 3px 4px env(safe-area-inset-bottom); }
+  header nav button { min-height: 50px; padding: 2px 1px; font-size: 11px; }
+  header nav svg, header nav .workspace-icon { width: 21px; height: 21px; flex-basis: 21px; }
+  /* One round plus on every page. Its words stay for screen readers. */
+  #add { width: 50px; min-height: 0; height: 50px; padding: 0; font-size: 0; border-radius: 50%; }
+  #add::before { content: "＋"; font-size: 24px; line-height: 50px; }
+  #jarvisButton { width: 46px; height: 46px; box-shadow: 0 4px 12px #0d1f4640; }
+  #jarvisButton svg { width: 22px; height: 22px; }
+  :is(#moneyPage, #creatorPage) .money-add { width: 50px; height: 50px; font-size: 25px; box-shadow: 0 5px 14px #3447a84d; }
+  .money-bar button { min-height: 52px; padding: 5px 2px; font-size: 11.5px; }
+  .money-bar .workspace-icon { width: 21px; height: 21px; }
+  .money-top { min-height: 46px; padding-block: 0; }
+  .money-tabs button { min-height: 42px; font-size: 14px; }
+  .money-row { min-height: 50px; }
+  :is(#moneyPage, #creatorPage) button.primary { min-height: 42px; padding: 8px 20px; font-size: 14px; }
+  :is(#moneyPage, #creatorPage) .bill-row > button.primary { min-height: 40px; padding: 5px 14px; }
+  .money-form > .feature-links > button { min-height: 44px; }
+  .money-amount-line > * { min-height: 50px; }
+  .money-form .money-field > :is(input, select) { min-height: 42px; padding-block: 7px; }
+  .workspace-sidebar .workspace-views button { min-height: 38px; padding: 6px 12px; font-size: 13px; }
+  .workspace-sidebar .workspace-views svg { width: 17px; height: 17px; }
+  .workspace-card .workspace-nav-list { gap: 0; }
+  .workspace-card .workspace-nav-list button { min-height: 42px; }
+  main :is(.workspace-card, .workspace-composer, .workspace-resource-card) button.primary, .workspace-composer button { min-height: 42px; padding: 7px 15px; }
+  .workspace-resource-card > button:not(.primary) { min-height: 40px; padding: 6px 14px; border: 1px solid var(--border); }
+  #libraryDialog button.primary { min-height: 42px; }
+  .phone-menu-grid button { min-height: 68px; padding: 9px 3px; font-size: 12.5px; gap: 5px; }
+  #jarvisDialog #jarvisMic { min-height: 48px; font-size: 15px; }
+  .resource-categories button, .settings-categories button { min-height: 38px; padding: 6px 12px; }
+  :is(#moneyPage, #creatorPage) :is(.money-card, .feature-links) > button:not(.primary, .money-share) { min-height: 40px; padding: 6px 15px; }
+  button.bookshelf-cover { min-height: 134px; padding: 12px 10px 10px 14px; }
+  .bookshelf-cover strong { font-size: 16.5px; }
+  #dates button, #prev, #next { min-height: 38px; }
+}
+@media (max-width: 680px) { :is(.money-open, .creator-open) main { margin-top: 0 !important; } }

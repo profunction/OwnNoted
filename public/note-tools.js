@@ -1,8 +1,9 @@
 // Words from pictures, Word files, and flow charts for notes.
-function chooseFile(accept, action) {
+function chooseFile(accept, action, camera = false) {
   const input = document.createElement("input");
   input.type = "file";
   input.accept = accept;
+  if (camera) input.capture = "environment";
   input.hidden = true;
   input.onchange = () => { const file = input.files[0]; input.remove(); if (file) action(file); };
   document.body.append(input);

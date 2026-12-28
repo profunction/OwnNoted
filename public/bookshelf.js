@@ -21,6 +21,7 @@ const occupationAliases = {
   "2631": "经济学家 economist ahli ekonomi", "2142": "土木工程师 jurutera awam", "2611": "律师 lawyer peguam",
 };
 const bookSubjects = {
+  easy: ["容易读的英文", "Easier English", "Inggeris mudah"],
   economics: ["经济", "Economics", "Ekonomi"], memoir: ["传记", "Memoir", "Biografi"],
   business: ["商业", "Business", "Perniagaan"], speaking: ["沟通", "Communication", "Komunikasi"],
   fiction: ["文学", "Fiction", "Fiksyen"], philosophy: ["哲学", "Philosophy", "Falsafah"],

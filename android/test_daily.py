@@ -141,6 +141,19 @@ for _ in range(6):
 wait("window.sent === false", 20)
 print("Video picker OK")
 
+# A receipt: the phone's own camera opens (or the file window without one), and leaving it is answered.
+front = lambda: adb("shell", "dumpsys", "activity", "activities").split("ResumedActivity", 1)[-1][:400]
+js("window.photo = null; chooseFile('image/jpeg', file => { photo = file.size; }, true); 1")
+until(lambda: "camera" in front().lower() or "documentsui" in front(), "Neither the camera nor the file window opened")
+print("Receipt photo opens:", front().split("u0 ", 1)[-1][:60])
+for _ in range(6):
+    time.sleep(3)
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(1)
+    if "com.profunction.ownnoted" in front(): break
+assert js("[photo, typeof state]") == [None, "object"]
+print("Receipt photo OK")
+
 try:
     start()
     js("window.passed = null; ownNotedLock.set(true).then(() => { passed = true; }, error => { passed = error.message; }); 1")

@@ -195,7 +195,14 @@ function moneyListPage() {
     if (before) pair(tr("相差"), `${spent >= before ? "+" : "−"}${Math.round(Math.abs(spent - before) / before * 100)}%`);
     for (const account of moneyAccounts()) { const sum = totalMoney(entries.filter(entry => accountOf(entry.account).id === account.id)); if (sum) pair(`${accountTypes[account.type]} ${account.name}`, money(sum)); }
     compare.append(element("h3", tr("对比和账户")), table);
-    return [tabs, moneySums(entries), card, compare];
+    // Each foreign currency in its own money, with what it came to.
+    const abroad = new Map();
+    for (const entry of entries) if (entry.foreign && !entry.income && !entry.to) { const sums = abroad.get(entry.foreign.code) || [0, 0]; abroad.set(entry.foreign.code, [sums[0] + entry.foreign.amount, sums[1] + entry.amount]); }
+    if (!abroad.size) return [tabs, moneySums(entries), card, compare];
+    const other = element("section", "", "money-card"), sums = element("div", "", "money-pairs");
+    for (const [code, [amount, counted]] of abroad) sums.append(element("span", `${currencyFlag(code)} ${code}`), element("b", `${signOf(code)}${chartNumber(Math.round(amount * 100) / 100)} ≈ ${money(Math.round(counted * 100) / 100)}`));
+    other.append(element("h3", tr("外币支出")), sums);
+    return [tabs, moneySums(entries), card, other, compare];
   }
   const memo = document.createElement("textarea"), month = moneyMonth;
   memo.value = (state.moneyNotes || []).find(note => note.id === month)?.text || "";
@@ -287,6 +294,7 @@ function moneyMorePage() {
   place.append(currency);
   for (const [label, detail, action, icon] of [
     ["汇率换算", `${tr("每天更新")} · ${ratesNow.date}`, openRates, "refresh-cw"],
+    ["拍收据", tr("读出金额、日期和店名，看过再保存。"), openReceipt, "camera"],
     ["导入银行记录", tr("读对账单 CSV、PDF，或银行短信。"), openStatement, "archive"],
     ["每月预算", tr("定一个上限，就知道这个月还能花多少。"), openBudgets, "target"],
     ["类别", tr("加自己的类别。"), openKinds, "library"],
@@ -350,6 +358,7 @@ function openMoneyForm(entry = {}) {
   const draw = () => {
     for (const [index, tab] of [...sides.children].entries()) tab.setAttribute("aria-pressed", String(["out", "in", "move"][index] === side));
     grid.hidden = side === "move";
+    for (const chip of quick.querySelectorAll("button:not(.money-scan)")) chip.setAttribute("aria-pressed", String(chip.textContent.endsWith(code.value)));
     fields.to.hidden = side !== "move";
     equal.textContent = code.value === home ? "" : `≈ ${money(value())} · 1 ${code.value} = ${rateText(old?.foreign?.code === code.value ? old.amount / old.foreign.amount : rateBetween(code.value, home))} ${home} · ${ratesNow.date}`;
     const guess = moneyKind(title.value.trim(), side === "in"), list = allKinds(side === "in");
@@ -367,7 +376,11 @@ function openMoneyForm(entry = {}) {
   const actions = element("div", "", "feature-links");
   actions.append(save);
   if (old) actions.append(button("再记一笔一样的", () => openMoneyForm({ ...old, id: undefined, bill: undefined, billMonth: undefined, date: iso() })), button("删除", () => { libraryDialog.close(); removeFrom("expenses", old.id, moneyName(old), renderMoney); }, "danger"));
-  form.append(sides, line, equal, grid, fields.title, fields.account, fields.to, fields.date, fields.note, actions);
+  // The currencies used lately and the common ones, one tap away. All others are in the list.
+  const quick = element("div", "", "money-codes"), codes = [...new Set([home, entry.foreign?.code, ...moneyList().slice(0, 200).map(other => other.foreign?.code), "MYR", "SGD", "CNY", "USD", "THB", "IDR"].filter(Boolean))].slice(0, 7);
+  for (const one of codes) quick.append(button(`${currencyFlag(one)} ${one}`, () => { code.value = one; draw(); }));
+  if (!old) { const scan = button("拍收据", openReceipt, "money-scan"); scan.prepend(workspaceIcon("camera")); quick.prepend(scan); }
+  form.append(sides, line, quick, equal, grid, fields.title, fields.account, fields.to, fields.date, fields.note, actions);
   form.onsubmit = async event => {
     event.preventDefault();
     const sum = value();

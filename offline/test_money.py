@@ -57,7 +57,7 @@ with sync_playwright() as playwright:
     form.get_by_role("button", name="保存").tap()
     page.wait_for_function("() => accountBalances().get('bank') === 2500")
     money("更多").tap()
-    page.locator(".money-more button").nth(2).tap()
+    page.locator(".money-more button", has_text="每月预算").tap()
     form.locator("input").first.fill("50")
     form.get_by_role("button", name="保存").tap()
     expect(page.locator(".money-budget")).to_contain_text("还可以花")
