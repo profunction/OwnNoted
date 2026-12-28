@@ -1,7 +1,8 @@
 """Importing this starts every test page in Chinese, the language these tests read. The app itself starts in English."""
 from playwright.sync_api import Browser, BrowserType
 
-CHOOSE = "try { localStorage.getItem('OwnNoted.language') ?? localStorage.setItem('OwnNoted.language', 'zh-CN') } catch {}"
+# Only on the first opening. A page opened from a file loses all its settings when they are read this early during a reload.
+CHOOSE = "try { if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') localStorage.getItem('OwnNoted.language') ?? localStorage.setItem('OwnNoted.language', 'zh-CN') } catch {}"
 new_context, new_page, connect = Browser.new_context, Browser.new_page, BrowserType.connect_over_cdp
 
 

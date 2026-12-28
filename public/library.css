@@ -1104,3 +1104,14 @@ button.bookshelf-cover.has-art strong { margin: 4px 0 auto !important; text-shad
 .more-subjects small { opacity: .7; font-size: 12px; }
 .book-place .book-remove { min-height: 36px; justify-self: start; padding: 4px 12px; font-size: 13px; }
 .more-of-them { grid-column: 1 / -1; justify-self: center; min-height: 44px; }
+/* Studio: videos taken apart, scripts and the picture video. */
+.money-field:has(> textarea) { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+.studio-ask { display: grid; gap: 10px; }
+.studio-ask textarea { width: 100%; padding: 12px; font-size: 16px; line-height: 1.6; border: 1px solid var(--border); border-radius: 12px; }
+.studio-screen { display: block; width: min(100%, 220px); aspect-ratio: 9 / 16; margin: 0 auto 12px; border-radius: 16px; background: #12183f; }
+.studio-out { display: grid; justify-items: center; margin-top: 12px; }
+.studio-save { display: inline-grid; place-items: center; min-height: 46px; padding: 8px 24px; border-radius: 12px; color: #fff; background: var(--money-accent); font-weight: 700; text-decoration: none; }
+.studio-shots { padding-inline-start: 24px; line-height: 1.6; overflow-wrap: anywhere; }
+.studio-advice { display: grid; gap: 4px; justify-items: start; padding: 10px 14px; margin-bottom: 8px; border-radius: 12px; background: var(--soft-sheet, #eef1f8); font-size: 14px; }
+.studio-advice p { margin: 0; }
+#creatorPage .studio-advice button { min-height: 40px; padding: 6px 0; color: var(--money-accent); font-weight: 700; }

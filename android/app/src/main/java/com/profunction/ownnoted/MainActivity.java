@@ -282,7 +282,8 @@ public class MainActivity extends Activity {
     }
 
     void saveFile(String name) {
-        String type = name.endsWith(".json") ? "application/json" : "application/octet-stream";
+        String type = name.endsWith(".json") ? "application/json" : name.endsWith(".mp4") ? "video/mp4"
+                : name.endsWith(".webm") ? "video/webm" : "application/octet-stream";
         try {
             startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
                     .addCategory(Intent.CATEGORY_OPENABLE).setType(type).putExtra(Intent.EXTRA_TITLE, name), SAVE_FILE);

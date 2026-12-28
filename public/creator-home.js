@@ -70,6 +70,7 @@ function creatorHomePage() {
   const todo = [], due = creatorVideos().filter(video => video.state !== "posted" && video.date && video.date <= today).sort((a, b) => a.date.localeCompare(b.date));
   for (const video of due.slice(0, 3)) todo.push([video.name, video.date < today ? `${tr("过了")} ${shortDate(dayStart(video.date))}` : tr("今天要发"), () => openVideoForm(video)]);
   if (!creatorAccounts().length) todo.push([tr("加上你的 TikTok 账号"), tr("只记名字，不用密码"), () => openVideoAccount()]);
+  for (const account of creatorAccounts()) if (accountWeek(account).left) todo.push([`${account.name} · ${accountWeek(account).done} / ${account.weekly}`, tr("这个星期还没发够，写下一条"), () => openScriptWriter({ account })]);
   if (!creatorProducts().length) todo.push([tr("选一个商品"), tr("填售价和佣金，算出每单赚多少"), () => openProductForm()]);
   else if (!creatorVideos().length) todo.push([tr("写下第一条视频的想法"), tr("标题、文案和哪天发"), () => openVideoForm()]);
   const empty = posted.filter(video => !video.views);

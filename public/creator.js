@@ -25,16 +25,16 @@ function renderCreator() {
   if (creatorTab === "accounts") people.setAttribute("aria-current", "page");
   top.append(back, element("b", tr("短视频"), "money-title"), people);
   const body = element("div", "", "money-body"), bar = element("div", "", "money-bar");
-  body.append(...{ home: creatorHomePage, market: creatorMarketPage, videos: creatorVideoPage, products: creatorProductPage, results: creatorResultPage, accounts: creatorAccountPage }[creatorTab]());
+  body.append(...{ home: creatorHomePage, market: creatorMarketPage, videos: creatorVideoPage, products: creatorProductPage, results: creatorResultPage, teardowns: creatorTeardownPage, accounts: creatorAccountPage }[creatorTab]());
   bar.setAttribute("role", "group");
-  for (const [tab, label, icon] of [["home", "总览", "house"], ["market", "市场", "trending-up"], ["videos", "视频", "video"], ["products", "选品", "package"], ["results", "数据", "chart-column"]]) {
+  for (const [tab, label, icon] of [["home", "总览", "house"], ["market", "市场", "trending-up"], ["teardowns", "拆解", "lightbulb"], ["videos", "视频", "video"], ["products", "选品", "package"], ["results", "数据", "chart-column"]]) {
     const tile = moneyTile(label, () => openCreator(tab), icon);
     if (tab === creatorTab) tile.setAttribute("aria-current", "page");
     bar.append(tile);
   }
   creatorPage.replaceChildren(top, body, bar);
   if (["home", "results", "market"].includes(creatorTab)) return;
-  const [label, open] = { videos: ["加视频", openVideoForm], products: ["加商品", openProductForm], accounts: ["加账号", openVideoAccount] }[creatorTab];
+  const [label, open] = { videos: ["加视频", openVideoForm], products: ["加商品", openProductForm], accounts: ["加账号", openVideoAccount], teardowns: ["拆解视频", openTeardown] }[creatorTab];
   const add = button("＋", () => open(), "money-add");
   add.setAttribute("aria-label", tr(label));
   creatorPage.append(add);
@@ -123,7 +123,13 @@ function creatorAccountPage() {
   const list = element("div", "", "money-list");
   for (const account of creatorAccounts()) {
     const posted = creatorVideos().filter(video => video.account === account.id && video.state === "posted").length;
-    list.append(creatorRow("👤", account.name, account.note || "", String(posted), tr("已发"), () => openVideoAccount(account)));
+    const { done } = accountWeek(account), row = creatorRow("👤", account.name, [account.topic, account.viewers, account.note].filter(Boolean).join(" · "),
+      account.weekly ? `${done} / ${account.weekly}` : String(posted), tr(account.weekly ? "这个星期" : "已发"), () => openVideoAccount(account)), advice = accountAdvice(account);
+    list.append(row);
+    if (!advice.length) continue;
+    const card = element("div", "", "studio-advice");
+    card.append(...advice.map(text => element("p", text)), button("写脚本", () => openScriptWriter({ account })));
+    list.append(card);
   }
   return [element("p", tr("这里只记账号名字，不会登录，也请不要写密码。发布时会打开 TikTok，用你在那里登录的账号。"), "money-hint"),
     creatorAccounts().length ? list : creatorEmpty("按 ＋ 加上你的 TikTok 账号。")];
@@ -176,6 +182,7 @@ function openVideoForm(video) {
   Object.assign(caption, { rows: 5, maxLength: 2200, value: video?.caption || "", placeholder: tr("文案和 #标签") });
   const fields = {
     name: creatorField(video?.name, { required: true, maxLength: 100 }), caption,
+    script: Object.assign(document.createElement("textarea"), { rows: 6, maxLength: 3000, value: video?.script || "", placeholder: tr("一行一个镜头：拍什么 | 屏幕上的字") }),
     state: creatorSelect(videoStates.map(([id, name]) => [id, tr(name)]), video?.state || creatorState),
     account: creatorSelect(creatorAccounts().map(entry => [entry.id, entry.name]), video?.account ?? creatorAccounts()[0]?.id, "未选"),
     product: creatorSelect(creatorProducts().map(entry => [entry.id, entry.name]), video?.product, "没有商品"),
@@ -183,8 +190,8 @@ function openVideoForm(video) {
     views: creatorNumber(video?.views), likes: creatorNumber(video?.likes), orders: creatorNumber(video?.orders),
     commission: creatorNumber(video?.commission, { step: "0.01", inputMode: "decimal" }),
   };
-  const { form, actions } = creatorForm(video ? "改视频" : "加视频", "videos", video, fields, [["去 TikTok 发布", publishVideo], ["让 AI 讨论", made => openCouncil(copyForLanguage(`这条短视频「${made.name}」怎样拍会更好？`, `How can the short video "${made.name}" be better?`, `Bagaimana video "${made.name}" boleh jadi lebih baik?`), [made.caption, productOf(made.product)].filter(Boolean).join(" · "))]]);
-  const labels = { name: "标题", caption: "文案", state: "进度", account: "账号", product: "商品", date: "哪天发", views: "播放", likes: "点赞", orders: "订单", commission: "佣金" }, rows = {};
+  const { form, actions } = creatorForm(video ? "改视频" : "加视频", "videos", video, fields, [["AI 写脚本", made => openScriptWriter({ video: made })], ["生成视频", openVideoMaker], ["去 TikTok 发布", publishVideo], ["让 AI 讨论", made => openCouncil(copyForLanguage(`这条短视频「${made.name}」怎样拍会更好？`, `How can the short video "${made.name}" be better?`, `Bagaimana video "${made.name}" boleh jadi lebih baik?`), [made.caption, productOf(made.product)].filter(Boolean).join(" · "))]]);
+  const labels = { name: "标题", caption: "文案", script: "镜头", state: "进度", account: "账号", product: "商品", date: "哪天发", views: "播放", likes: "点赞", orders: "订单", commission: "佣金" }, rows = {};
   for (const [name, control] of Object.entries(fields)) form.append(rows[name] = moneyField(labels[name], control));
   form.append(actions);
   const results = () => { for (const name of ["views", "likes", "orders", "commission"]) rows[name].hidden = fields.state.value !== "posted"; };
@@ -215,7 +222,8 @@ function openProductForm(product) {
   form.append(actions);
 }
 function openVideoAccount(account) {
-  const fields = { name: creatorField(account?.name, { required: true, maxLength: 60, placeholder: "@" }), note: creatorField(account?.note) };
+  const fields = { name: creatorField(account?.name, { required: true, maxLength: 60, placeholder: "@" }), topic: creatorField(account?.topic, { placeholder: tr("例如：上班族省钱") }), viewers: creatorField(account?.viewers, { placeholder: tr("例如：25 到 35 岁的上班族") }),
+    goal: creatorSelect(accountGoals.map(([id, name]) => [id, tr(name)]), account?.goal, "未选"), weekly: creatorNumber(account?.weekly, { max: "70" }), note: creatorField(account?.note) };
   const { form, actions } = creatorForm(account ? "改账号" : "加账号", "videoAccounts", account, fields);
-  form.append(moneyField("名称", fields.name), moneyField("备注", fields.note), actions);
+  form.append(moneyField("名称", fields.name), moneyField("拍什么内容", fields.topic), moneyField("给谁看", fields.viewers), moneyField("目标", fields.goal), moneyField("每星期几条", fields.weekly), moneyField("备注", fields.note), actions);
 }

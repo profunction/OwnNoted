@@ -1,7 +1,7 @@
 name: Test the real offline AI on Android
 on:
   push:
-    branches: [ownnoted-057, claude/great-hamilton-poana9]
+    branches: [main, ownnoted-057, claude/clever-galileo-ip6119]
     paths: ['android/test_gemma.py', 'android/app/src/main/java/**/Model*.java', '.github/workflows/android-ai.yml']
 permissions:
   contents: read
