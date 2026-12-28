@@ -27,6 +27,21 @@ with sync_playwright() as playwright:
     page.goto(Path("dist/OwnNoted.html").resolve().as_uri())
     page.wait_for_function("() => typeof state === 'object' && state")
 
+    # The app opens on the home page, and every feature is there.
+    features = page.locator(".home-features")
+    expect(features.get_by_role("button")).to_have_count(20)
+    assert page.evaluate("view") == 10
+    page.wait_for_timeout(300)
+    if os.getenv("READER_SHOTS"): page.screenshot(path=os.environ["READER_SHOTS"] + "/home-phone.png")
+    for name, seen in (("白板", 5), ("地图", 14), ("记账", 12), ("书架", 11)):
+        features.get_by_role("button", name=name, exact=True).tap()
+        assert page.evaluate("view") == seen, name
+        assert page.evaluate("[phoneBack(), view]") == [True, 10]
+    page.set_viewport_size({"width": 840, "height": 412})
+    expect(features).to_have_count(0)
+    page.set_viewport_size({"width": 412, "height": 840})
+    expect(features).to_be_visible()
+
     for view in (0, 1, 7, 10):
         page.locator(f'nav [data-view="{view}"]').tap()
         assert page.evaluate("view") == view

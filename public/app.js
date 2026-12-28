@@ -12,11 +12,12 @@ const esc = (s) =>
 const startupPages = new Map([[0, "时间表"], [10, "首页"], [1, "笔记"], [11, "书架"], [7, "当天目标"]]);
 function getStartupPage() {
   try {
-    const choice = Number(localStorage.getItem("OwnNoted.startPage"));
+    const choice = Number(localStorage.getItem("OwnNoted.startPage") ?? NaN);
     if (choice === 8) return 11;
     if (startupPages.has(choice)) return choice;
   } catch {}
-  return 0;
+  // On a phone the home page shows every feature.
+  return matchMedia("(max-width: 680px)").matches ? 10 : 0;
 }
 let state,
   view = getStartupPage(),

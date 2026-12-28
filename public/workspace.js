@@ -327,6 +327,13 @@ function workspaceBooks() {
 }
 
 function workspaceOverview(main, status) {
+  if (matchMedia("(max-width: 680px)").matches) {
+    const features = element("section", "", "home-features");
+    features.setAttribute("aria-label", tr("全部功能"));
+    features.append(...phoneMenuTiles());
+    main.append(features, ...workspaceToday(), workspaceAgenda(), workspaceBooks());
+    return;
+  }
   const intro = element("section", "", "workspace-intro");
   const date = new Intl.DateTimeFormat(appLocale(), { dateStyle: "full" }).format(new Date());
   const form = element("form", "", "workspace-composer");
@@ -667,6 +674,7 @@ function renderWorkspaceHome() {
   else if (workspaceMode === "databases") workspaceDatabases(main);
   else workspaceResources(main, status);
   main.append(status);
+  workspace.classList.toggle("is-overview", workspaceMode === "home");
   workspace.append(workspaceSidebar(), main);
   $("content").append(workspace);
 }

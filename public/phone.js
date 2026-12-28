@@ -47,10 +47,8 @@ const phoneMenuGroups = [
     ["使用教学", "circle-help", () => startTour()], ["设置", "settings", () => openWorkspaceSettings()],
   ]],
 ];
-function openPhoneMenu() {
-  const head = element("div", "", "phone-menu-head");
-  head.append(element("h2", tr("全部功能")), button("关闭", () => phoneMenu.close()));
-  phoneMenu.replaceChildren(head, ...phoneMenuGroups.flatMap(([title, entries]) => {
+function phoneMenuTiles() {
+  return phoneMenuGroups.flatMap(([title, entries]) => {
     const grid = element("div", "", "phone-menu-grid");
     for (const [label, icon, action] of entries) {
       const tile = button(label, () => { phoneMenu.close(); action(); });
@@ -58,7 +56,12 @@ function openPhoneMenu() {
       grid.append(tile);
     }
     return [element("h3", tr(title)), grid];
-  }));
+  });
+}
+function openPhoneMenu() {
+  const head = element("div", "", "phone-menu-head");
+  head.append(element("h2", tr("全部功能")), button("关闭", () => phoneMenu.close()));
+  phoneMenu.replaceChildren(head, ...phoneMenuTiles());
   phoneMenu.showModal();
 }
 $("phoneMenuButton").onclick = openPhoneMenu;
@@ -73,6 +76,8 @@ function watchKeyboard() {
   document.body.classList.toggle("phone-typing", height < phoneHeight * 0.75);
 }
 window.visualViewport?.addEventListener("resize", watchKeyboard);
+// A turned phone or a resized window gets the home page that fits it.
+matchMedia("(max-width: 680px)").addEventListener("change", () => { if (state && view === 10 && workspaceMode === "home") render(); });
 
 // Back closes the dialog opened last, and asks before it drops typed text.
 const openedDialogs = [], openedValues = new WeakMap();

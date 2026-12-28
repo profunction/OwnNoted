@@ -3,7 +3,7 @@
 #phoneMenu { width: min(480px, 100vw); padding: 18px 16px; }
 #phoneMenu .phone-menu-head { display: flex; justify-content: space-between; align-items: center; }
 #phoneMenu h2 { margin: 0; font-size: 19px; }
-#phoneMenu h3 { margin: 14px 0 6px; font-size: 13px; color: var(--muted, #4e6190); }
+:is(#phoneMenu, .home-features) h3 { margin: 14px 0 6px; font-size: 13px; color: var(--muted, #4e6190); }
 .phone-menu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .phone-menu-grid button { display: grid; justify-items: center; align-content: start; gap: 7px; min-height: 78px;
   padding: 11px 3px; font-size: 13px; line-height: 1.25; border: 1px solid var(--border); background: var(--soft-sheet, #f1f4ff);
@@ -241,3 +241,7 @@
 #jarvisDialog .jarvis-hint button { display: block; margin: 8px auto 0; }
 /* The entry form covers the page. A long page behind it is not drawn again each time the keyboard opens. */
 @media (max-width: 680px) { body:has(#editor[open]) main { visibility: hidden; } }
+@media (max-width: 680px) {
+  .workspace-home.is-overview > .workspace-sidebar { display: none; }
+  .home-features > h3:first-child { margin-top: 2px; }
+}
