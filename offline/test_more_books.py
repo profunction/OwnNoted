@@ -1,6 +1,8 @@
 """Eight hundred and thirty further books: found by subject or name, downloaded when tapped, kept offline, removed again."""
 import os
 from pathlib import Path
+
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 TEXT = ("The Project Gutenberg EBook of X\r\n*** START OF THIS PROJECT GUTENBERG EBOOK X ***\r\n\r\nCHAPTER I.\r\n\r\n"
@@ -9,7 +11,6 @@ TEXT = ("The Project Gutenberg EBook of X\r\n*** START OF THIS PROJECT GUTENBERG
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.getenv("CHROME", "/usr/bin/chromium"))
     context = browser.new_context(viewport={"width": 412, "height": 840})
-    context.add_init_script("localStorage.getItem('OwnNoted.language') ?? localStorage.setItem('OwnNoted.language', 'zh-CN')")
     asked, online = [], [True]
 
     def answer(route):

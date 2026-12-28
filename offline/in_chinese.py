@@ -1,8 +1,12 @@
 """Importing this starts every test page in Chinese, the language these tests read. The app itself starts in English."""
 from playwright.sync_api import Browser, BrowserType
 
-# Only on the first opening. A page opened from a file loses all its settings when they are read this early during a reload.
-CHOOSE = "try { if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') localStorage.getItem('OwnNoted.language') ?? localStorage.setItem('OwnNoted.language', 'zh-CN') } catch {}"
+# Answers for a language that was never chosen, and touches no settings itself: a page opened from a file can lose all of them
+# when they are read before it is ready. test_settings_stay.py checks that the app alone keeps them.
+CHOOSE = """(() => {
+  const read = Storage.prototype.getItem;
+  Storage.prototype.getItem = function (key) { return read.call(this, key) ?? (key === 'OwnNoted.language' ? 'zh-CN' : null); };
+})()"""
 new_context, new_page, connect = Browser.new_context, Browser.new_page, BrowserType.connect_over_cdp
 
 

@@ -123,7 +123,7 @@ OwnNoted 0.5.8 桌面版适用于 macOS 13 及以上。Apple Silicon 选择 arm6
 
 首页和侧栏采用 Lucide 0.468.0 图标，工作区使用 MiniSearch 7.1.2 本地索引搜索笔记、项目、目标和复习卡。支持标题排序、前缀、英文轻微拼写错误和中文正文子串。两项依赖均随应用和离线 HTML 打包。 [Lucide](https://github.com/lucide-icons/lucide) · [MiniSearch](https://github.com/lucaong/minisearch)
 
-「短视频」可以给每个 TikTok 账号写下内容、观众、目标和每星期几条，并提醒还差多少条。「拆解」把看到的好视频分成痛点、开头、结构、卖点和引导，再参考它写成自己的脚本。有离线 AI 就在本机写，没有就把问题复制到网页版 AI，再把回答贴回来。「生成视频」用照片和脚本里的字合成 720×1280 的竖屏视频，在本机完成，没有声音。应用不登录 TikTok，也不会自动发布。
+「短视频」可以给每个 TikTok 账号写下内容、观众、目标和每星期几条，并提醒还差多少条。「拆解」把看到的好视频分成痛点、开头、结构、卖点和引导，再参考它写成自己的脚本。「找新商品」从多条文案里列出新兴商品和抱怨，并打开 Google 趋势核对。有离线 AI 就在本机写，没有就把问题复制到网页版 AI，再把回答贴回来。「生成视频」用照片和脚本里的字合成 720×1280 的竖屏视频，在本机完成，没有声音。应用不登录 TikTok，也不会自动发布。
 
 付款页的光边改自 [Magic UI](https://github.com/magicuidesign/magicui)（MIT），短视频页的设计改自 [Tremor Blocks](https://github.com/tremorlabs/tremor-blocks)（MIT），AI 讨论由 [LangGraph.js](https://github.com/langchain-ai/langgraphjs)（MIT）安排。账号和付款怎样连接，看 [supabase/README.md](supabase/README.md)。
 

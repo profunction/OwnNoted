@@ -89,6 +89,23 @@ with sync_playwright() as playwright:
     assert video["state"] == "idea" and video["account"] == page.evaluate("state.videoAccounts[0].id") and video["teardown"], video
     shot("script")
 
+    # Many captions become a list of new products, each with its trend and a place in the products.
+    page.evaluate("""() => { window.before = councilAsk; councilAsk = () => async (rules, question) => { asked.push([rules, question]); return '1. 普拉提防滑袜 | 光脚会滑 | pilates grip socks\\n没有格式的一行\\n2. 普拉提防滑袜 | 重复的 | grip socks\\n3. 磁吸水杯 | 杯子没地方放 | magnetic bottle & cup'; }; openCreator('teardowns'); }""")
+    page.evaluate("libraryDialog.close()")
+    creator.get_by_role("button", name="贴上文案").tap()
+    dialog.get_by_label("视频文案").fill("袜子一直滑。\n水杯没地方放。")
+    press("让 AI 找")
+    press("用这个")
+    expect(creator.locator(".shorts-card .money-row")).to_have_count(2)
+    shot("finds")
+    creator.locator(".shorts-card .money-row", has_text="磁吸水杯").tap()
+    expect(dialog.get_by_role("link", name="看 Google 趋势")).to_have_attribute("href", "https://trends.google.com/trends/explore?date=today+12-m&q=magnetic+bottle+%26+cup")
+    shot("find")
+    press("加入选品")
+    expect(dialog.get_by_label("备注")).to_have_value("杯子没地方放")
+    assert page.evaluate("state.products.map(product => product.name)") == ["磁吸水杯"]
+    page.evaluate("() => { councilAsk = before; openVideoForm(state.videos[0]); }")
+
     # The pictures become a video that really plays, with the right size and length.
     press("生成视频")
     dialog.get_by_label("照片").set_input_files([picture("red"), picture("green")])
@@ -126,7 +143,7 @@ with sync_playwright() as playwright:
     for tab in ("teardowns", "accounts"):
         page.evaluate("tab => openCreator(tab)", tab)
         left = page.evaluate("[...document.querySelectorAll('#creatorPage :is(button, p)')].map(node => node.textContent).join(' ')")
-        for own in ("爆款记账视频", "发了工资却存不到钱", "上班族省钱", "25 到 35 岁的上班族"): left = left.replace(own, "")
+        for own in ("爆款记账视频", "发了工资却存不到钱", "普拉提防滑袜", "光脚会滑", "磁吸水杯", "杯子没地方放", "上班族省钱", "25 到 35 岁的上班族"): left = left.replace(own, "")
         assert not any("\u4e00" <= letter <= "\u9fff" for letter in left), left
     assert page.evaluate("scriptPrompt({ idea: 'x' })[0].includes('English')")
     assert not errors, errors
