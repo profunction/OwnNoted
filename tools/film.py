@@ -349,16 +349,16 @@ elif shot == "idea":
 else:
     stage(rough=.16, glow=(.05, .10, .34))
     font = bpy.data.fonts.load(str(assets / "NotoSansSC-Bold.otf"))
-    bpy.ops.object.text_add(rotation=(math.pi / 2, 0, 0), location=(.78, 0, -.12))
+    bpy.ops.object.text_add(rotation=(math.pi / 2, 0, 0), location=(.5, 0, -.1))
     word = bpy.context.object
     word.data.body, word.data.font, word.data.size = "OwnNoted", font, .92
     word.data.align_x, word.data.align_y = "CENTER", "CENTER"
     word.data.extrude, word.data.bevel_depth, word.data.bevel_resolution = .05, .012, 4
-    word.data.materials.append(paint((.93, .92, .90), .15, .3, .12))
+    word.data.materials.append(paint((.96, .96, .95), 0, .35, .5))
     blue = paint((.09, .16, .78), .1, .22, .12, coat=.8)
     hub = bpy.data.objects.new("mark", None)
     scene.collection.objects.link(hub)
-    hub.location = (-1.75, 0, -.1)
+    hub.location = (-1., 0, -.1)
     page = add("cube", blue, False, .13, size=1)
     page.scale = (.72, .17, .82)
     page.parent = hub
@@ -378,7 +378,7 @@ else:
         sweep.location.x = x
         key(sweep, frame, "location")
     dust(70, (3.6, 2, 1.4))
-    camera(mix((.5, -5.2, .35), (0, -6.4, .12)), mix((-.2, 0, -.08), (-.2, 0, -.1)), 56, 3.2)
+    camera(mix((.5, -4.2, .35), (0, -5.1, .12)), mix((0, 0, -.06), (0, 0, -.06)), 56, 3.2)
 
 if "-" in wanted:
     span, _, every = wanted.partition(":")
