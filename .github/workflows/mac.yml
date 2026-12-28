@@ -1,0 +1,88 @@
+name: Build and test OwnNoted for Mac
+on:
+  push:
+    branches: [ownnoted-057, claude/great-hamilton-poana9]
+    paths-ignore: ['android/**', 'offline/test_phone*.py', '.github/workflows/android*.yml']
+permissions:
+  contents: write
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            machine: arm64
+            runner: macos-15
+          - arch: x64
+            machine: x86_64
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and check the signed ZIP
+        run: |
+          python -m pip install Pillow==11.3.0 playwright==1.56.0
+          python desktop/build.py ${{ matrix.arch }}
+      - name: Test the extracted Mac app
+        env:
+          ARCH: ${{ matrix.arch }}
+          MACH: ${{ matrix.machine }}
+        run: |
+          set -eu
+          archive="dist/OwnNoted-0.21.0-Mac-${ARCH}.zip"
+          ditto -xk "$archive" verified
+          app="verified/OwnNoted.app"
+          codesign --verify --deep --strict "$app"
+          test "$(lipo -archs "$app/Contents/MacOS/Electron")" = "$MACH"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "0.21.0"
+          "$app/Contents/MacOS/Electron" --user-data-dir="$RUNNER_TEMP/ownnoted-057" --remote-debugging-port=9322 --use-angle=swiftshader --enable-unsafe-swiftshader >desktop.log 2>&1 &
+          app_pid=$!
+          trap 'tail -60 desktop.log; kill "$app_pid" || true' EXIT
+          ready=false
+          for try in $(seq 1 45); do
+            if ! kill -0 "$app_pid" 2>/dev/null; then break; fi
+            if curl -fsS http://127.0.0.1:9322/json/list >pages.json && grep -q 'ownnoted://local/index.html' pages.json; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != true ]; then
+            echo "::error::OwnNoted could not open the extracted Mac app"
+            exit 1
+          fi
+          export OWNNOTED_TEST_AUDIO="$PWD/.mac/sherpa-onnx-whisper-base/test_wavs/0.wav"
+          export CDP_URL=http://127.0.0.1:9322
+          export CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+          if ! (python offline/test_schedule_pdf.py && python offline/test_day_extras_books.py && python offline/test_desktop.py) >desktop-report.log 2>&1; then
+            echo "::error::$(tail -c 3600 desktop-report.log | tr '\n' ' ')"
+            exit 1
+          fi
+          cat desktop-report.log
+      - name: Keep the verified Mac app with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: OwnNoted-0.21.0-Mac-${{ matrix.arch }}
+          path: |
+            dist/OwnNoted-0.21.0-Mac-${{ matrix.arch }}.zip
+          compression-level: 0
+          if-no-files-found: error
+      - name: Publish the verified Mac download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          archive="dist/OwnNoted-0.21.0-Mac-${ARCH}.zip"
+          shasum -a 256 "$archive"
+          if gh release view v0.21.0 >/dev/null 2>&1; then
+            gh release upload v0.21.0 "$archive"
+          else
+            echo "::notice::Create the v0.21.0 release and rerun this job to publish. The files are attached to this run."
+          fi
