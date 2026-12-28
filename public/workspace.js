@@ -320,14 +320,34 @@ function workspaceAgenda() {
 function workspaceBooks() {
   const panel = element("section", "", "workspace-card workspace-learning");
   const list = element("div", "", "workspace-entry-list");
-  for (const book of bookshelfBooks.slice(0, 3)) {
+  for (const book of bookshelfBooks.filter(book => book.lang === (appLanguage === "zh-CN" ? "zh" : "en")).slice(0, 3)) {
     list.append(workspaceButton(appLanguage === "zh-CN" ? book.zh : book.title, () => openShelfBook(book), "book-open"));
   }
   panel.append(element("h3", tr("公版书籍")), list, workspaceButton("打开书架", () => show(11), "arrow-right"));
   return panel;
 }
 
+// The three languages, one tap away on the home page. Each is written in its own language.
+function homeLanguages() {
+  const row = element("div", "", "home-languages");
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", tr("界面语言"));
+  for (const [code, name] of [["en", "English"], ["zh-CN", "中文"], ["ms", "Melayu"]]) {
+    const choice = button(name, () => {
+      if (appLanguage === code) return;
+      languageChoice.value = code;
+      languageChoice.onchange();
+      document.querySelector(".home-languages [aria-pressed=true]")?.focus();
+    });
+    choice.lang = code;
+    choice.setAttribute("aria-pressed", appLanguage === code);
+    row.append(choice);
+  }
+  return row;
+}
+
 function workspaceOverview(main, status) {
+  main.append(homeLanguages());
   if (matchMedia("(max-width: 680px)").matches) {
     const features = element("section", "", "home-features");
     features.setAttribute("aria-label", tr("全部功能"));

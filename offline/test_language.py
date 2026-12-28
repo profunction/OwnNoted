@@ -29,5 +29,23 @@ with sync_playwright() as playwright:
         page.wait_for_function(ready)
         expect(bar).to_contain_text(word)
         assert page.evaluate("jarvisLanguage") == voice
+
+    # The home page has the three languages, starts in English, and every page changes with it.
+    fresh = browser.new_context(viewport={"width": 412, "height": 840}, locale="ms-MY").new_page()
+    fresh.goto((Path(__file__).parents[1] / "dist/OwnNoted.html").as_uri())
+    fresh.wait_for_function(ready)
+    choices = fresh.locator(".home-languages")
+    expect(choices.locator("[aria-pressed=true]")).to_have_text("English")
+    for name, language, word in (("Melayu", "ms", "Kalendar"), ("中文", "zh-CN", "时间表"), ("English", "en", "Calendar")):
+        choices.get_by_role("button", name=name, exact=True).click()
+        expect(choices.locator("[aria-pressed=true]")).to_have_text(name)
+        expect(fresh.locator("header nav")).to_contain_text(word)
+        assert fresh.evaluate("[document.documentElement.lang, localStorage.getItem('OwnNoted.language')]") == [language] * 2
+        if language != "zh-CN":
+            left = fresh.evaluate("""() => { const found = new Set(), look = () => { for (const word of document.body.innerText.replaceAll('中文', '').match(/[\u4e00-\u9fff]+/g) || []) found.add(word); };
+              look();
+              for (const [name, , purpose] of Object.values(featurePages)) for (const text of [name, purpose]) if (tr(text) === text) found.add(text);
+              return [...found]; }""")
+            assert not left, (language, left[:12])
     browser.close()
 print("Language OK")

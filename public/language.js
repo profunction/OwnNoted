@@ -27,7 +27,7 @@ const translations = new Map([
   ["要不要卖年饼", "Should I sell New Year cookies", "Patutkah saya jual biskut raya"],
   ["这个月怎样省钱", "How to save money this month", "Cara berjimat bulan ini"],
   ["怎样拍第一条带货视频", "How to film my first selling video", "Cara rakam video jualan pertama"],
-  ["AI 讨论", "AI discussion", "Perbincangan AI"],
+  ["AI 讨论", "AI discussion", "Bincang AI"],
   ["让 AI 讨论", "Let the AIs discuss", "Biar AI berbincang"],
   ["已停止。", "Stopped.", "Dihentikan."],
   ["这位没有回答成功。", "This one could not answer.", "Yang ini gagal menjawab."],

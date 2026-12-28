@@ -1088,3 +1088,11 @@ button.bookshelf-cover.has-art strong { margin: 4px 0 auto !important; text-shad
 #councilDialog .council-form { background: #0b1828e6; border-color: #2d5378; }
 #councilDialog .council-say.is-branch { background: #0b1a2be6; box-shadow: inset 0 0 0 1px #1d3a59; }
 #councilDialog .council-form button[aria-pressed=true] { border-color: #8fdcff; background: #17406b; color: #fff; }
+
+.home-languages { display: flex; gap: 4px; width: fit-content; max-width: 100%; margin: 0 0 12px; padding: 4px; border-radius: 12px; background: #e6ebfa; }
+.home-languages button { min-height: 38px; padding: 4px 16px; border: 0; border-radius: 9px; background: none; box-shadow: none; color: #33436b; font-size: 14px; }
+.home-languages button[aria-pressed="true"] { background: #fff; color: #2c469f; font-weight: 700; box-shadow: 0 1px 4px #1b233c2e; }
+.dark-theme .home-languages { background: #1d2740; }
+.dark-theme .home-languages button { color: #c7d2ee; }
+.dark-theme .home-languages button[aria-pressed="true"] { background: #38507f; color: #fff; }
+@media (max-width: 680px) { .home-languages { width: auto; } .home-languages button { flex: 1; min-height: 42px; } }
