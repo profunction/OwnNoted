@@ -781,3 +781,9 @@ html, body { overscroll-behavior-x: none; }
 .market-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 12px; color: var(--ink); font-size: 14px; text-decoration: none; }
 .market-list .money-row > i { font-size: 15px; font-style: normal; font-weight: 700; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
 .market-list .money-row:nth-child(-n+3) > i { color: #b45309; }
+.bill-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+.bill-row > button:last-child { min-height: 44px; padding: 6px 12px; font-size: 14px; }
+.bill-row > .is-paid { color: #15803d; background: transparent; } .dark-theme .bill-row > .is-paid { color: #4ade80; }
+.bill-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+#moneyPage .bill-quick button { min-height: 44px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; }
+#moneyPage .money-body > button:not(.primary) { min-height: 44px; margin-top: 14px; border: 1px solid var(--border); border-radius: 12px; }

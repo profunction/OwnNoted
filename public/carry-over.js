@@ -82,7 +82,7 @@ function openCarryOver() {
 
 // The top of the Home page: today at a glance, what is left, and a hint about backups.
 function workspaceToday() {
-  const cards = [], left = unfinished();
+  const cards = [billCard()].filter(Boolean), left = unfinished();
   if (left.length && workspacePreference("OwnNoted.carrySeen", "") !== carryDay()) {
     const card = element("section", "", "workspace-card today-card");
     card.append(element("h3", copyForLanguage(`还有 ${left.length} 件没做完`, `${left.length} not finished yet`, `${left.length} belum selesai`)),
@@ -116,7 +116,7 @@ function dailyAlerts() {
     if (when("evening") && left.length) alerts.push({ id: "evening-" + date, at: when("evening"), open: "review", title: copyForLanguage(`今天有 ${left.length} 件还没打勾`, `${left.length} not ticked off today`, `${left.length} belum ditanda hari ini`),
       text: left.slice(0, 4).map(title => title.slice(0, 40)).join("\n") + "\n" + tr("点这里打勾，或移到明天。") });
   }
-  return alerts;
+  return [...billAlerts(), ...alerts];
 }
 function widgetData() {
   const from = iso(), until = addDays(from, 7), entries = [];
