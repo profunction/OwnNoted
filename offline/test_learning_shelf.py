@@ -3,6 +3,7 @@ import base64
 import os
 from pathlib import Path
 
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 HERE = Path(__file__).resolve().parent

@@ -3,6 +3,7 @@ import json
 import os
 import re
 from pathlib import Path
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 # Thursday 24 December 2026, 10:15.

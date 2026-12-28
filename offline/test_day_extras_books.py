@@ -1,5 +1,6 @@
 """Verify day-specific lists, persistent sticky positions, books and the speech controls."""
 import os
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 

@@ -1,6 +1,7 @@
 """Verify regular bills: writing one once, paying, changing amounts, short months, instalments, card payments and the Home card."""
 import os
 from pathlib import Path
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 shots = os.getenv("READER_SHOTS")

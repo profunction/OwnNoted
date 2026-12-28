@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+import in_chinese
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get("CHROME","/usr/bin/chromium"))

@@ -1,6 +1,7 @@
 """Verify the phone AI: download, questions, notes as background, stopping and failures."""
 import os
 from pathlib import Path
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 BRIDGE = """

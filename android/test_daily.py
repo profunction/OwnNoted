@@ -191,10 +191,10 @@ try:
             break
         adb("shell", "input", "keyevent", "4")
         time.sleep(2)
-    tap("解锁 / Unlock")
+    tap("Unlock / 解锁")
     enter_pin()
     wait("document.querySelector('#libraryDialog textarea')?.value === 'kept-while-locked'", 40)
-    assert "解锁 / Unlock" not in screen()
+    assert "Unlock / 解锁" not in screen()
     js("window.passed = null; ownNotedLock.set(false).then(() => { passed = true; }, error => { passed = error.message; }); 1")
     enter_pin()
     wait("window.passed === true", 30)

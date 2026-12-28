@@ -6,6 +6,7 @@ import sys
 import zipfile
 from pathlib import Path
 
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 shots = os.getenv("READER_SHOTS")

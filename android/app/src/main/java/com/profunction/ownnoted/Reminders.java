@@ -69,7 +69,7 @@ public class Reminders extends BroadcastReceiver {
             return;
         }
         NotificationManager notices = context.getSystemService(NotificationManager.class);
-        notices.createNotificationChannel(new NotificationChannel(CHANNEL, "日程提醒 / Reminders", NotificationManager.IMPORTANCE_HIGH));
+        notices.createNotificationChannel(new NotificationChannel(CHANNEL, "Reminders / 日程提醒", NotificationManager.IMPORTANCE_HIGH));
         PendingIntent open = PendingIntent.getActivity(context, 0, new Intent(context, MainActivity.class)
                 .setAction("review".equals(intent.getStringExtra("open")) ? MainActivity.REVIEW : Intent.ACTION_MAIN), PendingIntent.FLAG_IMMUTABLE);
         String text = intent.getStringExtra("text");

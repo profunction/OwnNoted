@@ -199,7 +199,7 @@ function renderRoom() {
   $("room").hidden = !agent;
   $("compose").hidden = $("filterLog").hidden = !project;
   if (!agent)
-    return '<div class="empty">新建一个 Agent，例如「客户跟进」或「内容创作」。<br>这里由你记录，不会调用 AI。</div>';
+    return `<div class="empty">${tr("新建一个 Agent，例如「客户跟进」或「内容创作」。")}<br>${tr("这里由你记录，不会调用 AI。")}</div>`;
   tabs(
     $("projects"),
     agent.projects,

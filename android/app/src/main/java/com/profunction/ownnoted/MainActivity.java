@@ -189,7 +189,7 @@ public class MainActivity extends Activity {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW, target));
                     } catch (ActivityNotFoundException none) {
-                        say("找不到浏览器 / No browser found");
+                        say("No browser found / 找不到浏览器");
                     }
                 }
                 return true;
@@ -229,7 +229,7 @@ public class MainActivity extends Activity {
                     startActivityForResult(pick, OPEN_FILE);
                 } catch (ActivityNotFoundException none) {
                     chosenFiles = null;
-                    say("找不到文件应用 / No file app found");
+                    say("No file app found / 找不到文件应用");
                     return false;
                 }
                 return true;
@@ -275,7 +275,7 @@ public class MainActivity extends Activity {
                     .addCategory(Intent.CATEGORY_OPENABLE).setType(type).putExtra(Intent.EXTRA_TITLE, name), SAVE_FILE);
         } catch (ActivityNotFoundException none) {
             pendingFile().delete();
-            say("找不到文件应用 / No file app found");
+            say("No file app found / 找不到文件应用");
         }
     }
 
@@ -452,7 +452,7 @@ public class MainActivity extends Activity {
         int size = (int) (72 * getResources().getDisplayMetrics().density);
         box.addView(mark, new LinearLayout.LayoutParams(size, size));
         Button open = new Button(this);
-        open.setText("解锁 / Unlock");
+        open.setText("Unlock / 解锁");
         open.setOnClickListener(view -> askToUnlock());
         box.addView(open, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         box.setVisibility(View.GONE);
@@ -516,7 +516,7 @@ public class MainActivity extends Activity {
         } catch (ActivityNotFoundException none) {
             videoResult = null;
             result.accept(false);
-            say("找不到文件应用 / No file app found");
+            say("No file app found / 找不到文件应用");
         }
     }
 
@@ -545,7 +545,7 @@ public class MainActivity extends Activity {
         } catch (ActivityNotFoundException none) {
             folderResult = null;
             result.accept(false);
-            say("找不到文件应用 / No file app found");
+            say("No file app found / 找不到文件应用");
         }
     }
 
@@ -642,7 +642,7 @@ public class MainActivity extends Activity {
                     Log.w("OwnNoted", "Empty export was not removed", kept);
                 }
             }
-            String message = saved ? "已保存 / Saved" : "保存失败，请再导出一次 / Could not save. Please export again";
+            String message = saved ? "Saved / 已保存" : "Could not save. Please export again / 保存失败，请再导出一次";
             new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(context, message, Toast.LENGTH_LONG).show());
         }).start();
     }
@@ -664,26 +664,26 @@ public class MainActivity extends Activity {
     private void askToReopen() {
         if (isFinishing()) return;
         new AlertDialog.Builder(this).setCancelable(false).setTitle("OwnNoted")
-                .setMessage("页面多次中断，手机内存可能不足。已保存的笔记还在。请先关闭其他应用。\n\nThe page stopped several times, perhaps because memory is low. Saved notes are safe. Close other apps first.")
-                .setPositiveButton("重新打开 / Reopen", (dialog, which) -> {
+                .setMessage("The page stopped several times, perhaps because memory is low. Saved notes are safe. Close other apps first.\n\n页面多次中断，手机内存可能不足。已保存的笔记还在。请先关闭其他应用。")
+                .setPositiveButton("Reopen / 重新打开", (dialog, which) -> {
                     lostPages = 0;
                     recreate();
                 })
-                .setNegativeButton("关闭 / Close", (dialog, which) -> finish()).show();
+                .setNegativeButton("Close / 关闭", (dialog, which) -> finish()).show();
     }
 
     private void askForNewerBrowser() {
         new AlertDialog.Builder(this).setCancelable(false).setTitle("OwnNoted")
-                .setMessage("请先更新「Android System WebView」和 Chrome，再打开 OwnNoted。\n\nPlease update Android System WebView and Chrome, then open OwnNoted again.")
-                .setPositiveButton("更新 / Update", (dialog, which) -> {
+                .setMessage("Please update Android System WebView and Chrome, then open OwnNoted again.\n\n请先更新「Android System WebView」和 Chrome，再打开 OwnNoted。")
+                .setPositiveButton("Update / 更新", (dialog, which) -> {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.google.android.webview")));
                     } catch (ActivityNotFoundException none) {
-                        say("找不到应用商店 / No app store found");
+                        say("No app store found / 找不到应用商店");
                     }
                     finish();
                 })
-                .setNegativeButton("关闭 / Close", (dialog, which) -> finish()).show();
+                .setNegativeButton("Close / 关闭", (dialog, which) -> finish()).show();
     }
 
     @Override

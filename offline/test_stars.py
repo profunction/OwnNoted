@@ -1,6 +1,7 @@
 """The assistant's stars fill the screen when idle, gather while listening, and cost little."""
 import os
 from pathlib import Path
+import in_chinese
 from playwright.sync_api import sync_playwright
 
 # Share of the light that lies outside the ball.

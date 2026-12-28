@@ -91,7 +91,7 @@ function settingsGroups() {
       ["使用教学", "一分钟看完主要的按钮。", () => button("开始教学", () => leaveSettings(startTour))],
       ["外观", "", () => settingsChoice("外观", [["light", "浅色"], ["dark", "深色"], ["system", "跟随系统"]],
         currentAppearance(), value => { if (saveSetting("OwnNoted.theme", value)) applyAppearance(); })],
-      ["界面语言", "", () => settingsChoice("界面语言", [["zh-CN", "简体中文"], ["en", "English"], ["ms", "Bahasa Melayu"]],
+      ["界面语言", "", () => settingsChoice("界面语言", [["en", "English"], ["zh-CN", "简体中文"], ["ms", "Bahasa Melayu"]],
         appLanguage, value => {
           languageChoice.value = value;
           languageChoice.onchange();

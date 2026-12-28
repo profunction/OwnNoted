@@ -1,6 +1,7 @@
 """Exercise the dated notebook and calendar using the installed or offline app."""
 import os
 from pathlib import Path
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 

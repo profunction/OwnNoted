@@ -2,6 +2,7 @@
 import os
 import re
 from pathlib import Path
+import in_chinese
 from playwright.sync_api import sync_playwright, expect
 
 errors = []

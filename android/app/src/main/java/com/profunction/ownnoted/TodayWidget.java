@@ -62,7 +62,7 @@ public class TodayWidget extends AppWidgetProvider {
         int room = Math.max(1, Math.min(ROWS.length, (height - 62) / 24));
         LocalDate today = LocalDate.now();
         List<String> lines = new ArrayList<>();
-        String empty = "打开 OwnNoted · Open OwnNoted", more = "+%d";
+        String empty = "Open OwnNoted · 打开", more = "+%d";
         Locale language = Locale.getDefault();
         try {
             JSONObject data = new JSONObject(context.getSharedPreferences("widget", Context.MODE_PRIVATE).getString("data", "{}"));

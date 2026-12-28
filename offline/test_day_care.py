@@ -3,6 +3,7 @@ import base64, io, json, os, re
 from datetime import datetime, timedelta
 from pathlib import Path
 from PIL import Image
+import in_chinese
 from playwright.sync_api import sync_playwright
 
 PHONE = """

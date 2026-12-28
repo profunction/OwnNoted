@@ -1,8 +1,15 @@
 // Jarvis listens, acts on the workspace and answers aloud.
 const jarvisDialog = $("jarvisDialog"), jarvisLog = $("jarvisLog"), jarvisOrb = $("jarvisOrb");
 const jarvisCanListen = Boolean(window.OwnNotedAndroid);
-let jarvisRun = 0, jarvisUndo = null, jarvisLanguage = appLanguage === "zh-CN" ? "zh" : "en";
-window.jarvisLanguageChanged = () => { jarvisLanguage = appLanguage === "zh-CN" ? "zh" : "en"; jarvisLog.replaceChildren(); };
+let jarvisRun = 0, jarvisUndo = null, jarvisLanguage = "en";
+// The assistant speaks the language of the app, until another one is chosen for it.
+function useJarvisLanguage() {
+  let chosen = null;
+  try { chosen = localStorage.getItem("OwnNoted.voiceLanguage"); } catch {}
+  jarvisLanguage = ["en", "zh"].includes(chosen) ? chosen : appLanguage === "zh-CN" ? "zh" : "en";
+}
+useJarvisLanguage();
+window.jarvisLanguageChanged = () => { try { localStorage.removeItem("OwnNoted.voiceLanguage"); } catch {} useJarvisLanguage(); jarvisLog.replaceChildren(); };
 const jarvisSay = (zh, en) => jarvisLanguage === "zh" ? zh : en;
 
 // The voice switch stays on until the person turns it off or closes the assistant.
@@ -556,7 +563,7 @@ $("jarvisMic").onclick = () => {
 };
 $("jarvisClose").onclick = () => jarvisDialog.close();
 jarvisDialog.onclose = () => { dropDraft(); endVoice(); clearTimeout(phoneModelTimer); phoneTalk.length = 0; silenceExplained = false; };
-$("jarvisLanguage").onchange = () => { jarvisLanguage = $("jarvisLanguage").value; interruptJarvis(); jarvisExamples(); openJarvis(); };
+$("jarvisLanguage").onchange = () => { jarvisLanguage = $("jarvisLanguage").value; try { localStorage.setItem("OwnNoted.voiceLanguage", jarvisLanguage); } catch {} interruptJarvis(); jarvisExamples(); openJarvis(); };
 $("jarvisForm").onsubmit = event => {
   event.preventDefault();
   const text = $("jarvisText").value.trim();

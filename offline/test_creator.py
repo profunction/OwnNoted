@@ -1,6 +1,7 @@
 """Verify the short-video pages: plans, products with earnings per sale, rankings, publishing and removal."""
 import os
 from pathlib import Path
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 shots = os.getenv("READER_SHOTS")

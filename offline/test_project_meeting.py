@@ -3,6 +3,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from threading import Thread
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 SOURCE = open("dist/OwnNoted.html", encoding="utf-8").read()

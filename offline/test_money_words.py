@@ -1,6 +1,7 @@
 """Spoken amounts, moves and cancellations, including sentences that must not be taken for them."""
 import json, os
 from pathlib import Path
+import in_chinese
 from playwright.sync_api import sync_playwright
 
 NOW = "new Date(2026, 11, 24, 10, 15)"

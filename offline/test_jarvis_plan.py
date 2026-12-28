@@ -1,6 +1,7 @@
 """Verify that the assistant finds free time, shows the plan first, and saves only after a yes."""
 import os
 from pathlib import Path
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 NOW = "new Date(2026, 11, 24, 10, 15)"

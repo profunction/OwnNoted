@@ -1,6 +1,7 @@
 """Verify translation, voices, word cards, excerpts, scripts and career reading."""
 import os
 from pathlib import Path
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 SHOTS = os.getenv("READER_SHOTS")

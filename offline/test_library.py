@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+import in_chinese
 from playwright.sync_api import sync_playwright, expect
 url = os.environ.get("TEST_URL", Path("dist/OwnNoted.html").resolve().as_uri())
 with sync_playwright() as p:

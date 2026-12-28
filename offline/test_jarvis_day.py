@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 
+import in_chinese
 from playwright.sync_api import sync_playwright
 
 D, N, F = "2026-12-26", "2026-12-27", "2026-12-28"

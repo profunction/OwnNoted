@@ -1,6 +1,7 @@
 """Verify that thousands of entries stay quick, and that all of them can still be reached."""
 import os
 from pathlib import Path
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 with sync_playwright() as playwright:

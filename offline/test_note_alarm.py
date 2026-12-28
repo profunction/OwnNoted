@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 with sync_playwright() as playwright:

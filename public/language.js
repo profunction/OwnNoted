@@ -1,4 +1,7 @@
 const translations = new Map([
+  ["新建一个 Agent，例如「客户跟进」或「内容创作」。", "Add an agent, for example Client follow-up or Content.", "Tambah ejen, contohnya Susulan pelanggan atau Kandungan."],
+  ["这里由你记录，不会调用 AI。", "You keep the records here. No AI is used.", "Anda sendiri merekod di sini. AI tidak digunakan."],
+  ["资料来源", "Sources", "Sumber"],
   ["爆款视频", "Top videos", "Video popular"],
   ["达人", "Creators", "Pencipta"],
   ["店铺", "Shops", "Kedai"],
@@ -1174,7 +1177,7 @@ const translations = new Map([
 ].map(([source, en, ms]) => [source, { en, ms }]));
 
 const supportedLanguages = { "zh-CN": "zh-CN", en: "en-GB", ms: "ms-MY" };
-let appLanguage = "zh-CN";
+let appLanguage = "en";
 try {
   const preferred = localStorage.getItem("OwnNoted.language");
   if (Object.hasOwn(supportedLanguages, preferred)) appLanguage = preferred;

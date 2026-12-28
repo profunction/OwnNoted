@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 from threading import Thread
 
+import in_chinese
 from playwright.sync_api import expect
 
 

@@ -109,6 +109,8 @@ def start():
     adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
     adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity")
     wait("typeof state === 'object' && Boolean(state) && typeof phoneBack === 'function'", 90)
+    # The app starts in English; these tests read Chinese.
+    js("localStorage.getItem('OwnNoted.language') ?? (languageChoice.value = 'zh-CN', languageChoice.onchange()); 1")
 
 
 def settle():

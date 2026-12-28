@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 
 ANSWER = "你想想具体是想做什么呢？是想找点别的活动，还是想整理一下日程安排？告诉我你的想法，我帮你一起想想办法。"

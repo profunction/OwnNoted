@@ -8,6 +8,7 @@ import tempfile
 import threading
 from pathlib import Path
 
+import in_chinese
 from playwright.sync_api import expect, sync_playwright
 from websockets.asyncio.server import serve
 

@@ -270,7 +270,7 @@ class PhoneBridge {
             app.keepPendingFile(bytes);
             onScreen(() -> app.saveFile(name));
         } catch (IOException | IllegalArgumentException | OutOfMemoryError failed) {
-            onScreen(() -> app.say("保存失败 / Could not save"));
+            onScreen(() -> app.say("Could not save / 保存失败"));
         }
     }
 
