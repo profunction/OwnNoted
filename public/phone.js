@@ -28,22 +28,19 @@ const phoneMenuGroups = [
     ["想点子", "lightbulb", () => openBrainstorm()], ["模板", "library", () => openWorkspaceMode("resources", "templates")], ["白板", "sticky-note", phonePage(5)],
   ]],
   ["安排和回顾", [
-    ["任务看板", "list-checks", phonePage(2)], ["专注时钟", "timer", () => { openWorkspaceMode("home"); $("plannerAside").scrollIntoView(); }],
+    ["任务看板", "list-checks", phonePage(2)], ["专注时钟", "timer", () => openFeatureAlone("focus")],
     ["地图", "map-pin", () => openMap()], ["每日回顾", "history", phonePage(3)], ["统计图表", "chart-column", () => openCharts()],
   ]],
   ["工作", [
     ["项目", "folder", phonePage(6)], ["会议", "users", () => openWorkspaceMode("meetings")],
-    ["短视频", "video", () => openCreator()], ["数据库", "database", () => openWorkspaceMode("databases")], ["AI 助手", "message-square", () => openJarvis()],
+    ["短视频", "video", () => openCreator()], ["数据库", "database", () => openWorkspaceMode("databases")], ["AI 助手", "message-square", () => openJarvis()], ["AI 讨论", "users", () => openCouncil()],
   ]],
   ["学习", [
     ["书架", "book-open", phonePage(11)], ["课程复习", "graduation-cap", phonePage(8)],
   ]],
   ["资料和设置", [
     ["账号", "users", () => openAccount()], ["设备同步", "refresh-cw", () => openPeerSync()],
-    ...($("offlineBackup") ? [["备份与恢复", "archive", () => {
-      $("offlineBackup").open = true;
-      window.scrollTo(0, 0);
-    }]] : []),
+    ...($("offlineBackup") ? [["备份与恢复", "archive", () => openFeatureAlone("backup")]] : []),
     ["使用教学", "circle-help", () => startTour()], ["设置", "settings", () => openWorkspaceSettings()],
   ]],
 ];
@@ -114,9 +111,9 @@ function phoneBack() {
     return true;
   }
   if (view === 12 && (moneyTab !== "list" || moneySearching)) { moneySearching = false; moneyWords = moneyOnly = moneyFrom = ""; openMoneyTab("list"); return true; }
-  if (view === 13 && creatorTab !== "videos") { openCreator(); return true; }
+  if (view === 13 && creatorTab !== "home") { openCreator(); return true; }
   if (view === 14 && mapChosen) { mapChosen = ""; drawMapPlaces(); return true; }
-  if (view === 10 && workspaceMode === "home") return false;
+  if (view === 10 && workspaceMode === "home" && !featureAlone) return false;
   openWorkspaceMode("home");
   return true;
 }

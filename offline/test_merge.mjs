@@ -36,3 +36,18 @@ for (let round = 0; round < 4000; round++) {
   assert.deepEqual(new Set(again.items.map(item => item.id)), new Set(merged.items.map(item => item.id)), "a second try made more entries");
 }
 console.log("Joining notebooks OK");
+
+// All scripts share one page, so a name used twice silently replaces the first one.
+{
+  const { readFileSync, existsSync } = await import("node:fs");
+  const seen = new Map();
+  for (const [, file] of readFileSync("public/index.html", "utf8").matchAll(/<script src="([^"]+)"/g)) {
+    if (file.includes("vendor") || !existsSync("public/" + file)) continue;
+    for (const match of readFileSync("public/" + file, "utf8").matchAll(/^(?:async )?function\*? (\w+)|^(?:const|let|var) (\w+)/gm)) {
+      const name = match[1] || match[2];
+      if (seen.has(name)) throw new Error(`${name} is defined in both ${seen.get(name)} and ${file}`);
+      seen.set(name, file);
+    }
+  }
+  console.log("No name is used twice");
+}

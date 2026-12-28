@@ -123,6 +123,8 @@ OwnNoted 0.5.8 桌面版适用于 macOS 13 及以上。Apple Silicon 选择 arm6
 
 首页和侧栏采用 Lucide 0.468.0 图标，工作区使用 MiniSearch 7.1.2 本地索引搜索笔记、项目、目标和复习卡。支持标题排序、前缀、英文轻微拼写错误和中文正文子串。两项依赖均随应用和离线 HTML 打包。 [Lucide](https://github.com/lucide-icons/lucide) · [MiniSearch](https://github.com/lucaong/minisearch)
 
+付款页的光边改自 [Magic UI](https://github.com/magicuidesign/magicui)（MIT），短视频页的设计改自 [Tremor Blocks](https://github.com/tremorlabs/tremor-blocks)（MIT），AI 讨论由 [LangGraph.js](https://github.com/langchain-ai/langgraphjs)（MIT）安排。账号和付款怎样连接，看 [supabase/README.md](supabase/README.md)。
+
 点子图里的「自己改」使用 Mind Elixir 6.0.4（MIT）。[Mind Elixir](https://github.com/SSShooter/mind-elixir-core)
 
 资源库包括发现、模板、助手、顾问、技能和连接。12 个模板可按工作、学习和生活筛选。自建助手保存名称与提问草稿，启动后可以继续修改问题。对话会存进同一份工作区，可以直接帮你找模板。

@@ -23,7 +23,8 @@ with sync_playwright() as playwright:
     page.locator("#phoneMenuButton").tap()
     page.locator("#phoneMenu").get_by_role("button", name="短视频").tap()
     expect(creator).to_be_visible()
-    tab("账号")
+    expect(creator).to_contain_text("加上你的 TikTok 账号")
+    creator.get_by_role("button", name="账号", exact=True).tap()
     creator.get_by_role("button", name="加账号").tap()
     form.get_by_label("名称").fill("@my.shop")
     save()
@@ -83,14 +84,26 @@ with sync_playwright() as playwright:
     shot("c3")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "wider than the screen"
 
-    # Back goes to the first tab, then home.
+    # The overview counts this month only, and every number leads somewhere.
+    page.evaluate("change(data => { const past = new Date(); past.setDate(past.getDate() - 3); data.videos.push({ id: 'v3', name: '迟了', caption: '', state: 'filming', date: iso(past), product: '', account: '', created: 1 }); data.market = [{ id: 'm1', kind: 'product', region: 'MY', name: '热卖', price: 20, rate: 8, sold: 900, date: iso(), created: 1, log: [['2026-01-01', 500], ['2026-01-08', 700], ['2026-01-15', 900]] }]; })")
     page.evaluate("phoneBack()")
-    expect(creator.locator(".money-bar [aria-current]")).to_have_text("视频")
+    expect(creator.locator(".money-bar [aria-current]")).to_have_text("总览")
+    expect(creator.locator(".shorts-figure")).to_contain_text("18.50")
+    expect(creator.locator(".shorts-facts")).to_contain_text("13,548")
+    expect(creator.locator(".shorts-next").first).to_contain_text("迟了")
+    expect(creator.locator(".spark svg")).to_have_count(1)
+    if shots: page.screenshot(path=f"{shots}/c0.png", full_page=True)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "wider than the screen"
+    creator.locator(".shorts-flow button", has_text="已发").tap()
+    expect(creator.locator(".shorts-video")).to_have_count(2)
+    shot("c4")
     creator.get_by_role("button", name="旧的").tap()
     form.get_by_role("button", name="删除").tap()
     expect(creator.get_by_role("button", name="旧的")).to_have_count(0)
     page.get_by_role("button", name="撤销").tap()
     expect(creator.get_by_role("button", name="旧的")).to_be_visible()
+    page.evaluate("phoneBack()")
+    expect(creator.locator(".money-bar [aria-current]")).to_have_text("总览")
     page.evaluate("phoneBack()")
     expect(creator).to_be_hidden()
     page.evaluate("() => { languageChoice.value = 'en'; languageChoice.onchange(); openCreator('products'); }")

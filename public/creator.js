@@ -1,13 +1,13 @@
 // Short videos: what to make, which products to show, and how each video did. Publishing goes through the phone's
 // own share screen, or the site's upload page, so no password or sign-in is ever kept here.
 const creatorPage = $("creatorPage"), videoStates = [["idea", "想法"], ["filming", "在拍"], ["ready", "可以发"], ["posted", "已发"]];
-let creatorTab = "videos", creatorState = "idea", creatorOrder = "commission", creatorMonth = "";
+let creatorTab = "home", creatorState = "idea", creatorOrder = "commission", creatorMonth = "";
 const creatorVideos = () => state.videos || [], creatorProducts = () => state.products || [], creatorAccounts = () => state.videoAccounts || [];
 const nameIn = (list, id) => list.find(entry => entry.id === id)?.name || "";
 // What one sale earns.
 const saleEarns = product => (product.price || 0) * (product.rate || 0) / 100;
 
-function openCreator(tab = "videos") {
+function openCreator(tab = "home") {
   creatorTab = tab;
   libraryDialog.close();
   if (view === 13) renderCreator(); else show(13);
@@ -17,20 +17,23 @@ function renderCreator() {
   creatorPage.hidden = view !== 13;
   document.body.classList.toggle("creator-open", view === 13);
   if (view !== 13) return creatorPage.replaceChildren();
-  const top = element("div", "", "money-top"), back = button("", () => openWorkspaceMode("home"), "money-icon"), space = element("span", "", "money-icon");
+  const top = element("div", "", "money-top"), back = button("", () => openWorkspaceMode("home"), "money-icon"), people = button("", () => openCreator("accounts"), "money-icon");
   back.append(workspaceIcon("house"));
   back.setAttribute("aria-label", tr("首页"));
-  top.append(back, element("b", tr("短视频"), "money-title"), space);
+  people.append(workspaceIcon("users"));
+  people.setAttribute("aria-label", tr("账号"));
+  if (creatorTab === "accounts") people.setAttribute("aria-current", "page");
+  top.append(back, element("b", tr("短视频"), "money-title"), people);
   const body = element("div", "", "money-body"), bar = element("div", "", "money-bar");
-  body.append(...{ market: creatorMarketPage, videos: creatorVideoPage, products: creatorProductPage, results: creatorResultPage, accounts: creatorAccountPage }[creatorTab]());
+  body.append(...{ home: creatorHomePage, market: creatorMarketPage, videos: creatorVideoPage, products: creatorProductPage, results: creatorResultPage, accounts: creatorAccountPage }[creatorTab]());
   bar.setAttribute("role", "group");
-  for (const [tab, label, icon] of [["market", "市场", "trending-up"], ["videos", "视频", "video"], ["products", "选品", "package"], ["results", "数据", "chart-column"], ["accounts", "账号", "users"]]) {
+  for (const [tab, label, icon] of [["home", "总览", "house"], ["market", "市场", "trending-up"], ["videos", "视频", "video"], ["products", "选品", "package"], ["results", "数据", "chart-column"]]) {
     const tile = moneyTile(label, () => openCreator(tab), icon);
     if (tab === creatorTab) tile.setAttribute("aria-current", "page");
     bar.append(tile);
   }
   creatorPage.replaceChildren(top, body, bar);
-  if (["results", "market"].includes(creatorTab)) return;
+  if (["home", "results", "market"].includes(creatorTab)) return;
   const [label, open] = { videos: ["加视频", openVideoForm], products: ["加商品", openProductForm], accounts: ["加账号", openVideoAccount] }[creatorTab];
   const add = button("＋", () => open(), "money-add");
   add.setAttribute("aria-label", tr(label));
@@ -55,9 +58,18 @@ function creatorVideoPage() {
   }
   const videos = creatorVideos().filter(video => video.state === creatorState)
     .sort((a, b) => creatorState === "posted" ? b.date.localeCompare(a.date) : (a.date || "9").localeCompare(b.date || "9"));
-  for (const video of videos) list.append(creatorRow("🎬", video.name,
-    [nameIn(creatorProducts(), video.product), nameIn(creatorAccounts(), video.account)].filter(Boolean).join(" · "),
-    video.state === "posted" ? chartNumber(video.views || 0) : "", video.state === "posted" ? tr("播放") : video.date, () => openVideoForm(video)));
+  for (const video of videos) {
+    const row = creatorRow("", video.name, [nameIn(creatorProducts(), video.product), nameIn(creatorAccounts(), video.account)].filter(Boolean).join(" · "),
+      video.state === "posted" ? chartNumber(video.views || 0) : video.date ? shortDate(dayStart(video.date)) : "", video.state === "posted" ? tr("播放") : video.date ? video.date < iso() ? tr("过了日期") : tr("要发") : "", () => openVideoForm(video));
+    const cover = row.querySelector("i");
+    cover.className = "shorts-cover";
+    cover.dataset.tone = String([...video.id].reduce((sum, letter) => sum + letter.codePointAt(0), 0) % 5);
+    cover.append(workspaceIcon("video"));
+    row.classList.add("shorts-video");
+    if (video.state !== "posted" && video.date && video.date < iso()) row.classList.add("is-late");
+    if (video.state === "posted" && video.commission) row.querySelector("small").before(element("em", `${money(video.commission)} · ${chartNumber(video.orders || 0)} ${tr("订单")}`));
+    list.append(row);
+  }
   return [tabs, videos.length ? list : creatorEmpty("这里还没有视频。按 ＋ 加一条。")];
 }
 function creatorProductPage() {
@@ -171,7 +183,7 @@ function openVideoForm(video) {
     views: creatorNumber(video?.views), likes: creatorNumber(video?.likes), orders: creatorNumber(video?.orders),
     commission: creatorNumber(video?.commission, { step: "0.01", inputMode: "decimal" }),
   };
-  const { form, actions } = creatorForm(video ? "改视频" : "加视频", "videos", video, fields, [["去 TikTok 发布", publishVideo]]);
+  const { form, actions } = creatorForm(video ? "改视频" : "加视频", "videos", video, fields, [["去 TikTok 发布", publishVideo], ["让 AI 讨论", made => openCouncil(copyForLanguage(`这条短视频「${made.name}」怎样拍会更好？`, `How can the short video "${made.name}" be better?`, `Bagaimana video "${made.name}" boleh jadi lebih baik?`), [made.caption, productOf(made.product)].filter(Boolean).join(" · "))]]);
   const labels = { name: "标题", caption: "文案", state: "进度", account: "账号", product: "商品", date: "哪天发", views: "播放", likes: "点赞", orders: "订单", commission: "佣金" }, rows = {};
   for (const [name, control] of Object.entries(fields)) form.append(rows[name] = moneyField(labels[name], control));
   form.append(actions);
@@ -179,6 +191,7 @@ function openVideoForm(video) {
   fields.state.onchange = results;
   results();
 }
+const productOf = id => { const product = creatorProducts().find(entry => entry.id === id); return product ? productFacts(product) : ""; };
 async function publishVideo(video) {
   // Copying starts first, because it is refused once another page is in front.
   const copied = copyAIPrompt(video.caption || video.name, window.ownNotedShareVideo ? "" : "tiktok").then(() => true, () => false);
@@ -196,7 +209,7 @@ function openProductForm(product) {
     rate: creatorNumber(product?.rate, { step: "0.1", max: "100", inputMode: "decimal" }),
     sold: creatorNumber(product?.sold), link: creatorField(product?.link, { type: "url", maxLength: 1000, placeholder: "https://" }), note: creatorField(product?.note),
   };
-  const { form, actions } = creatorForm(product ? "改商品" : "加商品", "products", product, fields);
+  const { form, actions } = creatorForm(product ? "改商品" : "加商品", "products", product, fields, [["让 AI 讨论", made => openCouncil(copyForLanguage(`要不要带货「${made.name}」？视频怎样拍？`, `Should I sell "${made.name}" with short videos, and how?`, `Patutkah saya jual "${made.name}" dengan video pendek, dan bagaimana?`), productFacts(made))]]);
   const labels = { name: "名称", price: "售价", rate: "佣金 %", sold: "已卖出", link: "链接", note: "备注" };
   for (const [name, control] of Object.entries(fields)) form.append(moneyField(labels[name], control));
   form.append(actions);

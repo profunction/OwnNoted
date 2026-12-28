@@ -28,6 +28,9 @@ def read(entry):
 
 with concurrent.futures.ThreadPoolExecutor(12) as pool:
     covers = dict(pool.map(read, json.loads((here / "covers.json").read_text()).items()))
+# The other books have a picture rendered by tools/book_covers.py.
+for art in sorted((here / "art").glob("*.webp")):
+    covers.setdefault(art.stem, [2, base64.b64encode(art.read_bytes()).decode()])
 target = here.parents[1] / "public/extras/book-covers.json"
 target.write_text(json.dumps(covers, separators=(",", ":")))
 print(len(covers), "covers", target.stat().st_size // 1024, "KB", file=sys.stderr)

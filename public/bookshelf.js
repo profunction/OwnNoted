@@ -119,7 +119,7 @@ function putPicture(control, book) {
     const picture = element("img");
     picture.alt = "";
     picture.src = address;
-    picture.onload = () => { control.classList.add(whole ? "has-cover" : "has-plate"); control.prepend(picture); };
+    picture.onload = () => { control.classList.add(whole === 2 ? "has-art" : whole ? "has-cover" : "has-plate"); control.prepend(picture); };
   };
   if (book.picture) put(true, book.picture);
   else if (!book.mine) bookPictures.then(found => { if (Object.hasOwn(found, book.id)) put(found[book.id][0], "data:image/webp;base64," + found[book.id][1]); }).catch(() => {});

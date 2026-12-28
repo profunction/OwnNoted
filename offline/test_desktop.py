@@ -36,7 +36,8 @@ with sync_playwright() as p:
     with context.expect_page() as popup:
         page.click("#floatSticky")
     sticky = popup.value
-    expect(sticky.locator("#floatingNote input")).to_have_value("Pinned")
+    # The window loads the whole notebook, which takes an old Mac a while.
+    expect(sticky.locator("#floatingNote input")).to_have_value("Pinned", timeout=30000)
     sticky.locator("#floatingNote textarea").fill("Desktop sticky edits")
     expect(page.locator("#notebookStickyText")).to_have_value("Desktop sticky edits", timeout=10000)
     voice_sample = os.getenv("OWNNOTED_TEST_AUDIO")

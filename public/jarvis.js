@@ -276,6 +276,11 @@ async function actOnJarvis(plan) {
   if (type === "expenses") { close(); openExpenses(); return jarvisSay("好的。", "Done."); }
   if (["map", "here", "keep", "goto"].includes(type)) return placeSpoken(plan);
   if (type === "move") return moveSpoken(plan);
+  if (type === "council") {
+    jarvisDialog.close();
+    openCouncil(plan.text, "", Boolean(plan.text));
+    return jarvisSay("好，我叫大家一起讨论。", "OK, I am calling the group together.");
+  }
   if (type === "ideas") {
     const about = readIdea(plan.text).topic, asked = /^(?:帮我|请)?(?:用)?(?:脑力激荡|头脑风暴|想(?:一?些)?点子|brainstorm)(?:一下)?$/i.test(plan.text);
     close();

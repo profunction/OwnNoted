@@ -8,7 +8,7 @@
 **简短说明**：随身生活本：笔记、日程和记账放在一起。说一句话就记下，不用账号，离线能用。
 
 **完整说明**：
-OwnNoted 把笔记、日程、待办和记账放在一起，全部存在你的手机里。不用注册，没有广告，没有网络也能用。
+OwnNoted 把笔记、日程、待办和记账放在一起，全部存在你的手机里。不用注册也能用，没有广告，没有网络也能用。想在每台设备都看到自己的笔记，可以开通 Plus，把文字存到云端。
 
 ● 说一句话就记好
 「明天下午三点开会」会排进时间表，「午餐 12 块」会记进账本，「把开会改到四点」会直接改时间。
@@ -43,7 +43,7 @@ OwnNoted 把笔记、日程、待办和记账放在一起，全部存在你的�
 **Short description**: Notes, schedule and spending in one place. Works offline, no account needed.
 
 **Full description**:
-OwnNoted keeps your notes, schedule, tasks and spending together on your own phone. No account, no ads, and it works offline.
+OwnNoted keeps your notes, schedule, tasks and spending together on your own phone. No account needed, no ads, and it works offline. To see your notes on every device, Plus keeps their text in the cloud.
 
 ● Say it and it is noted
 "Meeting tomorrow at 3 pm" goes into your timetable. "Lunch 12 dollars" goes into your spending. "Move the meeting to 4 pm" changes the time.
@@ -75,7 +75,7 @@ Back up every day to a folder you choose, lock the app with your fingerprint, an
 **Penerangan ringkas**: Nota, jadual dan perbelanjaan dalam satu aplikasi. Luar talian, tanpa akaun.
 
 **Penerangan penuh**:
-OwnNoted menyimpan nota, jadual, tugasan dan perbelanjaan bersama dalam telefon anda. Tiada akaun, tiada iklan, dan boleh digunakan tanpa internet.
+OwnNoted menyimpan nota, jadual, tugasan dan perbelanjaan bersama dalam telefon anda. Tidak perlu akaun, tiada iklan, dan boleh digunakan tanpa internet. Untuk melihat nota pada semua peranti, Plus menyimpan teksnya di awan.
 
 ● Peringatan tepat pada masanya
 Inilah fungsi utama OwnNoted: setiap jadual berbunyi tepat pada masanya walaupun aplikasi ditutup. Peringatan pagi memberitahu perkara hari ini, dan peringatan malam memberitahu perkara yang belum selesai.
@@ -99,7 +99,9 @@ Sandaran harian ke folder pilihan anda, kunci cap jari, dan penyegerakan antara 
 | 类别 | 效率 / Productivity |
 | 隐私政策网址 | https://github.com/profunction/OwnNoted/blob/ownnoted-057/PRIVACY.md |
 | 有广告吗 | 没有 |
-| 需要登录才能用吗 | 不需要，全部功能都能直接打开 |
+| 需要登录才能用吗 | 部分需要：云端同步要登录和 Plus。给审核员一个测试账号（用 `give_test_plan` 开通），其他功能直接能用 |
+| 有应用内购买吗 | 有，Plus 每月和买断 |
+| 删除账号的网址 | https://github.com/profunction/OwnNoted/blob/ownnoted-057/PRIVACY.md |
 | 目标年龄 | 18 岁以上（最省事；选 13 岁以下会多很多规定） |
 | 是新闻、政府、金融或健康应用吗 | 不是。记账和健康模板只是自己写的记录 |
 
@@ -107,14 +109,16 @@ Sandaran harian ke folder pilihan anda, kunci cap jari, dan penyegerakan antara 
 
 | 问题 | 答案 |
 |---|---|
-| 会收集或分享用户数据吗 | 会收集（Google ML Kit 翻译组件，以及用户主动使用的地图定位） |
+| 会收集或分享用户数据吗 | 会收集（用户自己注册的账号和云端内容、Google ML Kit 翻译组件，以及用户主动使用的地图定位） |
 | 收集什么 | 应用信息和性能 → 诊断；设备或其他 ID。以 [Google 的说明](https://developers.google.com/ml-kit/android-data-disclosure) 为准，提交前再看一次 |
+| 账号 | email、名字（用 Google 或 Microsoft 登录时）、用户 ID、购买记录；可选，用途是账号管理和应用功能 |
+| 云端内容 | 笔记、日程、待办和记账的文字；可选，只有开通 Plus 并打开同步才收集，用途是应用功能 |
 | 位置 | 会收集精确位置，可选，用途是应用功能：用户按「我的位置」时，位置传给 Photon 查一次地名；搜索时传大概区域 |
 | 用途 | 分析（ML Kit）、应用功能（位置） |
 | 传输时加密吗 | 是 |
 | 会分享给第三方吗 | 否 |
-| 用户能要求删除吗 | 笔记可在应用里删除，我们没有服务器保存任何资料 |
-| 笔记、照片、声音 | 不算我们收集：只在设备里处理，或由用户自己选择同步到自己的设备。没有下载离线语音时，声音交给手机自带的语音服务 |
+| 用户能要求删除吗 | 能。在应用的「账号」里删除账号，云端内容一起删除 |
+| 照片、声音 | 不算我们收集：只在设备里处理，或由用户自己选择同步到自己的设备。没有下载离线语音时，声音交给手机自带的语音服务 |
 
 ## 敏感权限
 

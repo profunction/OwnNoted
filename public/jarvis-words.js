@@ -347,6 +347,9 @@ function understandJarvis(spoken, now = new Date()) {
   if (polite) text = text.replace(/吗$/, "");
   if (!text) return { type: "hello" };
   let match;
+  // The assistant hands a question to the group.
+  const group = text.match(/^(?:请|帮我)?(?:让|叫|请)?(?:团队|大家|几个|多个|各个)?\s*(?:ai|agents?)?\s*(?:团队|小组)?(?:一起|来|帮我)*讨论(?:一下)?[\s:：,，]*(.*)$/i) || text.match(/^(?:please )?(?:ask|let|have) (?:the |my )?(?:team|agents?|group) (?:to )?(?:discuss|talk about)\s*(.*)$/i);
+  if (group && !/\d\s*(?:点|am|pm)|明天|后天|星期/i.test(text)) return { type: "council", text: group[1].replace(/[。.?？!！]+$/, "") };
   // "我要卖年饼" asks for a page of ideas. With a day or a time in it, it is an entry like any other.
   if (/^(?:帮我|请)?(?:用)?(?:脑力激荡|头脑风暴|想(?:一?些)?点子|brainstorm)/i.test(text) ||
     /^(?:我们?)?(?:想要?|要|打算|准备)(?:在.{1,10})?(?:卖(?!完|掉|力|了)|开.{0,6}店|摆摊|做.{0,6}生意|创业).*$|^i(?:'m going| want| plan|'d like)\s+to\s+(?:sell|start a .{0,20}(?:business|shop))\b/i.test(text) && !jarvisWhen(text, now).dated && jarvisWhen(text, now).minute === null) {

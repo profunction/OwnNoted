@@ -76,6 +76,8 @@ with sync_playwright() as p:
     page.dispatch_event("#day","change")
     assert "25 分钟" in page.inner_text("#content")
     page.set_viewport_size(dict(width=375, height=820))
+    # On a phone a feature is a page of its own, with one way back to the home page.
+    click('.feature-home')
     click('[data-view="1"]')
     click('[data-view="5"]')
     page.locator(".grip").drag_to(

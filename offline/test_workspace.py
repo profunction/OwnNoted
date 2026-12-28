@@ -82,6 +82,7 @@ def check_workspace(page, touch=False):
 
     page.set_viewport_size({"width": 375, "height": 800})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if page.locator(".feature-home").is_visible(): activate(page.locator(".feature-home"))
     activate(page.locator("#librarySettings"))
     settings.get_by_label("打开应用时").select_option("0")
     activate(settings.get_by_role("button", name="关闭"))

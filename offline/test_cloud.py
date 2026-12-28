@@ -242,6 +242,7 @@ with sync_playwright() as playwright:
     assert two.evaluate("state.items.length") == 4
     two.locator(".cloud-form input").first.fill("ann@x.my")
     two.get_by_role("button", name="忘记密码").click()
+    expect(two.locator("#libraryDialogTitle")).to_have_text("重新设定密码")
     fill(two, "000000", "newpassword2")
     expect(two.locator(line)).to_contain_text("代码不对")
     fill(two, "123456", "newpassword2")

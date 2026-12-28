@@ -29,7 +29,7 @@ with sync_playwright() as playwright:
 
     # The app opens on the home page, and every feature is there.
     features = page.locator(".home-features")
-    expect(features.get_by_role("button")).to_have_count(21)
+    expect(features.get_by_role("button")).to_have_count(23)
     assert page.evaluate("view") == 10
     page.wait_for_timeout(300)
     if os.getenv("READER_SHOTS"): page.screenshot(path=os.environ["READER_SHOTS"] + "/home-phone.png")
@@ -53,10 +53,13 @@ with sync_playwright() as playwright:
     assert add["y"] + add["height"] < page.locator("header nav").bounding_box()["y"]
     page.locator("#phoneMenuButton").tap()
     menu = page.locator("#phoneMenu")
-    expect(menu.get_by_role("button")).to_have_count(22)
+    expect(menu.get_by_role("button")).to_have_count(24)
     menu.get_by_role("button", name="项目", exact=True).tap()
     assert page.evaluate("view === 6 && !phoneMenu.open")
-    page.locator("#phoneMenuButton").tap()
+    # The page of a feature has its own name and one way back, and nothing of the other features.
+    expect(page.locator(".feature-top b")).to_have_text("项目")
+    expect(page.locator("#phoneMenuButton")).to_be_hidden()
+    page.evaluate("phoneMenu.open || openPhoneMenu()")
     assert page.evaluate("[phoneBack(), phoneMenu.open, phoneBack(), view, phoneBack()]") == [True, False, True, 10, False]
 
     page.evaluate("openShelfBook(bookshelfBooks.find(book => book.lang === 'en'))")

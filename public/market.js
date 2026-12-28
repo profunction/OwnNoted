@@ -154,6 +154,7 @@ function creatorMarketPage() {
       const [value, below] = marketFigure(entry, marketOrder);
       const row = creatorRow(String(index + 1), entry.name, [fresh ? tr("新上榜") : "", entry.price ? marketMoney(entry.price, entry.region) : "", entry.rate ? `${tr("佣金")} ${entry.rate}%` : "", entry.creator || entry.shop || "", marketOrder !== "value" && entry.value ? marketMoney(Math.round(entry.value), entry.region) : "", entry.date < latest ? shortDate(dayStart(entry.date)) : ""].filter(Boolean).join(" · "), value, tr(below), () => openMarketEntry(entry));
       if (marketOrder !== "growth" && growth !== null) row.querySelector(".money-amount").append(element("small", marketRise(growth), growth >= 0 ? "money-in" : "money-out"));
+      if (entry.log?.length > 1) { row.querySelector(".money-amount").before(sparkLine(entry.log.slice(-14).map(([, amount]) => amount))); row.classList.add("has-spark"); }
       list.append(row);
     });
     body.replaceChildren(rows.length ? list : creatorEmpty("没有找到。"));
@@ -242,7 +243,7 @@ function openMarketEntry(entry) {
     if (!await changeSoon(data => { (data.products ||= []).unshift({ id: crypto.randomUUID(), created: Date.now(), name: made.name, price, rate: made.rate, sold: made.sold, link: "", note: "" }); })) return backupStatus("保存失败，请重试");
     openCreator("products");
     backupStatus("已加入选品。");
-  }]] : kind === "video" ? [["记成拍片想法", async made => {
+  }], ["让 AI 讨论", made => openCouncil(copyForLanguage(`要不要带货「${made.name}」？`, `Should I sell "${made.name}"?`, `Patutkah saya jual "${made.name}"?`), [made.name, made.price && marketMoney(made.price, made.region), made.rate && `${tr("佣金")} ${made.rate}%`, made.sold && `${tr("7 天卖出")} ${chartNumber(made.sold)}`].filter(Boolean).join(" · "))]] : kind === "video" ? [["记成拍片想法", async made => {
     if (!await changeSoon(data => { (data.videos ||= []).unshift({ id: crypto.randomUUID(), created: Date.now(), name: made.name, caption: made.creator ? `${tr("参考")}: ${made.creator}` : "", state: "idea", account: "", product: "", date: "" }); })) return backupStatus("保存失败，请重试");
     creatorState = "idea";
     openCreator("videos");

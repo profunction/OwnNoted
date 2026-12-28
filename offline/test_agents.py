@@ -55,6 +55,7 @@ with sync_playwright() as p:
     wait('document.querySelector(".gallery img")?.naturalWidth>0')
     page.set_viewport_size(dict(width=375, height=820))
     assert page.evaluate("document.documentElement.scrollWidth<=375")
+    click('.feature-home')
     click('[data-view="7"]')
     click('[data-view="2"]')
     click(".edit")
@@ -62,6 +63,7 @@ with sync_playwright() as p:
     click("#editPics button")
     click("#form .primary")
     wait("state.items[0].photos.length===0")
+    click('.feature-home')
     click('[data-view="1"]')
     click("#add")
     page.locator("#notebookBody").evaluate("""(node, encoded) => {

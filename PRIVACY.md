@@ -4,9 +4,12 @@
 
 ## 中文
 
-OwnNoted 是一本放在你自己设备里的笔记本。**没有账号，没有广告，我们没有服务器，也收不到你写的内容。**
+OwnNoted 是一本放在你自己设备里的笔记本。**不用账号也能使用，没有广告。只有你自己注册账号并开通 Plus 云端，文字内容才会存到云端。**
 
-- **你的内容**：笔记、日程、待办、记账、图片和会议文字只存在你的设备里。
+- **你的内容**：笔记、日程、待办、记账、图片和会议文字存在你的设备里。没有打开云端时，我们收不到。
+- **账号和云端**（要你自己注册）：我们用 Supabase 保存你的 email、加密处理过的密码、登录记录和购买状态，资料放在新加坡。用 Google 或 Microsoft 登录时，它们会给我们你的 email 和名字。开通 Plus 并打开同步后，笔记、日程、待办和记账的文字会加密传输并存到云端；照片留在设备里。云端内容不是端到端加密，管理服务的人在技术上可以读取，我们只会在修理问题或法律要求时才查看。我们不卖资料。
+- **付款**：由 Google Play 处理，我们收不到你的银行卡资料，只收到购买编号来确认付款。
+- **删除账号**：在应用的「账号」里按「删除账号」，云端的账号和内容会一起删除。购买编号会保留，但不再连着你，用来防止重复使用。
 - **麦克风**：只有你打开语音或开始会议录音时才使用。声音用来转成文字，不会保存成录音。下载「离线语音」后，声音只在手机里处理。没有下载时，应用使用手机自带的语音服务，那个服务（例如 Google）可能会把声音传到它的服务器，并按它自己的隐私政策处理。
 - **离线 AI**：回答在手机里产生，问题和笔记不会传出去。
 - **下载**：你选择下载离线 AI 或离线语音时，应用从 Hugging Face 下载文件，对方会看到你的 IP 地址，这是任何下载都有的。
@@ -28,9 +31,12 @@ OwnNoted 是一本放在你自己设备里的笔记本。**没有账号，没有
 
 ## English
 
-OwnNoted is a notebook that stays on your own device. **There are no accounts and no advertising. We run no servers and never receive what you write.**
+OwnNoted is a notebook that stays on your own device. **It works without an account and has no advertising. Your text is stored in the cloud only if you create an account and switch on Plus cloud.**
 
-- **Your content**: notes, schedule, tasks, spending, pictures and meeting text are stored only on your device.
+- **Your content**: notes, schedule, tasks, spending, pictures and meeting text are stored on your device. With the cloud off, we never receive them.
+- **Account and cloud** (only if you sign up): we use Supabase to store your email, a hashed password, sign-in records and purchase status, in Singapore. If you sign in with Google or Microsoft, they give us your email and name. With Plus and cloud on, the text of your notes, schedule, tasks and spending is sent encrypted and stored in the cloud. Photos stay on the device. Cloud content is not end-to-end encrypted: people who run the service could technically read it, and we look only to repair a problem or when the law requires it. We do not sell data.
+- **Payment**: handled by Google Play. We never receive your card details, only a purchase number that confirms the payment.
+- **Deleting your account**: press Delete account on the Account page in the app. The account and its cloud content are deleted together. The purchase number is kept, no longer linked to you, so that it cannot be used twice.
 - **Microphone**: used only while you have voice switched on or are recording a meeting. Sound is turned into text and is not kept as a recording. With "Offline speech" downloaded, sound is processed on the phone only. Without it, the app uses the phone's own speech service. That service (for example Google's) may send sound to its servers under its own privacy policy.
 - **Offline AI**: answers are made on the phone. Questions and notes are not sent anywhere.
 - **Downloads**: if you choose to download the offline AI or offline speech, the files come from Hugging Face, which sees your IP address as with any download.
@@ -52,9 +58,12 @@ Contact: https://github.com/profunction/OwnNoted/issues (a public page, so pleas
 
 ## Bahasa Melayu
 
-OwnNoted ialah buku nota yang kekal dalam peranti anda sendiri. **Tiada akaun dan tiada iklan. Kami tidak mempunyai pelayan dan tidak menerima apa yang anda tulis.**
+OwnNoted ialah buku nota yang kekal dalam peranti anda sendiri. **Ia boleh digunakan tanpa akaun dan tiada iklan. Teks anda disimpan di awan hanya jika anda membuka akaun dan menghidupkan awan Plus.**
 
-- **Kandungan anda**: nota, jadual, tugasan, perbelanjaan, gambar dan teks mesyuarat disimpan hanya dalam peranti anda.
+- **Kandungan anda**: nota, jadual, tugasan, perbelanjaan, gambar dan teks mesyuarat disimpan dalam peranti anda. Jika awan tidak dihidupkan, kami tidak menerimanya.
+- **Akaun dan awan** (hanya jika anda mendaftar): kami menggunakan Supabase untuk menyimpan e-mel, kata laluan yang dicincang, rekod log masuk dan status pembelian di Singapura. Jika anda log masuk dengan Google atau Microsoft, mereka memberi kami e-mel dan nama anda. Dengan Plus dan awan dihidupkan, teks nota, jadual, tugasan dan perbelanjaan dihantar secara disulitkan dan disimpan di awan. Gambar kekal dalam peranti. Kandungan awan tidak disulitkan hujung ke hujung: orang yang mengurus perkhidmatan boleh membacanya dari segi teknikal, dan kami hanya melihatnya untuk membaiki masalah atau jika dikehendaki undang-undang. Kami tidak menjual data.
+- **Pembayaran**: diuruskan oleh Google Play. Kami tidak menerima butiran kad anda, hanya nombor pembelian untuk mengesahkan bayaran.
+- **Memadam akaun**: tekan Padam akaun pada halaman Akaun dalam aplikasi. Akaun dan kandungan awannya dipadam bersama. Nombor pembelian disimpan tanpa dikaitkan dengan anda supaya tidak digunakan dua kali.
 - **Mikrofon**: digunakan hanya semasa suara dihidupkan atau mesyuarat dirakam. Bunyi ditukar kepada teks dan tidak disimpan sebagai rakaman. Dengan "pertuturan luar talian", bunyi diproses dalam telefon sahaja. Tanpanya, aplikasi menggunakan perkhidmatan pertuturan telefon, yang mungkin menghantar bunyi ke pelayannya mengikut dasar privasinya sendiri.
 - **AI luar talian**: jawapan dihasilkan dalam telefon. Soalan dan nota tidak dihantar ke mana-mana.
 - **Kadar pertukaran**: selepas anda mula merekod perbelanjaan, senarai kadar dimuat turun sekali sehari dari jsDelivr atau Cloudflare Pages, yang melihat alamat IP anda. Rekod anda tidak dihantar.

@@ -279,12 +279,12 @@ function moneyAssetsPage() {
     sums.append(box);
   }
   for (const account of moneyAccounts()) {
-    const row = button("", () => openAccount(account), "money-row"), balance = balances.get(account.id) || 0;
+    const row = button("", () => openMoneyAccount(account), "money-row"), balance = balances.get(account.id) || 0;
     row.append(element("i", accountTypes[account.type] || "💵"), element("span", account.name), element("b", signedMoney(balance), balance < 0 ? "money-out" : ""));
     list.append(row);
   }
   const actions = element("div", "", "feature-links");
-  actions.append(button("加账户", () => openAccount()), button("转账", () => openMoneyForm({ to: "bank" })));
+  actions.append(button("加账户", () => openMoneyAccount()), button("转账", () => openMoneyForm({ to: "bank" })));
   return [sums, element("p", tr("点一个账户，填现在有多少钱。之后会跟着账单自动加减。"), "money-hint"), list, actions];
 }
 function moneyMorePage() {
@@ -404,7 +404,7 @@ function openMoneyForm(entry = {}) {
   dialogContent(old ? "改这一笔" : "记一笔", form);
   if (!old) amount.focus();
 }
-function openAccount(account) {
+function openMoneyAccount(account) {
   const form = element("form", "", "money-form"), name = document.createElement("input"), now = document.createElement("input"), type = document.createElement("select"), balance = account ? accountBalances().get(account.id) || 0 : 0;
   Object.assign(name, { type: "text", required: true, maxLength: 40, value: account?.name || "", placeholder: tr("例如：Maybank") });
   Object.assign(now, { type: "number", step: "0.01", inputMode: "decimal", value: balance, required: true });
