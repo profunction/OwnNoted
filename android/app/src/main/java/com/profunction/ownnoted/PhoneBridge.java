@@ -41,6 +41,7 @@ class PhoneBridge {
     private final ModelStore models, ear;
     private final ModelClient model;
     private final Backups backups;
+    private final Shop shop;
 
     PhoneBridge(MainActivity app, WebView page) {
         this.app = app;
@@ -49,6 +50,7 @@ class PhoneBridge {
         ear = new ModelStore(app, ModelStore.EAR);
         model = new ModelClient(app);
         backups = new Backups(app);
+        shop = new Shop(app);
         speech = new TextToSpeech(app, status -> {
             speechReady = status == TextToSpeech.SUCCESS;
             if (speechReady) run("window.ownNotedVoicesChanged && ownNotedVoicesChanged()");
@@ -303,6 +305,23 @@ class PhoneBridge {
     }
 
     /** Android's own print screen, which also saves a PDF. The page prepares what goes on the paper. */
+    private Listener.Result answer(String id) {
+        return new Listener.Result() {
+            @Override public void part(String text) { }
+            @Override public void volume(float level) { }
+            @Override public void end(boolean ok, String value) { reply(id, ok, value); }
+        };
+    }
+
+    @JavascriptInterface
+    public void shopPrices(String id) { onScreen(() -> shop.prices(answer(id))); }
+
+    @JavascriptInterface
+    public void shopBuy(String id, String product, String account) { onScreen(() -> shop.buy(product, account, answer(id))); }
+
+    @JavascriptInterface
+    public void shopOwned(String id) { onScreen(() -> shop.owned(answer(id))); }
+
     @JavascriptInterface
     public void print(String id, String title) {
         onScreen(() -> {
@@ -376,6 +395,7 @@ class PhoneBridge {
 
     synchronized void close() {
         closed = true;
+        shop.close();
         model.close();
         // A stuck speech engine must not freeze the screen.
         new Thread(speech::shutdown).start();

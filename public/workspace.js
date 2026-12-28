@@ -143,6 +143,7 @@ function settingsGroups() {
       ["备份与回收站", "导出或恢复工作区，找回删除的记录。", () => button("备份与回收站", () => leaveSettings(manageWorkspaceData))],
     ] },
     { id: "connections", label: "连接", rows: [
+      ["账号", "登录后，用 Plus 把资料存在云端，在哪里都看得到。", () => button("账号", () => leaveSettings(() => openAccount()))],
       ["设备同步", "手机和电脑直接连接，自动保持一样。", () => button("设备同步", () => leaveSettings(openPeerSync))],
       ["同步工作区", isDesktopWorkspace() ? "通过同步文件夹交换工作区副本。" : "用工作区备份在设备之间传递记录。",
         () => button(isDesktopWorkspace() ? "管理同步文件夹" : "备份与回收站", () => leaveSettings(manageWorkspaceData))],

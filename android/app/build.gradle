@@ -7,8 +7,8 @@ android {
         applicationId "com.profunction.ownnoted"
         minSdk 26
         targetSdk 36
-        versionCode 571
-        versionName "0.19.1"
+        versionCode 572
+        versionName "0.20.0"
         ndk { abiFilters "arm64-v8a", "armeabi-v7a" }
     }
     // Only the emulator has this processor.
@@ -34,5 +34,6 @@ tasks.named("preBuild") { dependsOn page }
 dependencies {
     implementation "com.google.mlkit:translate:17.0.3"
     implementation "com.google.ai.edge.litertlm:litertlm-android:0.19.1"
+    implementation "com.android.billingclient:billing:9.2.1"
     implementation "k2fsa:sherpa-onnx:2.0.4@aar"
 }

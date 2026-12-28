@@ -39,7 +39,7 @@ const phoneMenuGroups = [
     ["书架", "book-open", phonePage(11)], ["课程复习", "graduation-cap", phonePage(8)],
   ]],
   ["资料和设置", [
-    ["设备同步", "refresh-cw", () => openPeerSync()],
+    ["账号", "users", () => openAccount()], ["设备同步", "refresh-cw", () => openPeerSync()],
     ...($("offlineBackup") ? [["备份与恢复", "archive", () => {
       $("offlineBackup").open = true;
       window.scrollTo(0, 0);

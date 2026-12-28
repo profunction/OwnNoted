@@ -98,6 +98,8 @@ if (window.OwnNotedAndroid) {
   window.ownNotedShareVideo = words => ask("shareVideo", words).then(value => value === "true");
   window.ownNotedVoiceSettings = () => phone.voiceSettings();
   window.ownNotedPinWidget = () => phone.pinWidget() === true;
+  const parsed = answer => answer.then(JSON.parse);
+  window.ownNotedShop = { prices: () => parsed(ask("shopPrices")), buy: (product, account) => parsed(ask("shopBuy", product, account)), owned: () => parsed(ask("shopOwned")) };
   window.ownNotedLock = { on: () => phone.lockOn() === true, set: on => ask("setLock", on) };
   window.ownNotedFolder = {
     folder: () => phone.backupFolder() || "",

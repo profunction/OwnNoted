@@ -83,6 +83,8 @@ public class MainActivity extends Activity {
     private Consumer<Boolean> folderResult, videoResult;
     private String videoWords = "";
     private Intent shared;
+    /** The answer of a sign-in in the browser. */
+    private String signedIn;
     private boolean pageReady, jarvisWanted, askedForNotices, asking;
 
     static boolean sideways(android.content.Context context) {
@@ -402,6 +404,8 @@ public class MainActivity extends Activity {
         String action = intent == null ? null : intent.getAction();
         jarvisWanted = asksForJarvis(intent);
         reviewWanted = REVIEW.equals(action);
+        Uri link = Intent.ACTION_VIEW.equals(action) ? intent.getData() : null;
+        if (link != null && getPackageName().equals(link.getScheme()) && "login".equals(link.getHost())) signedIn = link.toString();
         if (Intent.ACTION_SEND.equals(action) || Intent.ACTION_SEND_MULTIPLE.equals(action)) shared = intent;
     }
 
@@ -410,7 +414,9 @@ public class MainActivity extends Activity {
         if (!pageReady || !resumed || locked) return;
         if (jarvisWanted) page.evaluateJavascript("typeof openJarvis === 'function' && void openJarvis(true)", null);
         if (reviewWanted) page.evaluateJavascript("typeof openCarryOver === 'function' && void openCarryOver()", null);
+        if (signedIn != null) page.evaluateJavascript("window.cloudReturned && void cloudReturned(" + JSONObject.quote(signedIn) + ")", null);
         jarvisWanted = reviewWanted = false;
+        signedIn = null;
         if (shared == null) return;
         Intent received = shared;
         shared = null;
