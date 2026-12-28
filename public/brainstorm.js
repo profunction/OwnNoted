@@ -225,7 +225,7 @@ async function openIdeaMap() {
   if (!(await flushNotebook())) return;
   const id = notebookSelection, find = () => state.items.find(entry => entry.id === id);
   if (!find()) return;
-  let path = [ideaRoot(find())], busy = false, view = "tree";
+  let path = [ideaRoot(find())], busy = false, view = "tree", editing = "";
   // In the bubbles, which part of each chart is open.
   let mind = null;
   const opened = [], tabs = element("div", "", "money-tabs idea-views");
@@ -257,7 +257,7 @@ async function openIdeaMap() {
   // What is on the screen as drawings: bubbles, or flow charts, each leading on to the next.
   const drawings = () => {
     const charts = ideaCharts(find(), path), language = ideaTongue(path[0]);
-    if (view === "flow") return charts.map((chart, at) => drawFlow(chart.title, ideaFlowOf(charts, at, path), language, {
+    if (view === "flow") return charts.map((chart, at) => drawFlow(chart.title, ideaFlowOf(charts, at, path, find().flows), language, {
       pressed: path[at + 1], press: text => grow([...path.slice(0, at + 1), text], ""),
     }));
     // One layer at a time: the parts first, then what belongs to the one that was pressed.
@@ -292,7 +292,8 @@ async function openIdeaMap() {
       return tab;
     }));
     ask.hidden = !phoneAIReady() || view === "mind";
-    guide.textContent = tr(view === "mind" ? "按一个字选中它，再加、改或删；按住可以拖到别处。" : "按一个点子，下面就接着长出下一张图，可以一直接下去。");
+    ask.textContent = tr(view === "flow" ? "请离线 AI 做流程图" : "请离线 AI 多想几个");
+    guide.textContent = tr(view === "mind" ? "按一个字选中它，再加、改或删；按住可以拖到别处。" : view === "flow" ? "流程图已经自动做好。按一步就接着长出下一张；要自己加或改，按「改这张图」。" : "按一个点子，下面就接着长出下一张图，可以一直接下去。");
     if (view === "mind") {
       board.replaceChildren(element("p", tr("正在载入…"), "money-hint"));
       openMindMap(board, mindTree(find(), path[0]), tree => keep((_, item) => { item.mindMap = tree; })).then(made => {
@@ -300,12 +301,43 @@ async function openIdeaMap() {
       }).catch(error => { console.error(error); board.replaceChildren(element("p", tr("无法载入这个功能，请重新安装应用。"), "money-hint")); });
       return;
     }
-    board.replaceChildren(...drawings().map(drawing => { const part = element("section", "", "idea-chart"); part.append(drawing); return part; }));
+    const charts = ideaCharts(find(), path);
+    board.replaceChildren(...drawings().map((drawing, at) => {
+      const part = element("section", "", "idea-chart");
+      part.append(drawing);
+      if (view === "flow") part.append(...flowEditor(charts, at, part));
+      return part;
+    }));
+  };
+  // The chart is there at once; this opens its steps below it to change them by hand.
+  let queue = Promise.resolve();
+  const flowEditor = (charts, at, part) => {
+    const { key, title } = charts[at], open = editing === key;
+    const keepFlow = (steps, all) => queue = queue.then(async () => {
+      if (!steps?.length && !all) return;
+      await keep((_, item) => { item.flows ||= {}; if (all) delete item.flows[key]; else item.flows[key] = steps; });
+      if (!part.isConnected || view !== "flow") return;
+      if (all) return draw();
+      // The charts after this one stay only while the step that they grew from is there.
+      const next = path[at + 1];
+      if (next && !steps.some(step => step.t === next || step.fix === next)) { path = path.slice(0, at + 1); while (part.nextSibling) part.nextSibling.remove(); }
+      part.querySelector(".idea-drawing").replaceWith(drawings()[at]);
+    });
+    const turn = button(open ? "改好了" : "改这张图", () => { queue = queue.then(() => { editing = open ? "" : key; draw(); board.children[at]?.scrollIntoView({ block: open ? "start" : "center" }); }); }, "idea-edit");
+    turn.setAttribute("aria-expanded", String(open));
+    return open ? [flowForm(ideaFlowOf(charts, at, path, find().flows), keepFlow, () => keepFlow(null, true)), turn] : [turn];
   };
   const guide = element("p"), ask = button("请离线 AI 多想几个", async () => {
       ask.disabled = true;
       const next = [...path], chart = ideaCharts(find(), next).at(-1);
       status.textContent = tr("正在想，可能要半分钟…");
+      if (view === "flow") {
+        const steps = await flowSteps(next.map(plainIdea).join(" → "));
+        ask.disabled = false;
+        status.textContent = steps.length ? "" : tr("这次没有想出来，请再试一次。");
+        if (steps.length && await keep((_, item) => { (item.flows ||= {})[chart.key] = steps; })) follow();
+        return;
+      }
       const lines = await moreIdeas(next.map(plainIdea).join(" → "));
       ask.disabled = false;
       status.textContent = lines.length ? "" : tr("这次没有想出来，请再试一次。");
@@ -353,6 +385,19 @@ async function moreIdeas(text) {
     const answer = plainAnswer(await phoneAI.ask(han ? "你帮用户想点子。只写六个具体、可以马上做的点子，一行一个，每行不超过二十五个字，不要开场白。不要编造价钱、数据和法规。"
       : "You help with brainstorming. Write only six concrete ideas that can be done soon, one on each line, at most fifteen words each, with no introduction. Do not invent prices, figures or rules.", [], text.slice(0, 600), () => {}));
     return answer.split("\n").map(line => line.replace(/^\s*(?:[•*-]|\d+[.、)）])\s*/, "").trim()).filter(line => line.length > 1 && line.length <= 200).slice(0, 10);
+  } catch { return []; }
+}
+// Steps in order from the AI inside the phone. A line with "=>" is a question and what to do when the answer is no.
+async function flowSteps(text) {
+  const han = /\p{Script=Han}/u.test(text);
+  try {
+    const answer = plainAnswer(await phoneAI.ask(han ? "你帮用户做流程图。按先后写六到八行，一行一步，每步不超过十五个字，不要开场白。其中两行写成检查：「问题？ => 如果不行要做什么」。不要编造价钱、数据和法规。"
+      : "You help to make a flow chart. Write six to eight lines in order, one step on each line, at most ten words each, with no introduction. Write two of them as checks: \"Question? => what to do if not\". Do not invent prices, figures or rules.", [], text.slice(0, 600), () => {}));
+    const steps = answer.split("\n").map(line => line.replace(/^\s*(?:[•*-]|\d+[.、)）])\s*/, "").trim()).filter(line => line.length > 1 && line.length <= 160).slice(0, 12).map(line => {
+      const [t, fix] = line.split(/\s*(?:=+>|→|⇒)\s*/).map(part => part.slice(0, 80));
+      return fix ? { t, fix } : { t };
+    }).filter(step => step.t);
+    return steps.length > 2 ? steps : [];
   } catch { return []; }
 }
 async function saveIdeaNote(text, more = []) {

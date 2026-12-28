@@ -116,15 +116,23 @@ const ideaFlows = {
   small: ["今天先做十分钟|Ten minutes today|Sepuluh minit hari ini", "知道下一步吗？|Is the next step clear?|Langkah seterusnya jelas?", "问一个做过的人|Ask someone who has done it|Tanya yang pernah buat", "定日期，放进时间表|Put a date on it|Tetapkan tarikh", "做得比想象中难？可以继续吗？|Harder than expected: go on?|Lebih sukar: teruskan?", "分成更小的三步|Split it into three|Pecahkan kepada tiga", "做完这一部分|Finish this part|Siapkan bahagian ini", "回头看，接下一个|Look back, go to the next|Semak, ke yang seterusnya"],
 };
 const goodsBranch = name => /^(?:可以卖什么|What to sell|Apa untuk dijual)/i.test(name);
-function ideaFlowOf(charts, at, path) {
+// The steps of a chart: { t } does something, { t, fix } asks and says what to do when the answer is no.
+// They are made by themselves; the ones a person changed are kept in the note as "flows".
+function ideaFlowOf(charts, at, path, flows = {}) {
+  const kept = flows[charts[at].key];
+  if (kept?.length) return kept;
   const goods = charts[0].branches.find(branch => goodsBranch(branch.name)), first = readIdea(path[0]);
   const kind = !at ? goods ? "sell" : first.kind : at === 1 && goods?.leaves.includes(path[1]) ? "make" : at % 2 ? "other" : "small";
-  return (ideaFlows[kind] || ideaFlows.other).map(row => row.split("|")[first.language]);
+  const [begin, askOne, fixOne, middle, askTwo, fixTwo, last, end] = (ideaFlows[kind] || ideaFlows.other).map(row => row.split("|")[first.language]);
+  return [{ t: begin }, { t: askOne, fix: fixOne }, { t: middle }, { t: askTwo, fix: fixTwo }, { t: last }, { t: end }];
 }
 function drawFlow(title, steps, language, { pressed = "", press = () => {} } = {}) {
-  const width = 760, main = 268, side = 622, [first, askOne, fixOne, second, askTwo, fixTwo, last, end] = steps;
+  const width = 760, main = 268, side = 622;
   const yes = ["是", "Yes", "Ya"][language], no = ["否", "No", "Tidak"][language], navy = ideaNavy, light = "#edf1f7", white = "#fffdf8", gold = ideaGold, line = "#5b6b85";
-  const plan = [["pill", title, navy, 96], ["slant", first, light, 92], ["ask", askOne, white, 190, fixOne], ["slant", second, light, 92], ["ask", askTwo, white, 190, fixTwo], ["box", last, light, 92], ["pill", end, navy, 92]];
+  // A question needs something to lead to.
+  const rows = steps.at(-1)?.fix === undefined ? steps : [...steps, { t: ["完成", "Done", "Selesai"][language] }];
+  const plan = [["pill", title, navy, 96], ...rows.map((step, index) => step.fix !== undefined ? ["ask", step.t, white, 190, step.fix || ["再试一次", "Try again", "Cuba lagi"][language]]
+    : index === rows.length - 1 ? ["pill", step.t, navy, 92] : [index === rows.length - 2 ? "box" : "slant", step.t, light, 92])];
   let y = 34;
   for (const part of plan) { part.push(y + part[3] / 2); y += part[3] + 56; }
   const drawing = ideaDrawing(width, y - 56 + 34, title, "#fff"), wires = svgNode("g", { stroke: line, "stroke-width": 2.5, fill: "none", "stroke-linejoin": "round" }), parts = [];
@@ -141,13 +149,14 @@ function drawFlow(title, steps, language, { pressed = "", press = () => {} } = {
     parts.push(index ? ideaPress(text, on, () => press(text), form, ideaWords(words, main, at, dark)) : svgNode("g", {}, form, ideaWords(words, main, at, dark)));
     if (index) { const top = at - high / 2; wire(`M${main} ${top - 56}V${top - 3}`); tip(main, top - 3, 0); }
     if (shape !== "ask") return;
-    tag(yes, main + 40, at + high / 2 + 24, "#46654f");
+    tag(yes, main - 42, at + high / 2 + 24, "#46654f");
     // No leads to a change, and from there back to the step before.
-    const back = plan[index - 1].at(-1), chosen = fix === pressed;
+    // After another question the way back joins the line between the two.
+    const joins = plan[index - 1][0] === "ask", back = joins ? at - high / 2 - 28 : plan[index - 1].at(-1), end = joins ? main + 4 : main + half - 8, chosen = fix === pressed;
     wire(`M${main + half} ${at}H${side - 116}`);
     tip(side - 119, at, -90);
-    wire(`M${side} ${at - 62}V${back}H${main + half - 6}`);
-    tip(main + half - 8, back, 90);
+    wire(`M${side} ${at - 62}V${back}H${end + 2}`);
+    tip(end, back, 90);
     tag(no, main + half + 30, at - 26, "#7a4d42");
     parts.push(ideaPress(fix, chosen, () => press(fix), svgNode("rect", { x: side - 116, y: at - 62, width: 232, height: 124, rx: 12, fill: "#fff", stroke: chosen ? gold : line, "stroke-width": chosen ? 8 : 2, "stroke-dasharray": chosen ? "none" : "9 6" }), ideaWords(fitIdea(fix, 208, 108, 27), side, at, ideaInk)));
   });
@@ -167,4 +176,42 @@ async function drawingPicture(drawing) {
   pen.fillRect(0, 0, canvas.width, canvas.height);
   pen.drawImage(image, 0, 0, canvas.width, canvas.height);
   return canvas.toDataURL("image/jpeg", .9);
+}
+
+// Every step in a row of its own: write over it, move it, take it out or put one in.
+function flowForm(steps, save, again) {
+  const form = element("div", "", "flow-form"), list = element("ol");
+  steps = steps.map(step => ({ ...step }));
+  const store = () => save(steps.filter(step => step.t.trim()).map(step => step.fix === undefined ? { t: step.t.trim() } : { t: step.t.trim(), fix: step.fix.trim() }));
+  const field = (step, part, label) => {
+    const input = element("input");
+    Object.assign(input, { value: step[part], maxLength: 80, placeholder: tr(label) });
+    input.setAttribute("aria-label", tr(label));
+    let wait;
+    const keep = () => { clearTimeout(wait); step[part] = input.value; openedValues.set(input, input.value); store(); };
+    input.oninput = () => { clearTimeout(wait); wait = setTimeout(keep, 400); };
+    input.onchange = keep;
+    openedValues.set(input, input.value);
+    return input;
+  };
+  const rebuild = focus => {
+    list.replaceChildren(...steps.map((step, at) => {
+      const row = element("li"), words = element("div", "", "flow-words"), tools = element("div", "", "flow-tools");
+      words.append(field(step, "t", step.fix === undefined ? "步骤" : "问题"));
+      if (step.fix !== undefined) words.append(field(step, "fix", "如果不行，就……"));
+      const move = to => { steps.splice(to, 0, steps.splice(at, 1)[0]); rebuild(); store(); };
+      const tool = (sign, label, work, off) => { const press = button(sign, work); press.setAttribute("aria-label", tr(label)); press.title = tr(label); press.disabled = off; return press; };
+      tools.append(tool("↑", "往上移", () => move(at - 1), !at), tool("↓", "往下移", () => move(at + 1), at === steps.length - 1),
+        tool("✕", "删除", () => { steps.splice(at, 1); rebuild(); store(); }, steps.length < 2));
+      row.append(words, tools);
+      return row;
+    }));
+    if (focus) list.lastElementChild.querySelector("input").focus();
+  };
+  const add = step => { if (steps.length >= 30) return; steps.push(step); rebuild(true); };
+  const foot = element("div", "", "feature-links");
+  foot.append(button("＋ 加一步", () => add({ t: "" })), button("＋ 加一个问题", () => add({ t: "", fix: "" })), button("重新自动做", again));
+  rebuild();
+  form.append(list, foot);
+  return form;
 }

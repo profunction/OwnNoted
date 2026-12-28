@@ -846,3 +846,12 @@ button.place-clear { width: 42px; min-height: 42px; padding: 0; border: 1px soli
 .mind-tools button { min-height: 40px; padding: 6px 12px; font-size: 14px; }
 .idea-board:has(.mind-box) { gap: 10px; }
 .idea-views button[aria-pressed="true"] { color: var(--ink); font-weight: 700; border-bottom: 3px solid #b8924a; background: transparent; }
+.idea-edit { justify-self: center; min-height: 40px; padding: 6px 18px; border: 1px solid var(--border); border-radius: 20px; }
+.flow-form ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.flow-form li { display: flex; gap: 4px; align-items: center; padding: 6px; border: 1px solid var(--border); border-radius: 12px; }
+.flow-words { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.flow-words input { width: 100%; min-height: 40px; font-size: 16px; }
+.flow-words input + input { border-style: dashed; }
+.flow-tools { display: flex; }
+.flow-tools button { width: 38px; min-height: 40px; padding: 0; background: transparent; }
+.flow-form .feature-links { margin-top: 10px; }
