@@ -693,7 +693,7 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 .money-empty { text-align: center; padding: 34px 10px; display: grid; gap: 10px; justify-items: center; }
 :is(#moneyPage, #creatorPage) button.primary { background: var(--money-accent); color: #fff; padding: 11px 24px; }
 :is(#moneyPage, #creatorPage) :is(.money-empty, .money-card, .feature-links) > button:not(.primary, .money-share) { border: 1px solid var(--border); min-height: 44px; padding: 8px 18px; }
-.money-bar { position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--sheet, #fff); border-top: 1px solid var(--border); margin-top: 24px; z-index: 5; }
+.money-bar { position: sticky; bottom: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--sheet, #fff); border-top: 1px solid var(--border); margin-top: 24px; z-index: 5; }
 .money-bar button { display: grid; justify-items: center; gap: 3px; min-height: 58px; padding: 7px 2px; font-size: 13px; color: var(--muted); }
 .money-bar .workspace-icon { width: 23px; height: 23px; }
 :is(#moneyPage, #creatorPage) .money-bar button[aria-current] { color: var(--money-accent); font-weight: 700; }
@@ -777,3 +777,7 @@ button.bookshelf-cover { position: relative; min-height: 200px; display: grid; a
 html, body { overscroll-behavior-x: none; }
 .money-field > textarea { width: 100%; min-width: 0; padding: 10px; font-size: 16px; line-height: 1.5; border: 1px solid var(--border); }
 .money-form .feature-links button:not(.primary) { min-height: 46px; padding: 8px 18px; border: 1px solid var(--border); font-size: 15px; }
+.market-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.market-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 12px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.market-list .money-row > i { font-size: 15px; font-style: normal; font-weight: 700; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.market-list .money-row:nth-child(-n+3) > i { color: #b45309; }

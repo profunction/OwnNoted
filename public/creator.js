@@ -22,15 +22,15 @@ function renderCreator() {
   back.setAttribute("aria-label", tr("首页"));
   top.append(back, element("b", tr("短视频"), "money-title"), space);
   const body = element("div", "", "money-body"), bar = element("div", "", "money-bar");
-  body.append(...{ videos: creatorVideoPage, products: creatorProductPage, results: creatorResultPage, accounts: creatorAccountPage }[creatorTab]());
+  body.append(...{ market: creatorMarketPage, videos: creatorVideoPage, products: creatorProductPage, results: creatorResultPage, accounts: creatorAccountPage }[creatorTab]());
   bar.setAttribute("role", "group");
-  for (const [tab, label, icon] of [["videos", "视频", "video"], ["products", "选品", "package"], ["results", "数据", "chart-column"], ["accounts", "账号", "users"]]) {
+  for (const [tab, label, icon] of [["market", "市场", "trending-up"], ["videos", "视频", "video"], ["products", "选品", "package"], ["results", "数据", "chart-column"], ["accounts", "账号", "users"]]) {
     const tile = moneyTile(label, () => openCreator(tab), icon);
     if (tab === creatorTab) tile.setAttribute("aria-current", "page");
     bar.append(tile);
   }
   creatorPage.replaceChildren(top, body, bar);
-  if (creatorTab === "results") return;
+  if (["results", "market"].includes(creatorTab)) return;
   const [label, open] = { videos: ["加视频", openVideoForm], products: ["加商品", openProductForm], accounts: ["加账号", openVideoAccount] }[creatorTab];
   const add = button("＋", () => open(), "money-add");
   add.setAttribute("aria-label", tr(label));

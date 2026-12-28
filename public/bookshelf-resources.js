@@ -20,6 +20,11 @@ const bookshelfResources = {
   trades: "https://openschool.bc.ca/show_opentext",
   license: "https://creativecommons.org/licenses/by/4.0/",
 };
+// Free lists of what sells and what is popular on TikTok. They open in the browser.
+const marketLinks = {
+  MY: [["马来西亚热卖榜", "https://findniche.com/tiktok/trending-products-my"], ["马来西亚店铺榜", "https://findniche.com/tiktok/top-sellers-my"], ["热门标签和音乐", "https://ads.tiktok.com/creative/creativeCenter/trends"]],
+  SG: [["新加坡热卖榜", "https://findniche.com/tiktok/trending-products-sg"], ["热门标签和音乐", "https://ads.tiktok.com/creative/creativeCenter/trends"]],
+};
 const gutenbergUrl = id => `https://www.gutenberg.org/ebooks/${id}`;
 if (typeof module === "object" && module.exports) {
   const bookIds = [
@@ -30,5 +35,5 @@ if (typeof module === "object" && module.exports) {
     "39318", "55474", "21534", "31605", "66331", "59863", "52850", "46435", "26440", "20866", "31105",
     "63013", "16744", "51813", "18680", "53447", "45287", "19133", "46206", "67569",
   ];
-  module.exports = new Set([...Object.values(bookshelfResources), ...bookIds.map(gutenbergUrl)]);
+  module.exports = new Set([...Object.values(bookshelfResources), ...Object.values(marketLinks).flat().map(([, address]) => address), ...bookIds.map(gutenbergUrl)]);
 }
