@@ -202,6 +202,18 @@ for view in (0, 1, 2, 3, 5, 6, 7, 8, 9, 11, 10):
 assert js("state.items.length") > 3000
 check("3000 entries")
 
+# These emulators draw every pixel without a graphics chip, and Android 15 and 16 use the slowest way of all: the whole
+# system then waits seconds for one picture. Half the pixels in each direction, with the same layout, keeps the test
+# about the app. Android 14 still draws the full size.
+if int(adb("shell", "getprop", "ro.build.version.sdk")) > 34:
+    before = js("[innerWidth, innerHeight].join('x')")
+    adb("shell", "wm", "size", "540x1200")
+    adb("shell", "wm", "density", "210")
+    time.sleep(5)
+    start()
+    wait("typeof state === 'object' && Boolean(state)", 90)
+    print("Smaller picture:", before, "->", js("[innerWidth, innerHeight, devicePixelRatio].join('x')"))
+
 for seed in (7, 21, 404, 1999):
     start()
     monkey(4000, seed)
