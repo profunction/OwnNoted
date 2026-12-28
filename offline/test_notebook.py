@@ -53,12 +53,15 @@ with sync_playwright() as p:
     page.mouse.up()
     page.locator("#notebookStatus").get_by_text("已保存",exact=True).wait_for()
     final=target.bounding_box()
+    scrolled=page.evaluate('scrollY')
     assert final['x'] < initial['x']-120 and final['y'] > initial['y']+120,(initial,final)
     page.reload()
     page.get_by_role('button',name='笔记',exact=True).click()
     assert page.input_value('#notebookStickyText')=='先发草稿给自己看。'
     assert name.input_value() == '提案提醒'
     restored=target.bounding_box()
+    # Compared on the page itself, because it may have been scrolled a little before.
+    restored['y']+=page.evaluate('scrollY')-scrolled
     assert abs(restored['x']-final['x'])<3 and abs(restored['y']-final['y'])<3,(restored,final)
     page.get_by_role('button',name='当天目标',exact=True).click()
     page.fill('#goalText','完成客户提案')

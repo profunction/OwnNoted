@@ -11,6 +11,7 @@ let voiceOn = false, voiceAway = false, voiceTimer = 0, voiceNote = "", voiceFau
 function voiceSwitch(on) {
   voiceOn = on;
   $("jarvisMic").setAttribute("aria-checked", String(on));
+  soundSwitch(answerSound);
   $("jarvisMicText").textContent = on ? jarvisSay("语音开着", "Voice on") : jarvisSay("语音", "Voice");
 }
 const voiceIdle = () => voiceOn ? jarvisSay("语音开着，请说", "Voice is on. Go ahead") : jarvisSay("打开语音就能说话", "Turn on voice to speak");
@@ -266,6 +267,7 @@ async function actOnJarvis(plan) {
   if (type === "expense") return saveSpoken(plan.entries);
   if (type === "spent") return describeSpending(plan.range);
   if (type === "expenses") { close(); openExpenses(); return jarvisSay("好的。", "Done."); }
+  if (["map", "here", "keep", "goto"].includes(type)) return placeSpoken(plan);
   if (type === "move") return moveSpoken(plan);
   if (type === "delete") {
     const query = plan.query.toLowerCase();
@@ -315,31 +317,65 @@ function jarvisOffer(text) {
 const speakingNote = () => voiceOn && window.ownNotedEar?.status().state === "ready" ? jarvisSay("正在回答，你可以直接插话", "Speaking. Just talk to interrupt") : jarvisSay("正在回答", "Speaking");
 // Says why an answer stays silent, once each time the assistant is opened.
 let silenceExplained = false;
-function explainSilence(text) {
+function explainSilence(text, help) {
   if (silenceExplained) return;
   silenceExplained = true;
-  jarvisLine("jarvis-hint", text);
+  const line = jarvisLine("jarvis-hint", text);
+  if (help) line.append(help);
+}
+// The second switch: answers are read aloud, or only shown. Turning it on says a sentence at once, so it can be checked.
+let answerSound = true;
+try { answerSound = localStorage.getItem("OwnNoted.answerSound") !== "0"; } catch {}
+function soundSwitch(on) {
+  answerSound = on;
+  $("jarvisSound").setAttribute("aria-checked", String(on));
+  $("jarvisSoundText").textContent = jarvisSay("回答声音", "Sound");
+}
+$("jarvisSound").onclick = async () => {
+  soundSwitch(!answerSound);
+  try { localStorage.setItem("OwnNoted.answerSound", answerSound ? "1" : "0"); } catch {}
+  if (!answerSound) {
+    if (jarvisOrb.dataset.state === "speaking") { interruptJarvis(); jarvisState("idle", voiceIdle()); }
+    return;
+  }
+  if (["thinking", "speaking"].includes(jarvisOrb.dataset.state)) return;
+  silenceExplained = false;
+  answerJarvis(jarvisSay("好的，我会把回答读给你听。", "OK, I will read my answers aloud."));
+};
+function noVoice() {
+  explainSilence(jarvisSay("手机没有读出声音，所以先用文字回答。请安装或选择中文语音，再打开一次「回答声音」试听。", "The phone did not read this aloud, so answers stay on the screen. Install or choose an English voice, then turn Sound on again to test it."),
+    window.ownNotedVoiceSettings && button(jarvisSay("打开手机语音设置", "Open the phone's voice settings"), () => ownNotedVoiceSettings()));
 }
 function speakJarvis(text) {
   return new Promise(resolve => {
+    if (!answerSound) { resolve(); return; }
     if (window.ownNotedSoundOff?.()) {
       explainSilence(jarvisSay("手机的媒体音量是 0，所以听不到回答。请按音量键调大。", "The media volume is 0, so you cannot hear the answer. Turn it up with the volume key."));
       resolve();
       return;
     }
     const voices = rankedVoices(jarvisLanguage).filter(voice => voice.localService);
-    const voice = (jarvisLanguage === "en" && voices.find(entry => /^en[-_]gb/i.test(entry.lang))) || voices[0];
-    if (!voice && !jarvisCanListen) { resolve(); return; }
-    const speech = new SpeechSynthesisUtterance(text);
-    if (voice) speech.voice = voice;
-    // Some phones list no voices and still speak when asked for the language.
-    speech.lang = voice?.lang || (jarvisLanguage === "zh" ? "zh-CN" : "en-US");
-    speech.onend = resolve;
-    speech.onerror = () => {
-      explainSilence(jarvisSay("手机没有能用的中文声音，先用文字回答。可以到手机设置搜索「文字转语音」，安装中文语音。", "The phone has no usable English voice, so answers stay on the screen. Search the phone's settings for \"text-to-speech\" to install one."));
-      resolve();
+    const first = (jarvisLanguage === "en" && voices.find(entry => /^en[-_]gb/i.test(entry.lang))) || voices[0];
+    if (!first && !jarvisCanListen) { noVoice(); resolve(); return; }
+    // Signs that are only for the eye are not read.
+    const words = text.replace(/[*#`_>|]+/g, " ");
+    let run = 0;
+    const say = voice => {
+      const speech = new SpeechSynthesisUtterance(words), started = Date.now(), turn = ++run;
+      if (voice) speech.voice = voice;
+      // Some phones list no voices and still speak when asked for the language.
+      speech.lang = voice?.lang || (jarvisLanguage === "zh" ? "zh-CN" : "en-US");
+      const failed = () => {
+        if (turn !== run) return;
+        // A listed voice may be broken or not downloaded. The phone's own choice is tried next.
+        if (voice && jarvisCanListen) say(null); else { noVoice(); resolve(); }
+      };
+      // Some engines report a long sentence as read without having made a sound.
+      speech.onend = () => { if (turn === run) words.length > 12 && Date.now() - started < 250 ? failed() : resolve(); };
+      speech.onerror = failed;
+      window.speechSynthesis.speak(speech);
     };
-    window.speechSynthesis.speak(speech);
+    say(first);
     listenOverAnswer(text);
     // Never wait forever for a voice that does not report back.
     setTimeout(resolve, 4000 + text.length * 450);

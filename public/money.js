@@ -102,7 +102,7 @@ function moneySums(entries) {
 function moneyRow(entry) {
   const row = button("", () => openMoneyForm(entry), "money-row"), kind = kindOf(entry), label = element("span");
   const where = entry.to ? `${accountOf(entry.account).name} → ${accountOf(entry.to).name}` : accountOf(entry.account).name;
-  label.append(element("b", moneyName(entry)), element("small", [!entry.to && entry.title && kind.name, where, entry.note].filter(Boolean).join(" · ")));
+  label.append(element("b", moneyName(entry)), element("small", [!entry.to && entry.title && kind.name, where, entry.place && `📍 ${entry.place.name}`, entry.note].filter(Boolean).join(" · ")));
   const amount = element("span", "", "money-amount");
   amount.append(element("b", money(entry.amount), entry.to ? "" : entry.income ? "money-in" : "money-out"));
   if (entry.foreign) amount.append(element("small", `${entry.foreign.code} ${chartNumber(entry.foreign.amount)}`));
@@ -373,14 +373,14 @@ function openMoneyForm(entry = {}) {
   amount.oninput = code.onchange = title.oninput = draw;
   const line = element("div", "", "money-amount-line");
   line.append(code, amount);
-  const actions = element("div", "", "feature-links");
+  const spot = placeField(entry.place), actions = element("div", "", "feature-links");
   actions.append(save);
   if (old) actions.append(button("再记一笔一样的", () => openMoneyForm({ ...old, id: undefined, bill: undefined, billMonth: undefined, date: iso() })), button("删除", () => { libraryDialog.close(); removeFrom("expenses", old.id, moneyName(old), renderMoney); }, "danger"));
   // The currencies used lately and the common ones, one tap away. All others are in the list.
   const quick = element("div", "", "money-codes"), codes = [...new Set([home, entry.foreign?.code, ...moneyList().slice(0, 200).map(other => other.foreign?.code), "MYR", "SGD", "CNY", "USD", "THB", "IDR"].filter(Boolean))].slice(0, 7);
   for (const one of codes) quick.append(button(`${currencyFlag(one)} ${one}`, () => { code.value = one; draw(); }));
   if (!old) { const scan = button("拍收据", openReceipt, "money-scan"); scan.prepend(workspaceIcon("camera")); quick.prepend(scan); }
-  form.append(sides, line, quick, equal, grid, fields.title, fields.account, fields.to, fields.date, fields.note, actions);
+  form.append(sides, line, quick, equal, grid, fields.title, fields.account, fields.to, fields.date, spot.node, fields.note, actions);
   form.onsubmit = async event => {
     event.preventDefault();
     const sum = value();
@@ -388,7 +388,7 @@ function openMoneyForm(entry = {}) {
     if (side === "move" && to.value === account.value) return backupStatus("请选两个不同的账户。");
     save.disabled = true;
     const made = newMoney({ title: title.value.trim(), amount: sum, date: date.value, income: side === "in", kind, account: account.value,
-      ...(note.value.trim() ? { note: note.value.trim() } : {}), ...(entry.bill ? { bill: entry.bill, billMonth: entry.billMonth } : {}), ...(side === "move" ? { to: to.value } : {}), ...(code.value !== home ? { foreign: { amount: amount.valueAsNumber, code: code.value } } : {}) });
+      ...(note.value.trim() ? { note: note.value.trim() } : {}), ...(spot.value ? { place: spot.value } : {}), ...(entry.bill ? { bill: entry.bill, billMonth: entry.billMonth } : {}), ...(side === "move" ? { to: to.value } : {}), ...(code.value !== home ? { foreign: { amount: amount.valueAsNumber, code: code.value } } : {}) });
     const done = await changeSoon(data => {
       const list = data.expenses ||= [], at = old ? list.findIndex(other => other.id === old.id) : -1;
       if (at >= 0) list[at] = { ...made, id: old.id, created: old.created };

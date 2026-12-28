@@ -27,6 +27,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.view.WindowInsets;
+import android.webkit.GeolocationPermissions;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -60,7 +61,9 @@ public class MainActivity extends Activity {
     // A fixed secure address keeps the saved notes in the same place across updates.
     private static final String HOST = "appassets.androidplatform.net";
     static final String REVIEW = "com.profunction.ownnoted.REVIEW";
-    private static final int OPEN_FILE = 1, SAVE_FILE = 2, MICROPHONE = 3, NOTICES = 4, FOLDER = 5, VIDEO = 6, PHOTO = 7, OLDEST_BROWSER = 105;
+    private static final int OPEN_FILE = 1, SAVE_FILE = 2, MICROPHONE = 3, NOTICES = 4, FOLDER = 5, VIDEO = 6, PHOTO = 7, PLACE = 8, OLDEST_BROWSER = 105;
+    private GeolocationPermissions.Callback placeAnswer;
+    private String placeOrigin;
     private WebView page;
     private PhoneBridge bridge;
     private ValueCallback<Uri[]> chosenFiles;
@@ -193,6 +196,24 @@ public class MainActivity extends Activity {
             }
         });
         page.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback answer) {
+                if (origin == null || !HOST.equals(Uri.parse(origin).getHost())) {
+                    answer.invoke(origin, false, false);
+                    return;
+                }
+                // An approximate position is enough for the map to work.
+                if (mayLocate()) {
+                    answer.invoke(origin, true, false);
+                    return;
+                }
+                if (placeAnswer != null) placeAnswer.invoke(placeOrigin, false, false);
+                placeAnswer = answer;
+                placeOrigin = origin;
+                asking = true;
+                requestPermissions(new String[] {Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, PLACE);
+            }
+
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams wanted) {
                 if (chosenFiles != null) chosenFiles.onReceiveValue(null);
@@ -338,6 +359,12 @@ public class MainActivity extends Activity {
     public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
         asking = false;
+        if (request == PLACE && placeAnswer != null) {
+            GeolocationPermissions.Callback answer = placeAnswer;
+            placeAnswer = null;
+            answer.invoke(placeOrigin, mayLocate(), false);
+            return;
+        }
         if (request != MICROPHONE || waitingResult == null) return;
         Listener.Result result = waitingResult;
         waitingResult = null;
@@ -348,6 +375,11 @@ public class MainActivity extends Activity {
             else hear(waitingLanguage, result);
         }
         else result.end(false, "permission");
+    }
+
+    private boolean mayLocate() {
+        return checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
+                checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
     }
 
     private static boolean asksForJarvis(Intent intent) {

@@ -159,10 +159,11 @@ function render() {
     tr("书架"),
     tr("记账"),
     tr("短视频"),
+    tr("地图"),
   ][view];
   if(view===0){const hint=document.createElement("span");hint.className="calendarTip";hint.textContent=layout==="month"?tr("点日期查看当天 · 拖动安排改日期"):tr("点空白处新增 · 拖动安排改时间 · 拉动底边调整时长");$("heading").append(hint)}
   $("dates").hidden = ![0, 3, 7, 9].includes(view);
-  $("add").hidden = [7, 8, 9, 10, 11, 12, 13].includes(view);
+  $("add").hidden = [7, 8, 9, 10, 11, 12, 13, 14].includes(view);
   $("query").hidden = view !== 1;
   const items = state.items;
   $("layout").hidden=view!==0;
@@ -227,6 +228,7 @@ function render() {
   if (view === 11) renderBookshelf();
   if (!moneyQuiet) renderMoney();
   renderCreator();
+  renderMap();
   if(view===0)bindCalendar(oldScroll);
   zoom.detach();
   zoom.attach(document.querySelectorAll(".gallery img"));
@@ -310,6 +312,7 @@ function edit(x, kind, quick = false) {
   $("time").value = x?.time || (n <= 1415 ? hhmm(n) : "");
   $("remove").hidden = !x;
   showRepeat(x);
+  setEditorPlace(x?.place);
   fields();
   editor.showModal();
 }
@@ -363,6 +366,7 @@ $("form").onsubmit = async (e) => {
     time, duration,color:$("tone").selectedIndex,
     done: kind === 3 ? x?.done || iso() : "",
   };
+  if (editorPlace.value) item.place = editorPlace.value; else delete item.place;
   let busy = [];
   if (
     await change((s) => {

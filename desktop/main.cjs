@@ -236,7 +236,7 @@ async function route(req) {
   headers.set("Cache-Control", "no-store");
   headers.set(
     "Content-Security-Policy",
-    `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' ${relays} https://cdn.jsdelivr.net/npm/@fawazahmed0/ https://latest.currency-api.pages.dev; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'`,
+    `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' ${relays} https://cdn.jsdelivr.net/npm/@fawazahmed0/ https://latest.currency-api.pages.dev https://tiles.openfreemap.org https://photon.komoot.io; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'`,
   );
   return new Response(response.body, { headers });
 }
@@ -251,7 +251,7 @@ function createWindow(options) {
     },
   });
   browser.webContents.setWindowOpenHandler(({ url }) => {
-    const external = url === ollamaDownload || url === "https://www.tradingview.com/" || learningExternalLinks.has(url) || bookshelfExternalLinks.has(url)
+    const external = url === ollamaDownload || url === "https://www.tradingview.com/" || learningExternalLinks.has(url) || bookshelfExternalLinks.has(url) || /^https:\/\/(?:www\.google\.com\/maps\/dir\/\?api=1&destination=|waze\.com\/ul\?ll=)[^\s"<>]{1,300}$|^https:\/\/(?:openfreemap\.org\/?|www\.openmaptiles\.org\/?|www\.openstreetmap\.org\/copyright|maplibre\.org\/?)$/.test(url)
       ? url : learningRepository(url)?.url;
     if (external) {
       shell.openExternal(external).catch(console.error);

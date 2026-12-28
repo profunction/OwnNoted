@@ -114,14 +114,16 @@
 #jarvisForm { display: flex; gap: 8px; width: 100%; }
 /* The voice switch */
 #jarvisDialog #jarvisHush { min-height: 40px; margin-inline-start: 10px; padding: 0 14px; font-size: 14px; }
-#jarvisDialog #jarvisMic { grid-row: 4; -webkit-tap-highlight-color: transparent; display: flex; align-items: center; gap: 11px; min-height: 54px; padding: 0 10px 0 18px; border-radius: 27px; font-size: 16px; font-weight: 600; }
+.jarvis-switches { grid-row: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.phone-typing .jarvis-switches { display: none; }
+#jarvisDialog .jarvis-switches > button { -webkit-tap-highlight-color: transparent; display: flex; align-items: center; gap: 11px; min-height: 54px; padding: 0 10px 0 18px; border-radius: 27px; font-size: 16px; font-weight: 600; }
 #jarvisDialog #jarvisMic[hidden], .phone-typing #jarvisMic { display: none !important; }
-#jarvisMic svg { width: 24px; height: 24px; }
-#jarvisMic .voice-knob { width: 52px; height: 32px; border-radius: 16px; background: #2b4660; position: relative; }
-#jarvisMic .voice-knob::before { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #cfe0ee; transition: translate .18s; }
-#jarvisDialog #jarvisMic[aria-checked="true"] { color: #04121f; background: #8fdcff; border-color: #8fdcff; }
-#jarvisMic[aria-checked="true"] .voice-knob { background: #1476c9; }
-#jarvisMic[aria-checked="true"] .voice-knob::before { translate: 20px 0; background: #fff; }
+.jarvis-switches svg { width: 24px; height: 24px; }
+.jarvis-switches .voice-knob { width: 46px; height: 28px; border-radius: 14px; background: #2b4660; position: relative; }
+.jarvis-switches .voice-knob::before { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #cfe0ee; transition: translate .18s; }
+#jarvisDialog .jarvis-switches > button[aria-checked="true"] { color: #04121f; background: #8fdcff; border-color: #8fdcff; }
+.jarvis-switches [aria-checked="true"] .voice-knob { background: #1476c9; }
+.jarvis-switches [aria-checked="true"] .voice-knob::before { translate: 18px 0; background: #fff; }
 #jarvisDialog:has(#jarvisEar:not([hidden])) #jarvisOrb { width: min(100%, 24dvh); }
 #jarvisDialog:has(.jarvis-heard) #jarvisEar:is([data-state="none"], [data-state="failed"]) p { font-size: 13px; }
 #jarvisStars, #jarvisButton svg { pointer-events: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
@@ -186,12 +188,12 @@
 @media (max-width: 680px) {
   header nav [data-view="11"] { display: none; }
   /* Spending has a top bar and a page bar of its own. */
-  :is(.money-open, .creator-open) :is(body > header, #offlineBackup) , :is(.money-open, .creator-open) > header { display: none; }
-  :is(.money-open, .creator-open) main { margin-top: 0; }
-  :is(.money-open, .creator-open) main > section > .row:first-child, :is(.money-open, .creator-open) #featureLinks { display: none; }
+  :is(.money-open, .creator-open, .map-open) :is(body > header, #offlineBackup) , :is(.money-open, .creator-open, .map-open) > header { display: none; }
+  :is(.money-open, .creator-open, .map-open) main { margin-top: 0; }
+  :is(.money-open, .creator-open, .map-open) main > section > .row:first-child, :is(.money-open, .creator-open, .map-open) #featureLinks { display: none; }
   .money-top { position: sticky; top: 0; z-index: 6; margin-inline: -12px; padding: 3px 8px; background: var(--sheet, #fff); border-bottom: 1px solid var(--border); }
   .money-bar { position: fixed; inset: auto 0 0; margin: 0; padding-bottom: env(safe-area-inset-bottom); z-index: 14; }
-  :is(#moneyPage, #creatorPage) .money-add { position: fixed; inset-inline-end: 16px; bottom: calc(var(--phone-bar) + 12px); z-index: 14; }
+  :is(#moneyPage, #creatorPage, #mapPage) .money-add { position: fixed; inset-inline-end: 16px; bottom: calc(var(--phone-bar) + 12px); z-index: 14; }
   .phone-typing :is(.money-bar, .money-add) { display: none !important; }
   #noteFill { font-weight: 700; }
 }
@@ -209,14 +211,14 @@
   #add::before { content: "＋"; font-size: 24px; line-height: 50px; }
   #jarvisButton { width: 46px; height: 46px; box-shadow: 0 4px 12px #0d1f4640; }
   #jarvisButton svg { width: 22px; height: 22px; }
-  :is(#moneyPage, #creatorPage) .money-add { width: 50px; height: 50px; font-size: 25px; box-shadow: 0 5px 14px #3447a84d; }
+  :is(#moneyPage, #creatorPage, #mapPage) .money-add { width: 50px; height: 50px; font-size: 25px; box-shadow: 0 5px 14px #3447a84d; }
   .money-bar button { min-height: 52px; padding: 5px 2px; font-size: 11.5px; }
   .money-bar .workspace-icon { width: 21px; height: 21px; }
   .money-top { min-height: 46px; padding-block: 0; }
   .money-tabs button { min-height: 42px; font-size: 14px; }
   .money-row { min-height: 50px; }
-  :is(#moneyPage, #creatorPage) button.primary { min-height: 42px; padding: 8px 20px; font-size: 14px; }
-  :is(#moneyPage, #creatorPage) .bill-row > button.primary { min-height: 40px; padding: 5px 14px; }
+  :is(#moneyPage, #creatorPage, #mapPage) button.primary { min-height: 42px; padding: 8px 20px; font-size: 14px; }
+  :is(#moneyPage, #creatorPage, #mapPage) .bill-row > button.primary { min-height: 40px; padding: 5px 14px; }
   .money-form > .feature-links > button { min-height: 44px; }
   .money-amount-line > * { min-height: 50px; }
   .money-form .money-field > :is(input, select) { min-height: 42px; padding-block: 7px; }
@@ -228,11 +230,12 @@
   .workspace-resource-card > button:not(.primary) { min-height: 40px; padding: 6px 14px; border: 1px solid var(--border); }
   #libraryDialog button.primary { min-height: 42px; }
   .phone-menu-grid button { min-height: 68px; padding: 9px 3px; font-size: 12.5px; gap: 5px; }
-  #jarvisDialog #jarvisMic { min-height: 48px; font-size: 15px; }
+  #jarvisDialog .jarvis-switches > button { min-height: 46px; padding: 0 8px 0 13px; gap: 8px; font-size: 15px; }
   .resource-categories button, .settings-categories button { min-height: 38px; padding: 6px 12px; }
-  :is(#moneyPage, #creatorPage) :is(.money-card, .feature-links) > button:not(.primary, .money-share) { min-height: 40px; padding: 6px 15px; }
+  :is(#moneyPage, #creatorPage, #mapPage) :is(.money-card, .feature-links) > button:not(.primary, .money-share) { min-height: 40px; padding: 6px 15px; }
   button.bookshelf-cover { min-height: 134px; padding: 12px 10px 10px 14px; }
   .bookshelf-cover strong { font-size: 16.5px; }
   #dates button, #prev, #next { min-height: 38px; }
 }
-@media (max-width: 680px) { :is(.money-open, .creator-open) main { margin-top: 0 !important; } }
+@media (max-width: 680px) { :is(.money-open, .creator-open, .map-open) main { margin-top: 0 !important; } }
+#jarvisDialog .jarvis-hint button { display: block; margin: 8px auto 0; }

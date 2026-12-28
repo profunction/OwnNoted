@@ -29,7 +29,7 @@ const phoneMenuGroups = [
   ]],
   ["安排和回顾", [
     ["任务看板", "list-checks", phonePage(2)], ["专注时钟", "timer", () => { openWorkspaceMode("home"); $("plannerAside").scrollIntoView(); }],
-    ["每日回顾", "history", phonePage(3)], ["统计图表", "chart-column", () => openCharts()],
+    ["地图", "map-pin", () => openMap()], ["每日回顾", "history", phonePage(3)], ["统计图表", "chart-column", () => openCharts()],
   ]],
   ["工作", [
     ["项目", "folder", phonePage(6)], ["会议", "users", () => openWorkspaceMode("meetings")],
@@ -99,6 +99,7 @@ function phoneBack() {
   }
   if (view === 12 && (moneyTab !== "list" || moneySearching)) { moneySearching = false; moneyWords = moneyOnly = moneyFrom = ""; openMoneyTab("list"); return true; }
   if (view === 13 && creatorTab !== "videos") { openCreator(); return true; }
+  if (view === 14 && mapChosen) { mapChosen = ""; drawMapPlaces(); return true; }
   if (view === 10 && workspaceMode === "home") return false;
   openWorkspaceMode("home");
   return true;

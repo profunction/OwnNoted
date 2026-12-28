@@ -1,5 +1,8 @@
 package com.profunction.ownnoted;
 
+import android.provider.Settings;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.os.Bundle;
@@ -86,6 +89,21 @@ class PhoneBridge {
         return list.toString();
     }
 
+    /** Where voices are chosen and installed. The name of this page is not part of Android's public list, so there is a second way. */
+    @JavascriptInterface
+    public void voiceSettings() {
+        onScreen(() -> {
+            for (String page : new String[] {"com.android.settings.TTS_SETTINGS", TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA, Settings.ACTION_SETTINGS}) {
+                try {
+                    app.startActivity(new Intent(page));
+                    return;
+                } catch (ActivityNotFoundException | SecurityException missing) {
+                    Log.i("OwnNoted", "No such page: " + page);
+                }
+            }
+        });
+    }
+
     /** With the media sound at zero an answer would be read to nobody. */
     @JavascriptInterface
     public boolean soundOff() {
@@ -97,8 +115,13 @@ class PhoneBridge {
         Set<Voice> voices = speechReady ? speech.getVoices() : null;
         Voice chosen = null;
         if (voices != null) for (Voice voice : voices) if (voice.getName().equals(name)) chosen = voice;
-        if (chosen != null) speech.setVoice(chosen);
-        else if (!language.isEmpty() && speech.setLanguage(Locale.forLanguageTag(language)) < TextToSpeech.LANG_AVAILABLE) {
+        // A voice that cannot be used any more is a failure, so that another one is tried.
+        if (chosen != null) {
+            if (speech.setVoice(chosen) != TextToSpeech.SUCCESS) {
+                reply(id, false, "Voice not usable");
+                return;
+            }
+        } else if (!language.isEmpty() && speech.setLanguage(Locale.forLanguageTag(language)) < TextToSpeech.LANG_AVAILABLE) {
             reply(id, false, "No voice for this language");
             return;
         }

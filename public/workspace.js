@@ -308,7 +308,7 @@ function workspaceAgenda() {
   const list = element("div", "", "workspace-entry-list");
   for (const item of events) {
     const control = button("", () => showWorkspaceDay(item.date), "workspace-entry");
-    control.append(element("b", item.title), element("small", shortDate(dayStart(item.date)) + " · " + item.time));
+    control.append(element("b", item.title), element("small", shortDate(dayStart(item.date)) + " · " + item.time + (item.place ? ` · 📍 ${item.place.name}` : "")));
     list.append(control);
   }
   if (!events.length) list.append(element("p", tr("暂无接下来的安排")));

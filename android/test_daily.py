@@ -141,6 +141,25 @@ for _ in range(6):
 wait("window.sent === false", 20)
 print("Video picker OK")
 
+# The map: the phone's own position after permission was given, and the streets of the real map.
+adb("shell", "pm", "grant", APP, "android.permission.ACCESS_FINE_LOCATION")
+adb("shell", "pm", "grant", APP, "android.permission.ACCESS_COARSE_LOCATION")
+adb("shell", "settings", "put", "secure", "location_mode", "3")
+wait("typeof state === 'object' && Boolean(state) && !document.hidden", 60)
+js("mapUsed = true; openMap(); 1")
+wait("mapShown && mapShown.map && mapShown.map.isStyleLoaded()", 90)
+adb("emu", "geo", "fix", "101.7119", "3.1577")
+js("window.stood = null; whereAmI().then(place => { stood = [place.lat, place.lon]; }, problem => { stood = problem.message; }); 1")
+for _ in range(12):
+    adb("emu", "geo", "fix", "101.7119", "3.1577")
+    time.sleep(2)
+    if js("window.stood"): break
+print("Position:", js("window.stood"))
+assert isinstance(js("window.stood"), list) and abs(js("window.stood")[1] - 101.7119) < .01
+shot("map")
+js("show(0); 1")
+print("Map OK")
+
 # A receipt: the phone's own camera opens (or the file window without one), and leaving it is answered.
 front = lambda: adb("shell", "dumpsys", "activity", "activities").split("ResumedActivity", 1)[-1][:400]
 js("window.photo = null; chooseFile('image/jpeg', file => { photo = file.size; }, true); 1")

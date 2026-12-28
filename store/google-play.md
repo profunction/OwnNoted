@@ -107,9 +107,10 @@ Sandaran harian ke folder pilihan anda, kunci cap jari, dan penyegerakan antara 
 
 | 问题 | 答案 |
 |---|---|
-| 会收集或分享用户数据吗 | 会收集（只因为 Google ML Kit 翻译组件） |
+| 会收集或分享用户数据吗 | 会收集（Google ML Kit 翻译组件，以及用户主动使用的地图定位） |
 | 收集什么 | 应用信息和性能 → 诊断；设备或其他 ID。以 [Google 的说明](https://developers.google.com/ml-kit/android-data-disclosure) 为准，提交前再看一次 |
-| 用途 | 分析 |
+| 位置 | 会收集精确位置，可选，用途是应用功能：用户按「我的位置」时，位置传给 Photon 查一次地名；搜索时传大概区域 |
+| 用途 | 分析（ML Kit）、应用功能（位置） |
 | 传输时加密吗 | 是 |
 | 会分享给第三方吗 | 否 |
 | 用户能要求删除吗 | 笔记可在应用里删除，我们没有服务器保存任何资料 |
@@ -120,6 +121,8 @@ Sandaran harian ke folder pilihan anda, kunci cap jari, dan penyegerakan antara 
 **USE_EXACT_ALARM（准时提醒）**。申报时选「日历」，英文说明：
 
 > OwnNoted is a calendar and schedule app. People add entries with a start time, and the app shows a notification at that exact time, also when the app is closed or the phone is idle. A late reminder would make the schedule useless, so exact alarms are part of the core function. The permission is used only for entries and alerts the person has set.
+
+**ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION（位置）**：只在用户按「我的位置」、跟随位置或叫助手找位置时使用，不在后台使用。
 
 **RECORD_AUDIO（麦克风）**：语音助手和会议记录，只在用户打开时使用。
 

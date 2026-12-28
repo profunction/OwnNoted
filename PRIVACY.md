@@ -1,6 +1,6 @@
 # OwnNoted 隐私政策 · Privacy Policy · Dasar Privasi
 
-最后更新 / Last updated / Kemas kini terakhir: 2026-12-27
+最后更新 / Last updated / Kemas kini terakhir: 2026-12-28
 
 ## 中文
 
@@ -13,6 +13,7 @@ OwnNoted 是一本放在你自己设备里的笔记本。**没有账号，没有
 - **汇率**：开始记账后，应用每天从 jsDelivr 或 Cloudflare Pages 下载一次汇率表，对方会看到你的 IP 地址。你的账目不会传出去。
 - **银行记录**：对账单和银行短信只在你的设备里读取。应用不会连接你的银行，也不会问你银行密码。
 - **拍收据**：由你手机的相机应用拍照，应用在设备里读出金额和日期。照片不会上传；它只放在临时文件里，下一次拍照会覆盖。
+- **地图和位置**：同意后才会连网。地图从 OpenFreeMap 下载，它会看到你的 IP 地址和你看的地图范围。按「搜索」时，搜索的字和地图所在的大概位置会传给 Photon（komoot）。只有你按「我的位置」或叫助手找位置，才会使用手机定位；为了显示地名，这时的位置会传给 Photon 查询一次。我们收不到你的位置。按导航时，目的地会交给 Google 地图或 Waze。
 - **短视频**：应用不会登录你的 TikTok，也不会保存你选的视频。只有你按「去 TikTok 发布」时，视频和文案才交给你选的应用。「市场」页的热卖榜网站会在浏览器里打开，由对方负责；你贴上的榜单只存在你的设备里。
 - **翻译**：由 Google ML Kit 在手机里完成，文字不会传给 Google。ML Kit 会把设备型号、应用信息、使用的语言和性能数据传给 Google，用于诊断和使用统计。
 - **设备同步**（要你自己打开）：内容加密后在你的设备之间直接传送。为了让设备互相找到，会使用公共中转服务器和 Cloudflare 的连接服务，它们会看到你的 IP 地址，但看不到你的笔记。拿到同步代码的人可以读到你的笔记，请不要给别人。
@@ -36,6 +37,7 @@ OwnNoted is a notebook that stays on your own device. **There are no accounts an
 - **Exchange rates**: once you keep spending in the app, it downloads one list of rates a day from jsDelivr or Cloudflare Pages, which see your IP address. Your entries are not sent.
 - **Bank records**: statements and bank messages are read on your device only. The app never connects to your bank or asks for bank passwords.
 - **Receipts**: your phone's camera app takes the photo and the app reads the amount and date on the device. The photo is not uploaded; it stays in a temporary file that the next photo replaces.
+- **Map and position**: the map goes online only after you agree. It is downloaded from OpenFreeMap, which sees your IP address and the area you look at. When you press Search, the words and the rough area of the map go to Photon (komoot). The phone's position is used only when you press My position or ask the assistant for it. To show the name of the place, that position is sent to Photon once. We never receive it. Directions hand the destination to Google Maps or Waze.
 - **Short videos**: the app never signs in to TikTok and keeps no copy of the video you pick. The video and caption go to the app you choose, only when you press Publish on TikTok. Best-seller sites on the Market page open in your browser; the lists you paste stay on your device.
 - **Translation**: done on the phone by Google ML Kit. The text is not sent to Google. ML Kit sends Google the device model, app information, the languages used and performance data for diagnostics and usage analytics.
 - **Device sync** (only if you switch it on): content is encrypted and sent directly between your devices. Public relay servers and a Cloudflare connection service help the devices find each other. They see your IP address but not your notes. Anyone with your sync code can read your notes, so keep it private.
@@ -58,6 +60,7 @@ OwnNoted ialah buku nota yang kekal dalam peranti anda sendiri. **Tiada akaun da
 - **Kadar pertukaran**: selepas anda mula merekod perbelanjaan, senarai kadar dimuat turun sekali sehari dari jsDelivr atau Cloudflare Pages, yang melihat alamat IP anda. Rekod anda tidak dihantar.
 - **Rekod bank**: penyata dan mesej bank dibaca dalam peranti anda sahaja. Aplikasi tidak menyambung ke bank anda.
 - **Resit**: aplikasi kamera telefon anda mengambil gambar dan aplikasi membaca jumlah serta tarikh dalam peranti. Gambar tidak dimuat naik; ia berada dalam fail sementara yang diganti oleh gambar seterusnya.
+- **Peta dan lokasi**: peta menggunakan internet hanya selepas anda bersetuju. Ia dimuat turun dari OpenFreeMap, yang melihat alamat IP anda dan kawasan yang anda lihat. Apabila anda menekan Cari, perkataan carian dan kawasan kasar peta dihantar kepada Photon (komoot). Lokasi telefon digunakan hanya apabila anda memintanya. Untuk memaparkan nama tempat, lokasi itu dihantar sekali kepada Photon. Kami tidak menerimanya. Navigasi menyerahkan destinasi kepada Google Maps atau Waze.
 - **Video pendek**: aplikasi tidak log masuk ke TikTok dan tidak menyimpan video anda. Video dan kapsyen dihantar kepada aplikasi pilihan anda hanya apabila anda menekan Siar di TikTok. Laman senarai paling laris dibuka dalam pelayar anda; senarai yang anda tampal disimpan dalam peranti anda sahaja.
 - **Muat turun**: fail AI dan pertuturan datang dari Hugging Face, yang melihat alamat IP anda.
 - **Terjemahan**: dibuat dalam telefon oleh Google ML Kit. Teks tidak dihantar kepada Google. ML Kit menghantar model peranti, maklumat aplikasi, bahasa yang digunakan dan data prestasi untuk diagnostik dan analitik penggunaan.

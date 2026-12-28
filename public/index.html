@@ -54,6 +54,7 @@
         <button type="button" data-view="5">白板</button>
         <button type="button" data-view="6">项目</button>
         <button type="button" data-view="13">短视频</button>
+        <button type="button" data-view="14">地图</button>
         <button type="button" data-view="4">AI 助手</button>
       </div>
       <nav id="dayPages" class="feature-links" aria-label="当天记录" hidden>
@@ -235,6 +236,7 @@
                 <button type="button" id="noteOrganize">整理笔记</button>
                 <button type="button" id="noteLearn">制作复习卡</button>
                 <button type="button" id="noteMap">思维导图</button>
+                <button type="button" id="notePlace">加地点</button>
                 <button type="button" id="noteScan">图片转文字</button>
                 <button type="button" id="noteChart">表格变图表</button>
                 <button type="button" id="noteFlow">流程图</button>
@@ -292,6 +294,7 @@
       </section>
       <section id="moneyPage" hidden aria-label="记账"></section>
       <section id="creatorPage" hidden aria-label="短视频"></section>
+      <section id="mapPage" hidden aria-label="地图"></section>
       <div id="content"></div>
     </section>
     <aside id="plannerAside">
@@ -330,7 +333,10 @@
       <button id="jarvisClose" type="button">关闭</button></div>
     <div id="jarvisOrb" aria-hidden="true" data-state="idle"></div>
     <p id="jarvisStatus" role="status"></p>
+    <div class="jarvis-switches">
     <button id="jarvisMic" type="button" role="switch" aria-checked="false" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" /></svg><span id="jarvisMicText"></span><span class="voice-knob" aria-hidden="true"></span></button>
+    <button id="jarvisSound" type="button" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/></svg><span id="jarvisSoundText"></span><span class="voice-knob" aria-hidden="true"></span></button>
+    </div>
     <div id="jarvisModels"><div id="jarvisEar" class="jarvis-model" hidden></div><div id="jarvisModel" class="jarvis-model" hidden></div></div>
     <div id="jarvisLog" role="log"></div>
     <form id="jarvisForm"><input id="jarvisText" placeholder="也可以打字" aria-label="也可以打字" autocomplete="off" /><button type="submit" class="primary">发送</button></form>
@@ -424,6 +430,7 @@
       </div>
     </form>
   </dialog>
+  <dialog id="placeDialog" aria-label="选地点"></dialog>
   <dialog id="editor">
     <form id="form">
       <div class="row">
@@ -620,6 +627,7 @@
   <script src="bills.js"></script>
   <script src="receipts.js"></script>
   <script src="calendar-file.js"></script>
+  <script src="map.js"></script>
   <script src="carry-over.js"></script>
   <script src="jarvis-edit.js"></script>
   <script src="jarvis.js"></script>

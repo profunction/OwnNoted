@@ -95,6 +95,7 @@ if (window.OwnNotedAndroid) {
     phone.setWidget(text);
   };
   window.ownNotedShareVideo = words => ask("shareVideo", words).then(value => value === "true");
+  window.ownNotedVoiceSettings = () => phone.voiceSettings();
   window.ownNotedPinWidget = () => phone.pinWidget() === true;
   window.ownNotedLock = { on: () => phone.lockOn() === true, set: on => ask("setLock", on) };
   window.ownNotedFolder = {

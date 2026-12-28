@@ -384,6 +384,11 @@ function understandJarvis(spoken, now = new Date()) {
   if (/^(?:我要)?(?:开始|start)?\s*(?:a |the )?(?:专注|番茄钟?|计时|focus|timer)(?: timer)?(?:.{1,6}分钟)?$/i.test(text)) return { type: "focus" };
   if (/^(?:现在)?(?:开始|开个?|开启|新建)一?个?(?:会议|开会|会|\s*meeting)(?:记录)?$|^start (?:a |the )?meeting$/i.test(text)) return { type: "meeting" };
   if ((match = text.match(/^(?:搜索|搜一?下?|查找|查一?下?|找(?!工作|不到)一?下?|search(?: for)?(?:一下)?|find)\s*(.+)$/i))) return { type: "search", query: match[1].trim() };
+  if (/^(?:打开|看看?|open|show(?: me)?)\s*(?:the |my )?(?:地图|maps?)$/i.test(text)) return { type: "map" };
+  if (/^我(?:现在)?在(?:哪里?|什么地方)|^where am i\b/i.test(text)) return { type: "here" };
+  if (/^(?:记住|记下)?(?:我的?)?(?:车(?:子)?|car)(?:停|放|泊)?在(?:这里?|这边)了?$|^(?:记住|记下)?(?:我的?)?(?:停车位|车位)(?:在这里?)?$|^(?:remember where )?i(?:'ve)? parked(?: here)?$|^my car is here$/i.test(text)) return { type: "keep", car: true };
+  if ((match = text.match(/^(?:收藏|记住|保存)(?:这里|这个地方|这个位置)(?:是|叫|叫做|，|,|\s)*(.{0,40})$|^(?:save|remember) this place(?: as)?\s*(.{0,40})$/i))) return { type: "keep", name: (match[1] || match[2] || "").trim() || iso(now) };
+  if ((match = text.match(/^(?:带我去|导航(?:去|到)?|怎么去|take me to|navigate to|directions to)\s*(?:my |the )?(.{1,60})$/i))) return { type: "goto", query: /^(?:停车位|车|我的车|car|parked car)$/i.test(match[1]) ? jarvisSay("停车位", "Parked car") : match[1].trim() };
   if ((match = text.match(/^(?:打开|去|进入|回到|open|go to|show(?: me)?)\s*(?:the |my )?(.+)$/i)) && !/\d|点|明天|后天/.test(match[1])) {
     const page = jarvisPages.find(([pattern]) => pattern.test(match[1]));
     if (page) return { type: "open", view: page[1] };

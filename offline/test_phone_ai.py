@@ -8,7 +8,8 @@ window.asked = []; window.stops = 0; window.model = { state: 'none', name: 'Gemm
 window.ear = { state: 'none', name: 'SenseVoice', total: 239233841, done: 0 };
 window.OwnNotedAndroid = new Proxy({
   voices: () => window.noVoices ? '[]' : JSON.stringify([{ name: 'zh', voiceURI: 'zh', lang: 'zh-CN', localService: true }]),
-  speak(id, text, voice, language) { window.spoken = [voice, language]; setTimeout(() => ownNotedReply(id, !window.mute, '')); },
+  speak(id, text, voice, language) { window.spoken = [voice, language]; (window.said ||= []).push([text, voice]); setTimeout(() => ownNotedReply(id, !window.mute && !(window.broken && voice), ''), text.length > 12 && !window.hollow ? 260 : 0); },
+  voiceSettings() { window.voicePage = true; },
   soundOff: () => Boolean(window.zero),
   listen(id) { window.listens = (window.listens || 0) + 1; ownNotedHeard('\\u0001'); if (!window.hold) setTimeout(() => ownNotedReply(id, false, window.heard || 'silence'), 30); },
   earStatus: () => JSON.stringify(ear),
@@ -173,7 +174,34 @@ with sync_playwright() as playwright:
     expect(page.locator(".jarvis-hint")).to_have_count(0)
     page.evaluate("window.mute = true; replies.push('好。')")
     say("怎样学好英文")
-    expect(page.locator(".jarvis-hint")).to_contain_text("文字转语音")
+    expect(page.locator(".jarvis-hint")).to_contain_text("没有读出声音")
+    page.locator(".jarvis-hint").get_by_role("button", name="打开手机语音设置").tap()
+    assert page.evaluate("voicePage")
+    # The sound switch: off keeps answers silent and is remembered, on says a sentence at once.
+    sound = page.locator("#jarvisSound")
+    page.evaluate("window.mute = window.noVoices = false")
+    expect(sound).to_have_attribute("aria-checked", "true")
+    sound.tap()
+    expect(sound).to_have_attribute("aria-checked", "false")
+    page.evaluate("window.said = []; replies.push('**好**。')")
+    say("怎样学好英文")
+    expect(status).to_contain_text("打开语音就能说话")
+    assert page.evaluate("said") == [] and page.evaluate("localStorage['OwnNoted.answerSound']") == "0"
+    sound.tap()
+    page.wait_for_function("() => said.length === 1 && said[0][0].includes('读给你听')")
+    expect(status).to_contain_text("打开语音就能说话")
+    if os.getenv("READER_SHOTS"): page.screenshot(path=os.environ["READER_SHOTS"] + "/ai-sound.png")
+    # A listed voice that does not work, and one that claims to have read a long answer in no time, give way to the phone's own choice.
+    page.evaluate("window.broken = true; window.said = []; replies.push('**好**。')")
+    say("怎样学好英文")
+    page.wait_for_function("() => said.length === 2")
+    assert page.evaluate("said.map(entry => entry[1])") == ["zh", ""] and "*" not in page.evaluate("said[0][0]")
+    expect(status).to_contain_text("打开语音就能说话")
+    page.evaluate("window.broken = false; window.hollow = true; window.said = []; silenceExplained = false; replies.push('这是一个很长很长很长很长的回答。')")
+    say("怎样学好英文")
+    expect(page.locator(".jarvis-hint").last).to_contain_text("没有读出声音")
+    page.wait_for_function("() => said.length === 2")
+    page.evaluate("window.hollow = false; window.mute = true; window.noVoices = true")
     page.evaluate("jarvisDialog.close(); openJarvis(); window.zero = true; replies.push('好。')")
     say("怎样学好英文")
     expect(page.locator(".jarvis-hint").last).to_contain_text("媒体音量是 0")
