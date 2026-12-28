@@ -1,8 +1,8 @@
 """Importing this starts every test page in Chinese, the language these tests read. The app itself starts in English."""
-from playwright.sync_api import Browser
+from playwright.sync_api import Browser, BrowserType
 
 CHOOSE = "try { localStorage.getItem('OwnNoted.language') ?? localStorage.setItem('OwnNoted.language', 'zh-CN') } catch {}"
-new_context, new_page = Browser.new_context, Browser.new_page
+new_context, new_page, connect = Browser.new_context, Browser.new_page, BrowserType.connect_over_cdp
 
 
 def context_in_chinese(self, **options):
@@ -17,4 +17,13 @@ def page_in_chinese(self, **options):
     return page
 
 
-Browser.new_context, Browser.new_page = context_in_chinese, page_in_chinese
+def desktop_in_chinese(self, *address, **options):
+    browser = connect(self, *address, **options)
+    for page in browser.contexts[0].pages:
+        if page.url.startswith("ownnoted://local/index.html"):
+            page.wait_for_function("() => typeof state === 'object' && Boolean(state) && typeof languageChoice === 'object'")
+            page.evaluate("if (!localStorage.getItem('OwnNoted.language')) { languageChoice.value = 'zh-CN'; languageChoice.onchange(); }")
+    return browser
+
+
+Browser.new_context, Browser.new_page, BrowserType.connect_over_cdp = context_in_chinese, page_in_chinese, desktop_in_chinese

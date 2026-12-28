@@ -16,8 +16,6 @@ with sync_playwright() as p:
     browser = p.chromium.connect_over_cdp(os.environ.get("CDP_URL", "http://127.0.0.1:9322"))
     context = browser.contexts[0]
     page = next(page for page in context.pages if page.url.startswith("ownnoted://local/"))
-    assert page.evaluate("appLanguage") == "en"
-    page.evaluate("languageChoice.value = 'zh-CN'; languageChoice.onchange()")
     page.locator('nav [data-view="0"]').click()
     page.locator(".fc").wait_for()
     windows = page.evaluate("/^win/i.test(navigator.userAgentData?.platform || navigator.platform)")

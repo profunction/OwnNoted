@@ -172,7 +172,7 @@ def lose_page():
 def tap_reopen():
     for _ in range(15):
         adb("shell", "uiautomator", "dump", "/sdcard/screen.xml", check=False)
-        found = re.search(r'text="[^"]*Reopen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', adb("shell", "cat", "/sdcard/screen.xml", check=False), re.I)
+        found = re.search(r'text="[^"]*Reopen[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', adb("shell", "cat", "/sdcard/screen.xml", check=False), re.I)
         if found:
             left, top, right, bottom = map(int, found.groups())
             adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
