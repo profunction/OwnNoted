@@ -569,6 +569,9 @@ button.bookshelf-cover.has-cover::before { inset: 0 0 auto; aspect-ratio: 3 / 4.
 #wordPanel > div:first-child { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
 #wordPanel strong { display: inline; font-size: 18px; letter-spacing: 0; }
 #wordPanel p { margin: 4px 0; font-size: 14px; }
+#wordPanel #wordTranslation { font-size: 17px; font-weight: 600; line-height: 1.5; }
+#wordPanel p:empty { display: none; }
+#wordPanel { max-height: 40vh; overflow-y: auto; }
 #wordPhonetic { color: var(--muted); }
 .career-books { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 8px; }
 .career-books button { display: grid; gap: 4px; text-align: start; border: 1px solid var(--border); background: var(--sheet,white); color: var(--ink); }

@@ -169,6 +169,11 @@ if __name__ == "__main__":
             js("bookView.value = 'original'; bookView.onchange(); bookView.value = 'both'; bookView.onchange()")
             wait(translated, 150)
         print("Translation OK:", js("bookParagraphs.map(entry => entry.translation).filter(Boolean)[1]"))
+        # A selected line is translated by itself.
+        js("(() => { const node = [...document.querySelectorAll('#bookText .book-source')].find(entry => entry.offsetHeight && entry.textContent.length > 40).firstChild; getSelection().setBaseAndExtent(node, 0, node, 40); })(); 1")
+        wait("/[\\u4e00-\\u9fff]/.test(wordTranslation.textContent)", 60)
+        print("Selected line OK:", js("[wordMeaning.textContent, wordTranslation.textContent].join(' = ')"))
+        js("closeWordPanel(); getSelection().removeAllRanges(); 1")
     finally:
         print("Translation status:", js("bookTranslationStatus.textContent"))
         time.sleep(1)

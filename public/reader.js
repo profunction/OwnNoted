@@ -307,11 +307,17 @@ async function lookUpWord(word) {
   })));
   const entries = await dictionaryEntries;
   const name = word.toLowerCase().replaceAll("’", "'");
-  return entries.get(name) || entries.get(name.replace(/'s?$/, ""));
+  const found = entries.get(name) || entries.get(name.replace(/'s?$/, "")) ||
+    [name.replace(/ies$/, "y"), name.replace(/(?:e?s|ed|ing|ly)$/, ""), name.replace(/s$/, ""), name.replace(/(?:ed|ing)$/, "e")].map(form => form !== name && entries.get(form)).find(Boolean);
+  // "went" is only explained as a form of "go", so the meaning of that word is given as well.
+  const base = found && /^\W*(?:[a-z]+\.\s*)?([a-z]+)\s*的(?:过去|复数|名词复数|第三人称|现在分词|比较级|最高级)/.exec(found.meaning)?.[1];
+  return base && entries.has(base) ? { ...found, meaning: `${found.meaning}；${entries.get(base).meaning}` } : found;
 }
 function closeWordPanel() {
+  wordRun++;
+  clearTimeout(selectionTimer);
   chosenWord = undefined;
-  chosenPassage = "";
+  chosenPassage = selectedBefore = "";
   $("wordPanel").hidden = true;
 }
 function wordAt(event) {
@@ -342,35 +348,102 @@ $("bookText").onclick = async event => {
     else closeWordPanel();
     return;
   }
-  const entry = await lookUpWord(picked.word);
-  if (!bookshelfReader.open) return;
-  chosenPassage = "";
-  chosenWord = { ...picked, meaning: entry?.meaning || "" };
-  $("wordName").textContent = picked.word;
-  $("wordPhonetic").textContent = entry?.phonetic ? `/${entry.phonetic}/` : "";
-  $("wordMeaning").textContent = entry?.meaning || tr("词典里没有这个词。");
-  $("wordStatus").textContent = "";
-  $("speakWord").hidden = false;
-  $("saveWord").hidden = !entry;
-  $("wordStrokes").hidden = true;
-  $("savePassage").hidden = true;
-  $("wordPanel").hidden = false;
+  showEnglishWord(picked);
 };
+let wordRun = 0;
+// Sentences go to the translator of this phone or computer. Each is translated once.
+const wordTranslations = new Map();
+async function translateChosen(text, onProgress) {
+  const from = /\p{Script=Han}/u.test(text) ? "zh" : "en", to = otherLanguage(from);
+  if (wordTranslations.has(text)) return wordTranslations.get(text);
+  let translate;
+  if (desktopAI) translate = part => localModelTranslation(part, to);
+  else if ("Translator" in self) {
+    const translator = await browserTranslator(from, to, onProgress);
+    translate = part => translator.translate(part);
+  } else throw Error("No translator here");
+  const parts = [];
+  for (const chunk of textChunks(from === "en" ? text.replace(/\s+/g, " ") : text, from, 1200)) parts.push(await translate(chunk));
+  const result = parts.join(to === "en" ? " " : "").trim();
+  if (result) wordTranslations.set(text, result);
+  return result;
+}
+// Where whole sentences cannot be translated, each word still can.
+async function wordByWord(text) {
+  const found = new Map();
+  if (/\p{Script=Han}/u.test(text)) {
+    const words = await chineseWords(), plain = toSimplified(text);
+    for (const { segment } of new Intl.Segmenter("zh", { granularity: "word" }).segment(plain)) for (const part of words.has(segment) ? [segment] : segment) {
+      if (words.has(part)) found.set(part, words.get(part).split(/[,;] /)[0]);
+    }
+  } else for (const [word] of text.matchAll(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)) {
+    const entry = await lookUpWord(word);
+    if (entry && word.length > 2 && !/^(?:the|and|for|that|this|with|from|are|was|were|has|had|have|not|but|its|his|her|which|who)$/i.test(word)) found.set(word, entry.meaning.replace(/^(?:[a-z]+\.\s*)/, "").split(/[,，;；]/)[0]);
+  }
+  return [...found].slice(0, 24).map(([word, meaning]) => `${word} ${meaning}`).join(" · ");
+}
+async function fillTranslation(text, run) {
+  const place = $("wordTranslation"), status = $("wordStatus"), here = () => run === wordRun && bookshelfReader.open;
+  status.textContent = tr("翻译中…");
+  try {
+    const result = await translateChosen(text, percent => { if (here()) status.textContent = `${tr("正在下载翻译模型…")} ${percent}%`; });
+    if (!result) throw Error("Nothing was translated");
+    if (!here()) return;
+    place.textContent = result;
+    status.textContent = "";
+  } catch (error) {
+    console.warn("The sentence was not translated", error);
+    const words = await wordByWord(text).catch(() => "");
+    if (!here()) return;
+    place.textContent = words;
+    status.textContent = tr(words ? "整句翻译暂时用不了，先看每个词的意思。" : "翻译暂时用不了，请检查网络后再选一次。");
+  }
+}
+function clearWordPanel(name) {
+  $("wordName").textContent = name;
+  $("wordPhonetic").textContent = $("wordMeaning").textContent = $("wordTranslation").textContent = $("wordStatus").textContent = "";
+  $("wordPanel").hidden = false;
+  return ++wordRun;
+}
+async function showEnglishWord(picked) {
+  const run = clearWordPanel(picked.word);
+  chosenPassage = "";
+  chosenWord = { ...picked, meaning: "" };
+  $("speakWord").hidden = false;
+  $("saveWord").hidden = $("wordStrokes").hidden = $("savePassage").hidden = true;
+  const entry = await lookUpWord(picked.word).catch(() => null);
+  if (run !== wordRun || !bookshelfReader.open) return;
+  $("wordPhonetic").textContent = entry?.phonetic ? `/${entry.phonetic}/` : "";
+  if (entry) {
+    chosenWord.meaning = $("wordMeaning").textContent = entry.meaning;
+    $("saveWord").hidden = false;
+  } else fillTranslation(picked.word, run);
+}
+let selectionTimer, selectedBefore = "";
 document.addEventListener("selectionchange", () => {
   if (!bookshelfReader.open) return;
   const selection = getSelection(), text = selection.toString().trim();
-  if (!text || text === chosenPassage || !$("bookText").contains(selection.anchorNode) || !$("bookText").contains(selection.focusNode)) return;
+  if (!text) { selectedBefore = ""; return; }
+  if (text === selectedBefore || !$("bookText").contains(selection.anchorNode) || !$("bookText").contains(selection.focusNode)) return;
+  selectedBefore = text;
+  clearTimeout(selectionTimer);
+  const letters = chineseLetters(text);
+  if (/^[A-Za-z]+(?:['’-][A-Za-z]+)*$/.test(text)) { showEnglishWord({ word: text, sentence: "" }); return; }
+  const run = clearWordPanel(tr("已选文字"));
   chosenWord = undefined;
   chosenPassage = text;
-  $("wordName").textContent = tr("已选文字");
-  $("wordPhonetic").textContent = "";
   $("wordMeaning").textContent = text.length > 120 ? text.slice(0, 120) + "…" : text;
-  $("wordStatus").textContent = "";
   $("speakWord").hidden = $("saveWord").hidden = true;
   $("savePassage").hidden = false;
-  $("wordStrokes").hidden = !chineseLetters(text).length;
-  $("wordPanel").hidden = false;
-  if (chineseLetters(text).length && text.length <= 60) pinyinOf(text).then(sound => { if (chosenPassage === text) $("wordPhonetic").textContent = sound; }, () => {});
+  $("wordStrokes").hidden = !letters.length;
+  if (letters.length && text.length <= 60) pinyinOf(text).then(sound => { if (run === wordRun) $("wordPhonetic").textContent = sound; }, () => {});
+  if (!/\p{L}/u.test(text)) return;
+  // The finger may still be moving to the next word.
+  selectionTimer = setTimeout(async () => {
+    const known = letters.length && text.length <= 8 && (await chineseWords().catch(() => new Map())).get(toSimplified(text));
+    if (run !== wordRun) return;
+    if (known) $("wordTranslation").textContent = known; else fillTranslation(text, run);
+  }, 350);
 });
 function chineseLetterAt(event) {
   const spot = document.caretPositionFromPoint?.(event.clientX, event.clientY);
@@ -383,19 +456,38 @@ function chineseLetterAt(event) {
     box.setStart(node, start);
     box.setEnd(node, start + 1);
     const rect = box.getBoundingClientRect();
-    if (event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom) return node.data[start];
+    if (event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom) return { text: node.data, at: start };
   }
-  return "";
+  return null;
 }
-function showChineseWord(letter) {
+let chineseEntries;
+const chineseWords = () => chineseEntries ||= unpackText("chinese-words").then(text => new Map(text.split("\n").map(line => line.split("\t"))));
+// The word around the tapped character: as the language is usually cut, or the longest one that the dictionary has.
+async function chineseWordAt({ text, at }) {
+  const words = await chineseWords(), known = word => words.has(toSimplified(word));
+  const part = [...new Intl.Segmenter("zh", { granularity: "word" }).segment(text)].find(piece => at < piece.index + piece.segment.length).segment;
+  if (part.length > 1 && known(part)) return part;
+  for (let length = 4; length > 1; length--) for (let start = Math.max(0, at - length + 1); start <= at; start++) {
+    const word = text.slice(start, start + length);
+    if (word.length === length && known(word)) return word;
+  }
+  return text[at];
+}
+async function showChineseWord(place) {
+  const letter = place.text[place.at], run = clearWordPanel(letter);
   chosenPassage = "";
   chosenWord = { word: letter, sentence: "", meaning: "", chinese: true };
-  $("wordName").textContent = letter;
-  $("wordPhonetic").textContent = $("wordMeaning").textContent = $("wordStatus").textContent = "";
   $("speakWord").hidden = $("wordStrokes").hidden = false;
   $("saveWord").hidden = $("savePassage").hidden = true;
-  $("wordPanel").hidden = false;
-  pinyinOf(letter).then(sound => { if (chosenWord?.word === letter) $("wordPhonetic").textContent = sound; }, () => {});
+  const word = await chineseWordAt(place).catch(() => letter), words = await chineseWords().catch(() => new Map());
+  if (run !== wordRun) return;
+  const meaning = part => words.get(toSimplified(part));
+  chosenWord.word = $("wordName").textContent = word;
+  pinyinOf(word).then(sound => { if (run === wordRun) $("wordPhonetic").textContent = sound; }, () => {});
+  if (!meaning(word)) { fillTranslation(word, run); return; }
+  chosenWord.meaning = $("wordTranslation").textContent = meaning(word);
+  // Each character has a meaning of its own.
+  if (word.length > 1) $("wordMeaning").textContent = [...word].filter(meaning).map(part => `${part} ${meaning(part).split(", ").slice(0, 2).join(", ")}`).join(" · ");
 }
 $("wordStrokes").onclick = () => openStrokes(chosenWord?.word || chosenPassage);
 $("closeWord").onclick = closeWordPanel;

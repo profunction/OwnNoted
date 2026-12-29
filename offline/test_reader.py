@@ -193,6 +193,24 @@ with sync_playwright() as playwright:
     expect(page.locator("#savePassage")).to_be_visible()
     page.click("#savePassage")
     expect(page.locator("#wordStatus")).to_have_text("已存为笔记")
+    # Whatever is selected is translated by itself.
+    expect(page.locator("#wordTranslation")).to_contain_text("译文")
+    select = """([from, to]) => { const node = document.querySelectorAll('.book-paragraph > .book-source')[4].firstChild;
+        getSelection().setBaseAndExtent(node, from, node, to); return getSelection().toString(); }"""
+    assert page.evaluate(select, [4, 10]) == "annual"
+    expect(page.locator("#wordName")).to_have_text("annual")
+    expect(page.locator("#wordMeaning")).to_contain_text("年")
+    assert page.evaluate(select, [4, 34]) == "annual labour of every nation "
+    expect(page.locator("#wordTranslation")).to_contain_text("译文")
+    assert page.evaluate("translated.at(-1)") == ["en", "zh", "annual labour of every nation"]
+    shot(page, "selected")
+    # Without a translator every word still has its meaning.
+    page.evaluate("window.kept = Translator; delete window.Translator; wordTranslations.clear()")
+    page.evaluate(select, [4, 24])
+    expect(page.locator("#wordStatus")).to_contain_text("每个词的意思")
+    expect(page.locator("#wordTranslation")).to_contain_text("labour 劳动")
+    page.evaluate("window.Translator = kept")
+    assert "去" in page.evaluate("lookUpWord('went').then(entry => entry.meaning)")
     assert page.evaluate("state.items[0].title === '摘录 · 国富论' && state.items[0].body.includes('Adam Smith')")
     page.click("#closeBookReader")
 
@@ -230,4 +248,33 @@ with sync_playwright() as playwright:
     open_book(page, "Wealth")
     expect(page.locator("#readBookPage")).to_have_text("Read this page aloud")
     assert not errors, errors
+    # Chinese books: a tapped character is explained with the word it belongs to, offline, and a line is translated.
+    page.locator("#closeBookReader").click()
+    page.select_option("#appLanguage", "zh-CN", force=True)
+    open_book(page, "论语")
+    page.wait_for_function("() => document.querySelector('#bookText').textContent.length > 200")
+    tap = """word => {
+        const walker = document.createTreeWalker(document.querySelector('#bookText'), NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const node = walker.currentNode, at = node.data.search(word);
+            if (at < 0 || !node.parentElement.offsetHeight) continue;
+            node.parentElement.scrollIntoView({ block: 'center' });
+            const range = document.createRange();
+            range.setStart(node, at); range.setEnd(node, at + 1);
+            const box = range.getBoundingClientRect();
+            return [box.x + box.width / 2, box.y + box.height / 2];
+        }
+    }"""
+    for text, name, meaning in [("君子", "君子", "noble person"), ("[學学]而", "學|学", "learn"), ("朋", "朋", "friend")]:
+        spot = page.evaluate(tap, text)
+        page.mouse.click(*spot)
+        expect(page.locator("#wordName")).to_have_text(re.compile(name))
+        expect(page.locator("#wordTranslation")).to_contain_text(meaning)
+        expect(page.locator("#wordPhonetic")).not_to_be_empty()
+    page.evaluate("""() => { const block = [...document.querySelectorAll('#bookText .book-source')].find(node => node.offsetHeight && node.textContent.length > 20);
+        getSelection().setBaseAndExtent(block.firstChild, 0, block.firstChild, 14); }""")
+    expect(page.locator("#wordTranslation")).to_contain_text("译文")
+    assert page.evaluate("translated.at(-1)[1]") == "en"
+    shot(page, "selected-zh")
+    assert page.evaluate("document.querySelector('#bookshelfReader').scrollWidth <= document.querySelector('#bookshelfReader').clientWidth + 1")
     print("Bilingual reading, voices, word cards, excerpts and career books OK")

@@ -145,6 +145,8 @@ Change                RM 5.69
     rows = dialog.locator(".calendar-row")
     expect(rows).to_have_count(6)
     if shots: page.screenshot(path=f"{shots}/r2.png")
+    # Text can be read once it is drawn.
+    expect(rows.first).to_contain_text("09:00", use_inner_text=True)
     words = rows.all_inner_texts()
     assert "09:00" in words[0] and "1月11日" in words[0], words
     assert "看牙医" in words[1] and "10:00" in words[1], words
