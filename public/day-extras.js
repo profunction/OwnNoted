@@ -63,7 +63,7 @@ function dailyWorkRow(item, date) {
     }, $("dayWorkStatus"));
   });
   remove.setAttribute("aria-label", `${tr("删除")} · ${item.title}`);
-  row.append(check, title, remove);
+  row.append(check, title, ...(item.done ? [] : [pomodoroButton(() => title.value)]), remove);
   return row;
 }
 
@@ -99,7 +99,7 @@ function renderDayExtras() {
     dayWorkInput.value = "";
     $("dayWorkStatus").textContent = $("dayStickyStatus").textContent = "";
   }
-  const key = JSON.stringify([date, appLanguage, work]);
+  const key = JSON.stringify([date, appLanguage, work, work.map(item => pomodoroCount(item.title))]);
   if (key !== workKey) {
     workKey = key;
     $("dayWorkCount").textContent = work.length ? `${work.filter(item => item.done).length} / ${work.length}` : "";

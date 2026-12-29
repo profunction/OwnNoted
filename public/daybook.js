@@ -52,6 +52,7 @@ function renderDaybook() {
     open.type = "button";
     open.onclick = () => edit(event);
     title.append(open);
+    if (event.kind === 2) title.append(pomodoroButton(event.title, event));
     memo.className = "daybook-event-note";
     memo.textContent = event.body?.trim() || "—";
     row.classList.toggle("daybook-event-done", event.kind === 3);

@@ -1,4 +1,4 @@
-"""Solid things on a clear background, upright, to lay over a HyperFrames page: solid.py <day|money|books|end> <out> <assets> <frames> <width> <samples> <which, such as 0-89:1>"""
+"""Solid things on a clear background, upright, to lay over a HyperFrames page: solid.py <day|money|books|end|clock|forgot> <out> <assets> <frames> <width> <samples> <which, such as 0-89:1>"""
 import math, random, sys
 from pathlib import Path
 import bpy
@@ -37,7 +37,24 @@ if shot=="end":
     hang(slab(1.5,1.66,.34,.36,paint((.12,.2,.85),.1,.25,.6),0,.07))
     for row,(wide,x) in enumerate(((.86,0),(.86,0),(.52,-.17))):
         b=hang(slab(wide,.13,.064,.1,paint((1,1,1),0,.4),-.2,.02)); b.location=(x,0,.36-row*.34)
-    gold=paint((1,.62,.12),1,.22)
+elif shot=="clock":
+    def drum(radius,deep,mat,at=(0,0,0),turn=(math.pi/2,0,0),bevel=.03):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=96,radius=radius,depth=deep,location=at,rotation=turn); o=bpy.context.object; o.data.materials.append(mat); x=o.modifiers.new("b","BEVEL"); x.width=bevel; x.segments=4; bpy.ops.object.shade_smooth_by_angle(angle=.7); return hang(o)
+    red=paint((.85,.03,.05),.2,.22,1); brass=paint((1,.62,.2),1,.2); ink=paint((.02,.02,.04),0,.4); pale=paint((1,.97,.9),0,.5)
+    drum(.80,.42,red); drum(.70,.06,pale,(0,-.21,0)); 
+    for k in range(12):
+        a=math.radians(k*30); q=hang(slab(.045 if k%3 else .07,.10 if k%3 else .16,.018,.03,ink,-.25)); q.location=(.58*math.sin(a),0,.58*math.cos(a)); q.rotation_euler=(0,a,0)
+    for a,long,wide in ((3*30+3.5,.34,.085),(42,.5,.055)):
+        a=math.radians(a); q=hang(slab(wide,long,.02,.03,ink,-.28)); q.location=(long/2*math.sin(a),0,long/2*math.cos(a)); q.rotation_euler=(0,a,0)
+    drum(.06,.1,brass,(0,-.27,0),bevel=.01)
+    for side in (-1,1):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=32,radius=.33,location=(side*.47,0,.84),rotation=(0,side*.5,0)); o=bpy.context.object; o.scale=(1,1,.72); o.data.materials.append(brass); bpy.ops.object.shade_smooth(); hang(o)
+        drum(.06,.42,brass,(side*.5,0,-.82),(0,-side*.5,0),.02)
+    hammer=drum(.09,.16,brass,(0,0,1.12),(0,math.pi/2,0),.03)
+elif shot=="forgot":
+    bpy.ops.object.text_add(rotation=(math.pi/2,0,0)); word=bpy.context.object; word.data.body="忘了"; word.data.font=bpy.data.fonts.load(str(assets/"NotoSansSC-Bold.otf")); word.data.size=1.0; word.data.align_x=word.data.align_y="CENTER"; word.data.extrude=.16; word.data.bevel_depth=.02; word.data.bevel_resolution=3
+    word.data.materials.append(paint((1,.86,.06),0,.28,.7)); hang(word)
+    bits=[(slab(.09,.09,.02,.09,paint(dice.choice([(1,.1,.08),(1,.86,.06),(1,1,1)]),0,.3),0,.012),dice.uniform(-1,1),dice.uniform(-1,1),dice.uniform(-1,.2),dice.random()*6) for _ in range(46)]
 else:
     hang(slab(1.1,2.264,.17,.13,paint((.03,.035,.06),.8,.25,.5),0,.03)); hang(slab(1.0,2.164,.125,0,shine(assets/f"{shot}.png"),-.0665))
     lens=hang(slab(.36,.36,.1,.05,paint((.06,.07,.1),.6,.2,1),.08,.02)); lens.location=(-.28,0,.82)
@@ -52,7 +69,7 @@ def thing(k):
         q=slab(l,.045,.02,.05,white,-.06,.006); q.location=(a,0,b); q.rotation_euler=(0,math.radians(-t),0); q.parent=o
     return o
 gold=paint((1,.55,.09),1,.24); white=paint((1,1,1),0,.4)
-if shot!="end":
+if shot in ("day","money","books"):
     n=dict(money=16,books=7,day=8)[shot]
     for k in range(n):
         o=thing(k); side=-1 if k%2 else 1
@@ -61,13 +78,21 @@ def light(p,e,s,c=(1,1,1)):
     l=bpy.data.lights.new("l","AREA"); l.energy=e; l.size=s; l.color=c; o=bpy.data.objects.new("l",l); sc.collection.objects.link(o); o.location=p; o.rotation_euler=(-Vector(p)).to_track_quat("-Z","Y").to_euler()
 light((-3,-3.5,3),190,1.6,(1,.93,.85)); light((3.2,-1,1.5),150,1.4,(.6,.72,1)); light((0,3,3),260,2,(.7,.8,1))
 cam=bpy.data.cameras.new("c"); co=bpy.data.objects.new("c",cam); sc.collection.objects.link(co); sc.camera=co; cam.lens=60; cam.sensor_fit="VERTICAL"; cam.sensor_height=36; co.rotation_euler=(math.pi/2,0,0)
-co.location=(0,-6,0.41) if shot!="end" else (0,-6,-.45)
+co.location=(0,-6,.41) if shot in ("day","money","books") else (0,-6,-.45)
 low,_,rest=which.partition("-"); high,_,step=rest.partition(":"); out.mkdir(parents=True,exist_ok=True)
 for f in range(int(low),int(high or low)+1,int(step or 1)):
     p=out/f"{f:04}.png"
     if p.exists(): continue
     t=f/30; come=smooth(t/.8); left=t/(frames/30)
     if shot=="end": hub.scale=[max(.001,back(t/.6))]*3; hub.rotation_euler=(0,0,(1-smooth(t/1.1))*-6.3+.28*math.sin(t*1.5)); hub.location=(0,0,.05*math.sin(t*2))
+    elif shot=="clock":
+        # It jumps, rings and comes closer.
+        beat=1 if f%4<2 else -1; hub.rotation_euler=(0,beat*.13,.35-.5*left); hub.location=(beat*.035,-.9*smooth(left),.06*abs(math.sin(f*1.1))); hub.scale=[.62+.38*back(t/.25)]*3; hammer.location.x=beat*.2
+    elif shot=="forgot":
+        hit=min(1,f/6); after=max(0,t-.2); shake=math.exp(-after*7)*(1 if f%2 else -1)
+        hub.scale=[5.2-3.1*hit**2+.16*left]*3; hub.location=(shake*.06,0,shake*.05); hub.rotation_euler=(shake*.05,.10*(1-hit)-.07,.7*(1-hit)+.16*math.sin(after*2))
+        for o,x,y,z,a in bits:
+            far=1.9*(1-math.exp(-after*3.2)); o.location=(x*far*.9,y*far*1.4,z*far*1.2+far*.3-after*after*1.1); o.scale=[max(.001,min(1,after*20))]*3; o.rotation_euler=(a+t*7,a*2+t*5,0)
     else: hub.location=(0,0,(1-come)*-3.4+.025*math.sin(t*2.4)); hub.rotation_euler=(.05,0,(1-smooth(t/1.0))*-5.6+(.34-.62*left)); 
     for o,x,y,z,a,turn,k in moving:
         g=back((t-.45-k*.05)/.45); fall=(-.32*t if shot=="money" else .05*math.sin(t*2+a))

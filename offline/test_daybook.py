@@ -70,7 +70,7 @@ def check_daybook(page):
     expect(page.locator("#dayEventRows")).to_contain_text("09:30–10:00")
     expect(page.locator("#dayEventRows")).to_contain_text("记下器材清单")
     expect(page.locator("#dayEvents thead th")).to_have_text(["时间段", "活动", "备注"])
-    page.locator("#dayEventRows").get_by_role("button", name="和团队确认拍摄顺序").click()
+    page.locator("#dayEventRows").get_by_role("button", name="和团队确认拍摄顺序", exact=True).click()
     expect(page.locator("#body")).to_have_value("确认第一场与最后一场\n记下器材清单")
     page.click("#cancelEdit")
 

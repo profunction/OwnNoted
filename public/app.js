@@ -130,14 +130,14 @@ function card(x) {
     : [tr("笔记"), tr("待办"), "", tr("已完成")][x.kind];
   return `<div class="row card ${x.kind === 3 ? "done" : ""}" data-id="${state.items.indexOf(x)}">
     <div class="record"><button class="edit"><small>${projectLabel(x)}${esc(time)} · ${x.rounds || 0} ${tr("次专注")}</small><br>${esc(x.title)}<p>${esc(view === 6 && !x.recordingOf ? x.body : x.body.slice(0, 120))}</p></button>${gallery(x)}</div>
-    ${x.kind !== 3 ? `<button class="go">▶ ${tr("专注")}</button><button class="check">${tr("完成")}</button>` : ""}</div>`;
+    ${x.kind !== 3 ? `<button class="go">🍅 ${tr("番茄钟 25 分钟")}</button><button class="check">${tr("完成")}</button>` : ""}</div>`;
 }
 function render() {
   // The language may have changed since this was written.
   if ($("sync").textContent.startsWith("●")) $("sync").textContent = tr("● 已同步");
   if (!state) return;
   document.body.dataset.view = view;
-  window.ownNotedReminders?.(state.items, dailyAlerts());
+  window.ownNotedReminders?.(state.items, [...pomodoroAlert(), ...dailyAlerts()]);
   window.ownNotedWidget?.(widgetData());
   for (const control of document.querySelectorAll("[data-view]")) {
     const current = +control.dataset.view === (view === 8 ? 11 : view);
@@ -264,7 +264,7 @@ function render() {
     const x = items[el.dataset.id];
     el.querySelector(".edit").onclick = () => view === 6 && (x.templateId === "meeting" || x.recordingOf || x.summaryOfTranscript) ? goToNote(x.id) : edit(x);
     if (x.kind !== 3) {
-      el.querySelector(".go").onclick = () => begin("focus", 25, x);
+      el.querySelector(".go").onclick = () => startPomodoro(x.title, x);
       el.querySelector(".check").onclick = () =>
         change((s) =>
           Object.assign(s.items[el.dataset.id], { kind: 3, done: iso() }),
@@ -297,7 +297,7 @@ function edit(x, kind, quick = false) {
   $("duration").value=x?.duration||25
   $("tone").selectedIndex=x?.color||0
   $("focusItem").hidden=$("finishItem").hidden=!x||x.kind===3
-  $("focusItem").onclick=()=>{editor.close();begin("focus",25,x)}
+  $("focusItem").onclick=()=>{editor.close();startPomodoro(x.title,x)}
   $("finishItem").onclick=async()=>{
    if(await change(s=>Object.assign(s.items.find(item=>item.id===x.id),{kind:3,done:iso()})))editor.close()
   }
@@ -436,8 +436,8 @@ $("sound").onclick = () => {
   unlock();
   beep();
 };
-function begin(mode, n, x) {
-  if (state.timer) return alert(tr("请先结束当前计时"));
+function begin(mode, n, x, instead = false) {
+  if (state.timer && !instead) return alert(tr("请先结束当前计时"));
   unlock();
   return change((s) => {
     if (mode === "reward") s.credit -= n;
@@ -486,6 +486,7 @@ function finish() {
       (s.history ||= []).push({
         date: iso(new Date(t.end)),
         id: t.id,
+        title: t.title,
         earned: t.earned ?? 15,
       });
       const x = s.items.find((x) => x.id === t.id);
@@ -523,6 +524,7 @@ function display() {
       ? Math.max(0, Math.ceil((t.end ? t.end - Date.now() : t.left) / 1000))
       : 1500;
   setText($("clock"), pad(Math.floor(secs / 60)) + ":" + pad(secs % 60));
+  showPomodoro(t, pad(Math.floor(secs / 60)) + ":" + pad(secs % 60));
   setText($("target"), t?.title ||
     tr({ focus: "自由专注", reward: "自由时间 · 休息一下", alarm: "小睡闹钟" }[
       t?.mode
@@ -533,7 +535,7 @@ function display() {
     : tr("25 分钟"));
   setText($("warning"), t && audio?.state !== "running"
       ? tr("请点击试听启用声音，保持页面开启")
-      : tr("请保持页面开启，锁屏可能延迟响铃"));
+      : tr(window.ownNotedReminders ? "锁屏后也会响铃" : "请保持页面开启，锁屏可能延迟响铃"));
   if (t?.fired && t.end === mutedEnd && !saving && Date.now() > retryAfter) {
     retryAfter = Date.now() + 3000;
     change((s) => (s.timer = null));
@@ -542,8 +544,8 @@ function display() {
   if (t && !secs && !ringing && t.end !== mutedEnd) {
     $("message").textContent =
       t.mode === "focus"
-        ? `专注完成！获得 ${t.earned ?? 15} 分钟自由时间`
-        : "时间到，该起来啦！";
+        ? copyForLanguage(`「${t.title || tr("自由专注")}」25 分钟完成！休息 5 分钟吧。获得 ${t.earned ?? 15} 分钟自由时间`, `25 minutes done: ${t.title || tr("自由专注")}. Take 5 minutes off. You earned ${t.earned ?? 15} minutes of free time`, `25 minit selesai: ${t.title || tr("自由专注")}. Rehat 5 minit. Anda dapat ${t.earned ?? 15} minit masa lapang`)
+        : tr("时间到，该起来啦！");
     $("ring").showModal();
     beep();
     ringing = setInterval(beep, 1600);

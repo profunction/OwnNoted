@@ -62,7 +62,7 @@ function renderDailyGoal() {
   if (view === 7) $("range").textContent = new Intl.DateTimeFormat(appLocale(), {
     year: "numeric", month: "short", day: "numeric", weekday: "short",
   }).format(dayStart(date));
-  const key = JSON.stringify([date, view, appLanguage, rows, Boolean(draft)]);
+  const key = JSON.stringify([date, view, appLanguage, rows, Boolean(draft), rows.map(row => pomodoroCount(row.title))]);
   if (renderedGoalsKey === key) return;
   renderedGoalsKey = key;
   dailyGoals.dataset.date = date;
@@ -112,6 +112,7 @@ function goalRow(row, index, date) {
   star.title = tr(row.star ? "取消重点" : "选为当天重点");
   star.setAttribute("aria-label", star.title);
   star.textContent = row.star ? "★" : "☆";
+  if (row.title.trim() && !row.done) trNode.querySelector(".goal-name").append(pomodoroButton(() => title.value));
   return trNode;
 }
 
@@ -160,7 +161,7 @@ $("addGoal").onclick = () => {
 };
 $("goalRows").onclick = event => {
   const button = event.target.closest("button");
-  if (!button) return;
+  if (!button || button.classList.contains("pomodoro")) return;
   const index = button.closest("tr").sectionRowIndex;
   if (button.classList.contains("delete-goal")) {
     if (confirm(tr("删除这个目标？"))) saveGoalTable("delete", index);

@@ -120,6 +120,8 @@ function bindCalendar(oldScroll){
    displayEventEnd:!month,eventMinHeight:21,
    eventDidMount:arg=>{
      if(!arg.event.start)return
+     const item=state.items.find(x=>x.id===arg.event.id)
+     if(item?.kind===2&&!month)arg.el.append(pomodoroButton(item.title,item))
      const end=arg.event.end
      arg.el.title=arg.event.title+" · "+hhmm(wallMinutes(arg.event.start))+(end?"–"+hhmm(sameDay(arg.event.start,end)?wallMinutes(end):1440):"")
    },
