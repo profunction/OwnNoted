@@ -122,6 +122,8 @@ function ideaFlowOf(charts, at, path, flows = {}) {
   const kept = flows[charts[at].key];
   if (kept?.length) return kept;
   const goods = charts[0].branches.find(branch => goodsBranch(branch.name)), first = readIdea(path[0]);
+  const guide = !at && !goods && howToFor(first);
+  if (guide) return howToFlow(guide, first.language);
   const kind = !at ? goods ? "sell" : first.kind : at === 1 && goods?.leaves.includes(path[1]) ? "make" : at % 2 ? "other" : "small";
   const [begin, askOne, fixOne, middle, askTwo, fixTwo, last, end] = (ideaFlows[kind] || ideaFlows.other).map(row => row.split("|")[first.language]);
   return [{ t: begin }, { t: askOne, fix: fixOne }, { t: middle }, { t: askTwo, fix: fixTwo }, { t: last }, { t: end }];

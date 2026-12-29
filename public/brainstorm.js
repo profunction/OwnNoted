@@ -87,6 +87,8 @@ function ideaLayout(idea, more = [], today = iso(new Date())) {
   const seasonLine = season ? [["say", "yellow", season.name.split("|").map((name, index) => [
     `${name}是 ${season.date}，还有 ${season.days} 天。日期已经从那天倒着排好。`, `${name} is on ${season.date}, ${season.days} days away. The steps below count back from that day.`,
     `${name} jatuh pada ${season.date}, ${season.days} hari lagi. Langkah di bawah dikira ke belakang dari hari itu.`][index]).join("|")]] : [];
+  const guide = howToFor(idea);
+  if (guide) return [...seasonLine, ...howToLayout(guide, idea, season, today), ...extra];
   const wild = ["h", "大胆一点想|Think bolder|Fikir lebih berani"];
   if (kind === "sell") return [
     ["say", "blue", "一句话说清楚：我卖{x}，给        ，因为        。|In one sentence: I sell {x} to        , because        .|Dalam satu ayat: Saya jual {x} kepada        , kerana        ."],
@@ -134,10 +136,11 @@ function ideaLayout(idea, more = [], today = iso(new Date())) {
       ["h", "时间表|Schedule|Jadual"], steps([[0.05, "选一本书或一个课程，不要多|Choose one book or course, not more|Pilih satu buku atau kursus"], [0.25, "做完第一个小作品|Finish the first small piece|Siapkan hasil kecil pertama"], [0.5, "测验自己，补弱的|Test yourself and work on the weak parts|Uji diri dan baiki kelemahan"], [1, "给别人看，决定下一步|Show somebody and decide what is next|Tunjuk kepada orang lain"]]),
       wild, ["list", "如果只有一个星期，先学什么？|With one week only, what comes first?|Jika hanya seminggu, apa dahulu?", "哪一部分其实可以不学？|Which part could you skip?|Bahagian mana boleh dilangkau?"]]],
     other: ["我真正想要的结果是        。|What I really want is        .|Apa yang saya benar-benar mahu ialah        .", [
-      ["h", "先问清楚|Ask first|Tanya dahulu"], ["table", "问题|Question|Soalan;答案|Answer|Jawapan", "为谁做？|Who is it for?|Untuk siapa?", "为什么现在做？|Why now?|Mengapa sekarang?", "怎样才算成功？|What does success look like?|Bagaimana rupa kejayaan?", "手上已经有什么？|What do I already have?|Apa yang sudah ada?", "最怕发生什么？|What worries me most?|Apa yang paling merisaukan?"],
-      ["h", "十个点子，不要停下来想好不好|Ten ideas, without judging them yet|Sepuluh idea, jangan nilai dahulu"], ["steps", "最简单的做法：|The simplest way: |Cara paling mudah: ", "最快的做法：|The fastest way: |Cara paling cepat: ", "不花钱的做法：|Without money: |Tanpa wang: ", "找人帮忙的做法：|With help: |Dengan bantuan: ", "别的行业会怎么做：|How another trade would do it: |Cara bidang lain: ", "反过来做：|The other way round: |Cara sebaliknya: ", "跟另一件事合起来：|Together with something else: |Digabung dengan perkara lain: ", "去掉一个步骤：|With one step less: |Kurang satu langkah: ", "", ""],
-      ["h", "选三个比一比|Compare three|Bandingkan tiga"], ["table", "点子|Idea|Idea;好处|Good|Kebaikan;难处|Hard|Kesukaran;多久|Time|Masa", "", "", ""],
-      ["h", "时间表|Schedule|Jadual"], steps([[0.05, "写满十个点子|Write down all ten ideas|Tulis kesepuluh idea"], [0.1, "选一个，用最小的方法试|Choose one and try it in the smallest way|Pilih satu dan cuba secara kecil"], [0.3, "看结果，留下或换一个|Look at the result: keep it or change|Lihat hasil: teruskan atau tukar"]])]],
+      ["h", howToWords.steps], ["check", "1. 写下做完的样子：用一句话写，别人看了也知道算不算完成|1. Describe the end: one line that lets anybody see whether it is done|1. Tulis hasil akhir: satu ayat yang jelas", "2. 看两个做过的人：各记下一个好方法和一个错误|2. Look at two people who have done it: note one good way and one mistake of each|2. Lihat dua orang yang pernah buat: catat satu cara baik dan satu kesilapan",
+        "3. 列出要用的东西：先用手上有的，缺的先借，最后才买|3. List what you need: use what is there, borrow next, buy last|3. Senaraikan keperluan: guna yang ada, pinjam, akhir sekali beli", "4. 分成小步：每一步 25 分钟内做得完，按番茄钟开始|4. Split it: every step fits into 25 minutes, so start the tomato timer|4. Pecahkan: setiap langkah dalam 25 minit", "5. 先做最小的一份：只做十分之一，看行不行|5. Make the smallest version: a tenth of it, to see if it works|5. Buat versi paling kecil: sepersepuluh dahulu", "6. 只改一样，再做一次：这样才知道是什么有用|6. Change one thing and repeat: only then do you know what helped|6. Ubah satu perkara dan ulang", "7. 做完整份：拍照，记下用了多久、花了多少|7. Do all of it: take a picture and note the time and the cost|7. Siapkan semua: ambil gambar, catat masa dan kos"],
+      ["h", howToWords.fixes], ["table", "问题|Problem|Masalah;原因|Why|Sebab;怎么救|What to do|Penyelesaian", "一直没有开始|It never starts|Tidak bermula;第一步太大|First step too big|Langkah terlalu besar;只做 5 分钟，做完可以停|Do 5 minutes, then you may stop|Buat 5 minit sahaja", "做到一半卡住|Stuck half way|Tersekat;不知道下一步|Next step unclear|Langkah tidak jelas;把卡住的地方写成一句话，去问做过的人|Write the problem in one line and ask somebody who has done it|Tulis masalah dan tanya orang", "做得不满意|Not good enough|Tidak memuaskan;一次改太多|Too many changes|Terlalu banyak perubahan;回到上一次能用的，只改一样|Go back to what worked and change one thing|Kembali dan ubah satu perkara"],
+      ["h", howToWords.tips], ["list", "定一个日期，告诉一个会问你进度的人|Set a date and tell somebody who will ask about it|Tetapkan tarikh dan beritahu seseorang", "先求做完，再求做好|Finish first, improve later|Siapkan dahulu, baiki kemudian", "先定最多花多少钱和时间，超过就停下来想|Set a limit for money and time, and stop to think when you reach it|Tetapkan had wang dan masa", "想要更详细的，按上面的「教我做」|For more detail, press \"Teach me\" above|Untuk butiran lanjut, tekan \"Ajar saya\""],
+      ["h", "时间表|Schedule|Jadual"], steps([[0.05, "做第 1 到 3 步|Do steps 1 to 3|Buat langkah 1 hingga 3"], [0.1, "先做最小的一份|Make the smallest version|Buat versi paling kecil"], [0.3, "改一样，再做一次|Change one thing and repeat|Ubah satu perkara dan ulang"], [0.5, "做完整份|Do all of it|Siapkan semua"]])]],
   }[kind];
   return [["say", "blue", purpose], ...seasonLine, ...sections, ...extra, ["say", "green", "今天只做一件事：        |One thing today:        |Satu perkara hari ini:        "]];
 }
@@ -146,7 +149,7 @@ function ideaNote(text, more = [], today) {
   const idea = readIdea(text), topic = idea.topic.replace(/\$/g, "$$$$");
   const say = value => { const parts = String(value).split("|"); return (parts[parts.length === 3 ? idea.language : 0]).replaceAll("{x}", topic); };
   const layout = ideaLayout(idea, more, today).map(([kind, ...rest]) => [kind, ...rest.map(value => value.split(";").map(say).join(";"))]);
-  const title = `${idea.topic} · ${say("脑力激荡|Brainstorm|Sumbang saran")}`;
+  const title = `${idea.topic} · ${say(howToFor(idea) ? howToWords.steps : "脑力激荡|Brainstorm|Sumbang saran")}`;
   const blocks = [{ type: "heading", props: { level: 1 }, content: title }, ...layoutBlocks(layout)];
   return { title, blocks, kind: idea.kind };
 }
@@ -164,9 +167,9 @@ function ideaBranches(blocks) {
     else if (block.type === "table") branch.leaves.push(...(block.content?.rows || []).slice(1).map(row => ({ text: words(row.cells[0]?.content ?? row.cells[0] ?? "") })));
   }
   return branches.map(({ name, leaves }) => {
-    const all = leaves.filter(leaf => leaf.text), picked = all.filter(leaf => leaf.done), dated = all.length && all.every(leaf => /^\d{4}-\d\d-\d\d · /.test(leaf.text));
+    const all = leaves.filter(leaf => leaf.text), picked = all.filter(leaf => leaf.done), dated = all.length && all.every(leaf => /^(?:\d{4}-\d\d-\d\d · |\d+\. )/.test(leaf.text));
     const chosen = picked.length && !dated ? picked : all;
-    return { name, leaves: chosen.map(leaf => leaf.text.replace(/^\d{4}-(\d\d-\d\d · )/, "$1")) };
+    return { name, leaves: chosen.map(leaf => leaf.text.replace(/^\d{4}-(\d\d-\d\d · )/, "$1").replace(/^(\d+\. [^：:]{1,30})[：:]\s?.+$/, "$1")) };
   }).filter(branch => branch.name && branch.leaves.length).slice(0, 8);
 }
 // White words are readable on all of these.
@@ -219,7 +222,7 @@ function ideaCharts(item, path) {
     return { title: plainIdea(title), key, own, branches: own ? grown[key] || [] : root };
   });
 }
-const ideaRoot = item => (item.title || tr("无标题")).replace(/ · (?:脑力激荡|Brainstorm|Sumbang saran)$/, "");
+const ideaRoot = item => (item.title || tr("无标题")).replace(/ · (?:脑力激荡|Brainstorm|Sumbang saran|一步一步做|Step by step|Langkah demi langkah)$/, "");
 async function openIdeaMap() {
   $("notebookActions").open = false;
   if (!(await flushNotebook())) return;
@@ -401,9 +404,9 @@ async function flowSteps(text) {
   } catch { return []; }
 }
 async function saveIdeaNote(text, more = []) {
-  const { title, blocks: plain } = ideaNote(text, more), branches = ideaBranches(plain);
+  const { title, blocks: plain } = ideaNote(text, more), guide = howToFor(readIdea(text)), branches = ideaBranches(plain);
   const name = title.replace(/ · [^·]+$/, ""), charts = [{ title: name, branches }];
-  const blocks = branches.length ? withIdeaMaps([await drawingPicture(drawBranches(name, branches.map(branch => ({ ...branch, leaves: branch.leaves.slice(0, 3) })))),
+  const blocks = branches.length ? withIdeaMaps([await drawingPicture(drawBranches(name, branches.map(branch => ({ ...branch, leaves: branch.leaves.slice(0, guide ? 9 : 3) })))),
     await drawingPicture(drawFlow(name, ideaFlowOf(charts, 0, [name]), readIdea(text).language))], plain) : plain;
   return createTemplateNote(title, blockText(blocks).slice(1).join("\n"), blocks, "", templateCover({ cover: { icon: "light-bulb", tone: "sun" } }));
 }
@@ -430,7 +433,7 @@ function openBrainstorm(text = "") {
   box.value = text;
   box.placeholder = tr("例如：我要卖年饼");
   box.setAttribute("aria-label", tr("你想做什么？"));
-  for (const sample of ["我要卖年饼", "办一个生日派对", "拍美食短视频", "去槟城旅行三天"]) samples.append(button(sample, () => { box.value = tr(sample); }));
+  for (const sample of ["做年饼", "我要卖年饼", "办一个生日派对", "拍美食短视频", "去槟城旅行三天"]) samples.append(button(sample, () => { box.value = tr(sample); }));
   const make = button("出模板", () => {}, "primary"), actions = element("div", "", "feature-links");
   make.type = "submit";
   actions.append(make);
