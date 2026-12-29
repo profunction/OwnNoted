@@ -8,7 +8,8 @@ Everything runs on this computer: no account and no paid service. Needs Node 22,
 | `live.py` | A film that calls people into a live sale: hook, scene, points, price, call. Copy `example.json` for another product. |
 | `solid.py` | Phones, coins, books and the mark as solid things on a clear background, made with Blender. |
 | `promo.py` | The OwnNoted film, with the pictures from `solid.py` joined as `day`, `money`, `books` and `end` `.webm`. |
-| `check.py` | Checks size, length, loudness, black and frozen pictures, and listens to every spoken line. Fails if one is wrong. |
+| `night.py` | A story in fifteen seconds: 3:07, everything forgotten at once, then quiet. Uses `clock` and `forgot` from `solid.py` too. |
+| `check.py` | Checks size, length, loudness, black, empty and frozen pictures, and listens to every spoken line. Fails if one is wrong. |
 
 ```sh
 mkdir -p live/assets   # with NotoSansSC-Bold.otf, gsap.min.js and the product's picture
