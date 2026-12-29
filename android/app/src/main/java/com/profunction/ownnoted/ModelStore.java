@@ -63,6 +63,11 @@ final class ModelStore {
         return info.totalMem;
     }
 
+    /** Enough memory to load the AI before it is asked anything. */
+    boolean roomy() {
+        return memory() >= 7 * GIGABYTE;
+    }
+
     /** Phones report a little less than the memory on their box. */
     private Model choose() {
         if (kind.equals(EAR)) return memory() >= 5 * GIGABYTE / 2 ? Model.EAR : null;

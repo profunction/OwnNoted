@@ -31,7 +31,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 /** Runs the offline AI in its own process, so that running out of memory cannot close the notebook. */
 public class ModelService extends Service {
-    static final int ASK = 1, STOP = 2, PART = 3, DONE = 4, FAILED = 5;
+    static final int ASK = 1, STOP = 2, PART = 3, DONE = 4, FAILED = 5, WARM = 6;
     private static final int LONGEST_ANSWER = 500, SECONDS = 120;
     private HandlerThread worker;
     private Messenger inbox;
@@ -47,6 +47,17 @@ public class ModelService extends Service {
         worker.start();
         Handler work = new Handler(worker.getLooper());
         inbox = new Messenger(new Handler(getMainLooper(), message -> {
+            if (message.what == WARM) {
+                String path = message.getData().getString("path");
+                work.post(() -> {
+                    try {
+                        load(path);
+                    } catch (RuntimeException | LinkageError | OutOfMemoryError failed) {
+                        Log.w("OwnNoted", "The model was not loaded early", failed);
+                    }
+                });
+                return true;
+            }
             // Stopping has to overtake the answer that is being written.
             newest = message.arg1;
             Conversation current = talking;

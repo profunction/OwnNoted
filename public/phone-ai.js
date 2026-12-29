@@ -18,14 +18,16 @@ function phoneNotes(question) {
     let score = 0;
     for (const pair of wanted) score += title.has(pair) ? 3 : body.has(pair) ? 1 : 0;
     return { item, score };
-  }).filter(entry => entry.score > 1).sort((a, b) => b.score - a.score || b.item.created - a.item.created).slice(0, 3)
-    .map(({ item }) => `${item.title}: ${item.body.replace(/\s+/g, " ").slice(0, 400)}`);
+  }).filter(entry => entry.score > 1).sort((a, b) => b.score - a.score || b.item.created - a.item.created).slice(0, 2)
+    .map(({ item }) => `${item.title}: ${item.body.replace(/\s+/g, " ").slice(0, 240)}`);
 }
 function phoneInstructions(question) {
   const chinese = /\p{Script=Han}/u.test(question), say = (zh, en) => chinese ? zh : en;
   const day = offset => { const date = new Date(); date.setDate(date.getDate() + offset); return date; };
   const names = [say("今天", "Today"), say("明天", "Tomorrow")], plans = [];
-  for (let offset = 0; offset < 7; offset++) {
+  // The phone reads all of this before its first word, so the rest of the week and the tasks come only when they are asked about.
+  const week = /周|星期|礼拜|后天|几时|什么时候|哪天|最近|下个?月|这个月|week|when|day\b/i.test(question);
+  for (let offset = 0; offset < (week ? 7 : 2); offset++) {
     const date = day(offset), key = iso(date);
     const label = names[offset] || date.toLocaleDateString(chinese ? "zh-CN" : "en-GB", { month: "long", day: "numeric", weekday: "long" });
     const entries = state.items.filter(item => item.kind === 2 && item.date === key && item.time)
@@ -33,25 +35,26 @@ function phoneInstructions(question) {
       .concat(readGoals(state, key).filter(goal => goal.title && !goal.done).slice(0, 5).map(goal => goal.title));
     if (entries.length || offset < 2) plans.push(`${label}: ${entries.join(say("；", "; ")) || say("没有安排", "nothing planned")}`);
   }
-  const todos = state.items.filter(item => item.kind === 1).slice(0, 10).map(item => item.title.slice(0, 80));
+  const todos = state.items.filter(item => item.kind === 1).slice(0, 5).map(item => item.title.slice(0, 40));
   const notes = phoneNotes(question);
   const now = new Date().toLocaleString(chinese ? "zh-CN" : "en-GB", { dateStyle: "full", timeStyle: "short" });
   return [
-    say("你是 OwnNoted 里的私人助手，在用户的手机上离线运行。用简体中文回答，像朋友说话，直接给有用的内容，一般一到四句。回答会读出来，所以不用标题、表格和符号。",
-      "You are the personal assistant inside OwnNoted, running offline on the user's phone. Answer in English, like a helpful friend, usually in one to four sentences. The answer is read aloud, so use no headings, tables or symbols."),
+    say("你是 OwnNoted 里的私人助手，在用户的手机上离线运行。用简体中文回答，像朋友说话。第一句就直接回答，最多两三句，用户要求详细才多说。回答会读出来，所以不用标题、列表、符号和英文。",
+      "You are the personal assistant inside OwnNoted, running offline on the user's phone. Answer in English, like a helpful friend. Answer in the first sentence, and use two or three at most unless more is asked for. The answer is read aloud, so use no headings, lists or symbols."),
     say("你不能上网，不知道最新消息。不确定就说不知道，不要编造。你不能自己保存或修改记录，所以不要说已经帮用户记下或安排好。用户想记录时，请他说「记一下」或「提醒我」；想排时间时，请他说「帮我安排今天」。",
       "You cannot go online and do not know recent news. If you are unsure, say so and never invent facts. You cannot save or change entries, so never say that you did. To save something, the user can say \"take a note\", \"remind me\" or \"plan my day\"."),
     say(`现在是${now}。下面是用户自己的资料，只在跟问题有关时使用。`, `It is ${now}. Below is the user's own information. Use it only when it is relevant.`),
     ...plans,
     say("待办: ", "Tasks: ") + (todos.join(say("；", "; ")) || say("没有", "none")),
     ...(notes.length ? [say("相关笔记:", "Related notes:"), ...notes] : []),
-  ].join("\n").slice(0, 3500);
+  ].join("\n").slice(0, 1800);
 }
 const plainAnswer = text => text.replace(/<think>[\s\S]*?(<\/think>|$)/g, "").replace(/\*\*|__|^#+\s*|`/gm, "").replace(/^\s*[*-]\s+/gm, "• ").trim();
 
+let answerBeingWritten = false;
 async function askPhoneAI(question) {
   const run = ++jarvisRun, started = Date.now();
-  let line = null;
+  let line = null, speaker = null;
   jarvisState("thinking", jarvisSay("正在想…第一次会比较慢", "Thinking… The first answer takes longer"));
   const show = text => {
     text = plainAnswer(text);
@@ -59,6 +62,20 @@ async function askPhoneAI(question) {
     line ||= jarvisLine("jarvis-reply", "");
     line.textContent = text;
     line.scrollIntoView({ block: "end" });
+    aloud(text, false);
+  };
+  // The first sentence is read while the next ones are still being written.
+  let latest = "";
+  const aloud = (text, done) => {
+    latest = text;
+    if (document.hidden || !(speaker || readyToSay(text, 0, done).chunks.length) || !(speaker || canBeHeard())) return;
+    const begins = !speaker;
+    speaker ||= answerSpeaker(run);
+    speaker.hear(text, done);
+    if (!begins) return;
+    console.info(`First words after ${Date.now() - started} ms`);
+    jarvisState("speaking", speakingNote());
+    listenOverAnswer(() => latest);
   };
   // Seconds that count up show that the phone is still at work.
   const ticking = setInterval(() => {
@@ -67,20 +84,26 @@ async function askPhoneAI(question) {
     if (!line) $("jarvisStatus").textContent = jarvisSay(`正在想… ${seconds} 秒。手机离线回答，可能要半分钟`, `Thinking… ${seconds} s. An offline answer can take half a minute`);
   }, 1000);
   let answer;
+  answerBeingWritten = true;
   try {
-    answer = plainAnswer(await phoneAI.ask(phoneInstructions(question), phoneTalk.slice(-4), question.slice(0, 1000), show));
+    answer = plainAnswer(await (desktopAI ? talkToLocalAI(question, show) : phoneAI.ask(phoneInstructions(question), phoneTalk.slice(-2), question.slice(0, 1000), show)));
     if (!answer) throw Error("failed");
   } catch (error) {
     clearInterval(ticking);
     if (run !== jarvisRun) return false;
+    answerBeingWritten = false;
     line?.remove();
+    hushAnswer();
+    if (desktopAI) return answerJarvis(error.message);
     return answerJarvis(error.message === "memory"
       ? jarvisSay("手机内存不够，离线 AI 被关掉了。请先关掉其他应用再试。你的笔记没有受影响。", "The phone ran out of memory, so the offline AI was closed. Close other apps and try again. Your notes are not affected.")
       : jarvisSay("这次没有回答成功，请再问一次。", "That did not work. Please ask again."));
   }
   clearInterval(ticking);
   if (run !== jarvisRun) return false;
+  answerBeingWritten = false;
   show(answer);
+  aloud(answer, true);
   phoneTalk.push(question.slice(0, 400), answer.slice(0, 600));
   console.info(`Offline AI answered in ${Date.now() - started} ms`);
   const row = element("div", "", "feature-links");
@@ -100,14 +123,15 @@ async function askPhoneAI(question) {
     jarvisState("idle", voiceIdle());
     return false;
   }
-  jarvisState("speaking", speakingNote());
-  await speakJarvis(answer);
+  await speaker?.finished();
   if (run !== jarvisRun) return false;
   jarvisState("idle", voiceIdle());
   return true;
 }
 function stopPhoneAI() {
-  if (jarvisOrb.dataset.state === "thinking") phoneAI?.stop();
+  if (!answerBeingWritten) return;
+  answerBeingWritten = false;
+  if (desktopAI) localTalk?.abort(); else phoneAI?.stop();
 }
 
 // One box per model that can be downloaded: the phone's own ear, and the AI.

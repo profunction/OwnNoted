@@ -135,7 +135,7 @@ final class Ear {
         config.setModelConfig(model);
         SileroVadModelConfig silero = new SileroVadModelConfig();
         silero.setModel(asset("vad.onnx"));
-        silero.setMinSilenceDuration(0.7f);
+        silero.setMinSilenceDuration(0.5f);
         silero.setMinSpeechDuration(0.2f);
         silero.setMaxSpeechDuration(25);
         VadModelConfig hearing = new VadModelConfig();
@@ -262,7 +262,7 @@ final class Ear {
 
         private String listen(Sound sound) throws IOException, InterruptedException {
             float[] kept = new float[WINDOW * KEPT_BEFORE];
-            int size = 0, windows = 0, shown = 0;
+            int size = 0, windows = 0, shown = 0, pause = RATE;
             while (!stopped) {
                 float[] samples = sound.next();
                 vad.acceptWaveform(samples);
@@ -278,9 +278,12 @@ final class Ear {
                 if (size + WINDOW > kept.length) kept = Arrays.copyOf(kept, kept.length * 2);
                 System.arraycopy(samples, 0, kept, size, WINDOW);
                 size += WINDOW;
-                if (speaking && size - shown > RATE) {
+                if (speaking && size - shown > pause) {
                     shown = size;
+                    long began = System.nanoTime();
                     String soFar = words(Arrays.copyOf(kept, size));
+                    // On a slow phone they appear less often, so that the end of the sentence is not kept waiting.
+                    pause = (int) Math.max(RATE, (System.nanoTime() - began) * 4 / 1_000_000_000.0 * RATE);
                     if (!soFar.isEmpty()) tell(() -> result.part(soFar));
                 }
                 while (!vad.empty()) {

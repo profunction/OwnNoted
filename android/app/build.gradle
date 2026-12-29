@@ -7,19 +7,21 @@ android {
         applicationId "com.profunction.ownnoted"
         minSdk 26
         targetSdk 36
-        versionCode 579
+        versionCode 580
         versionName "0.22.0"
         ndk { abiFilters "arm64-v8a", "armeabi-v7a" }
     }
     // Only the emulator has this processor.
     buildTypes { debug { ndk { abiFilters "x86_64" } } }
+    // The voice is read straight from the package, which works only while its files are not compressed.
+    androidResources { noCompress "onnx", "fst" }
     packaging { jniLibs { excludes += ["**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so"] } }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
     // The whole app is the offline page made by offline/build.py.
-    sourceSets.main.assets.srcDirs = [layout.buildDirectory.dir("page").get().asFile, file("src/main/speech")]
+    sourceSets.main.assets.srcDirs = [layout.buildDirectory.dir("page").get().asFile, file("src/main/speech"), file("voice")]
 }
 
 def page = tasks.register("copyPage", Sync) {

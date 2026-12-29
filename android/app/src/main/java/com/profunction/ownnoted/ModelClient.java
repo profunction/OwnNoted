@@ -29,6 +29,23 @@ class ModelClient implements ServiceConnection {
         this.context = context.getApplicationContext();
     }
 
+    /** Only when nothing is being asked: a question always comes first. */
+    void warm(Bundle data) {
+        if (result != null || waiting != null) return;
+        clock.removeCallbacks(rest);
+        Message message = Message.obtain(null, ModelService.WARM, number, 0);
+        message.setData(data);
+        if (service != null) send(message);
+        else {
+            waiting = message;
+            if (!bound) {
+                bound = true;
+                if (!context.bindService(new Intent(context, ModelService.class), this, Context.BIND_AUTO_CREATE)) lost();
+            }
+        }
+        if (bound) clock.postDelayed(rest, REST);
+    }
+
     void ask(Bundle question, Listener.Result receiver) {
         stop();
         result = receiver;

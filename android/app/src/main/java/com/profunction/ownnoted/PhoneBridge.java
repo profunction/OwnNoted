@@ -42,6 +42,7 @@ class PhoneBridge {
     private final ModelClient model;
     private final Backups backups;
     private final Shop shop;
+    private final Speaker speaker;
 
     PhoneBridge(MainActivity app, WebView page) {
         this.app = app;
@@ -51,6 +52,7 @@ class PhoneBridge {
         model = new ModelClient(app);
         backups = new Backups(app);
         shop = new Shop(app);
+        speaker = new Speaker(app);
         speech = new TextToSpeech(app, status -> {
             speechReady = status == TextToSpeech.SUCCESS;
             if (speechReady) run("window.ownNotedVoicesChanged && ownNotedVoicesChanged()");
@@ -256,6 +258,42 @@ class PhoneBridge {
         speech.stop();
     }
 
+    /** The natural voice that comes with the app. Each sentence is made first and played when its turn comes. */
+    @JavascriptInterface
+    public boolean naturalVoice() {
+        return speaker.available();
+    }
+
+    @JavascriptInterface
+    public void warmVoice() {
+        speaker.warm();
+    }
+
+    @JavascriptInterface
+    public void makeVoice(String id, String text, float speed) {
+        speaker.make(id, text, speed, (ok, value) -> reply(id, ok, value));
+    }
+
+    @JavascriptInterface
+    public void playVoice(String id, String sound) {
+        speaker.play(sound, (ok, value) -> reply(id, ok, value));
+    }
+
+    @JavascriptInterface
+    public void stopVoice() {
+        speaker.stop();
+    }
+
+    /** Loads the AI model while the person is still speaking. */
+    @JavascriptInterface
+    public void warmModel() {
+        String path = models.ready();
+        if (path == null || !models.roomy()) return;
+        Bundle data = new Bundle();
+        data.putString("path", path);
+        onScreen(() -> model.warm(data));
+    }
+
     private synchronized Translator translator(String from, String to) {
         if (closed) throw new IllegalStateException("Closed");
         return translators.computeIfAbsent(from + to, key -> Translation.getClient(
@@ -397,6 +435,7 @@ class PhoneBridge {
         closed = true;
         shop.close();
         model.close();
+        speaker.close();
         // A stuck speech engine must not freeze the screen.
         new Thread(speech::shutdown).start();
         for (Translator translator : translators.values()) translator.close();

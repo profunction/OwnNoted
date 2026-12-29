@@ -67,6 +67,22 @@ with sync_playwright() as p:
         }""", [text, language])
         assert 1 < seconds < 6, (language, seconds)
     print("Desktop offline Chinese and English reading voices passed")
+    # The assistant answers in that voice too, and says it when there is no AI on this computer.
+    spoken = page.evaluate("""async () => {
+        const heard = [], play = desktopVoice.play;
+        desktopVoice.play = async sound => { heard.push(sound.samples.length / sound.rate); };
+        jarvisLanguage = 'zh';
+        openJarvis();
+        await handleJarvis('今天有什么安排');
+        const count = heard.length;
+        await handleJarvis('为什么天空是蓝色的');
+        const answer = [...document.querySelectorAll('.jarvis-reply')].at(-1).textContent;
+        jarvisDialog.close();
+        desktopVoice.play = play;
+        return [count, heard.every(seconds => seconds > 0.2), answer];
+    }""")
+    assert spoken[0] > 0 and spoken[1] and spoken[2], spoken
+    print("Desktop assistant speaks in the natural voice:", spoken)
     page.set_viewport_size({"width": 1280, "height": 900})  # In a small window the shelf is behind ☰.
     # The desktop app makes the PDF itself, without a print window.
     pdf = page.evaluate("""async () => {

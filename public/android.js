@@ -57,6 +57,14 @@ if (window.OwnNotedAndroid) {
     delete: () => phone.deleteEar(),
   };
 
+  window.ownNotedNaturalVoice = {
+    ready: () => phone.naturalVoice?.() === true,
+    warm: () => phone.warmVoice?.(),
+    prepare: text => ask("makeVoice", text, answerSpeed),
+    play: sound => ask("playVoice", sound),
+    stop: () => phone.stopVoice?.(),
+  };
+
   let onSentence = () => {};
   window.ownNotedSentence = text => onSentence(text);
   window.ownNotedMeeting = {
@@ -73,6 +81,7 @@ if (window.OwnNotedAndroid) {
     delete: () => phone.deleteModel(),
     ask: (system, turns, question, part) => { onAnswer = part; return ask("askModel", system, JSON.stringify(turns), question); },
     stop: () => phone.stopModel(),
+    warm: () => phone.warmModel?.(),
   };
 
   // The phone rings for every scheduled entry, even when the app is closed.

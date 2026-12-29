@@ -26,6 +26,26 @@ async function askLocalAI(question, noteId = "", task = "") {
   throw Error(tr("请检查本地模型服务"));
 }
 
+// The same model, with its words shown while they are written.
+let localTalk = null;
+async function talkToLocalAI(question, show) {
+  const talk = localTalk = new AbortController();
+  const result = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, signal: talk.signal, body: JSON.stringify({ question, noteId: "", task: "talk" }) });
+  if (!result.ok) {
+    const data = await result.json();
+    throw Error(["model_missing", "service_unavailable"].includes(data.code) ? aiConnectionMessage(data) : tr("请检查本地模型服务"));
+  }
+  const reader = result.body.pipeThrough(new TextDecoderStream()).getReader();
+  let text = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    show(text += value);
+  }
+  if (!text.trim()) throw Error(tr("请检查本地模型服务"));
+  return text;
+}
+
 async function copyAIPrompt(prompt, provider = "") {
   if (desktopAI) {
     const response = await fetch("/api/advice-link", {

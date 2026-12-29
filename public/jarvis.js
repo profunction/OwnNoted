@@ -32,7 +32,7 @@ function interruptJarvis() {
   jarvisRun++;
   stopPhoneAI();
   window.ownNotedStopListening?.();
-  window.speechSynthesis?.cancel();
+  hushAnswer();
 }
 function endVoice() {
   voiceSwitch(false);
@@ -308,7 +308,6 @@ async function actOnJarvis(plan) {
   }
   if (plan.change) return jarvisSay("我没听懂要改什么，所以没有动任何内容。你可以说：把做工改到10点；开会推迟半小时；取消明天三点的会。",
     "I did not catch what to change, so I left everything alone. Try: move the meeting to 4 pm. Postpone lunch by 30 minutes. Cancel the 3 pm meeting.");
-  if (desktopAI) return askLocalAI(plan.text);
   setTimeout(() => jarvisOffer(plan.text));
   const model = phoneAI?.status().state;
   if (["waiting", "downloading", "checking"].includes(model)) return jarvisSay("离线 AI 还在准备，好了我就能回答。", "The offline AI is still getting ready. After that I can answer.");
@@ -348,6 +347,7 @@ let answerSound = true;
 try { answerSound = localStorage.getItem("OwnNoted.answerSound") !== "0"; } catch {}
 function soundSwitch(on) {
   answerSound = on;
+  speedChoice();
   $("jarvisSound").setAttribute("aria-checked", String(on));
   $("jarvisSoundText").textContent = jarvisSay("回答声音", "Sound");
 }
@@ -362,21 +362,34 @@ $("jarvisSound").onclick = async () => {
   silenceExplained = false;
   answerJarvis(jarvisSay("好的，我会把回答读给你听。", "OK, I will read my answers aloud."));
 };
+const speedNames = () => [["1", jarvisSay("慢一点", "Slower")], ["1.15", jarvisSay("正常", "Normal")], ["1.3", jarvisSay("快一点", "Faster")]];
+function speedChoice() {
+  $("jarvisSpeed").setAttribute("aria-label", jarvisSay("说话速度", "Speaking speed"));
+  $("jarvisSpeed").replaceChildren(...speedNames().map(([value, name]) => new Option(name, value)));
+  $("jarvisSpeed").value = String(answerSpeed);
+}
+$("jarvisSpeed").onchange = () => {
+  answerSpeed = Number($("jarvisSpeed").value);
+  try { localStorage.setItem("OwnNoted.answerSpeed", String(answerSpeed)); } catch {}
+  if (answerSound && !["thinking", "speaking"].includes(jarvisOrb.dataset.state)) answerJarvis(jarvisSay("好的，我用这个速度说话。", "OK, I will speak at this speed."));
+};
 function noVoice() {
   explainSilence(jarvisSay("手机没有读出声音，所以先用文字回答。请安装或选择中文语音，再打开一次「回答声音」试听。", "The phone did not read this aloud, so answers stay on the screen. Install or choose an English voice, then turn Sound on again to test it."),
     window.ownNotedVoiceSettings && button(jarvisSay("打开手机语音设置", "Open the phone's voice settings"), () => ownNotedVoiceSettings()));
 }
-function speakJarvis(text) {
+// Whether an answer can be heard at all. The reason is told when it cannot.
+function canBeHeard() {
+  if (!answerSound) return false;
+  if (!window.ownNotedSoundOff?.()) return true;
+  explainSilence(jarvisSay("手机的媒体音量是 0，所以听不到回答。请按音量键调大。", "The media volume is 0, so you cannot hear the answer. Turn it up with the volume key."));
+  return false;
+}
+// The voice of the phone or the computer. Tells whether something was read.
+function systemSay(text) {
   return new Promise(resolve => {
-    if (!answerSound) { resolve(); return; }
-    if (window.ownNotedSoundOff?.()) {
-      explainSilence(jarvisSay("手机的媒体音量是 0，所以听不到回答。请按音量键调大。", "The media volume is 0, so you cannot hear the answer. Turn it up with the volume key."));
-      resolve();
-      return;
-    }
     const voices = rankedVoices(jarvisLanguage).filter(voice => voice.localService);
     const first = (jarvisLanguage === "en" && voices.find(entry => /^en[-_]gb/i.test(entry.lang))) || voices[0];
-    if (!first && !jarvisCanListen) { noVoice(); resolve(); return; }
+    if (!first && !jarvisCanListen) { noVoice(); resolve(false); return; }
     // Signs that are only for the eye are not read.
     const words = text.replace(/[*#`_>|]+/g, " ");
     let run = 0;
@@ -385,21 +398,28 @@ function speakJarvis(text) {
       if (voice) speech.voice = voice;
       // Some phones list no voices and still speak when asked for the language.
       speech.lang = voice?.lang || (jarvisLanguage === "zh" ? "zh-CN" : "en-US");
+      speech.rate = answerSpeed;
       const failed = () => {
         if (turn !== run) return;
         // A listed voice may be broken or not downloaded. The phone's own choice is tried next.
-        if (voice && jarvisCanListen) say(null); else { noVoice(); resolve(); }
+        if (voice && jarvisCanListen) say(null); else { noVoice(); resolve(false); }
       };
       // Some engines report a long sentence as read without having made a sound.
-      speech.onend = () => { if (turn === run) words.length > 12 && Date.now() - started < 250 ? failed() : resolve(); };
+      speech.onend = () => { if (turn === run) words.length > 12 && Date.now() - started < 250 ? failed() : resolve(true); };
       speech.onerror = failed;
       window.speechSynthesis.speak(speech);
     };
     say(first);
-    listenOverAnswer(text);
     // Never wait forever for a voice that does not report back.
-    setTimeout(resolve, 4000 + text.length * 450);
+    setTimeout(() => resolve(true), 4000 + text.length * 450);
   });
+}
+async function speakJarvis(text) {
+  if (!canBeHeard()) return;
+  const speaker = answerSpeaker(jarvisRun);
+  speaker.hear(text, true);
+  listenOverAnswer(() => text);
+  await speaker.finished();
 }
 
 // While an answer is read aloud the microphone also hears the phone itself. Words that sound like the answer are its own voice.
@@ -437,13 +457,13 @@ async function listenOverAnswer(answer) {
   let run = jarvisRun, caught = false;
   try { await loadExtra("pinyin.js"); } catch { return; }
   const notice = text => {
-    const said = caught ? saidOver(text, answer) || text : saidOver(text, answer);
+    const said = caught ? saidOver(text, answer()) || text : saidOver(text, answer());
     if (!said) return "";
     if (!caught) {
       caught = true;
       run = ++jarvisRun;
       stopPhoneAI();
-      window.speechSynthesis.cancel();
+      hushAnswer();
       jarvisState("listening", said);
     } else $("jarvisStatus").textContent = said;
     return said;
@@ -480,7 +500,7 @@ async function handleJarvis(text) {
   }
   const plan = understandJarvis(text);
   if (plan.type === "stop") { jarvisDialog.close(); return false; }
-  if (plan.type === "unknown" && !plan.change && phoneAIReady()) return await askPhoneAI(text) && jarvisDialog.open;
+  if (plan.type === "unknown" && !plan.change && (desktopAI || phoneAIReady())) return await askPhoneAI(text) && jarvisDialog.open;
   jarvisState("thinking", jarvisSay("正在处理", "Working"));
   let reply;
   try { reply = await actOnJarvis(plan); } catch (error) { reply = error.message; }
@@ -545,6 +565,9 @@ function openJarvis(listen = false) {
     starSky.start();
   }
   $("jarvisLanguage").value = jarvisLanguage;
+  // Made ready now, so that the first answer does not wait for it.
+  if (answerSound) window.ownNotedNaturalVoice?.warm();
+  if (phoneAIReady()) phoneAI.warm?.();
   voiceSwitch(voiceOn);
   jarvisState("idle", jarvisCanListen ? voiceIdle() : jarvisSay("请打字告诉我", "Type what you need"));
   if (!jarvisLog.childElementCount) jarvisExamples();

@@ -40,6 +40,14 @@ js("jarvisMic.click(); jarvisDialog.close(); 1")
 assert "FATAL" not in adb("logcat", "-d", "-s", "AndroidRuntime:E")
 print("Offline speech OK")
 
+# The natural voice comes with the app: it is ready without a download, and a sentence is made faster than it is spoken.
+assert js("ownNotedNaturalVoice.ready()") is True
+js("ownNotedNaturalVoice.warm(); window.voiced = null; (async () => { await ownNotedNaturalVoice.prepare('你好。'); const from = Date.now(); const sound = await ownNotedNaturalVoice.prepare('你今天下午三点半要见陈先生，记得先看报价。'); const made = Date.now() - from; await ownNotedNaturalVoice.play(sound); voiced = [made, Date.now() - from - made]; })().catch(error => { voiced = [String(error)]; }); 1")
+wait("Boolean(window.voiced)", 90)
+voiced = js("voiced")
+assert len(voiced) == 2 and 2000 < voiced[1] < 9000, voiced
+print("Natural voice: made in", voiced[0], "ms, played for", voiced[1], "ms")
+
 # Talking while an answer is read aloud stops it.
 adb("shell", f"cat /data/local/tmp/speech.pcm | run-as {APP} sh -c 'cat > files/speech.pcm'")
 js("change(data => { data.items = []; }).then(() => { openJarvis(); voiceSwitch(true); answerJarvis('这是一个很长的回答。'.repeat(20)); }); 1")
