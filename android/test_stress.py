@@ -25,6 +25,13 @@ def faults():
     return found
 
 
+def tell():
+    # Who left, who came back, and which window the touches went to.
+    print(adb("shell", "dumpsys window | grep -E 'mCurrentFocus|mFocusedApp|mFocusedWindow|NO_FOCUS|mAppTransitionState' | head -12", check=False), flush=True)
+    events = adb("logcat", "-d", "-b", "events", "-v", "threadtime", check=False)
+    print("\n".join(line[:220] for line in events.splitlines() if re.search(r"wm_(set_resumed|on_|task_to|task_moved|pause|resume|restart|stop|new_intent|create|finish|focused)|input_focus|am_anr", line))[-9000:], flush=True)
+
+
 def check(name):
     time.sleep(3)
     log = adb("logcat", "-d", "-v", "threadtime")
@@ -36,10 +43,7 @@ def check(name):
             print("Page shown:", js("JSON.stringify({ view, open: [...document.querySelectorAll('dialog[open]')].map(d => d.id), title: document.querySelector('dialog[open] h2')?.textContent, height: document.documentElement.scrollHeight, size: [innerWidth, innerHeight], elements: document.getElementsByTagName('*').length, note: notebookItem(notebookSelection)?.title })", 20), flush=True)
         except BaseException as error:  # noqa: BLE001 - the real fault is reported below
             print("Page did not answer:", type(error).__name__, flush=True)
-        # Who left, who came back, and which window the touches went to.
-        print(adb("shell", "dumpsys window | grep -E 'mCurrentFocus|mFocusedApp|mFocusedWindow|NO_FOCUS|mAppTransitionState' | head -12", check=False), flush=True)
-        events = adb("logcat", "-d", "-b", "events", "-v", "threadtime", check=False)
-        print("\n".join(line[:220] for line in events.splitlines() if re.search(r"wm_(set_resumed|on_|task_to|task_moved|pause|resume|restart|stop|new_intent|create|finish|focused)|input_focus|am_anr", line))[-7000:], flush=True)
+        tell()
         # Why Android thought that the app had stopped, and how busy the whole phone was.
         detail = adb("shell", "dumpsys", "activity", "lastanr", check=False)
         print("\n".join(detail.splitlines()[:45]), flush=True)
@@ -147,17 +151,32 @@ start()
 wait("typeof state === 'object' && Boolean(state) && innerWidth > 0", 60)
 check("Leaving and returning")
 
-# Back leaves the app, and at the same moment it is opened again. Each time it must get the touches back.
-for number in range(24):
-    js("document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close()); layout = 'month'; show(0); 1")
-    adb("shell", f"input keyevent 4 & sleep {number % 8 * 0.1:.1f}; am start -n {APP}/.MainActivity >/dev/null; wait")
+# The app is left, by Back or for a window that picks a file, and at the same moment it is opened again.
+# Whichever comes last wins, but the program in front must always get the touches.
+def in_front(name):
     for _ in range(40):
-        if re.search(rf"mCurrentFocus=.*{re.escape(APP)}", adb("shell", "dumpsys", "window")): break
+        windows = adb("shell", "dumpsys", "window")
+        focus, front = (re.search(rf"{word}=.*?([\w.]+)/", windows) for word in ("mCurrentFocus", "mFocusedApp"))
+        if focus and front and focus[1] == front[1]: return
         time.sleep(0.25)
-    else:
-        check(f"Back and at once in again, round {number}")
-        raise AssertionError(f"The app has no focus after round {number}: " + adb("shell", "dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'"))
-check("Back and at once in again")
+    try:
+        check(name)
+    finally:
+        tell()
+    raise AssertionError(f"{name}: nothing has the touches")
+
+
+for number in range(32):
+    start()
+    wait("document.visibilityState === 'visible'", 20)
+    picker = number % 2
+    js("document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close()); layout = 'month'; show(0); 1")
+    if picker: js("ownNotedShareVideo('words').catch(() => 0); 1")
+    adb("shell", f"{'true' if picker else 'input keyevent 4'} & sleep {number // 2 % 8 * 0.15:.2f}; am start -n {APP}/.MainActivity >/dev/null; wait")
+    in_front(f"{'A file window' if picker else 'Back'} and at once in again, round {number}")
+start()
+time.sleep(2)
+check("Left and at once in again")
 
 # Android closes the screen as soon as it is left.
 adb("shell", "settings", "put", "global", "always_finish_activities", "1")
