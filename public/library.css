@@ -1153,3 +1153,4 @@ button.bookshelf-cover.has-art strong { margin: 4px 0 auto !important; text-shad
 .money-form .social-pick { min-height: 50px; border: 1px dashed var(--border); border-radius: 12px; }
 .money-form [role=status] { white-space: pre-line; }
 .social-side .map-link, .shorts-card .feature-links .map-link { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; text-decoration: none; color: inherit; }
+.social-post .free-done { flex: 1; display: flex; align-items: center; gap: 10px; min-height: 44px; } .free-done input { width: 20px; height: 20px; }

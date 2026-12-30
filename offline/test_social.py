@@ -152,7 +152,29 @@ with sync_playwright() as playwright:
 
     open_page(False)
     expect(creator).to_contain_text("要用手机应用或电脑版")
+    # Free and without any service: the caption, a reminder, and a tick for each place.
+    page.evaluate("changeSoon(data => (data.videos ||= []).unshift({ id: 'free', name: '免费那条', caption: '好显白', state: 'idea', created: 1 })).then(renderCreator)")
+    creator.get_by_role("button", name=re.compile("免费那条")).tap()
+    expect(form.get_by_role("link", name="去发")).to_have_count(4)
+    assert form.get_by_role("link").evaluate_all("links => links.every(link => link.href.startsWith('https://') && link.rel.includes('noopener'))")
+    for clock in ("20:00", "21:30"):
+        form.get_by_label("哪天几点").fill((datetime.now() + timedelta(days=3)).strftime("%Y-%m-%dT") + clock)
+        press(form, "到时间提醒我")
+        page.wait_for_function("clock => state.items.filter(item => item.kind === 2 && item.title === '发视频：免费那条' && item.time === clock).length === 1", arg=clock)
+    assert page.evaluate("state.items.filter(item => item.id === 'post-free').length") == 1
+    form.get_by_label("Instagram 已发").check()
+    page.wait_for_function("() => state.videos[0].state === 'posted' && state.videos[0].byHand.instagram")
+    shot("social-free")
+    form.get_by_label("Instagram 已发").uncheck()
+    page.wait_for_function("() => state.videos[0].state === 'ready'")
+    # On the phone the video goes through the phone's own share window.
+    page.evaluate("window.shared = []; window.ownNotedShareVideo = async words => { shared.push(words); return true; }; openSocialPost(state.videos[0])")
+    form.get_by_role("button", name="去发").first.tap()
+    page.wait_for_function("() => shared[0] === '好显白'")
+    page.evaluate("libraryDialog.close(); delete window.ownNotedShareVideo; changeSoon(data => { data.videos = []; })")
+
     open_page()
+    shot("social-start")
     creator.get_by_label("Postiz 密钥").fill("wrong")
     creator.get_by_text("我用自己的服务器").tap()
     creator.get_by_label("Postiz 地址").fill(base)
