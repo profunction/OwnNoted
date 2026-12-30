@@ -70,6 +70,7 @@ public class MainActivity extends Activity {
     private static int lostPages;
     private static long lastLoss;
     private boolean resumed;
+    private int visits;
     private Listener listener;
     private Ear ear;
     private String waitingLanguage;
@@ -717,8 +718,10 @@ public class MainActivity extends Activity {
             moveTaskToBack(true);
             return;
         }
+        // The page answers a little later. By then the person may have left and come back, and must not be sent away again.
+        int visit = visits;
         page.evaluateJavascript("typeof phoneBack === 'function' && phoneBack()", handled -> {
-            if (!"true".equals(handled)) moveTaskToBack(true);
+            if (!"true".equals(handled) && resumed && visit == visits) moveTaskToBack(true);
         });
     }
 
@@ -726,6 +729,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         resumed = true;
+        visits++;
         if (page == null) return;
         if (locked) {
             if (!waitForTap) askToUnlock();
