@@ -84,6 +84,7 @@ def prepare_meeting_audio(page, voice_sample):
 
 def check_ai_workspace(page, voice_sample):
     with ollama_fixture() as requests:
+        page.set_viewport_size({"width": 1280, "height": 900})  # In a small window the other pages are behind ☰.
         page.evaluate("""async () => {
           await change(data => data.items.unshift(
             {id: "ai-test-note", title: "AI 测试会议", body: "周五提交方案。", templateId: "meeting", kind: 0, created: Date.now()},
@@ -127,7 +128,6 @@ def check_ai_workspace(page, voice_sample):
         page.locator("#adviceSave").click()
         expect(page.locator("#notebookBody")).to_have_value(re.compile(r"\n先做优先项，再留十分钟缓冲。$"))
 
-        page.set_viewport_size({"width": 1280, "height": 900})  # In a small window the shelf is behind ☰.
         page.locator('nav [data-view="11"]').click()
         page.locator('#openLearningArchive').click()
         page.locator(".daily-study-card").first.click()

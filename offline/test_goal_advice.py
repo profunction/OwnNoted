@@ -7,6 +7,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 def check_goal_advice(page, desktop=False):
+    page.set_viewport_size({"width": 1280, "height": 900})  # In a small window the other pages are behind ☰.
     page.click('nav [data-view="7"]')
     page.fill("#day", "2031-06-15")
     page.dispatch_event("#day", "change")
