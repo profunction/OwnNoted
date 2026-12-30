@@ -299,11 +299,11 @@ function workspaceSidebar() {
   return sidebar;
 }
 
-function workspaceAgenda() {
+function workspaceAgenda(from = "") {
   const panel = element("section", "", "workspace-card");
   panel.append(element("h3", tr("接下来的日程")));
   const now = iso() + "T" + hhmm(nowMinutes());
-  const events = state.items.filter(item => item.date && item.time &&
+  const events = state.items.filter(item => item.date && item.time && item.date >= from &&
     item.date + "T" + hhmm(mins(item.time) + durationOf(item)) >= now && item.kind !== 3)
     .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 5);
   const list = element("div", "", "workspace-entry-list");
@@ -314,16 +314,6 @@ function workspaceAgenda() {
   }
   if (!events.length) list.append(element("p", tr("暂无接下来的安排")));
   panel.append(list, workspaceButton("打开月历", showWorkspaceCalendar, "calendar-days"));
-  return panel;
-}
-
-function workspaceBooks() {
-  const panel = element("section", "", "workspace-card workspace-learning");
-  const list = element("div", "", "workspace-entry-list");
-  for (const book of bookshelfBooks.filter(book => book.lang === (appLanguage === "zh-CN" ? "zh" : "en")).slice(0, 3)) {
-    list.append(workspaceButton(appLanguage === "zh-CN" ? book.zh : book.title, () => openShelfBook(book), "book-open"));
-  }
-  panel.append(element("h3", tr("公版书籍")), list, workspaceButton("打开书架", () => show(11), "arrow-right"));
   return panel;
 }
 
@@ -347,16 +337,9 @@ function homeLanguages() {
 }
 
 function workspaceOverview(main, status) {
+  if (matchMedia("(max-width: 680px)").matches) { main.append(...phoneToday()); return; }
   main.append(homeLanguages());
-  if (matchMedia("(max-width: 680px)").matches) {
-    const features = element("section", "", "home-features");
-    features.setAttribute("aria-label", tr("全部功能"));
-    features.append(...phoneMenuTiles());
-    main.append(features, ...workspaceToday(), workspaceAgenda(), workspaceBooks());
-    return;
-  }
   const intro = element("section", "", "workspace-intro");
-  const date = new Intl.DateTimeFormat(appLocale(), { dateStyle: "full" }).format(new Date());
   const form = element("form", "", "workspace-composer");
   const prompt = document.createElement("input");
   prompt.type = "search";
@@ -372,8 +355,8 @@ function workspaceOverview(main, status) {
     else openWorkspaceMode("chat");
   }, "message-square"));
   form.append(prompt, actions);
-  intro.append(element("p", date, "workspace-date"), element("h2", tr("我的工作台")), form);
-  main.append(intro, ...workspaceToday());
+  intro.append(element("h2", tr("我的工作台")), form);
+  main.append(todayCard(), ...workspaceToday(true), intro);
   const cards = element("div", "", "workspace-grid");
   const quick = element("section", "", "workspace-card");
   quick.append(element("h3", tr("常用操作")));
@@ -382,8 +365,8 @@ function workspaceOverview(main, status) {
     workspaceButton("新建会议记录", () => createWorkspaceMeeting(status), "video"),
     workspaceButton("打开模板库", () => openWorkspaceMode("resources", "templates"), "library"));
   quick.append(quickActions);
-  cards.append(quick, workspaceAgenda());
-  main.append(cards, workspaceBooks());
+  cards.append(quick, workspaceAgenda(addDays(iso(), 1)));
+  main.append(cards);
 }
 
 function workspaceMeetings(main, status) {

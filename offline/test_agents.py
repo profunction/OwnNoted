@@ -56,8 +56,9 @@ with sync_playwright() as p:
     page.set_viewport_size(dict(width=375, height=820))
     assert page.evaluate("document.documentElement.scrollWidth<=375")
     click('.feature-home')
-    click('[data-view="7"]')
-    click('[data-view="2"]')
+    # On a phone the other pages are behind "all features".
+    page.get_by_role("button", name="全部功能", exact=True).last.click()
+    page.locator("#phoneMenu").get_by_role("button", name="任务看板").click()
     click(".edit")
     assert page.input_value("#title") == "跟进"
     click("#editPics button")

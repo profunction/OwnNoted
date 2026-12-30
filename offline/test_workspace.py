@@ -17,7 +17,7 @@ def check_workspace(page, touch=False):
     activate(page.locator('nav [data-view="10"]'))
     workspace = page.locator(".workspace-home")
     expect(workspace.get_by_role("heading", name="我的工作台")).to_be_visible()
-    expect(workspace.locator(".workspace-learning .workspace-entry-list button")).to_have_count(3)
+    expect(workspace.locator(".today-list").get_by_role("textbox")).to_be_visible()
     expect(workspace.locator(".workspace-sidebar svg").first).to_be_visible()
     activate(workspace.get_by_role("button", name="资源库", exact=True))
     resource = workspace.locator(".workspace-home-main")

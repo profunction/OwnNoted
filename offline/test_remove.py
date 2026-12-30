@@ -89,7 +89,7 @@ with sync_playwright() as playwright:
     page.evaluate("selectProject('p'); show(6)")
     page.get_by_role("button", name="删除这个项目").tap()
     check(has("l1") + " && state.agents[0].projects.length === 1", "project")
-    page.get_by_role("button", name="删除这个 Agent").tap()
+    page.get_by_role("button", name="删除这个分类").tap()
     check(has("l1") + " && " + has("l2") + " && !state.agents.length", "group of projects")
 
     page.evaluate("show(8)")

@@ -219,7 +219,7 @@ const translations = new Map([
   ["正在想，可能要半分钟…", "Thinking… This can take half a minute", "Sedang berfikir… Mungkin setengah minit"],
   ["打勾的会放进模板。", "The ticked ones go into the page.", "Yang ditanda akan dimasukkan."],
   ["这次没有想出来，请再试一次。", "Nothing came up this time. Please try again.", "Tiada idea kali ini. Cuba lagi."],
-  ["新建一个 Agent，例如「客户跟进」或「内容创作」。", "Add an agent, for example Client follow-up or Content.", "Tambah ejen, contohnya Susulan pelanggan atau Kandungan."],
+  ["新建一个分类，例如「客户跟进」或「内容创作」。", "Add a group, for example Client follow-up or Content.", "Tambah kumpulan, contohnya Susulan pelanggan atau Kandungan."],
   ["这里由你记录，不会调用 AI。", "You keep the records here. No AI is used.", "Anda sendiri merekod di sini. AI tidak digunakan."],
   ["资料来源", "Sources", "Sumber"],
   ["爆款视频", "Top videos", "Video popular"],
@@ -479,6 +479,16 @@ const translations = new Map([
   ["翻译中…", "Translating…", "Menterjemah…"],
   ["整句翻译暂时用不了，先看每个词的意思。", "The sentence cannot be translated right now. Here is what each word means.", "Ayat ini tidak dapat diterjemah sekarang. Ini maksud setiap perkataan."],
   ["翻译暂时用不了，请检查网络后再选一次。", "Translation is not available right now. Check the connection and select it again.", "Terjemahan tidak tersedia sekarang. Semak sambungan dan pilih sekali lagi."],
+  ["首页放哪几个功能", "Features on the home page", "Fungsi di laman utama"],
+  ["今天还没有安排，写一句就好。", "Nothing planned for today. One line is enough.", "Belum ada rancangan hari ini. Satu ayat sudah cukup."],
+  ["例如：明天下午三点开会", "For example: meeting tomorrow at 3 pm", "Contoh: mesyuarat esok pukul 3 petang"],
+  ["写一句，我帮你安排", "Write one line and I will arrange it", "Tulis satu ayat dan saya akan aturkan"],
+  ["常用功能", "Favourites", "Kegemaran"],
+  ["换一换", "Change", "Tukar"],
+  ["类型、时间和更多", "Kind, time and more", "Jenis, masa dan lagi"],
+  ["分类", "Group", "Kumpulan"],
+  ["现在就写。", "Start writing.", "Mula menulis."],
+  ["交给助手", "Give it to the assistant", "Serahkan kepada pembantu"],
   ["视频排行", "Top videos", "Video teratas"],
   ["商品排行", "Top products", "Produk teratas"],
   ["账号排行", "Top accounts", "Akaun teratas"],
@@ -793,7 +803,7 @@ const translations = new Map([
   ["新建", "New", "Baharu"],
   [" 条记录", " entries", " rekod"],
   [" 项待完成", " to do", " belum selesai"],
-  ["为这个 Agent 新建项目，分别记录进展和图片。", "Create a project for this agent to keep its progress and pictures.", "Cipta projek untuk ejen ini bagi menyimpan kemajuan dan gambar."],
+  ["为这个分类新建项目，分别记录进展和图片。", "Create a project for this group to keep its progress and pictures.", "Cipta projek untuk kumpulan ini bagi menyimpan kemajuan dan gambar."],
   ["网页 AI", "Web AI", "AI web"],
   ["放弃未保存的修改？", "Discard unsaved changes?", "Buang perubahan yang belum disimpan?"],
   ["语音助手","Voice assistant","Pembantu suara"],
@@ -1081,7 +1091,7 @@ const translations = new Map([
   ["阳光", "Sun", "Matahari"], ["天空", "Sky", "Langit"], ["薄荷", "Mint", "Pudina"], ["玫瑰", "Rose", "Mawar"], ["丁香", "Lilac", "Lilac"], ["沙滩", "Sand", "Pasir"], ["海洋", "Ocean", "Lautan"], ["夜空", "Night", "Malam"],
   ["选择多条", "Select several", "Pilih beberapa"], ["全选", "Select all", "Pilih semua"], ["取消全选", "Select none", "Nyahpilih semua"],
   ["撤销", "Undo", "Buat asal"], ["删除文件夹", "Delete folder", "Padam folder"], ["删除便签", "Delete sticky note", "Padam nota lekat"], ["没有删除，请再试一次", "Nothing was deleted. Please try again.", "Tiada apa dipadam. Sila cuba lagi."],
-  ["删除这个项目", "Delete this project", "Padam projek ini"], ["删除这个 Agent", "Delete this Agent", "Padam Agent ini"],
+  ["删除这个项目", "Delete this project", "Padam projek ini"], ["删除这个分类", "Delete this group", "Padam kumpulan ini"],
   ["删除数据库", "Delete database", "Padam pangkalan data"], ["删除字段", "Delete field", "Padam medan"], ["清空回收站", "Empty trash", "Kosongkan tong sampah"],
   ["移到回收站", "Move to trash", "Alih ke tong sampah"],
   ["移到回收站？", "Move to trash?", "Alih ke tong sampah?"],
@@ -1521,6 +1531,8 @@ while (interfaceWalker.nextNode()) {
   const source = node.nodeValue.trim();
   if (translations.has(source)) localizedNodes.push([node, source]);
 }
+// A phone has no ⌘ key.
+if (matchMedia("(pointer: coarse)").matches) document.querySelector("#notebookBody").placeholder = "现在就写。";
 for (const node of document.querySelectorAll("[placeholder],[aria-label]")) {
   for (const attr of ["placeholder", "aria-label"]) {
     const source = node.getAttribute(attr);

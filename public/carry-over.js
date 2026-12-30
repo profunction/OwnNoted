@@ -81,9 +81,10 @@ function openCarryOver() {
 }
 
 // The top of the Home page: today at a glance, what is left, and a hint about backups.
-function workspaceToday() {
+function workspaceToday(listed = false) {
   const cards = [billCard()].filter(Boolean), left = unfinished();
-  if (left.length && workspacePreference("OwnNoted.carrySeen", "") !== carryDay()) {
+  // What is left of today only is already in the list of the day.
+  if (left.length && (!listed || left.some(entry => entry.date < iso())) && workspacePreference("OwnNoted.carrySeen", "") !== carryDay()) {
     const card = element("section", "", "workspace-card today-card");
     card.append(element("h3", copyForLanguage(`还有 ${left.length} 件没做完`, `${left.length} not finished yet`, `${left.length} belum selesai`)),
       element("p", left.slice(0, 3).map(entry => (entry.item || entry.goal).title).join(" · ")), button("看一看", openCarryOver, "primary"));

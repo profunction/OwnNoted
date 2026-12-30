@@ -33,7 +33,7 @@ const phoneMenuGroups = [
   ]],
   ["工作", [
     ["项目", "folder", phonePage(6)], ["会议", "users", () => openWorkspaceMode("meetings")],
-    ["短视频", "video", () => openCreator()], ["数据库", "database", () => openWorkspaceMode("databases")], ["AI 助手", "message-square", () => openJarvis()], ["AI 讨论", "users", () => openCouncil()],
+    ["短视频", "video", () => openCreator()], ["数据库", "database", () => openWorkspaceMode("databases")], ["AI 助手", "message-square", () => openJarvis()],
   ]],
   ["学习", [
     ["书架", "book-open", phonePage(11)], ["课程复习", "graduation-cap", phonePage(8)],

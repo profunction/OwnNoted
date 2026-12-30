@@ -27,14 +27,15 @@ with sync_playwright() as playwright:
     page.goto(Path("dist/OwnNoted.html").resolve().as_uri())
     page.wait_for_function("() => typeof state === 'object' && state")
 
-    # The app opens on the home page, and every feature is there.
+    # The app opens on the home page with four features and the way to all of them.
     features = page.locator(".home-features")
-    expect(features.get_by_role("button")).to_have_count(23)
+    expect(features.locator(".phone-menu-grid button")).to_have_count(4)
     assert page.evaluate("view") == 10
     page.wait_for_timeout(300)
     if os.getenv("READER_SHOTS"): page.screenshot(path=os.environ["READER_SHOTS"] + "/home-phone.png")
     for name, seen in (("白板", 5), ("地图", 14), ("记账", 12), ("书架", 11)):
-        features.get_by_role("button", name=name, exact=True).tap()
+        features.get_by_role("button", name="全部功能").tap()
+        page.locator("#phoneMenu").get_by_role("button", name=name, exact=True).tap()
         assert page.evaluate("view") == seen, name
         assert page.evaluate("[phoneBack(), view]") == [True, 10]
     page.set_viewport_size({"width": 840, "height": 412})
@@ -53,7 +54,7 @@ with sync_playwright() as playwright:
     assert add["y"] + add["height"] < page.locator("header nav").bounding_box()["y"]
     page.locator("#phoneMenuButton").tap()
     menu = page.locator("#phoneMenu")
-    expect(menu.get_by_role("button")).to_have_count(24)
+    expect(menu.get_by_role("button")).to_have_count(23)
     menu.get_by_role("button", name="项目", exact=True).tap()
     assert page.evaluate("view === 6 && !phoneMenu.open")
     # The page of a feature has its own name and one way back, and nothing of the other features.

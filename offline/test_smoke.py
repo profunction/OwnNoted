@@ -78,8 +78,8 @@ with sync_playwright() as p:
     page.set_viewport_size(dict(width=375, height=820))
     # On a phone a feature is a page of its own, with one way back to the home page.
     click('.feature-home')
-    click('[data-view="1"]')
-    click('[data-view="5"]')
+    page.get_by_role("button", name="全部功能", exact=True).last.click()
+    page.locator("#phoneMenu").get_by_role("button", name="白板").click()
     page.locator(".grip").drag_to(
         page.locator("#canvas"), target_position={"x": 140, "y": 170}
     )

@@ -40,7 +40,13 @@ function drawFeature() {
 const renderPage = render;
 render = function () { renderPage(); drawFeature(); };
 const showPage = show;
-show = function (next) { featureAlone = ""; showPage(next); scrollTo(0, 0); };
+show = function (next) {
+  featureAlone = "";
+  // The old page of the assistant is empty: its questions are asked in the conversation.
+  if (next === 4) { openNoteAssistant(view === 1 ? notebookSelection : ""); return; }
+  showPage(next);
+  scrollTo(0, 0);
+};
 // The clock and the backup live on other pages of a computer; on a phone each gets the whole screen.
 function openFeatureAlone(id) {
   workspaceMode = "home";

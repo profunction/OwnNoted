@@ -20,6 +20,7 @@ bash start.sh
 - 随手记第一行是标题。保存笔记后点正文可改为定时任务，选择日期和开始时间。每块 25 分钟，不能重叠。排期后需要手动开始专注。
 - 看板按状态分列。白板上拖动卡片顶部移动位置。改正文会更新所有视图。
 - 「想点子」写「做年饼」，直接出一页教程：材料几克、一步一步、几度几分钟、怎样知道做对了、失败怎么救、建议和倒排的日期。花生饼、杏仁饼、牛油曲奇、黄梨挞和鸡蛋卷都有；其他事情可以请手机里的 AI 教。分量和温度对照过公开食谱：[花生饼](https://www.wokandskillet.com/chinese-peanut-cookies/)、[杏仁饼](https://www.nyonyacooking.com/recipes/almond-cookies~gECm6PRzY)、[牛油曲奇](https://whattocooktoday.com/jenny-bakery-butter-cookies.html)、[黄梨挞](https://whattocooktoday.com/open-faced-pineapple-tarts.html)、[鸡蛋卷](https://www.sbs.com.au/food/recipe/coconut-love-letters-kuih-kapit/pnokc8lym)。
+- 首页先显示今天：安排、目标和要还的账单，可以直接打勾，也可以写一句交给助手。手机首页只放四个自选功能，其余在「全部功能」。
 - 在书里点或选任何字就会翻译。英文字给中文意思，中文字给拼音和英文意思，都不用网络；一句或一段由手机或电脑本机翻译，用不了时先列出每个词的意思。中文词的英文意思由 `offline/books/build_chinese.py` 从 ECDICT 反查得出，常用古文字另外写好。
 - 助手回答时，写好一句就读一句，不等整段写完。Android 和电脑版都用随应用附带的自然中文女声（[matcha-icefall-zh-en](https://modelscope.cn/models/dengcunqin/matcha_tts_zh_en_20251010)），可以选慢一点、正常或快一点。3:30 会读成「三点半」。Android 构建前先运行 `python3 android/get_voice.py` 下载这个声音；没有它就用手机自己的声音。
 - 每一件事都有 25 分钟的番茄钟 🍅：当天目标、工作清单、日程和待办。点一下就开始，倒计时在每一页都看得到，完成后旁边显示今天做了几个番茄。Android 锁屏后也会响铃。

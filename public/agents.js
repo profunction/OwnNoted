@@ -179,7 +179,7 @@ function renderRoom() {
     box.append(plus);
     if (current) {
       const remove = document.createElement("button");
-      remove.textContent = tr(box.id === "agents" ? "删除这个 Agent" : "删除这个项目");
+      remove.textContent = tr(box.id === "agents" ? "删除这个分类" : "删除这个项目");
       remove.className = "remove-tab";
       remove.onclick = () => box.id === "agents" ? removeAgent(current) : removeProject(current);
       plus.before(remove);
@@ -189,7 +189,7 @@ function renderRoom() {
     $("agents"),
     agents,
     agentId,
-    "Agent",
+    tr("分类"),
     (id) => {
       agentId = id;
       projectId = null;
@@ -199,7 +199,7 @@ function renderRoom() {
   $("room").hidden = !agent;
   $("compose").hidden = $("filterLog").hidden = !project;
   if (!agent)
-    return `<div class="empty">${tr("新建一个 Agent，例如「客户跟进」或「内容创作」。")}<br>${tr("这里由你记录，不会调用 AI。")}</div>`;
+    return `<div class="empty">${tr("新建一个分类，例如「客户跟进」或「内容创作」。")}<br>${tr("这里由你记录，不会调用 AI。")}</div>`;
   tabs(
     $("projects"),
     agent.projects,
@@ -209,7 +209,7 @@ function renderRoom() {
     (s, p) => s.agents.find((a) => a.id === agent.id).projects.push(p),
   );
   if (!project)
-    return '<div class="empty">' + tr("为这个 Agent 新建项目，分别记录进展和图片。") + "</div>";
+    return '<div class="empty">' + tr("为这个分类新建项目，分别记录进展和图片。") + "</div>";
   const logs = state.items
     .filter((x) => x.project === projectId)
     .sort((a, b) => b.created - a.created);

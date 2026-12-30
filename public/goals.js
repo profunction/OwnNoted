@@ -83,9 +83,10 @@ function goalRow(row, index, date) {
       <button type="button" class="goal-star"></button>
       <textarea rows="1" class="goal-name-input" aria-label="${tr("目标")}"></textarea>
     </div></td>
+    <td class="goal-details"><button type="button" class="goal-more" aria-expanded="false" aria-label="${tr("类型、时间和更多")}">⋯</button></td>
     <td class="goal-category"><select aria-label="${tr("类型")}"></select></td>
-    <td class="goal-step"><input aria-label="${tr("第一步")}"></td>
-    <td class="goal-time"><div class="goal-time-range">
+    <td class="goal-step" data-label="${tr("第一步")}"><input aria-label="${tr("第一步")}"></td>
+    <td class="goal-time" data-label="${tr("开始时间")} – ${tr("结束时间")}"><div class="goal-time-range">
       <input aria-label="${tr("开始时间")}" type="time">
       <span class="goal-time-separator" aria-hidden="true">–</span>
       <input class="goal-end" aria-label="${tr("结束时间")}" type="time">
@@ -163,6 +164,10 @@ $("goalRows").onclick = event => {
   const button = event.target.closest("button");
   if (!button || button.classList.contains("pomodoro")) return;
   const index = button.closest("tr").sectionRowIndex;
+  if (button.classList.contains("goal-more")) {
+    button.setAttribute("aria-expanded", button.closest("tr").classList.toggle("goal-open"));
+    return;
+  }
   if (button.classList.contains("delete-goal")) {
     if (confirm(tr("删除这个目标？"))) saveGoalTable("delete", index);
   } else if (button.classList.contains("goal-star")) {
@@ -193,6 +198,7 @@ async function saveGoalTable(action, index) {
       continue;
     }
     if (row.endTime && (!row.time || row.endTime <= row.time)) {
+      $("goalRows").rows[i].classList.add("goal-open");
       $("goalStatus").textContent = tr("结束时间必须晚于开始时间");
       $("goalRows").rows[i].querySelector(".goal-end").focus();
       return;
