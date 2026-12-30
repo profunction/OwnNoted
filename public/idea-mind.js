@@ -30,7 +30,19 @@ async function openMindMap(place, tree, save) {
   mind.bus.addListener("operation", () => { clearTimeout(timer); timer = setTimeout(now, 400); });
   const chosen = () => mind.currentNode || box.querySelector(".me-root .me-tpc"), top = node => !node.nodeObj.parent;
   // The first letter replaces the words that a new idea starts with.
-  const write = () => { const input = box.querySelector("#input-box"); if (input) { input.focus(); getSelection().selectAllChildren(input); } };
+  const write = () => {
+    const input = box.querySelector("#input-box");
+    if (!input) return;
+    const first = input.textContent, all = () => getSelection().selectAllChildren(input);
+    input.focus();
+    all();
+    // While the map moves, the library takes the selection away for a moment, and typing right then would keep the old words.
+    // So the first letter selects them again, unless the person has put the cursor somewhere.
+    let placed = false;
+    input.addEventListener("pointerdown", () => { placed = true; });
+    input.addEventListener("keydown", event => { if (/^(Arrow|Home|End)/.test(event.key)) placed = true; });
+    input.addEventListener("beforeinput", () => { if (!placed && input.textContent === first && getSelection().toString() !== first) all(); });
+  };
   const tool = (label, work) => { const press = button(label, async () => { await work(chosen()); write(); }); press.type = "button"; tools.append(press); return press; };
   tool("＋ 下一个", node => mind.addChild(node));
   tool("＋ 旁边", node => top(node) ? mind.addChild(node) : mind.insertSibling("after", node));

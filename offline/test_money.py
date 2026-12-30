@@ -112,10 +112,17 @@ with sync_playwright() as playwright:
     fields = page.locator(".fill-row[open] textarea")
     fields.nth(1).fill("1000"); fields.nth(2).fill("940")
     expect(fields.nth(3)).to_have_value("60")
+    # Saving comes first, then the new table. What is typed in between must not go into the old one and get lost.
+    page.evaluate("""{ const settle = settleNotebook; settleNotebook = async () => {
+      const done = await settle();
+      await new Promise(resolve => { libraryDialog.addEventListener('input', () => resolve(), { once: true }); setTimeout(resolve, 600); });
+      return done;
+    }; }""")
     page.get_by_role("button", name="＋ 加一行").tap()
     page.locator(".fill-row[open] textarea").first.fill("宠物")
     page.evaluate("libraryDialog.close()")
     expect(page.locator("#paperContent table")).to_contain_text("宠物")
+    expect(page.locator("#paperContent table")).to_contain_text("房贷")
     page.wait_for_function("() => state.items.find(item => item.id === notebookSelection).body.includes('1000 · 940 · 60')")
     page.evaluate("document.documentElement.classList.add('dark-theme'); openExpenses()"); shot("money-dark")
     assert not errors, errors

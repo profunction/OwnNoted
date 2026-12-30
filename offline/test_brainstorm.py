@@ -149,11 +149,20 @@ with sync_playwright() as p:
     for depth in range(12):
         page.get_by_role("button", name="＋ 下一个", exact=True).click()
         page.wait_for_function("() => document.activeElement?.id === 'input-box' && getSelection().toString() === '新的点子'")
+        # While the map moves, its library takes the selection away for a moment. A letter typed right then still replaces the words.
+        if depth % 2: page.evaluate("getSelection().removeAllRanges()")
         page.keyboard.type(f"第 {depth} 层" if depth else words)
         page.keyboard.press("Enter")
     page.wait_for_function("() => { let node = state.items[0].mindMap, deep = 0; const walk = (entry, at) => { deep = Math.max(deep, at); entry.c.forEach(next => walk(next, at + 1)); }; if (!node) return false; walk(node, 0); return JSON.stringify(node).includes('第 11 层'); }")
     assert page.evaluate("JSON.stringify(state.items[0].mindMap).includes('新的点子')") is False, page.evaluate("JSON.stringify(state.items[0].mindMap).slice(-400)")
     assert page.evaluate("[typeof boom, document.querySelectorAll('.mind-box img').length]") == ["undefined", 0]
+    # A cursor that the person puts at the end stays there.
+    page.get_by_role("button", name="改字", exact=True).click()
+    page.wait_for_function("() => document.activeElement?.id === 'input-box'")
+    page.keyboard.press("End")
+    page.keyboard.type("完")
+    page.keyboard.press("Enter")
+    page.wait_for_function("() => JSON.stringify(state.items[0].mindMap).includes('第 11 层完')")
     if SHOTS:
         page.wait_for_timeout(500)
         page.screenshot(path=SHOTS + "/mind1.png")

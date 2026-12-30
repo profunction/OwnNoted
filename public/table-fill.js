@@ -18,8 +18,12 @@ function fillDifference(head, row) {
   return at;
 }
 async function openTableFill(opened = "0:1") {
-  const id = notebookSelection;
-  if (!await settleNotebook()) return;
+  const id = notebookSelection, old = [...libraryDialog.querySelectorAll(".fill-row textarea, .fill-row button")];
+  // The table that is about to be replaced takes no more words, because they would be lost.
+  for (const field of old) field.disabled = true;
+  const settled = await settleNotebook();
+  for (const field of old) field.disabled = false;
+  if (!settled) return;
   const item = notebookItem(id);
   if (!item?.richBlocks) return;
   const blocks = structuredClone(item.richBlocks), parts = [];
