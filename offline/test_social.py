@@ -131,7 +131,9 @@ with sync_playwright() as playwright:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("dialog", lambda dialog: dialog.accept())
 
-    def bridge(what, *values):
+    # One list, because older versions of Playwright hand over only the first value.
+    def bridge(call):
+        what, *values = call
         answer = desk(what, *([str(video)] if what == "upload" else values))
         if isinstance(answer, str) and answer.startswith("refused"): raise RuntimeError(answer)
         return answer
@@ -142,7 +144,7 @@ with sync_playwright() as playwright:
         page.wait_for_function("() => typeof state === 'object' && state")
         page.evaluate("document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close())")
         if bridged:
-            page.evaluate("window.ownNotedSocial = { address: () => desk('address'), connect: (address, key) => desk('connect', address, key), forget: () => desk('forget'), call: (method, path, body) => desk('call', method, path, body || ''), upload: () => desk('upload') }")
+            page.evaluate("window.ownNotedSocial = { address: () => desk(['address']), connect: (address, key) => desk(['connect', address, key]), forget: () => desk(['forget']), call: (method, path, body) => desk(['call', method, path, body || '']), upload: () => desk(['upload']) }")
         page.evaluate("openCreator('social')")
     creator, form = page.locator("#creatorPage"), page.locator("#libraryDialog .money-form")
     press = lambda where, name: where.get_by_role("button", name=name, exact=True).tap()
