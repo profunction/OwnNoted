@@ -44,6 +44,7 @@ with sync_playwright() as p:
     }""")
     assert wrong == [], wrong
 
+    page.locator('nav [data-view="10"]').click()
     page.locator(".home-features").get_by_role("button", name="想点子", exact=True).click()
     page.get_by_role("button", name="做年饼", exact=True).click()
     page.get_by_role("button", name="出模板", exact=True).click()

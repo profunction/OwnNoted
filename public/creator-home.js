@@ -86,6 +86,8 @@ function creatorHomePage() {
     page.append(card);
   }
 
+  page.append(socialHomeCard());
+
   const talk = creatorCard("AI 讨论", "", null), faces = element("div", "", "council-faces");
   for (const role of councilRoles) faces.append(element("span", councilName(role)));
   talk.append(element("p", tr("几位 AI 帮你看商品、想拍法、算账和挑毛病，最后给下一步。"), "money-hint"), faces, button("开始讨论", () => {

@@ -55,6 +55,7 @@ with sync_playwright() as p:
     assert "过敏原" not in page.evaluate("JSON.stringify(ideaNote('我要卖裙子').blocks)")
 
     # By hand, from the menu.
+    page.locator('nav [data-view="10"]').click()
     page.locator(".home-features").get_by_role("button", name="想点子", exact=True).click()
     page.get_by_role("button", name="我要卖年饼", exact=True).click()
     page.get_by_role("button", name="请离线 AI 多想几个").click()

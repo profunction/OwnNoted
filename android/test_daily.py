@@ -148,6 +148,12 @@ for _ in range(6):
 wait("window.sent === false", 20)
 print("Video picker OK")
 
+# Posting to social media: nothing is connected, nothing but Postiz can be asked, and the phone answers each time.
+js("window.social = null; ownNotedSocial.address().then(async address => { const told = [address]; for (const ask of [() => ownNotedSocial.call('GET', '/user'), () => ownNotedSocial.connect('http://example.com/public/v1', 'none')]) told.push(await ask().then(() => 'open', () => 'refused')); social = told; }); 1")
+wait("window.social !== null", 20)
+assert js("social") == ["", "refused", "refused"], js("social")
+print("Social media OK")
+
 # The map: the phone's own position after permission was given, and the streets of the real map.
 adb("shell", "pm", "grant", APP, "android.permission.ACCESS_FINE_LOCATION")
 adb("shell", "pm", "grant", APP, "android.permission.ACCESS_COARSE_LOCATION")

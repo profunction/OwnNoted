@@ -27,7 +27,11 @@ with sync_playwright() as playwright:
     page.goto(Path("dist/OwnNoted.html").resolve().as_uri())
     page.wait_for_function("() => typeof state === 'object' && state")
 
-    # The app opens on the home page with four features and the way to all of them.
+    # The app opens on the month. The home page has four features and the way to all of them.
+    assert page.evaluate("[view, layout, phoneBack()]") == [0, "month", False]
+    page.evaluate("layout = 'day'; render()")
+    assert page.evaluate("[phoneBack(), view, layout, phoneBack()]") == [True, 0, "month", False]
+    page.locator('nav [data-view="10"]').tap()
     features = page.locator(".home-features")
     expect(features.locator(".phone-menu-grid button")).to_have_count(4)
     assert page.evaluate("view") == 10
@@ -37,7 +41,8 @@ with sync_playwright() as playwright:
         features.get_by_role("button", name="全部功能").tap()
         page.locator("#phoneMenu").get_by_role("button", name=name, exact=True).tap()
         assert page.evaluate("view") == seen, name
-        assert page.evaluate("[phoneBack(), view]") == [True, 10]
+        assert page.evaluate("[phoneBack(), view]") == [True, 0]
+        page.locator('nav [data-view="10"]').tap()
     page.set_viewport_size({"width": 840, "height": 412})
     expect(features).to_have_count(0)
     page.set_viewport_size({"width": 412, "height": 840})
@@ -54,14 +59,14 @@ with sync_playwright() as playwright:
     assert add["y"] + add["height"] < page.locator("header nav").bounding_box()["y"]
     page.locator("#phoneMenuButton").tap()
     menu = page.locator("#phoneMenu")
-    expect(menu.get_by_role("button")).to_have_count(23)
+    expect(menu.get_by_role("button")).to_have_count(24)
     menu.get_by_role("button", name="项目", exact=True).tap()
     assert page.evaluate("view === 6 && !phoneMenu.open")
     # The page of a feature has its own name and one way back, and nothing of the other features.
     expect(page.locator(".feature-top b")).to_have_text("项目")
     expect(page.locator("#phoneMenuButton")).to_be_hidden()
     page.evaluate("phoneMenu.open || openPhoneMenu()")
-    assert page.evaluate("[phoneBack(), phoneMenu.open, phoneBack(), view, phoneBack()]") == [True, False, True, 10, False]
+    assert page.evaluate("[phoneBack(), phoneMenu.open, phoneBack(), view, phoneBack()]") == [True, False, True, 0, False]
 
     page.evaluate("openShelfBook(bookshelfBooks.find(book => book.lang === 'en'))")
     page.select_option("#bookView", "both")

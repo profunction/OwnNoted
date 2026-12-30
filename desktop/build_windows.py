@@ -90,7 +90,7 @@ def main():
     (bundle / "resources" / "default_app.asar").unlink()
     app = bundle / "resources" / "app"
     app.mkdir()
-    for file in ("main.cjs", "storage.cjs", "voice.cjs", "speech.cjs", "package.json", "package-lock.json"):
+    for file in ("main.cjs", "storage.cjs", "voice.cjs", "speech.cjs", "social.cjs", "package.json", "package-lock.json"):
         shutil.copy2(DESKTOP / file, app)
     shutil.copytree(ROOT / "public", app / "public")
     shutil.copytree(DESKTOP / "notices", app / "notices")

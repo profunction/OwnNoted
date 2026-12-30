@@ -145,7 +145,7 @@ if __name__ == "__main__":
     back()
     wait("!phoneMenu.open", 10)
     back()
-    wait("view === 10", 10)
+    wait("view === 0 && layout === 'month'", 10)
     print("Layout and Back button OK")
 
     # Notes survive closing the app.

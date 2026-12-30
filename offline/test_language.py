@@ -34,6 +34,7 @@ with sync_playwright() as playwright:
     fresh = browser.new_context(viewport={"width": 412, "height": 840}, locale="ms-MY").new_page()
     fresh.goto((Path(__file__).parents[1] / "dist/OwnNoted.html").as_uri())
     fresh.wait_for_function(ready)
+    fresh.locator('nav [data-view="10"]').click()
     choices = fresh.locator(".home-languages")
     expect(choices.locator("[aria-pressed=true]")).to_have_text("English")
     for name, language, word in (("Melayu", "ms", "Kalendar"), ("中文", "zh-CN", "时间表"), ("English", "en", "Calendar")):

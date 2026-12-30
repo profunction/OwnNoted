@@ -1136,3 +1136,20 @@ button.bookshelf-cover.has-art strong { margin: 4px 0 auto !important; text-shad
 #jarvisClose { flex: none; white-space: nowrap; }
 #jarvisSpeed, #jarvisLanguage { min-width: 0; }
 @media (max-width: 480px) { #jarvisSpeed, #jarvisLanguage { padding-inline: 10px 4px; } }
+
+/* Posting to social media. */
+.social-steps { display: grid; gap: 6px; margin: 0; padding-left: 22px; }
+.social-connect details { font-size: 15px; } .social-connect summary { min-height: 32px; cursor: pointer; }
+.social-post { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+.social-post > span:first-child { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.social-post b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .social-post small { color: var(--muted); font-size: 13px; }
+.social-post em { flex: none; font-size: 13px; font-style: normal; color: var(--muted); }
+.social-post em[data-state=ERROR], .social-fault { color: #b42318; } .social-post em[data-state=PUBLISHED] { color: #177245; }
+.social-side { flex: none; display: grid; justify-items: end; gap: 4px; }
+.social-side button { min-height: 40px; }
+.social-channels { display: grid; gap: 2px; margin: 0; padding: 8px 14px; border: 1px solid var(--border); border-radius: 12px; }
+.social-channels label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.social-channels input { width: 20px; height: 20px; flex: none; } .social-channels small { margin-left: auto; color: var(--muted); font-size: 13px; }
+.money-form .social-pick { min-height: 50px; border: 1px dashed var(--border); border-radius: 12px; }
+.money-form [role=status] { white-space: pre-line; }
+.social-side .map-link, .shorts-card .feature-links .map-link { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; text-decoration: none; color: inherit; }

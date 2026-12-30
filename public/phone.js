@@ -33,7 +33,7 @@ const phoneMenuGroups = [
   ]],
   ["工作", [
     ["项目", "folder", phonePage(6)], ["会议", "users", () => openWorkspaceMode("meetings")],
-    ["短视频", "video", () => openCreator()], ["数据库", "database", () => openWorkspaceMode("databases")], ["AI 助手", "message-square", () => openJarvis()],
+    ["短视频", "video", () => openCreator()], ["社交平台", "globe", () => openCreator("social")], ["数据库", "database", () => openWorkspaceMode("databases")], ["AI 助手", "message-square", () => openJarvis()],
   ]],
   ["学习", [
     ["书架", "book-open", phonePage(11)], ["课程复习", "graduation-cap", phonePage(8)],
@@ -114,7 +114,10 @@ function phoneBack() {
   if (view === 12 && (moneyTab !== "list" || moneySearching)) { moneySearching = false; moneyWords = moneyOnly = moneyFrom = ""; openMoneyTab("list"); return true; }
   if (view === 13 && creatorTab !== "home") { openCreator(); return true; }
   if (view === 14 && mapChosen) { mapChosen = ""; drawMapPlaces(); return true; }
-  if (view === 10 && workspaceMode === "home" && !featureAlone) return false;
-  openWorkspaceMode("home");
+  // Back goes to the month or the home page, whichever the app opens with, and from there it leaves the app.
+  if (view === 0 && layout !== "month") { layout = "month"; render(); return true; }
+  const month = getStartupPage() === 0;
+  if (month ? view === 0 : view === 10 && workspaceMode === "home" && !featureAlone) return false;
+  if (month) show(0); else openWorkspaceMode("home");
   return true;
 }

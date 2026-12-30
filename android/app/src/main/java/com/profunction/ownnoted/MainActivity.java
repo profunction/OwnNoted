@@ -80,8 +80,8 @@ public class MainActivity extends Activity {
     private Lock lock;
     private View cover;
     private boolean locked, waitForTap, reviewWanted;
-    private Consumer<Boolean> folderResult, videoResult;
-    private String videoWords = "";
+    private Consumer<Boolean> folderResult;
+    private Consumer<Uri> videoResult;
     private Intent shared;
     /** The answer of a sign-in in the browser. */
     private String signedIn;
@@ -526,22 +526,26 @@ public class MainActivity extends Activity {
     }
 
     void shareVideo(String words, Consumer<Boolean> result) {
-        if (videoResult != null) videoResult.accept(false);
+        chooseVideo(video -> result.accept(video != null && sendVideo(video, words)));
+    }
+
+    /** The answer is null if no video was chosen. */
+    void chooseVideo(Consumer<Uri> result) {
+        if (videoResult != null) videoResult.accept(null);
         videoResult = result;
-        videoWords = words;
         try {
             startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("video/*"), VIDEO);
         } catch (ActivityNotFoundException none) {
             videoResult = null;
-            result.accept(false);
+            result.accept(null);
             say("No file app found / 找不到文件应用");
         }
     }
 
-    private boolean sendVideo(Uri video) {
+    private boolean sendVideo(Uri video, String words) {
         String type = getContentResolver().getType(video);
         Intent send = new Intent(Intent.ACTION_SEND).setType(type == null ? "video/*" : type)
-                .putExtra(Intent.EXTRA_STREAM, video).putExtra(Intent.EXTRA_TEXT, videoWords)
+                .putExtra(Intent.EXTRA_STREAM, video).putExtra(Intent.EXTRA_TEXT, words)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         send.setClipData(ClipData.newRawUri("", video));
         try {
@@ -606,10 +610,9 @@ public class MainActivity extends Activity {
             if (waiting != null) waiting.accept(kept);
         }
         if (request == VIDEO) {
-            boolean sent = result == RESULT_OK && data != null && data.getData() != null && sendVideo(data.getData());
-            Consumer<Boolean> waiting = videoResult;
+            Consumer<Uri> waiting = videoResult;
             videoResult = null;
-            if (waiting != null) waiting.accept(sent);
+            if (waiting != null) waiting.accept(result == RESULT_OK && data != null ? data.getData() : null);
         }
         if (request == PHOTO && chosenFiles != null) {
             boolean taken = result == RESULT_OK && photoFile().length() > 0;

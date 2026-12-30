@@ -16,8 +16,8 @@ function getStartupPage() {
     if (choice === 8) return 11;
     if (startupPages.has(choice)) return choice;
   } catch {}
-  // On a phone the home page shows every feature.
-  return matchMedia("(max-width: 680px)").matches ? 10 : 0;
+  // The month comes first unless another page was chosen in the settings.
+  return 0;
 }
 let state,
   view = getStartupPage(),

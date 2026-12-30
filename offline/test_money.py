@@ -90,7 +90,7 @@ with sync_playwright() as playwright:
     page.evaluate("changeHomeCurrency('MYR')"); page.wait_for_function("() => state.currencyCode === 'MYR'")
     assert page.evaluate("state.expenses.find(entry => entry.title === '晚餐').amount") == 40
     money("统计").tap(); expect(page.locator(".money-share").first).to_be_visible()
-    assert page.evaluate("[phoneBack(), moneyTab, phoneBack(), view]") == [True, "list", True, 10]
+    assert page.evaluate("[phoneBack(), moneyTab, phoneBack(), view]") == [True, "list", True, 0]
 
     # A sideways finger leaves the note where it is, and the table fits the screen.
     page.evaluate("openWorkspaceMode('resources', 'templates')")

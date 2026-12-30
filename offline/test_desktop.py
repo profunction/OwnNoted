@@ -40,6 +40,9 @@ with sync_playwright() as p:
     expect(sticky.locator("#floatingNote input")).to_have_value("Pinned", timeout=30000)
     sticky.locator("#floatingNote textarea").fill("Desktop sticky edits")
     expect(page.locator("#notebookStickyText")).to_have_value("Desktop sticky edits", timeout=10000)
+    # Nothing is connected to social media yet, and the page cannot ask for anything but Postiz.
+    assert page.evaluate("ownNotedSocial.address()") == ""
+    assert page.evaluate("ownNotedSocial.call('GET', '/user').then(() => 'open', () => 'refused')") == "refused"
     voice_sample = os.getenv("OWNNOTED_TEST_AUDIO")
     if voice_sample:
         expect(page.locator("#globalFind kbd")).to_have_text("Ctrl+K" if windows else "⌘K")
