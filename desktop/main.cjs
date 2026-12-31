@@ -10,7 +10,6 @@ const {
   session,
   systemPreferences,
   net,
-  safeStorage,
 } = require("electron");
 const path = require("node:path");
 const { createServer } = require("node:http");
@@ -19,7 +18,6 @@ const { DatabaseSync } = require("node:sqlite");
 const createStorage = require("./storage.cjs");
 const transcribe = require("./voice.cjs");
 const speak = require("./speech.cjs");
-const createSocial = require("./social.cjs");
 const { learningRepository, learningExternalLinks } = require("./public/learning-projects.js");
 const bookshelfExternalLinks = require("./public/bookshelf-resources.js");
 protocol.registerSchemesAsPrivileged([
@@ -33,7 +31,7 @@ protocol.registerSchemesAsPrivileged([
     },
   },
 ]);
-let db, window, storage, social;
+let db, window, storage;
 const floats = new Map();
 const origin = "ownnoted://local/";
 const adviceSites = {
@@ -228,28 +226,6 @@ async function route(req) {
       return json({ ready: false, code: "service_unavailable", model: ollamaModel });
     }
   }
-  if (p === "/api/social" && req.method === "POST") {
-    const { ask, address = "", key = "", method = "", path: where = "", body = "" } = await req.json();
-    social ||= createSocial({
-      file: path.join(app.getPath("userData"), "social.key"),
-      seal: text => safeStorage.isEncryptionAvailable() ? safeStorage.encryptString(text) : null,
-      unseal: sealed => safeStorage.decryptString(sealed),
-    });
-    try {
-      if (ask === "address") return json({ address: social.address() });
-      if (ask === "forget") { social.forget(); return json({}); }
-      if (ask === "connect") return json(await social.connect(String(address), String(key)));
-      if (ask === "call") return json(await social.call(method, where, body));
-      if (ask === "upload") {
-        const pick = await dialog.showOpenDialog(window, { properties: ["openFile"], filters: [{ name: "Video", extensions: ["mp4", "mov", "webm", "mkv"] }] });
-        return json(pick.canceled || !pick.filePaths.length ? { canceled: true } : await social.upload(pick.filePaths[0]));
-      }
-    } catch (error) {
-      // The message could hold the address, so only the kind of fault is told.
-      return json({ fault: error.name }, 502);
-    }
-    return json({}, 400);
-  }
   if (p === "/api/speak" && req.method === "POST") {
     const { text, language, rate } = await req.json();
     if (typeof text !== "string" || !text.trim() || text.length > 1000 || !["zh", "en"].includes(language) ||
@@ -319,7 +295,7 @@ function createWindow(options) {
     },
   });
   browser.webContents.setWindowOpenHandler(({ url }) => {
-    const external = url === ollamaDownload || url === "https://github.com/profunction/OwnNoted/blob/ownnoted-057/PRIVACY.md" || url === "https://play.google.com/store/account/subscriptions?sku=plus_monthly&package=com.profunction.ownnoted" || /^https:\/\/www\.tiktok\.com\/(?:@[\w.]{2,24}|search\?q=[^\s"<>]{1,400})$/.test(url) || /^https:\/\/(?:platform\.postiz\.com|(?:[\w-]+\.)?(?:tiktok\.com|instagram\.com|facebook\.com|youtube\.com|threads\.(?:net|com)|linkedin\.com)|youtu\.be|x\.com|bsky\.app|t\.me)\/[^\s"<>]{0,400}$/.test(url) || (social?.address() && url === new URL(social.address()).origin + "/") || learningExternalLinks.has(url) || bookshelfExternalLinks.has(url) || /^https:\/\/(?:www\.google\.com\/maps\/dir\/\?api=1&destination=|waze\.com\/ul\?ll=)[^\s"<>]{1,300}$|^https:\/\/(?:openfreemap\.org\/?|www\.openmaptiles\.org\/?|www\.openstreetmap\.org\/copyright|maplibre\.org\/?)$/.test(url)
+    const external = url === ollamaDownload || url === "https://github.com/profunction/OwnNoted/blob/ownnoted-057/PRIVACY.md" || url === "https://play.google.com/store/account/subscriptions?sku=plus_monthly&package=com.profunction.ownnoted" || /^https:\/\/www\.tiktok\.com\/(?:@[\w.]{2,24}|search\?q=[^\s"<>]{1,400})$/.test(url) || /^https:\/\/(?:www\.tiktok\.com|www\.instagram\.com|www\.facebook\.com|studio\.youtube\.com)\/[^\s"<>]{0,400}$/.test(url) || learningExternalLinks.has(url) || bookshelfExternalLinks.has(url) || /^https:\/\/(?:www\.google\.com\/maps\/dir\/\?api=1&destination=|waze\.com\/ul\?ll=)[^\s"<>]{1,300}$|^https:\/\/(?:openfreemap\.org\/?|www\.openmaptiles\.org\/?|www\.openstreetmap\.org\/copyright|maplibre\.org\/?)$/.test(url)
       ? url : learningRepository(url)?.url;
     if (external) {
       shell.openExternal(external).catch(console.error);
@@ -335,6 +311,8 @@ function open(capture = false) {
   window.loadURL(origin + "index.html" + (capture ? "?capture" : ""));
 }
 app.whenReady().then(() => {
+  // Older versions could keep the key of a posting service here.
+  require("node:fs").rmSync(path.join(app.getPath("userData"), "social.key"), { force: true });
   if (process.platform === "win32") {
     app.setAppUserModelId("com.profunction.ownnoted");
     Menu.setApplicationMenu(null);

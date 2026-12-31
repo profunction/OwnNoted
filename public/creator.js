@@ -131,7 +131,7 @@ function creatorAccountPage() {
     card.append(...advice.map(text => element("p", text)), button("写脚本", () => openScriptWriter({ account })));
     list.append(card);
   }
-  return [element("p", tr("这里只记账号名字和目标，请不要写密码。要一次发到几个平台，请到「社交平台」连接。"), "money-hint"),
+  return [element("p", tr("这里只记账号名字和目标，请不要写密码。发视频请到「社交平台」。"), "money-hint"),
     creatorAccounts().length ? list : creatorEmpty("按 ＋ 加上你的 TikTok 账号。")];
 }
 
@@ -190,7 +190,7 @@ function openVideoForm(video) {
     views: creatorNumber(video?.views), likes: creatorNumber(video?.likes), orders: creatorNumber(video?.orders),
     commission: creatorNumber(video?.commission, { step: "0.01", inputMode: "decimal" }),
   };
-  const { form, actions } = creatorForm(video ? "改视频" : "加视频", "videos", video, fields, [["AI 写脚本", made => openScriptWriter({ video: made })], ["生成视频", openVideoMaker], ["发布到平台", openSocialPost], ["去 TikTok 发布", publishVideo], ["让 AI 讨论", made => openCouncil(copyForLanguage(`这条短视频「${made.name}」怎样拍会更好？`, `How can the short video "${made.name}" be better?`, `Bagaimana video "${made.name}" boleh jadi lebih baik?`), [made.caption, productOf(made.product)].filter(Boolean).join(" · "))]]);
+  const { form, actions } = creatorForm(video ? "改视频" : "加视频", "videos", video, fields, [["AI 写脚本", made => openScriptWriter({ video: made })], ["生成视频", openVideoMaker], ["发布到平台", openFreePost], ["去 TikTok 发布", publishVideo], ["让 AI 讨论", made => openCouncil(copyForLanguage(`这条短视频「${made.name}」怎样拍会更好？`, `How can the short video "${made.name}" be better?`, `Bagaimana video "${made.name}" boleh jadi lebih baik?`), [made.caption, productOf(made.product)].filter(Boolean).join(" · "))]]);
   const labels = { name: "标题", caption: "文案", script: "镜头", state: "进度", account: "账号", product: "商品", date: "哪天发", views: "播放", likes: "点赞", orders: "订单", commission: "佣金" }, rows = {};
   for (const [name, control] of Object.entries(fields)) form.append(rows[name] = moneyField(labels[name], control));
   form.append(actions);

@@ -43,7 +43,6 @@ class PhoneBridge {
     private final Backups backups;
     private final Shop shop;
     private final Speaker speaker;
-    private final Social social;
 
     PhoneBridge(MainActivity app, WebView page) {
         this.app = app;
@@ -54,7 +53,8 @@ class PhoneBridge {
         backups = new Backups(app);
         shop = new Shop(app);
         speaker = new Speaker(app);
-        social = new Social(app);
+        // Older versions could keep the key of a posting service here.
+        app.deleteSharedPreferences("social");
         speech = new TextToSpeech(app, status -> {
             speechReady = status == TextToSpeech.SUCCESS;
             if (speechReady) run("window.ownNotedVoicesChanged && ownNotedVoicesChanged()");
@@ -344,27 +344,6 @@ class PhoneBridge {
         onScreen(() -> app.shareVideo(words, sent -> reply(id, true, String.valueOf(sent))));
     }
 
-    @JavascriptInterface
-    public String socialAddress() { return social.address(); }
-
-    @JavascriptInterface
-    public void socialConnect(String id, String address, String key) { social.connect(address, key, answer(id)); }
-
-    @JavascriptInterface
-    public void socialForget() { social.forget(); }
-
-    @JavascriptInterface
-    public void socialCall(String id, String method, String path, String body) { social.call(method, path, body, answer(id)); }
-
-    /** The person picks the video. An empty answer means that none was picked. */
-    @JavascriptInterface
-    public void socialVideo(String id) {
-        onScreen(() -> app.chooseVideo(video -> {
-            if (video == null) reply(id, true, "");
-            else social.upload(video, percent -> run("ownNotedSent(" + percent + ")"), answer(id));
-        }));
-    }
-
     /** Android's own print screen, which also saves a PDF. The page prepares what goes on the paper. */
     private Listener.Result answer(String id) {
         return new Listener.Result() {
@@ -459,7 +438,6 @@ class PhoneBridge {
         shop.close();
         model.close();
         speaker.close();
-        social.close();
         // A stuck speech engine must not freeze the screen.
         new Thread(speech::shutdown).start();
         for (Translator translator : translators.values()) translator.close();

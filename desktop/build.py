@@ -61,7 +61,7 @@ res = contents / "Resources"
 (res / "default_app.asar").unlink()
 data = res / "app"
 data.mkdir()
-for name in ["main.cjs", "storage.cjs", "voice.cjs", "speech.cjs", "social.cjs", "package.json", "package-lock.json"]:
+for name in ["main.cjs", "storage.cjs", "voice.cjs", "speech.cjs", "package.json", "package-lock.json"]:
     shutil.copy(root / "desktop" / name, data / name)
 shutil.copytree(root / "desktop/notices", data / "notices")
 for name in ["LICENSE", "LICENSES.chromium.html"]:

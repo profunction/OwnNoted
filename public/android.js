@@ -105,17 +105,6 @@ if (window.OwnNotedAndroid) {
   };
   window.ownNotedPrint = title => ask("print", title);
   window.ownNotedShareVideo = words => ask("shareVideo", words).then(value => value === "true");
-  // Posting to social media: the phone keeps the key and gives the page only the answers.
-  let onSent = () => {};
-  window.ownNotedSent = percent => onSent(percent);
-  const socialAnswer = text => text ? { status: Number(text.split("\n", 1)[0]), body: text.slice(text.indexOf("\n") + 1) } : null;
-  if (phone.socialAddress) window.ownNotedSocial = {
-    address: async () => phone.socialAddress() || "",
-    connect: (address, key) => ask("socialConnect", address, key).then(socialAnswer),
-    forget: async () => phone.socialForget(),
-    call: (method, path, body = "") => ask("socialCall", method, path, body).then(socialAnswer),
-    upload(sent) { onSent = sent; return ask("socialVideo").then(socialAnswer); },
-  };
   window.ownNotedVoiceSettings = () => phone.voiceSettings();
   window.ownNotedPinWidget = () => phone.pinWidget() === true;
   const parsed = answer => answer.then(JSON.parse);
