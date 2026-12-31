@@ -93,14 +93,15 @@ else:
 print("Sharing OK")
 
 # Today's entries on the Home Screen.
-js("""change(data => { data.items.unshift({ id: 'widget', kind: 2, title: 'Widget-check', body: '', date: iso(), time: '23:30', duration: 20, created: 1, done: '', photos: [], project: '' }); })""")
+# The widget leaves out what is over, so this one lasts all day, and there is one for tomorrow in case midnight passes meanwhile.
+js("""change(data => { for (const date of [iso(), addDays(iso(), 1)]) data.items.unshift({ id: 'widget' + date, kind: 2, title: 'Widget-check', body: '', date, time: '00:00', duration: 1439, created: 1, done: '', photos: [], project: '' }); })""")
 if js("ownNotedPinWidget()"):
     tap("add to home screen|add automatically|add")
     time.sleep(2)
     adb("shell", "input", "keyevent", "3")
     until(lambda: "Widget-check" in screen(), "The widget does not show the entry")
     shot("widget")
-    js("change(data => { data.items = data.items.filter(item => item.id !== 'widget'); })")
+    js("change(data => { data.items = data.items.filter(item => item.title !== 'Widget-check'); })")
     until(lambda: "Widget-check" not in screen(), "The widget still shows a removed entry")
     print("Widget OK")
 else:
