@@ -1140,5 +1140,15 @@ button.bookshelf-cover.has-art strong { margin: 4px 0 auto !important; text-shad
 /* Posting to social media. */
 .social-post { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
 .money-form [role=status] { white-space: pre-line; }
-.social-post .map-link { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; text-decoration: none; color: inherit; }
+.social-post .map-link, .shorts-card .feature-links .map-link { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; text-decoration: none; color: inherit; }
 .social-post .free-done { flex: 1; display: flex; align-items: center; gap: 10px; min-height: 44px; } .free-done input { width: 20px; height: 20px; }
+.social-post > span:first-child { flex: 1; min-width: 0; display: grid; gap: 2px; } .social-post small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.social-post input[type=number] { width: 96px; min-width: 0; } .social-own { margin-top: -6px; font-size: 14px; } .social-own summary { min-height: 32px; cursor: pointer; color: var(--muted); }
+.social-own textarea { width: 100%; box-sizing: border-box; } .social-own .is-over { color: #b42318; }
+.post-week-turn { display: flex; align-items: center; gap: 4px; font-size: 14px; } .post-week-turn button { min-width: 40px; min-height: 40px; font-size: 20px; }
+.post-day { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; min-height: 48px; padding: 4px 0; border-top: 1px solid var(--border); }
+.post-day > span { display: grid; } .post-day small { color: var(--muted); font-size: 12px; } .post-day.is-today b { color: var(--accent, #4a5fd5); }
+.post-day > div { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; } #creatorPage .post-day > div button, #creatorPage .post-times button, #creatorPage .social-post button { max-width: 100%; min-height: 40px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; text-align: start; overflow-wrap: anywhere; }
+#creatorPage .post-day .is-late { color: #b42318; }
+.post-times { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; font-size: 14px; } .post-times span { flex-basis: 100%; color: var(--muted); } .post-times input { width: 130px; } .post-times button { min-height: 40px; }
+.post-best { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 6px 0; font-size: 14px; } .post-best .post-share { grid-column: 1 / -1; height: 6px; border-radius: 3px; width: calc(var(--share) * 100%); background: var(--accent, #4a5fd5); }
