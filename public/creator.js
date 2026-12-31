@@ -222,8 +222,8 @@ function openProductForm(product) {
   form.append(actions);
 }
 function openVideoAccount(account) {
-  const fields = { name: creatorField(account?.name, { required: true, maxLength: 60, placeholder: "@" }), topic: creatorField(account?.topic, { placeholder: tr("例如：上班族省钱") }), viewers: creatorField(account?.viewers, { placeholder: tr("例如：25 到 35 岁的上班族") }),
+  const fields = { place: creatorSelect(Object.entries(accountPlaces).map(([id, [name]]) => [id, name]), account?.place || "tiktok"), name: creatorField(account?.name, { required: true, maxLength: 60, placeholder: "@" }), topic: creatorField(account?.topic, { placeholder: tr("例如：上班族省钱") }), viewers: creatorField(account?.viewers, { placeholder: tr("例如：25 到 35 岁的上班族") }),
     goal: creatorSelect(accountGoals.map(([id, name]) => [id, tr(name)]), account?.goal, "未选"), weekly: creatorNumber(account?.weekly, { max: "70" }), note: creatorField(account?.note) };
   const { form, actions } = creatorForm(account ? "改账号" : "加账号", "videoAccounts", account, fields);
-  form.append(moneyField("名称", fields.name), moneyField("拍什么内容", fields.topic), moneyField("给谁看", fields.viewers), moneyField("目标", fields.goal), moneyField("每星期几条", fields.weekly), moneyField("备注", fields.note), actions);
+  form.append(moneyField("平台", fields.place), moneyField("名称", fields.name), moneyField("拍什么内容", fields.topic), moneyField("给谁看", fields.viewers), moneyField("目标", fields.goal), moneyField("每星期几条", fields.weekly), moneyField("备注", fields.note), actions);
 }

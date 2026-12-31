@@ -226,7 +226,7 @@ function freePostCard() {
 }
 function creatorSocialPage() {
   const page = element("div", "", "shorts-home");
-  page.append(postWeekCard(), freePostCard(), postResultCard(), postWordsCard());
+  page.append(ownAccountCard(), postWeekCard(), freePostCard(), postResultCard(), postWordsCard());
   return [page];
 }
 function socialHomeCard() {

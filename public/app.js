@@ -301,22 +301,22 @@ function edit(x, kind, quick = false) {
   $("finishItem").onclick=async()=>{
    if(await change(s=>Object.assign(s.items.find(item=>item.id===x.id),{kind:3,done:iso()})))editor.close()
   }
-  const now = new Date();
-  let n =
-    day.value === iso()
-      ? Math.max(
-          540,
-          Math.ceil((now.getHours() * 60 + now.getMinutes()) / 5) * 5,
-        )
-      : 540;
-  while (n <= 1415 && clash(n, day.value, x?.id)) n += 5;
-  $("time").value = x?.time || (n <= 1415 ? hhmm(n) : "");
+  let time = freeTime(day.value, x?.id);
+  // Late at night nothing is left today, so a new appointment starts with tomorrow.
+  if (!x && kind === 2 && !time && day.value === iso()) time = freeTime($("date").value = addDays(iso(), 1));
+  $("time").value = x?.time || time;
   $("remove").hidden = !x;
   showRepeat(x);
   setEditorPlace(x?.place);
   fields();
   editor.showModal();
 }
+function freeTime(date, id) {
+  let n = date === iso() ? Math.max(540, Math.ceil(nowMinutes() / 5) * 5) : 540;
+  while (n <= 1415 && clash(n, date, id)) n += 5;
+  return n <= 1415 ? hhmm(n) : "";
+}
+$("date").addEventListener("change", () => { if ($("date").value && !$("time").value) $("time").value = freeTime($("date").value, editing?.x?.id); });
 function clash(n, date, id, duration=25) {
   return state.items.some(
     (x) => x.id !== id && x.date === date && x.time && mins(x.time)<n+duration && n<mins(x.time)+durationOf(x),

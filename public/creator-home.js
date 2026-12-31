@@ -86,7 +86,7 @@ function creatorHomePage() {
     page.append(card);
   }
 
-  page.append(socialHomeCard());
+  page.append(hotHomeCard(), socialHomeCard());
 
   const talk = creatorCard("AI 讨论", "", null), faces = element("div", "", "council-faces");
   for (const role of councilRoles) faces.append(element("span", councilName(role)));
@@ -104,7 +104,7 @@ function creatorHomePage() {
   }
   marketRegion ||= homeCurrency() === "SGD" ? "SG" : "MY";
   const hot = marketList().filter(entry => entry.region === marketRegion && marketKind(entry) === "product").sort((a, b) => marketMain(b) - marketMain(a)).slice(0, 3);
-  const card = creatorCard("市场热卖", hot.length ? "全部" : "", () => openCreator("market"));
+  const card = creatorCard("市场热卖", hot.length ? "全部" : "", () => { if (marketBoard === "live") marketBoard = "product"; openCreator("market"); });
   hot.forEach((entry, index) => {
     const row = creatorRow(String(index + 1), entry.name, [entry.price ? marketMoney(entry.price, entry.region) : "", entry.rate ? `${tr("佣金")} ${entry.rate}%` : ""].filter(Boolean).join(" · "), ...marketFigure(entry, "sold").map((text, place) => place ? tr(text) : text), () => openMarketEntry(entry));
     if (entry.log?.length > 1) row.querySelector(".money-amount").before(sparkLine(entry.log.slice(-14).map(([, value]) => value)));

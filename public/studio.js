@@ -94,7 +94,7 @@ function creatorTeardownPage() {
   head.append(element("h3", tr("找新商品")), button("贴上文案", openFinder, "shorts-more"));
   found.append(head, element("p", tr("贴上同一类小博主的多条文案，AI 列出刚冒出来的商品和大家的抱怨。先看趋势，再决定卖不卖。"), "money-hint"));
   for (const entry of findList()) found.append(creatorRow("🛍️", entry.name, entry.pain, "›", tr("看趋势"), () => openFind(entry)));
-  return [found, element("p", tr("看到拍得好的视频，把它的文案或介绍贴进来，拆出痛点和拍法，再写成你自己的脚本。"), "money-hint"), teardownList().length ? list : creatorEmpty("按 ＋ 拆解第一条视频。")];
+  return [autoTeardownCard(), found, element("p", tr("看到拍得好的视频，把它的文案或介绍贴进来，拆出痛点和拍法，再写成你自己的脚本。"), "money-hint"), teardownList().length ? list : creatorEmpty("按 ＋ 拆解第一条视频。")];
 }
 const area = (value, more = {}) => Object.assign(document.createElement("textarea"), { rows: 3, maxLength: 1000, value: value || "", ...more });
 function openTeardown(entry) {
@@ -108,12 +108,15 @@ function openTeardown(entry) {
   const { form, actions } = creatorForm(entry ? "拆解" : "拆解视频", "teardowns", entry, fields, [
     ["让 AI 拆解", made => askStudio("拆解", teardownPrompt(made.source), text => { const parts = readLabels(text, teardownParts); return Object.keys(parts).length > 1 && parts; }, parts => save(made, parts))],
     ["写成我的脚本", made => openScriptWriter({ teardown: made })]]);
-  form.append(moneyField("标题", fields.name), moneyField("链接", fields.link), moneyField("视频内容", fields.source));
+  const source = moneyField("视频内容", fields.source), taken = teardownParts.some(([key]) => entry?.[key]);
+  form.append(moneyField("标题", fields.name), moneyField("链接", fields.link), ...(taken ? [] : [source]));
   for (const [key, label] of teardownParts) {
     const row = moneyField(label, fields[key]);
     row.hidden = !teardownParts.some(([part]) => entry?.[part]);
     form.append(row);
   }
+  // What was found comes first, the long material after it.
+  if (taken) form.append(source);
   form.append(actions);
 }
 

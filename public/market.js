@@ -113,9 +113,10 @@ function marketTabs(entries, chosen, choose, name = "money-tabs") {
 }
 function creatorMarketPage() {
   marketRegion ||= homeCurrency() === "SGD" ? "SG" : "MY";
-  const board = marketBoards[marketBoard], all = marketList().filter(entry => entry.region === marketRegion && marketKind(entry) === marketBoard);
+  const live = marketBoard === "live", board = marketBoards[live ? "product" : marketBoard], all = marketList().filter(entry => entry.region === marketRegion && marketKind(entry) === marketBoard);
   const tabs = marketTabs(Object.entries(marketPlaces).map(([id, [label]]) => [id, label]), marketRegion, id => { marketRegion = id; marketCategory = ""; });
-  const boards = marketTabs(Object.entries(marketBoards).map(([id, entry]) => [id, entry.label]), marketBoard, id => { marketBoard = id; marketOrder = marketBoards[id].orders[0]; marketCategory = marketRange = ""; }, "money-codes market-boards");
+  const boards = marketTabs([["live", "自动爆款榜"], ...Object.entries(marketBoards).map(([id, entry]) => [id, entry.label])], marketBoard, id => { marketBoard = id; if (id !== "live") marketOrder = marketBoards[id].orders[0]; marketCategory = marketRange = ""; }, "money-codes market-boards");
+  if (live) return [tabs, boards, ...hotBoardPage()];
   const links = element("div", "", "market-links");
   for (const [label, address] of marketLinks[marketRegion]) links.append(marketLink(tr(label), address));
   const add = element("div", "", "feature-links");
