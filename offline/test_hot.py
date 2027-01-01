@@ -154,7 +154,7 @@ with sync_playwright() as playwright:
         shot(f"hot-{language}")
     assert not errors, errors
     browser.close()
-# Both the page and the desktop app may reach exactly these two services.
+# Both the page and the desktop app may reach these services.
 for file in ("dist/OwnNoted.html", "dist/android/index.html", "desktop/main.cjs"):
     assert "https://www.googleapis.com/youtube/v3/ https://generativelanguage.googleapis.com/v1beta/" in Path(file).read_text(), file
 print("Hot list and teardown OK")

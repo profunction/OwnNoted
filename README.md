@@ -22,6 +22,7 @@ bash start.sh
 - 「想点子」写「做年饼」，直接出一页教程：材料几克、一步一步、几度几分钟、怎样知道做对了、失败怎么救、建议和倒排的日期。花生饼、杏仁饼、牛油曲奇、黄梨挞和鸡蛋卷都有；其他事情可以请手机里的 AI 教。分量和温度对照过公开食谱：[花生饼](https://www.wokandskillet.com/chinese-peanut-cookies/)、[杏仁饼](https://www.nyonyacooking.com/recipes/almond-cookies~gECm6PRzY)、[牛油曲奇](https://whattocooktoday.com/jenny-bakery-butter-cookies.html)、[黄梨挞](https://whattocooktoday.com/open-faced-pineapple-tarts.html)、[鸡蛋卷](https://www.sbs.com.au/food/recipe/coconut-love-letters-kuih-kapit/pnokc8lym)。
 - 「社交平台」帮您自己发到 TikTok、Instagram、YouTube 和 Facebook：复制文案、到时间提醒、每个平台发好打勾。有一星期的发布表，可以定每天几点发，一按就把可以发的视频排进去；每个平台可以用不同文案，标签和常用回复存一次就能重用；填了播放数，会比较哪个平台和几点发最好。不用密钥，也不用付钱。
 - 「自动爆款榜」用 YouTube 官方免费接口找最近最多人看的短视频，可以按每天播放、总播放或「小号爆款」（播放是粉丝的几倍）排。「自动拆解」让 Gemini 看完整条视频，写出痛点、开头、结构、卖点和每个镜头；也可以选手机里的视频文件。两样都用您自己的 Google 免费钥匙，只留在本机。
+- 「我的账号」把 TikTok、Instagram、YouTube 和 Facebook 放在一起。YouTube、Instagram（专业账号）和 TikTok（自己的测试应用）可以自动读粉丝和播放；其他账号可以从截图读数字。
 - 打开应用先看到这个月的时间表，设置里可以换成别的页。首页先显示今天：安排、目标和要还的账单，可以直接打勾，也可以写一句交给助手。手机首页只放四个自选功能，其余在「全部功能」。
 - 在书里点或选任何字就会翻译。英文字给中文意思，中文字给拼音和英文意思，都不用网络；一句或一段由手机或电脑本机翻译，用不了时先列出每个词的意思。中文词的英文意思由 `offline/books/build_chinese.py` 从 ECDICT 反查得出，常用古文字另外写好。
 - 助手回答时，写好一句就读一句，不等整段写完。Android 和电脑版都用随应用附带的自然中文女声（[matcha-icefall-zh-en](https://modelscope.cn/models/dengcunqin/matcha_tts_zh_en_20251010)），可以选慢一点、正常或快一点。3:30 会读成「三点半」。Android 构建前先运行 `python3 android/get_voice.py` 下载这个声音；没有它就用手机自己的声音。
