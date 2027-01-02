@@ -167,8 +167,13 @@ def in_front(name):
 
 
 for number in range(32):
-    start()
-    wait("document.visibilityState === 'visible'", 20)
+    # The Back of the round before may still be on its way and win over this start. Then the person opens the app once more, and that must work.
+    for again in range(3):
+        start()
+        shown = [time.sleep(0.5) or js("document.visibilityState") for _ in range(8)]
+        if shown[-1] == "visible": break
+    else:
+        raise AssertionError(f"Opened three times and still not in front: {shown}")
     picker = number % 2
     js("document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close()); layout = 'month'; show(0); 1")
     if picker: js("ownNotedShareVideo('words').catch(() => 0); 1")
