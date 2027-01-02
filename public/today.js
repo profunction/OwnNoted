@@ -31,8 +31,8 @@ function chooseTiles() {
 function todayRows() {
   const date = iso(), now = nowMinutes();
   const events = state.items.filter(item => item.kind === 2 && item.date === date && item.time).sort((a, b) => a.time.localeCompare(b.time))
-    .map(item => ({ name: item.title, time: item.time, over: mins(item.time) + durationOf(item) <= now, open: () => showWorkspaceDay(date), tick: item.repeat ? null : { date, item } }));
-  const goals = openGoals(date).map(goal => ({ name: goal.title, time: goal.time || "", star: goal.star, open: () => { day.value = date; show(7); }, tick: { date, goal } }));
+    .map(item => ({ name: item.title, time: item.time, over: mins(item.time) + durationOf(item) <= now, open: () => showWorkspaceDay(date) }));
+  const goals = openGoals(date).map(goal => ({ name: goal.title, time: goal.time || "", star: goal.star, open: () => { day.value = date; show(7); } }));
   return [...events, ...goals.sort((a, b) => Number(b.star) - Number(a.star))];
 }
 function todayCard() {
@@ -42,13 +42,8 @@ function todayCard() {
   card.append(head);
   for (const row of rows.slice(0, 6)) {
     const line = element("div", "", row.over ? "today-row is-over" : "today-row"), name = button("", row.open, "today-name");
-    const tick = element("input");
-    tick.type = "checkbox";
-    tick.disabled = !row.tick;
-    tick.setAttribute("aria-label", `${tr("完成")} · ${row.name}`);
-    tick.onchange = async () => { tick.disabled = true; if (!await settleEntry(row.tick, "done")) { tick.disabled = tick.checked = false; } };
     name.append(element("b", (row.star ? "★ " : "") + row.name), ...(row.time ? [element("small", row.time)] : []));
-    line.append(...(row.tick ? [tick] : [element("span", "", "today-dot")]), name);
+    line.append(element("span", "", "today-dot"), name);
     card.append(line);
   }
   if (rows.length > 6) card.append(button(copyForLanguage(`还有 ${rows.length - 6} 件`, `${rows.length - 6} more`, `${rows.length - 6} lagi`), () => showWorkspaceDay(iso()), "today-more"));

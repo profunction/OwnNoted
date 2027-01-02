@@ -38,16 +38,18 @@ with sync_playwright() as playwright:
     texts = names.all_inner_texts()
     assert "晨会" in texts[0] and "开会" in texts[1] and texts[2:] == ["每天跑步", "★ 写报告", "买菜"], texts
     expect(home.locator(".is-over")).to_have_count(1)
-    expect(home.get_by_role("checkbox")).to_have_count(4)
+    # No boxes to tick: each line has a dot and opens its day.
+    expect(home.get_by_role("checkbox")).to_have_count(0)
+    expect(home.locator(".today-dot")).to_have_count(5)
     expect(page.locator(".workspace-agenda, .workspace-card", has_text="接下来的日程").last).to_contain_text("明天的事")
     if shots: page.screenshot(path=f"{shots}/today-full.png")
     expect(page.locator(".today-card", has_text="没做完")).to_have_count(0)
     line, card = home.locator(".today-row").first.bounding_box(), home.bounding_box()
     assert line["width"] > card["width"] - 40, (line, card)
-    home.get_by_label("完成 · 买菜").tap()
-    page.wait_for_function("() => readGoals(state, '2026-12-24').find(goal => goal.title === '买菜').done")
-    home.get_by_label("完成 · 晨会").tap()
-    page.wait_for_function("() => state.items.find(item => item.id === '晨会').kind === 3")
+    home.get_by_role("button", name="买菜").tap()
+    assert page.evaluate("view") == 7
+    # What is done on its own page leaves the list.
+    page.evaluate("""async () => { await settleEntry({ date: '2026-12-24', goal: readGoals(state, '2026-12-24').find(goal => goal.title === '买菜') }, 'done'); await settleEntry({ date: '2026-12-24', item: state.items.find(item => item.id === '晨会') }, 'done'); show(10); }""")
     expect(names).to_have_count(3)
 
     # The four features can be exchanged, and the choice stays.

@@ -319,8 +319,7 @@ body, dialog { --feature: #3f51c7; --feature-2: #1b2459; }
 .today-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .today-head h2 { margin: 0; font-size: 19px; }
 .today-head > span { color: var(--muted, #4e6190); font-size: 14px; }
-.today-row { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--border); }
-.today-row input { width: 22px; height: 22px; margin: 0; }
+.today-row { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--border); }
 .today-dot { width: 8px; height: 8px; margin-inline-start: 7px; border-radius: 50%; background: var(--accent, #435bb5); }
 :is(.today-list, .notes-list) .today-name { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 6px 0; border: 0; background: none; box-shadow: none; color: var(--ink); text-align: start; }
 .today-name b { min-width: 0; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
