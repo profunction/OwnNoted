@@ -58,7 +58,13 @@ def check(name):
 
 def start(*extra):
     # Without -W: that option waits forever when the screen is left again at once.
-    adb("shell", "am", "start", "-n", f"{APP}/.MainActivity", *extra)
+    command = ["adb", "shell", "am", "start", "-n", f"{APP}/.MainActivity", *extra]
+    first = subprocess.run(command, capture_output=True, timeout=90)
+    if first.returncode:
+        # Android itself refused. Its reason is written down, and it is asked once more; a fault of the app still shows in check().
+        print("Android did not open it:", (first.stdout + first.stderr).decode(errors="replace").strip()[:600], flush=True)
+        time.sleep(10)
+        adb(*command[1:])
 
 
 def monkey(events, seed, again=False):
@@ -153,11 +159,21 @@ check("Leaving and returning")
 
 # The app is left, by Back or for a window that picks a file, and at the same moment it is opened again.
 # Whichever comes last wins, but the program in front must always get the touches.
+# A phone can have a second screen, with a pair of lines of its own. The screen with OwnNoted in front is the one that counts.
+def gets_touches(windows):
+    pairs, focus = [], None
+    for word, value in re.findall(r"(mCurrentFocus|mFocusedApp)=(.*)", windows):
+        name = re.search(r"([\w.]+)/", value)
+        if word == "mCurrentFocus": focus = name and name[1]
+        elif name: pairs.append((focus, name[1]))
+    own = [pair for pair in pairs if pair[1] == APP]
+    return all(focus == front for focus, front in own) if own else any(focus == front for focus, front in pairs)
+
+
 def in_front(name):
     for _ in range(40):
         windows = adb("shell", "dumpsys", "window")
-        focus, front = (re.search(rf"{word}=.*?([\w.]+)/", windows) for word in ("mCurrentFocus", "mFocusedApp"))
-        if focus and front and focus[1] == front[1]: return
+        if gets_touches(windows): return
         time.sleep(0.25)
     try:
         check(name)
