@@ -238,8 +238,8 @@ function drawMapPlaces(fit = false) {
   if (myPlace) for (const row of rows) row.away = distanceBetween(myPlace, row.place);
   const listed = myPlace ? [...rows].sort((a, b) => a.away - b.away) : rows;
   const pick = row => { mapChosen = row.key; drawMapPlaces(); goTo(row.place); here.frame.scrollIntoView({ block: "nearest" }); };
-  here.list.replaceChildren(...listed.slice(0, 60).map(row => creatorRow(row.icon, row.title, row.detail, row.away === undefined ? "" : distanceText(row.away), "", () => pick(row))));
-  if (!rows.length) here.list.append(creatorEmpty("还没有地点。按 ＋ 收藏一个，或在日程、笔记、记账里按「加地点」。"));
+  here.list.replaceChildren(...listed.slice(0, 60).map(row => placeRow(row.icon, row.title, row.detail, row.away === undefined ? "" : distanceText(row.away), "", () => pick(row))));
+  if (!rows.length) here.list.append(placeEmpty("还没有地点。按 ＋ 收藏一个，或在日程、笔记、记账里按「加地点」。"));
   const found = here.found && { key: "found", icon: "📍", title: here.found.name, detail: here.found.detail || "", place: here.found };
   const chosen = mapChosen === "found" ? found : rows.find(row => row.key === mapChosen);
   here.chosen.replaceChildren();
@@ -421,3 +421,12 @@ async function placeSpoken(plan) {
   })) return jarvisSay("保存失败，请再说一次。", "That could not be saved. Please say it again.");
   return plan.car ? jarvisSay("记住了。要找车时说：带我去停车位。", "Got it. Say: take me to my car.") : jarvisSay(`已收藏「${name}」。`, `Saved "${name}".`);
 }
+
+function placeRow(icon, title, detail, value, below, action) {
+  const row = button("", action, "money-row"), label = element("span"), amount = element("span", "", "money-amount");
+  label.append(element("b", title), element("small", detail));
+  amount.append(element("b", value), element("small", below));
+  row.append(element("i", icon), label, amount);
+  return row;
+}
+const placeEmpty = text => { const box = element("div", "", "money-empty"); box.append(element("p", tr(text))); return box; };

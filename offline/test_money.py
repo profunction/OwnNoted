@@ -29,7 +29,8 @@ with sync_playwright() as playwright:
     form = page.locator("#libraryDialog .money-form")
 
     page.locator("#phoneMenuButton").tap()
-    assert page.locator("#phoneMenu h3").all_inner_texts() == ["记下来", "安排和回顾", "工作", "学习", "资料和设置"]
+    assert page.locator("#phoneMenu h3").all_inner_texts() == ["每天的安排", "笔记", "更多", "资料和设置"]
+    page.locator("#phoneMenu summary").tap()
     page.locator("#phoneMenu").get_by_role("button", name="记账").tap()
     assert page.evaluate("view === 12 && homeCurrency() === 'MYR'")
     # Rates come from the second address when the first one fails, and are kept for the day.

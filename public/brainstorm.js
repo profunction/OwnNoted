@@ -433,7 +433,7 @@ function openBrainstorm(text = "") {
   box.value = text;
   box.placeholder = tr("例如：我要卖年饼");
   box.setAttribute("aria-label", tr("你想做什么？"));
-  for (const sample of ["做年饼", "我要卖年饼", "办一个生日派对", "拍美食短视频", "去槟城旅行三天"]) samples.append(button(sample, () => { box.value = tr(sample); }));
+  for (const sample of ["做年饼", "我要卖年饼", "办一个生日派对", "去槟城旅行三天"]) samples.append(button(sample, () => { box.value = tr(sample); }));
   const make = button("出模板", () => {}, "primary"), actions = element("div", "", "feature-links");
   make.type = "submit";
   actions.append(make);

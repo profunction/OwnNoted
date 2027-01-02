@@ -21,23 +21,20 @@ function phonePage(next) {
     else show(next);
   };
 }
-// By what a person wants to do, most used first.
+// The day and the notes come first. What is used less waits behind 更多.
 const phoneMenuGroups = [
-  ["记下来", [
-    ["快速记录", "notebook-pen", () => openQuickCapture()], ["记账", "wallet", () => openExpenses()],
-    ["想点子", "lightbulb", () => openBrainstorm()], ["模板", "library", () => openWorkspaceMode("resources", "templates")], ["白板", "sticky-note", phonePage(5)],
-  ]],
-  ["安排和回顾", [
+  ["每天的安排", [
     ["任务看板", "list-checks", phonePage(2)], ["专注时钟", "timer", () => openFeatureAlone("focus")],
-    ["地图", "map-pin", () => openMap()], ["每日回顾", "history", phonePage(3)], ["统计图表", "chart-column", () => openCharts()],
+    ["每日回顾", "history", phonePage(3)], ["想点子", "lightbulb", () => openBrainstorm()],
   ]],
-  ["工作", [
-    ["项目", "folder", phonePage(6)], ["会议", "users", () => openWorkspaceMode("meetings")],
-    ["短视频", "video", () => openCreator()], ["社交平台", "globe", () => openCreator("social")], ["数据库", "database", () => openWorkspaceMode("databases")], ["AI 助手", "message-square", () => openJarvis()],
+  ["笔记", [
+    ["快速记录", "notebook-pen", () => openQuickCapture()], ["模板", "library", () => openWorkspaceMode("resources", "templates")],
+    ["白板", "sticky-note", phonePage(5)], ["AI 助手", "message-square", () => openJarvis()],
   ]],
-  ["学习", [
-    ["书架", "book-open", phonePage(11)], ["课程复习", "graduation-cap", phonePage(8)],
-  ]],
+  ["更多", [
+    ["记账", "wallet", () => openExpenses()], ["书架", "book-open", phonePage(11)], ["地图", "map-pin", () => openMap()], ["课程复习", "graduation-cap", phonePage(8)],
+    ["项目", "folder", phonePage(6)], ["会议", "users", () => openWorkspaceMode("meetings")], ["数据库", "database", () => openWorkspaceMode("databases")], ["统计图表", "chart-column", () => openCharts()],
+  ], true],
   ["资料和设置", [
     ["账号", "users", () => openAccount()], ["设备同步", "refresh-cw", () => openPeerSync()],
     ...($("offlineBackup") ? [["备份与恢复", "archive", () => openFeatureAlone("backup")]] : []),
@@ -45,14 +42,18 @@ const phoneMenuGroups = [
   ]],
 ];
 function phoneMenuTiles() {
-  return phoneMenuGroups.flatMap(([title, entries]) => {
+  return phoneMenuGroups.flatMap(([title, entries, folded]) => {
     const grid = element("div", "", "phone-menu-grid");
     for (const [label, icon, action] of entries) {
       const tile = button(label, () => { phoneMenu.close(); action(); });
       tile.prepend(workspaceIcon(icon));
       grid.append(tile);
     }
-    return [element("h3", tr(title)), grid];
+    if (!folded) return [element("h3", tr(title)), grid];
+    const more = element("details", "", "phone-more"), head = element("summary");
+    head.append(element("h3", tr(title)), element("small", entries.map(([label]) => tr(label)).join(" · ")));
+    more.append(head, grid);
+    return [more];
   });
 }
 // Turns the screen of the phone. Only the Android app can do that.
@@ -112,7 +113,6 @@ function phoneBack() {
     return true;
   }
   if (view === 12 && (moneyTab !== "list" || moneySearching)) { moneySearching = false; moneyWords = moneyOnly = moneyFrom = ""; openMoneyTab("list"); return true; }
-  if (view === 13 && creatorTab !== "home") { openCreator(); return true; }
   if (view === 14 && mapChosen) { mapChosen = ""; drawMapPlaces(); return true; }
   // Back goes to the month or the home page, whichever the app opens with, and from there it leaves the app.
   if (view === 0 && layout !== "month") { layout = "month"; render(); return true; }

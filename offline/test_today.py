@@ -57,11 +57,11 @@ with sync_playwright() as playwright:
     choices = page.locator(".tile-choices")
     choices.get_by_role("button", name="地图", exact=True).tap()
     expect(choices.locator("[aria-pressed=true]")).to_have_count(4)
-    choices.get_by_role("button", name="书架", exact=True).tap()
+    choices.get_by_role("button", name="想点子", exact=True).tap()
     choices.get_by_role("button", name="地图", exact=True).tap()
     if shots: page.screenshot(path=f"{shots}/today-choose.png")
     page.locator("#libraryDialog").get_by_role("button", name="保存", exact=True).tap()
-    assert tiles.all_inner_texts() == ["想点子", "短视频", "专注时钟", "地图"], tiles.all_inner_texts()
+    assert tiles.all_inner_texts() == ["快速记录", "任务看板", "专注时钟", "地图"], tiles.all_inner_texts()
 
     # The voice button is part of the page bar and lies on nothing; elsewhere it steps aside while reading.
     for view in (0, 1, 7, 10):

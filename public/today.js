@@ -4,7 +4,10 @@ function chosenTiles() {
   let names;
   try { names = JSON.parse(workspacePreference("OwnNoted.homeTiles", "")); } catch {}
   const all = homeTiles(), chosen = (Array.isArray(names) ? names : []).map(name => all.find(entry => entry[0] === name)).filter(Boolean);
-  return chosen.length ? chosen.slice(0, 4) : ["想点子", "短视频", "专注时钟", "书架"].map(name => all.find(entry => entry[0] === name));
+  const usual = ["快速记录", "任务看板", "专注时钟", "想点子"].map(name => all.find(entry => entry[0] === name));
+  // A feature that is no longer in the app leaves no gap.
+  if (chosen.length && chosen.length < names.length) chosen.push(...usual.filter(entry => !chosen.includes(entry)).slice(0, Math.min(4, names.length) - chosen.length));
+  return chosen.length ? chosen.slice(0, 4) : usual;
 }
 function chooseTiles() {
   const chosen = new Set(chosenTiles().map(entry => entry[0])), grid = element("div", "", "phone-menu-grid tile-choices"), note = element("p", "", "workspace-status");
@@ -71,6 +74,19 @@ function todayCard() {
   card.append(form);
   return card;
 }
+// The newest notes, next to what the day holds.
+function notesCard() {
+  const card = element("section", "", "workspace-card notes-list"), head = element("div", "", "today-head"), notes = state.items.filter(item => item.kind === 0).sort((a, b) => b.created - a.created).slice(0, 3);
+  head.append(element("h2", tr("最近的笔记")), button("＋ 写笔记", () => { show(1); newNotebookPage(); }, "today-change"));
+  card.append(head);
+  for (const note of notes) {
+    const line = button("", () => goToNote(note.id), "today-name");
+    line.append(element("b", note.title || (note.body || "").replace(/\s+/g, " ").trim().slice(0, 40) || tr("无标题")), element("small", shortDate(new Date(note.created))));
+    card.append(line);
+  }
+  if (!notes.length) card.append(element("p", tr("还没有笔记。想到什么就写下来。"), "today-empty"));
+  return card;
+}
 function phoneToday() {
   const features = element("section", "", "home-features"), head = element("div", "", "today-head"), grid = element("div", "", "phone-menu-grid");
   features.setAttribute("aria-label", tr("常用功能"));
@@ -82,7 +98,7 @@ function phoneToday() {
   }
   features.append(head, grid, button("全部功能", openPhoneMenu, "today-all"));
   const coming = state.items.some(item => item.kind === 2 && item.time && item.date > iso());
-  return [todayCard(), ...workspaceToday(true), features, ...(coming ? [workspaceAgenda(addDays(iso(), 1))] : []), homeLanguages()];
+  return [todayCard(), notesCard(), ...workspaceToday(true), features, ...(coming ? [workspaceAgenda(addDays(iso(), 1))] : []), homeLanguages()];
 }
 
 // The round buttons step aside while the page is read, and come back when it is scrolled up.

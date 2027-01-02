@@ -13,7 +13,7 @@ with sync_playwright() as playwright:
     context.add_init_script("""window.asked = []; window.ownNotedAI = { status: () => ({ state: 'ready', total: 1, done: 1 }), stop() { window.halted = true; window.release?.(); },
       ask: async (rules, turns, question, part) => { asked.push([rules, question]); part('…'); if (window.hold) await new Promise(done => { release = done; });
         if (window.fail === asked.length) throw Error(failWith);
-        return rules.includes('「主 AI」') ? '可以小量试卖。\\n下一步\\n1. 做三种口味\\n2. 问十个朋友\\n- 拍一条短视频' : '第' + asked.length + '个意见'; } };""")
+        return rules.includes('「主 AI」') ? '可以小量试卖。\\n下一步\\n1. 做三种口味\\n2. 问十个朋友\\n- 写一张价目表' : '第' + asked.length + '个意见'; } };""")
     page = context.new_page()
     page.set_default_timeout(8000)
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -46,7 +46,7 @@ with sync_playwright() as playwright:
     if shots: page.wait_for_timeout(300); page.screenshot(path=f"{shots}/council.png")
     page.get_by_role("button", name="下一步加进待办").tap()
     expect(status).to_contain_text("已加进待办")
-    assert page.evaluate("state.items.filter(item => item.kind === 1).map(item => item.title)") == ["做三种口味", "问十个朋友", "拍一条短视频"]
+    assert page.evaluate("state.items.filter(item => item.kind === 1).map(item => item.title)") == ["做三种口味", "问十个朋友", "写一张价目表"]
     page.get_by_role("button", name="存成笔记").last.tap()
     page.wait_for_function("() => state.items[0].title.startsWith('AI 讨论') && state.items[0].body.includes('可以小量试卖')")
 
@@ -73,9 +73,8 @@ with sync_playwright() as playwright:
 
     # The assistant calls the group; a day in the sentence still makes an entry.
     assert page.evaluate("[understandJarvis('让团队讨论要不要开网店').type, understandJarvis('让团队讨论要不要开网店').text, understandJarvis('明天下午三点讨论合约').type !== 'council', understandJarvis('ask the team to discuss a new shop').text]") == ["council", "要不要开网店", True, "a new shop"]
-    # From a product, with its figures.
-    page.evaluate("asked.length = 0; change(data => { data.products = [{ id: 'x', name: '唇釉', price: 20, rate: 10, created: 1 }]; }).then(() => openProductForm(state.products[0]))")
-    page.get_by_role("button", name="让 AI 讨论").tap()
+    # Figures that are handed over reach every branch.
+    page.evaluate("asked.length = 0; openCouncil('要不要卖唇釉', '售价 RM20 · 利润 10%')")
     send.tap()
     expect(status).to_contain_text("讨论好了")
     assert "10%" in page.evaluate("asked[0][1]") and "2" in page.evaluate("asked[0][1]")

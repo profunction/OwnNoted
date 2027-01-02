@@ -159,7 +159,7 @@ function render() {
     tr("首页"),
     tr("书架"),
     tr("记账"),
-    tr("短视频"),
+    "",
     tr("地图"),
   ][view];
   if(view===0){const hint=document.createElement("span");hint.className="calendarTip";hint.textContent=layout==="month"?tr("点日期查看当天 · 拖动安排改日期"):tr("点空白处新增 · 拖动安排改时间 · 拉动底边调整时长");$("heading").append(hint)}
@@ -228,7 +228,6 @@ function render() {
   if (view === 10) renderWorkspaceHome();
   if (view === 11) renderBookshelf();
   if (!moneyQuiet) renderMoney();
-  renderCreator();
   renderMap();
   if(view===0)bindCalendar(oldScroll);
   zoom.detach();

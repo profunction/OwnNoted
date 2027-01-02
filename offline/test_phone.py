@@ -39,6 +39,7 @@ with sync_playwright() as playwright:
     if os.getenv("READER_SHOTS"): page.screenshot(path=os.environ["READER_SHOTS"] + "/home-phone.png")
     for name, seen in (("白板", 5), ("地图", 14), ("记账", 12), ("书架", 11)):
         features.get_by_role("button", name="全部功能").tap()
+        if name != "白板": page.locator("#phoneMenu summary").tap()
         page.locator("#phoneMenu").get_by_role("button", name=name, exact=True).tap()
         assert page.evaluate("view") == seen, name
         assert page.evaluate("[phoneBack(), view]") == [True, 0]
@@ -59,7 +60,10 @@ with sync_playwright() as playwright:
     assert add["y"] + add["height"] < page.locator("header nav").bounding_box()["y"]
     page.locator("#phoneMenuButton").tap()
     menu = page.locator("#phoneMenu")
-    expect(menu.get_by_role("button")).to_have_count(24)
+    # Close, eight for the day and the notes, and five for data and settings. The rest is folded.
+    expect(menu.get_by_role("button")).to_have_count(14)
+    menu.locator("summary").tap()
+    expect(menu.get_by_role("button")).to_have_count(22)
     menu.get_by_role("button", name="项目", exact=True).tap()
     assert page.evaluate("view === 6 && !phoneMenu.open")
     # The page of a feature has its own name and one way back, and nothing of the other features.

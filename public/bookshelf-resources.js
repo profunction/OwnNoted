@@ -20,11 +20,6 @@ const bookshelfResources = {
   trades: "https://openschool.bc.ca/show_opentext",
   license: "https://creativecommons.org/licenses/by/4.0/",
 };
-// Free lists of what sells and what is popular on TikTok. They open in the browser.
-const marketLinks = {
-  MY: [["马来西亚热卖榜", "https://findniche.com/tiktok/trending-products-my"], ["马来西亚店铺榜", "https://findniche.com/tiktok/top-sellers-my"], ["热门标签和音乐", "https://ads.tiktok.com/creative/creativeCenter/trends"]],
-  SG: [["新加坡热卖榜", "https://findniche.com/tiktok/trending-products-sg"], ["热门标签和音乐", "https://ads.tiktok.com/creative/creativeCenter/trends"]],
-};
 // Where books of this year can be borrowed, read or bought.
 const newBookPlaces = [
   ["NLB Mobile", "https://www.nlb.gov.sg/main/services/faqs/NLB-Mobile/get-started-with-libby", "新加坡国家图书馆，会员免费借电子书", "Singapore's National Library: members borrow e-books free", "Perpustakaan Negara Singapura: ahli pinjam e-buku percuma"],

@@ -32,6 +32,7 @@ with sync_playwright() as playwright:
 
     # Nothing is asked of the map service before the person agrees.
     page.locator("#phoneMenuButton").tap()
+    page.locator("#phoneMenu summary").tap()
     page.locator("#phoneMenu").get_by_role("button", name="地图").tap()
     expect(maps.get_by_text("地图要用到网络")).to_be_visible()
     assert not outside(), outside()

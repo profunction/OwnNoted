@@ -60,7 +60,6 @@
   .workspace-views button { flex: 0 0 auto; border: 1px solid var(--border); }
   body:not([data-view="10"], [data-view="3"]) #plannerAside { display: none; }
 
-
   dialog { max-width: calc(100vw - 16px); }
   #bookshelfReader { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 10px 12px; border-radius: 0; }
   #bookshelfReader[open] { gap: 6px; }
@@ -185,12 +184,12 @@
 @media (max-width: 680px) {
   header nav [data-view="11"] { display: none; }
   /* Spending has a top bar and a page bar of its own. */
-  :is(.money-open, .creator-open, .map-open) :is(body > header, #offlineBackup) , :is(.money-open, .creator-open, .map-open) > header { display: none; }
-  :is(.money-open, .creator-open, .map-open) main { margin-top: 0; }
-  :is(.money-open, .creator-open, .map-open) main > section > .row:first-child, :is(.money-open, .creator-open, .map-open) #featureLinks { display: none; }
+  :is(.money-open, .map-open) :is(body > header, #offlineBackup) , :is(.money-open, .map-open) > header { display: none; }
+  :is(.money-open, .map-open) main { margin-top: 0; }
+  :is(.money-open, .map-open) main > section > .row:first-child, :is(.money-open, .map-open) #featureLinks { display: none; }
   .money-top { position: sticky; top: 0; z-index: 6; margin-inline: -12px; padding: 3px 8px; background: var(--sheet, #fff); border-bottom: 1px solid var(--border); }
   .money-bar { position: fixed; inset: auto 0 0; margin: 0; padding-bottom: env(safe-area-inset-bottom); z-index: 14; }
-  :is(#moneyPage, #creatorPage, #mapPage) .money-add { position: fixed; inset-inline-end: 16px; bottom: calc(var(--phone-bar) + 12px); z-index: 14; }
+  :is(#moneyPage, #mapPage) .money-add { position: fixed; inset-inline-end: 16px; bottom: calc(var(--phone-bar) + 12px); z-index: 14; }
   .phone-typing :is(.money-bar, .money-add) { display: none !important; }
   #noteFill { font-weight: 700; }
 }
@@ -208,14 +207,14 @@
   #add::before { content: "＋"; font-size: 24px; line-height: 50px; }
   #jarvisButton { width: 46px; height: 46px; box-shadow: 0 4px 12px #0d1f4640; }
   #jarvisButton svg { width: 22px; height: 22px; }
-  :is(#moneyPage, #creatorPage, #mapPage) .money-add { width: 50px; height: 50px; font-size: 25px; box-shadow: 0 5px 14px #3447a84d; }
+  :is(#moneyPage, #mapPage) .money-add { width: 50px; height: 50px; font-size: 25px; box-shadow: 0 5px 14px #3447a84d; }
   .money-bar button { min-height: 52px; padding: 5px 2px; font-size: 11.5px; }
   .money-bar .workspace-icon { width: 21px; height: 21px; }
   .money-top { min-height: 46px; padding-block: 0; }
   .money-tabs button { min-height: 42px; font-size: 14px; }
   .money-row { min-height: 50px; }
-  :is(#moneyPage, #creatorPage, #mapPage) button.primary { min-height: 42px; padding: 8px 20px; font-size: 14px; }
-  :is(#moneyPage, #creatorPage, #mapPage) .bill-row > button.primary { min-height: 40px; padding: 5px 14px; }
+  :is(#moneyPage, #mapPage) button.primary { min-height: 42px; padding: 8px 20px; font-size: 14px; }
+  :is(#moneyPage, #mapPage) .bill-row > button.primary { min-height: 40px; padding: 5px 14px; }
   .money-form > .feature-links > button { min-height: 44px; }
   .money-amount-line > * { min-height: 50px; }
   .money-form .money-field > :is(input, select) { min-height: 42px; padding-block: 7px; }
@@ -229,12 +228,12 @@
   .phone-menu-grid button { min-height: 68px; padding: 9px 3px; font-size: 12.5px; gap: 5px; }
   #jarvisDialog .jarvis-switches > button { min-height: 46px; padding: 0 8px 0 13px; gap: 8px; font-size: 15px; }
   .resource-categories button, .settings-categories button { min-height: 38px; padding: 6px 12px; }
-  :is(#moneyPage, #creatorPage, #mapPage) :is(.money-card, .feature-links) > button:not(.primary, .money-share) { min-height: 40px; padding: 6px 15px; }
+  :is(#moneyPage, #mapPage) :is(.money-card, .feature-links) > button:not(.primary, .money-share) { min-height: 40px; padding: 6px 15px; }
   button.bookshelf-cover { min-height: 134px; padding: 12px 10px 10px 14px; }
   .bookshelf-cover strong { font-size: 16.5px; }
   #dates button, #prev, #next { min-height: 38px; }
 }
-@media (max-width: 680px) { :is(.money-open, .creator-open, .map-open) main { margin-top: 0 !important; } }
+@media (max-width: 680px) { :is(.money-open, .map-open) main { margin-top: 0 !important; } }
 #jarvisDialog .jarvis-hint button { display: block; margin: 8px auto 0; }
 /* The entry form covers the page. A long page behind it is not drawn again each time the keyboard opens. */
 @media (max-width: 680px) { body:has(#editor[open]) main { visibility: hidden; } }
@@ -316,14 +315,14 @@ body, dialog { --feature: #3f51c7; --feature-2: #1b2459; }
 .feature-page[data-feature="resources"] .workspace-main > h2:first-child { display: none; }
 
 /* Home on a phone. */
-.workspace-card.today-list { display: grid; gap: 4px; align-items: stretch; justify-items: stretch; }
+.workspace-card:is(.today-list, .notes-list) { display: grid; gap: 4px; align-items: stretch; justify-items: stretch; }
 .today-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .today-head h2 { margin: 0; font-size: 19px; }
 .today-head > span { color: var(--muted, #4e6190); font-size: 14px; }
 .today-row { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--border); }
 .today-row input { width: 22px; height: 22px; margin: 0; }
 .today-dot { width: 8px; height: 8px; margin-inline-start: 7px; border-radius: 50%; background: var(--accent, #435bb5); }
-.today-list .today-name { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 6px 0; border: 0; background: none; box-shadow: none; color: var(--ink); text-align: start; }
+:is(.today-list, .notes-list) .today-name { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 6px 0; border: 0; background: none; box-shadow: none; color: var(--ink); text-align: start; }
 .today-name b { min-width: 0; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
 .today-name small { flex: none; font-size: 14px; color: var(--muted, #4e6190); }
 .is-over .today-name b { color: var(--muted, #4e6190); font-weight: 400; }
@@ -341,11 +340,11 @@ body, dialog { --feature: #3f51c7; --feature-2: #1b2459; }
   .workspace-home-main > .home-languages { margin: 4px 0 0; }
   /* The round buttons cover nothing that is being read. */
   #add, #jarvisButton, .money-add { transition: translate .2s, opacity .2s; }
-  .is-reading :is(#add, .money-add), .is-reading:is(.feature-page, .money-open, .creator-open, .map-open) #jarvisButton { translate: 0 150px; opacity: 0; pointer-events: none; }
+  .is-reading :is(#add, .money-add), .is-reading:is(.feature-page, .money-open, .map-open) #jarvisButton { translate: 0 150px; opacity: 0; pointer-events: none; }
   /* Where the page bar is, the voice button is a part of it. */
   header nav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   header nav button:nth-of-type(3) { grid-column: 4; }
-  body:not(.feature-page, .money-open, .creator-open, .map-open) #jarvisButton { inset-inline-start: calc(4px + (100vw - 8px) * 5 / 12 - 23px); bottom: calc(env(safe-area-inset-bottom) + 6px); z-index: 17; box-shadow: none; }
+  body:not(.feature-page, .money-open, .map-open) #jarvisButton { inset-inline-start: calc(4px + (100vw - 8px) * 5 / 12 - 23px); bottom: calc(env(safe-area-inset-bottom) + 6px); z-index: 17; box-shadow: none; }
   /* The menu holds these pages. */
   #featureLinks { display: none; }
   .feature-links#dayPages { margin-top: 0; }
@@ -369,3 +368,6 @@ body, dialog { --feature: #3f51c7; --feature-2: #1b2459; }
   .goal-details small { display: block; }
 }
 @media (max-width: 680px) { :lang(ms) > body > header nav button { font-size: 10px; overflow-wrap: normal; } }
+/* What is used less, folded under one line. */
+.phone-more { margin-top: 14px; border: 1px solid var(--border); border-radius: 14px; } .phone-more summary { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; min-height: 52px; padding: 8px 14px; cursor: pointer; list-style: none; } .phone-more summary::-webkit-details-marker { display: none; }
+.phone-more summary h3 { margin: 0; } .phone-more summary small { grid-row: 2; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; } .phone-more summary::after { content: "⌄"; grid-row: 1 / 3; grid-column: 2; font-size: 20px; } .phone-more[open] summary::after { content: "⌃"; } .phone-more .phone-menu-grid { padding: 0 10px 12px; }

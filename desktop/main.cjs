@@ -37,7 +37,6 @@ const origin = "ownnoted://local/";
 const adviceSites = {
   chatgpt: "https://chatgpt.com/",
   deepseek: "https://chat.deepseek.com/",
-  tiktok: "https://www.tiktok.com/tiktokstudio/upload",
 };
 const ollamaDownload = "https://ollama.com/download";
 const ollamaUrl = "http://127.0.0.1:11434";
@@ -280,7 +279,7 @@ async function route(req) {
   headers.set("Cache-Control", "no-store");
   headers.set(
     "Content-Security-Policy",
-    `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' ${relays} https://cdn.jsdelivr.net/npm/@fawazahmed0/ https://latest.currency-api.pages.dev https://tiles.openfreemap.org https://photon.komoot.io https://raw.githubusercontent.com/GITenberg/ https://*.supabase.co https://www.googleapis.com/youtube/v3/ https://generativelanguage.googleapis.com/v1beta/ https://graph.instagram.com https://open.tiktokapis.com/v2/; img-src 'self' data: blob: https://i.ytimg.com/vi/; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'`,
+    `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' ${relays} https://cdn.jsdelivr.net/npm/@fawazahmed0/ https://latest.currency-api.pages.dev https://tiles.openfreemap.org https://photon.komoot.io https://raw.githubusercontent.com/GITenberg/ https://*.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'`,
   );
   return new Response(response.body, { headers });
 }
@@ -295,7 +294,7 @@ function createWindow(options) {
     },
   });
   browser.webContents.setWindowOpenHandler(({ url }) => {
-    const external = url === ollamaDownload || url === "https://github.com/profunction/OwnNoted/blob/ownnoted-057/PRIVACY.md" || url === "https://play.google.com/store/account/subscriptions?sku=plus_monthly&package=com.profunction.ownnoted" || /^https:\/\/www\.tiktok\.com\/(?:@[\w.]{2,24}|search\?q=[^\s"<>]{1,400})$/.test(url) || /^https:\/\/(?:www\.tiktok\.com|www\.instagram\.com|www\.facebook\.com|studio\.youtube\.com|www\.youtube\.com|aistudio\.google\.com|developers\.tiktok\.com|developers\.facebook\.com|console\.cloud\.google\.com)\/[^\s"<>]{0,600}$/.test(url) || learningExternalLinks.has(url) || bookshelfExternalLinks.has(url) || /^https:\/\/(?:www\.google\.com\/maps\/dir\/\?api=1&destination=|waze\.com\/ul\?ll=)[^\s"<>]{1,300}$|^https:\/\/(?:openfreemap\.org\/?|www\.openmaptiles\.org\/?|www\.openstreetmap\.org\/copyright|maplibre\.org\/?)$/.test(url)
+    const external = url === ollamaDownload || url === "https://github.com/profunction/OwnNoted/blob/ownnoted-057/PRIVACY.md" || url === "https://play.google.com/store/account/subscriptions?sku=plus_monthly&package=com.profunction.ownnoted" || learningExternalLinks.has(url) || bookshelfExternalLinks.has(url) || /^https:\/\/(?:www\.google\.com\/maps\/dir\/\?api=1&destination=|waze\.com\/ul\?ll=)[^\s"<>]{1,300}$|^https:\/\/(?:openfreemap\.org\/?|www\.openmaptiles\.org\/?|www\.openstreetmap\.org\/copyright|maplibre\.org\/?)$/.test(url)
       ? url : learningRepository(url)?.url;
     if (external) {
       shell.openExternal(external).catch(console.error);

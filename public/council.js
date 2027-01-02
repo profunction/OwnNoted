@@ -2,7 +2,6 @@
 // looks for the weak points, and the main AI decides. LangGraph.js (MIT) runs the meeting.
 const councilRoles = [
   ["market", "📈", "选品", "Market", "看需求、价钱和对手。说谁会买、这个价卖不卖得动。", "Look at demand, price and rivals. Say who would buy and whether the price works."],
-  ["film", "🎬", "拍片", "Video", "想短视频怎么拍。给开头三秒的一句话和三个镜头。", "Plan the short video. Give the line for the first three seconds and three shots."],
   ["money", "🧮", "算账", "Money", "只用给的数字算每单赚多少、要卖几单才值得。没有数字就说缺哪一个。", "Use only the figures given: profit per sale and how many sales make it worthwhile. If a figure is missing, say which."],
   ["plan", "🗓️", "计划", "Planning", "把事情排成这个星期做得到的三步，写清哪一步先做。", "Turn it into three steps for this week and say which comes first."],
   ["doubt", "🔍", "挑毛病", "Doubt", "指出前面意见里最弱的两点和最大的风险，并说怎样小成本先试。", "Point out the two weakest points above and the biggest risk, and how to test cheaply first."],
@@ -10,8 +9,8 @@ const councilRoles = [
 const councilLeader = ["lead", "✦", "主 AI", "Main AI", "先用一句话说做不做，再说为什么，最后写「下一步」和三行，每行一件今天就能开始的小事。", "First say in one sentence whether to do it, then why, then write \"Next steps\" and three lines, each a small thing that can start today."];
 // The app picks who joins from what the question is about; the person can change it.
 function councilTeam(topic) {
-  const sells = /卖|买|价|商品|生意|店|佣金|带货|sell|buy|price|product|shop|business/i.test(topic), films = /视频|短片|tiktok|拍|文案|带货|video|film|caption/i.test(topic);
-  return [...(sells || films ? ["market"] : []), ...(films ? ["film"] : []), ...(sells ? ["money"] : []), ...(films ? [] : ["plan"]), "doubt"];
+  const sells = /卖|买|价|商品|生意|店|佣金|sell|buy|price|product|shop|business/i.test(topic);
+  return [...(sells ? ["market", "money"] : []), "plan", "doubt"];
 }
 // The person's own agents can join, with the latest entries of their projects.
 const councilOwn = () => (state.agents || []).slice(0, 6).map(agent => {
@@ -191,7 +190,7 @@ function openCouncil(topic = "", facts = "", start = false, together = Boolean(t
   form.append(team, question, tools);
   const hello = element("div", "", "council-hello");
   hello.append(element("span", "✦", "council-star"), element("h3", tr("想一起想清楚什么？")), element("p", tr("平时由主 AI 回答。打开「分支讨论」，它会叫几位分支 AI 各说看法，再给你结论。")));
-  if (!topic) for (const example of ["要不要卖年饼", "这个月怎样省钱", "怎样拍第一条带货视频"]) hello.append(button(example, () => { question.value = tr(example); fit(); draw(); question.focus(); }));
+  if (!topic) for (const example of ["要不要卖年饼", "这个月怎样省钱", "怎样安排这个星期"]) hello.append(button(example, () => { question.value = tr(example); fit(); draw(); question.focus(); }));
   log.append(hello);
   draw();
   page.append(head, log, status, form);
@@ -200,4 +199,3 @@ function openCouncil(topic = "", facts = "", start = false, together = Boolean(t
   fit();
   if (start && topic) talk(topic);
 }
-const productFacts = product => `${product.name} · ${tr("售价")} ${money(product.price || 0)} · ${tr("佣金")} ${product.rate || 0}% · ${tr("每单赚")} ${money(saleEarns(product))}${product.note ? " · " + product.note : ""}`;
