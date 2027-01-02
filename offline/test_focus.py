@@ -1,6 +1,7 @@
 """The app is for the day and for notes: short videos and social accounts are gone, what was written there is kept, and the rest waits behind one line."""
 import os
 import re
+import subprocess
 from pathlib import Path
 import in_chinese
 from playwright.sync_api import expect, sync_playwright
@@ -61,4 +62,8 @@ for file in ("dist/OwnNoted.html", "dist/android/index.html", "desktop/main.cjs"
     assert rules and not re.search(r"tiktok|instagram|generativelanguage|youtube|ytimg", rules), file
 for file in [*Path("public").glob("*.js"), Path("public/index.html"), Path("desktop/main.cjs")]:
     assert not re.search(r"renderCreator|openCreator|creatorPage|postiz|open\.tiktokapis|graph\.instagram", file.read_text(), re.I), file
+# The desktop app also loads some of the page's files itself, outside a browser.
+loaded = re.findall(r'require\("\./(public/[\w./-]+)"\)', Path("desktop/main.cjs").read_text())
+assert loaded
+for file in loaded: subprocess.run(["node", "-e", f"require('./{file}')"], check=True)
 print("Focus on the day and notes OK")

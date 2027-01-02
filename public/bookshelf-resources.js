@@ -35,5 +35,5 @@ const gutenbergUrl = id => `https://www.gutenberg.org/ebooks/${id}`;
 if (typeof module === "object" && module.exports) {
   const shelf = require("node:fs").readFileSync(require("node:path").join(__dirname, "bookshelf-books.js"), "utf8");
   const bookIds = [...shelf.matchAll(/"id": "(\d+)"/g)].map(found => found[1]);
-  module.exports = new Set([...Object.values(bookshelfResources), ...newBookPlaces.map(place => place[1]), ...newBookSources, ...Object.values(marketLinks).flat().map(([, address]) => address), ...bookIds.map(gutenbergUrl)]);
+  module.exports = new Set([...Object.values(bookshelfResources), ...newBookPlaces.map(place => place[1]), ...newBookSources, ...bookIds.map(gutenbergUrl)]);
 }
