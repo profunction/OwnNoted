@@ -1,0 +1,43 @@
+name: Publish OwnNoted offline HTML and PDF sample
+on:
+  push:
+    branches: [ownnoted-057]
+    paths-ignore: ['offline/test_*.py', '.github/workflows/offline-release.yml']
+permissions:
+  contents: write
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the offline HTML
+        run: |
+          python offline/build.py
+          cp dist/OwnNoted.html dist/OwnNoted-0.24.0.html
+          cp dist/OwnNoted-Offline.zip dist/OwnNoted-0.24.0-Offline.zip
+          sha256sum dist/OwnNoted-0.24.0-Offline.zip dist/OwnNoted-0.24.0.html examples/OwnNoted-Timetable-Sample.pdf
+      - name: Keep the web downloads with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: OwnNoted-0.24.0-Web
+          path: |
+            dist/OwnNoted-0.24.0-Offline.zip
+            dist/OwnNoted-0.24.0.html
+            examples/OwnNoted-Timetable-Sample.pdf
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload the downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.24.0 >/dev/null 2>&1; then
+            gh release upload v0.24.0 dist/OwnNoted-0.24.0-Offline.zip dist/OwnNoted-0.24.0.html examples/OwnNoted-Timetable-Sample.pdf
+          else
+            echo "::notice::Create the v0.24.0 release and rerun this job to publish. The files are attached to this run."
+          fi

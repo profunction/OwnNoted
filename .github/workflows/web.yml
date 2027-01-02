@@ -1,0 +1,65 @@
+name: Test every OwnNoted page
+# Every offline/test_*.py runs on every push, so a new test counts from the day it is written.
+on:
+  push:
+    branches: ['**']
+permissions:
+  contents: read
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    env:
+      PYTHONUNBUFFERED: "1"
+      CHROME: /usr/bin/google-chrome
+      READER_SHOTS: ${{ github.workspace }}/pictures
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install what the tests use
+        run: |
+          pip install playwright==1.56.0 Pillow==11.3.0 websockets==15.0.1
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-color-emoji ffmpeg
+      - name: Build the page
+        run: python offline/build.py
+      - name: Run a quarter of the tests
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          mkdir -p logs "$READER_SHOTS"
+          # Two need what is not here: test_desktop.py runs with the Mac and Windows apps, test_voice.py needs the Whisper build.
+          mapfile -t tests < <(ls offline/test_*.py offline/test_merge.mjs | grep -vE 'test_(desktop|voice)\.py' | awk -v part="$PART" 'NR % 4 == part')
+          failed=0
+          for test in "${tests[@]}"; do
+            name=$(basename "$test"); begin=$SECONDS
+            case "$test" in *.mjs) run=node ;; *) run=python ;; esac
+            if timeout 240 "$run" "$test" >"logs/$name.log" 2>&1; then
+              echo "✓ $name ($((SECONDS - begin)) s)"
+            else
+              failed=1
+              echo "::error::$name failed"
+              tail -40 "logs/$name.log" | cut -c1-600
+            fi
+          done
+          exit $failed
+      - name: Keep the pictures and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-tests-${{ matrix.part }}
+          path: |
+            logs
+            pictures
+          if-no-files-found: ignore

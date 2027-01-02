@@ -1,0 +1,5 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="jarvis" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/jarvis">
+        <intent android:action="com.profunction.ownnoted.JARVIS" android:targetPackage="com.profunction.ownnoted" android:targetClass="com.profunction.ownnoted.MainActivity" />
+    </shortcut>
+</shortcuts>

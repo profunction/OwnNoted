@@ -1,0 +1,3994 @@
+{
+ "new-agents-zh": [
+  "https://raw.githubusercontent.com/microsoft/ai-agents-for-beginners/main/images/repo-thumbnailv2.png",
+  false
+ ],
+ "new-genai-zh": [
+  "https://raw.githubusercontent.com/microsoft/generative-ai-for-beginners/main/images/repo-thumbnailv4-fixed.png",
+  false
+ ],
+ "new-open-zh": [
+  "https://raw.githubusercontent.com/github/opensource.guide/main/assets/images/cards/default.png",
+  false
+ ],
+ "new-agents-en": [
+  "https://raw.githubusercontent.com/microsoft/ai-agents-for-beginners/main/images/repo-thumbnailv2.png",
+  false
+ ],
+ "new-genai-en": [
+  "https://raw.githubusercontent.com/microsoft/generative-ai-for-beginners/main/images/repo-thumbnailv4-fixed.png",
+  false
+ ],
+ "new-open-en": [
+  "https://raw.githubusercontent.com/github/opensource.guide/main/assets/images/cards/default.png",
+  false
+ ],
+ "3300": [
+  "https://raw.githubusercontent.com/standardebooks/adam-smith_the-wealth-of-nations/master/images/cover.jpg",
+  2
+ ],
+ "148": [
+  "https://raw.githubusercontent.com/GITenberg/Autobiography-of-Benjamin-Franklin_20203/HEAD/20203-h/images/imgcover.jpg",
+  true
+ ],
+ "8581": [
+  "https://raw.githubusercontent.com/GITenberg/Struggles-amd-Triumphs-or-Forty-Years-Recollections-of-PT-Barnum_50115/HEAD/50115-h/images/frontis_sml.jpg",
+  false
+ ],
+ "1342": [
+  "https://raw.githubusercontent.com/GITenberg/Pride-and-Prejudice-a-play_37431/HEAD/37431-h/images/frontispiece_sml.jpg",
+  false
+ ],
+ "7337": [
+  "https://raw.githubusercontent.com/standardebooks/laozi_tao-te-ching_james-legge/master/images/cover.jpg",
+  2
+ ],
+ "2680": [
+  "https://raw.githubusercontent.com/GITenberg/Thoughts-of-Marcus-Aurelius-Antoninus_15877/HEAD/15877-h/images/antoninus.jpg",
+  false
+ ],
+ "1661": [
+  "https://raw.githubusercontent.com/GITenberg/Adventures-of-Sherlock-Holmes-Illustrated_48320/HEAD/48320-h/images/cover.jpg",
+  true
+ ],
+ "1232": [
+  "https://raw.githubusercontent.com/standardebooks/niccolo-machiavelli_the-prince_w-k-marriott/master/images/cover.jpg",
+  2
+ ],
+ "41510": [
+  "https://raw.githubusercontent.com/GITenberg/The-Psychology-of-Salesmanship_41510/HEAD/41510-h/images/title.png",
+  false
+ ],
+ "43663": [
+  "https://raw.githubusercontent.com/GITenberg/A-Simple-Explanation-of-Modern-Banking-Customs_43663/HEAD/43663-h/images/cover.jpg",
+  true
+ ],
+ "15327": [
+  "https://raw.githubusercontent.com/GITenberg/A-Library-Primer_15327/HEAD/15327-h/images/p058-magazinebinder.png",
+  false
+ ],
+ "59791": [
+  "https://raw.githubusercontent.com/GITenberg/The-Writing-of-News-A-Handbook-with-Chapters-on-Newspaper-Correspondence-and-Copy-Reading_59791/HEAD/59791-h/images/cover2.jpg",
+  true
+ ],
+ "474": [
+  "https://raw.githubusercontent.com/GITenberg/How-to-Tell-Stories-to-Children-and-Some-Stories-to-Tell_474/HEAD/474-h/images/i002.png",
+  false
+ ],
+ "12439": [
+  "https://raw.githubusercontent.com/GITenberg/Florence-Nightingale-to-her-Nurses-A-selection-from-Miss-Nightingale-s-addresses-to-probation__49732/HEAD/49732-h/images/florence-nightingale.jpg",
+  false
+ ],
+ "64754": [
+  "https://raw.githubusercontent.com/GITenberg/Structure-and-Functions-of-The-Body-A-Hand-Book-of-Anatomy-and-Physiology-for-Nurses-and-othe__64754/HEAD/64754-h/images/frontispiece.jpg",
+  false
+ ],
+ "53974": [
+  "https://raw.githubusercontent.com/GITenberg/Principles-of-Public-Health-A-Simple-Text-Book-on-Hygiene-Presenting-the-Principles-Fundament__53974/HEAD/53974-h/images/figure001.jpg",
+  false
+ ],
+ "51658": [
+  "https://raw.githubusercontent.com/GITenberg/How-to-Become-an-Actor_51658/HEAD/51658-h/images/i_001.jpg",
+  true
+ ],
+ "40468": [
+  "https://raw.githubusercontent.com/GITenberg/The-Barnet-Book-of-PhotographyA-Collection-of-Practical-Articles_40468/HEAD/40468-h/images/ctp0009-110.jpg",
+  false
+ ],
+ "67166": [
+  "https://raw.githubusercontent.com/GITenberg/Self-Help-Mechanical-Drawing-An-Educational-Treatise_67166/HEAD/67166-h/images/illo003.jpg",
+  false
+ ],
+ "44604": [
+  "https://raw.githubusercontent.com/GITenberg/How-to-Become-an-Engineer_44604/HEAD/44604-h/images/i001.jpg",
+  true
+ ],
+ "38384": [
+  "https://raw.githubusercontent.com/GITenberg/Hawkins-Electrical-Guide-Number-Oneits-Applications_38384/HEAD/38384-h/images/frontis.png",
+  false
+ ],
+ "6935": [
+  "https://raw.githubusercontent.com/GITenberg/The-Radio-Amateur-s-Hand-Book-A-Complete-Authentic-and-Informative-Work-on-Wireless-Telegraphy__6935/HEAD/6935-h/images/fig008a.jpg",
+  false
+ ],
+ "70226": [
+  "https://raw.githubusercontent.com/GITenberg/Carpentry_70226/HEAD/70226-h/images/cover.png",
+  true
+ ],
+ "25269": [
+  "https://raw.githubusercontent.com/GITenberg/Elements-of-Plumbing_25269/HEAD/25269-h/images/fig1tn.jpg",
+  false
+ ],
+ "56344": [
+  "https://raw.githubusercontent.com/GITenberg/Pigments-Paint-and-Painting-A-practical-book-for-practical-men_56344/HEAD/56344-h/images/cover.jpg",
+  true
+ ],
+ "34030": [
+  "https://raw.githubusercontent.com/GITenberg/Turning-and-Boring--13-A-specialized-treatise-for-machinists-students-in-the-industrial-and-e__34030/HEAD/34030-h/images/010sm.jpg",
+  false
+ ],
+ "53854": [
+  "https://raw.githubusercontent.com/GITenberg/Forge-Work_53854/HEAD/53854-h/images/i_p002.jpg",
+  false
+ ],
+ "64281": [
+  "https://raw.githubusercontent.com/GITenberg/How-to-make-pottery_64281/HEAD/64281-h/images/frontis.jpg",
+  false
+ ],
+ "28058": [
+  "https://raw.githubusercontent.com/GITenberg/A-Text-Book-of-Precious-Stones-for-Jewelers-and-the-Gem-Loving-Public_28058/HEAD/28058-h/images/004.png",
+  false
+ ],
+ "39318": [
+  "https://raw.githubusercontent.com/GITenberg/Practical-Bookbinding_39318/HEAD/39318-h/images/i_028.png",
+  false
+ ],
+ "55474": [
+  "https://raw.githubusercontent.com/GITenberg/A-Manual-of-Shoemaking-and-Leather-and-Rubber-Products_55474/HEAD/55474-h/images/illus1.jpg",
+  false
+ ],
+ "21534": [
+  "https://raw.githubusercontent.com/GITenberg/Textiles-and-Clothing_21534/HEAD/21534-h/images/img002.jpg",
+  false
+ ],
+ "59863": [
+  "https://raw.githubusercontent.com/GITenberg/Butchers-Packers-and-Sausage-Makers-Red-Book_59863/HEAD/59863-h/images/cover_sm.jpg",
+  true
+ ],
+ "52850": [
+  "https://raw.githubusercontent.com/GITenberg/Barbers-Manual-Part-1-Text-Book-on-Taxidermy-Part-2_52850/HEAD/52850-h/images/i002.jpg",
+  false
+ ],
+ "46435": [
+  "https://raw.githubusercontent.com/GITenberg/Practical-Instruction-for-DetectivesA-Complete-Course-in-Secret-Service-Study_46435/HEAD/46435-h/images/i_title.jpg",
+  true
+ ],
+ "26440": [
+  "https://raw.githubusercontent.com/GITenberg/Fire-Prevention-and-Fire-Extinction_26440/HEAD/26440-h/images/image124.png",
+  false
+ ],
+ "20866": [
+  "https://raw.githubusercontent.com/GITenberg/Infantry-Drill-Regulations-United-States-Army-1911Corrected-to-April-15-1917--Changes-Nos.-1-__20866/HEAD/20866-h/images/semaphore1.png",
+  false
+ ],
+ "31105": [
+  "https://raw.githubusercontent.com/GITenberg/The-Elements-of-AgricultureA-Book-for-Young-Farmers-with-Questions-Prepared-for-the-Use-of-Sc__31105/HEAD/31105-h/images/fig002.png",
+  false
+ ],
+ "63013": [
+  "https://raw.githubusercontent.com/GITenberg/War-Gardens-A-Pocket-Guide-for-Home-Vegetable-Growers_63013/HEAD/63013-h/images/cover.jpg",
+  true
+ ],
+ "16744": [
+  "https://raw.githubusercontent.com/GITenberg/Pratt-s-Practical-Pointers-on-the-Care-of-Livestock-and-Poultry_16744/HEAD/16744-h/images/front.gif",
+  true
+ ],
+ "51813": [
+  "https://raw.githubusercontent.com/GITenberg/The-Bee-keeper-s-Manual-or-Practical-Hints-on-the-Management-and-Complete-Preservation-of-the__51813/HEAD/51813-h/images/page_3c.png",
+  false
+ ],
+ "53447": [
+  "https://raw.githubusercontent.com/GITenberg/The-Fishing-Industry_53447/HEAD/53447-h/images/i_frontispiece.jpg",
+  false
+ ],
+ "45287": [
+  "https://raw.githubusercontent.com/GITenberg/The-A-B-C-of-MiningA-Handbook-for-Prospectors_45287/HEAD/45287-h/images/042.jpg",
+  false
+ ],
+ "46206": [
+  "https://raw.githubusercontent.com/GITenberg/Ford-Manual--1919-For-Owners-and-Operators-of-Ford-Cars-and-Trucks_46206/HEAD/46206-h/images/cover.jpg",
+  true
+ ],
+ "67569": [
+  "https://raw.githubusercontent.com/GITenberg/Tractor-Principles_67569/HEAD/67569-h/images/i_p015a.jpg",
+  false
+ ],
+ "11": [
+  "https://raw.githubusercontent.com/GITenberg/Alice-s-Adventures-in-Wonderland_19033/HEAD/19033-h/images/cover_th.jpg",
+  true
+ ],
+ "21": [
+  "https://raw.githubusercontent.com/GITenberg/Aesop-s-Fables-A-Version-for-Young-Readers_49010/HEAD/49010-h/images/cover.jpg",
+  true
+ ],
+ "2591": [
+  "https://raw.githubusercontent.com/GITenberg/Grimm-s-Fairy-Tales_52521/HEAD/52521-h/images/cover.jpg",
+  true
+ ],
+ "55": [
+  "https://raw.githubusercontent.com/GITenberg/The-Wonderful-Wizard-of-Oz_43936/HEAD/43936-h/images/i001_edit.jpg",
+  true
+ ],
+ "113": [
+  "https://raw.githubusercontent.com/GITenberg/The-Secret-Garden_17396/HEAD/17396-h/./images/cover-tb.jpg",
+  true
+ ],
+ "45": [
+  "https://raw.githubusercontent.com/GITenberg/Anne-of-Green-Gables_64365/HEAD/64365-h/images/cover.jpg",
+  true
+ ],
+ "514": [
+  "https://raw.githubusercontent.com/GITenberg/Little-Women--Or-Meg-Jo-Beth-and-Amy_37106/HEAD/37106-h/images/cover.png",
+  true
+ ],
+ "46": [
+  "https://raw.githubusercontent.com/GITenberg/A-Christmas-Carol_46/HEAD/46-h/images/03.jpg",
+  false
+ ],
+ "43": [
+  "https://raw.githubusercontent.com/standardebooks/robert-louis-stevenson_the-strange-case-of-dr-jekyll-and-mr-hyde/master/images/cover.jpg",
+  2
+ ],
+ "120": [
+  "https://raw.githubusercontent.com/GITenberg/Treasure-Island_120/HEAD/120-h/images/0010m.jpg",
+  false
+ ],
+ "35": [
+  "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-time-machine/master/images/cover.jpg",
+  2
+ ],
+ "36": [
+  "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-war-of-the-worlds/master/images/cover.jpg",
+  2
+ ],
+ "103": [
+  "https://raw.githubusercontent.com/standardebooks/jules-verne_around-the-world-in-eighty-days_george-makepeace-towle/master/images/cover.jpg",
+  2
+ ],
+ "84": [
+  "https://raw.githubusercontent.com/GITenberg/Frankenstein--Or-The-Modern-Prometheus_42324/HEAD/42324-h/images/illus2.jpg",
+  false
+ ],
+ "345": [
+  "https://raw.githubusercontent.com/GITenberg/Dracula_345/HEAD/345-h/images/cover.jpg",
+  true
+ ],
+ "174": [
+  "https://raw.githubusercontent.com/standardebooks/oscar-wilde_the-picture-of-dorian-gray/master/images/cover.jpg",
+  2
+ ],
+ "834": [
+  "https://raw.githubusercontent.com/standardebooks/arthur-conan-doyle_the-memoirs-of-sherlock-holmes/master/images/cover.jpg",
+  2
+ ],
+ "2852": [
+  "https://raw.githubusercontent.com/standardebooks/arthur-conan-doyle_the-hound-of-the-baskervilles/master/images/cover.jpg",
+  2
+ ],
+ "1260": [
+  "https://raw.githubusercontent.com/GITenberg/Jane-Eyre_1260/HEAD/1260-h/images/p30s.jpg",
+  false
+ ],
+ "98": [
+  "https://raw.githubusercontent.com/GITenberg/A-Tale-of-Two-Cities_98/HEAD/98-h/images/0404m.jpg",
+  true
+ ],
+ "2376": [
+  "https://raw.githubusercontent.com/GITenberg/Booker-T.-WashingtonBuilder-of-a-Civilization_24627/HEAD/24627-h/images/booker01.jpg",
+  false
+ ],
+ "205": [
+  "https://raw.githubusercontent.com/GITenberg/Henry-D-Thoreau_51426/HEAD/51426-h/images/i_004.jpg",
+  false
+ ],
+ "368": [
+  "https://raw.githubusercontent.com/GITenberg/Acres-of-Diamonds_34258/HEAD/34258-h/images/cover.jpg",
+  true
+ ],
+ "17976": [
+  "https://raw.githubusercontent.com/GITenberg/Autobiography-of-Andrew-Carnegie_17976/HEAD/17976-h/images/image01.jpg",
+  false
+ ],
+ "17090": [
+  "https://raw.githubusercontent.com/GITenberg/Random-Reminiscences-of-Men-and-Events_17090/HEAD/17090-h/images/image_01.jpg",
+  false
+ ],
+ "59844": [
+  "https://raw.githubusercontent.com/GITenberg/The-Science-of-Getting-Rich_59844/HEAD/59844-h/images/cover.jpg",
+  true
+ ],
+ "21959": [
+  "https://raw.githubusercontent.com/GITenberg/Letters-from-a-Self-Made-Merchant-to-His-SonPierrepont-facetiously-known-to-his-intimates-as-__21959/HEAD/21959-h/images/cover1.jpg",
+  true
+ ],
+ "12106": [
+  "https://raw.githubusercontent.com/GITenberg/Old-Gorgon-GrahamMore-Letters-from-a-Self-Made-Merchant-to-His-Son_12106/HEAD/12106-h/Images/02.jpg",
+  false
+ ],
+ "31494": [
+  "https://raw.githubusercontent.com/GITenberg/The-Young-Man-in-Business_31494/HEAD/31494-h/images/ill_cover.jpg",
+  true
+ ],
+ "37924": [
+  "https://raw.githubusercontent.com/GITenberg/Forging-Ahead-in-Business_37924/HEAD/37924-h/images/image001.png",
+  false
+ ],
+ "36898": [
+  "https://raw.githubusercontent.com/GITenberg/Increasing-Personal-Efficiency_36898/HEAD/36898-h/images/cover.jpg",
+  true
+ ],
+ "935": [
+  "https://raw.githubusercontent.com/GITenberg/Self-Help-with-Illustrations-of-Conduct-and-Perseverance_935/HEAD/935-h/images/covers.jpg",
+  true
+ ],
+ "12694": [
+  "https://raw.githubusercontent.com/GITenberg/History-of-the-American-Clock-Business-for-the-Past-Sixty-Years-and-Life-of-Chauncey-Jerome--__12694/HEAD/12694-h/images/frontispiece.png",
+  false
+ ],
+ "46424": [
+  "https://raw.githubusercontent.com/GITenberg/Cyclopedia-of-Commerce-Accountancy-Business-Administration-v.-1_46424/HEAD/46424-h/images/ill-003.jpg",
+  false
+ ],
+ "15776": [
+  "https://raw.githubusercontent.com/standardebooks/john-maynard-keynes_the-economic-consequences-of-the-peace/master/images/cover.jpg",
+  2
+ ],
+ "30107": [
+  "https://raw.githubusercontent.com/GITenberg/Principles-Of-Political-Economy--13-Abridged-with-Critical-Bibliographical-and-Explanatory-No__30107/HEAD/30107-h/images/chart1.png",
+  false
+ ],
+ "24518": [
+  "https://raw.githubusercontent.com/GITenberg/Memoirs-of-Extraordinary-Popular-Delusions-and-the-Madness-of-Crowds_24518/HEAD/24518-h/images/th_image03.png",
+  false
+ ],
+ "833": [
+  "https://raw.githubusercontent.com/standardebooks/thorstein-veblen_the-theory-of-the-leisure-class/master/images/cover.jpg",
+  2
+ ],
+ "35461": [
+  "https://raw.githubusercontent.com/GITenberg/A-Short-History-of-the-World_35461/HEAD/35461-h/images/img-2.jpg",
+  false
+ ],
+ "34901": [
+  "https://raw.githubusercontent.com/standardebooks/john-stuart-mill_on-liberty/master/images/cover.jpg",
+  2
+ ],
+ "445": [
+  "https://raw.githubusercontent.com/standardebooks/gustave-le-bon_the-crowd_t-fisher-unwin-ltd/master/images/cover.jpg",
+  2
+ ],
+ "41838": [
+  "https://raw.githubusercontent.com/GITenberg/The-Art-of-Logical-Thinking--Or-The-Laws-of-Reasoning_41838/HEAD/41838-h/images/cover.jpg",
+  true
+ ],
+ "5116": [
+  "https://raw.githubusercontent.com/standardebooks/william-james_pragmatism/master/images/cover.jpg",
+  2
+ ],
+ "996": [
+  "https://raw.githubusercontent.com/standardebooks/miguel-de-cervantes-saavedra_don-quixote_john-ormsby/master/images/cover.jpg",
+  2
+ ],
+ "1237": [
+  "https://raw.githubusercontent.com/standardebooks/honore-de-balzac_father-goriot_ellen-marriage/master/images/cover.jpg",
+  2
+ ],
+ "1399": [
+  "https://raw.githubusercontent.com/standardebooks/leo-tolstoy_anna-karenina_constance-garnett/master/images/cover.jpg",
+  2
+ ],
+ "217": [
+  "https://raw.githubusercontent.com/standardebooks/d-h-lawrence_sons-and-lovers/master/images/cover.jpg",
+  2
+ ],
+ "829": [
+  "https://raw.githubusercontent.com/standardebooks/jonathan-swift_gullivers-travels/master/images/cover.jpg",
+  2
+ ],
+ "215": [
+  "https://raw.githubusercontent.com/standardebooks/jack-london_the-call-of-the-wild/master/images/cover.jpg",
+  2
+ ],
+ "6593": [
+  "https://raw.githubusercontent.com/standardebooks/henry-fielding_the-history-of-tom-jones-a-foundling/master/images/cover.jpg",
+  2
+ ],
+ "145": [
+  "https://raw.githubusercontent.com/standardebooks/george-eliot_middlemarch/master/images/cover.jpg",
+  2
+ ],
+ "2413": [
+  "https://raw.githubusercontent.com/standardebooks/gustave-flaubert_madame-bovary_eleanor-marx-aveling/master/images/cover.jpg",
+  2
+ ],
+ "768": [
+  "https://raw.githubusercontent.com/standardebooks/emily-bronte_wuthering-heights/master/images/cover.jpg",
+  2
+ ],
+ "62": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-rice-burroughs_a-princess-of-mars/master/images/cover.jpg",
+  2
+ ],
+ "82": [
+  "https://raw.githubusercontent.com/standardebooks/walter-scott_ivanhoe/master/images/cover.jpg",
+  2
+ ],
+ "308": [
+  "https://raw.githubusercontent.com/standardebooks/jerome-k-jerome_three-men-in-a-boat/master/images/cover.jpg",
+  2
+ ],
+ "601": [
+  "https://raw.githubusercontent.com/standardebooks/m-g-lewis_the-monk/master/images/cover.jpg",
+  2
+ ],
+ "1257": [
+  "https://raw.githubusercontent.com/standardebooks/alexandre-dumas_the-three-musketeers_william-robson/master/images/cover.jpg",
+  2
+ ],
+ "1329": [
+  "https://raw.githubusercontent.com/standardebooks/david-lindsay_a-voyage-to-arcturus/master/images/cover.jpg",
+  2
+ ],
+ "60": [
+  "https://raw.githubusercontent.com/standardebooks/baroness-orczy_the-scarlet-pimpernel/master/images/cover.jpg",
+  2
+ ],
+ "95": [
+  "https://raw.githubusercontent.com/standardebooks/anthony-hope_the-prisoner-of-zenda/master/images/cover.jpg",
+  2
+ ],
+ "159": [
+  "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-island-of-doctor-moreau/master/images/cover.jpg",
+  2
+ ],
+ "792": [
+  "https://raw.githubusercontent.com/standardebooks/charles-brockden-brown_wieland/master/images/cover.jpg",
+  2
+ ],
+ "73": [
+  "https://raw.githubusercontent.com/standardebooks/stephen-crane_the-red-badge-of-courage/master/images/cover.jpg",
+  2
+ ],
+ "599": [
+  "https://raw.githubusercontent.com/standardebooks/william-makepeace-thackeray_vanity-fair/master/images/cover.jpg",
+  2
+ ],
+ "2610": [
+  "https://raw.githubusercontent.com/standardebooks/victor-hugo_notre-dame-de-paris_isabel-f-hapgood/master/images/cover.jpg",
+  2
+ ],
+ "2527": [
+  "https://raw.githubusercontent.com/standardebooks/j-w-von-goethe_the-sorrows-of-young-werther_r-d-boylan/master/images/cover.jpg",
+  2
+ ],
+ "3155": [
+  "https://raw.githubusercontent.com/standardebooks/h-rider-haggard_she/master/images/cover.jpg",
+  2
+ ],
+ "1290": [
+  "https://raw.githubusercontent.com/standardebooks/gustave-flaubert_salammbo_j-s-chartres/master/images/cover.jpg",
+  2
+ ],
+ "1965": [
+  "https://raw.githubusercontent.com/standardebooks/rafael-sabatini_captain-blood/master/images/cover.jpg",
+  2
+ ],
+ "2600": [
+  "https://raw.githubusercontent.com/standardebooks/leo-tolstoy_war-and-peace_louise-maude_aylmer-maude/master/images/cover.jpg",
+  2
+ ],
+ "135": [
+  "https://raw.githubusercontent.com/standardebooks/victor-hugo_les-miserables_isabel-f-hapgood/master/images/cover.jpg",
+  2
+ ],
+ "203": [
+  "https://raw.githubusercontent.com/standardebooks/harriet-beecher-stowe_uncle-toms-cabin/master/images/cover.jpg",
+  2
+ ],
+ "2166": [
+  "https://raw.githubusercontent.com/standardebooks/h-rider-haggard_king-solomons-mines/master/images/cover.jpg",
+  2
+ ],
+ "1906": [
+  "https://raw.githubusercontent.com/standardebooks/samuel-butler_erewhon/master/images/cover.jpg",
+  2
+ ],
+ "1947": [
+  "https://raw.githubusercontent.com/standardebooks/rafael-sabatini_scaramouche/master/images/cover.jpg",
+  2
+ ],
+ "2276": [
+  "https://raw.githubusercontent.com/standardebooks/james-hogg_the-private-memoirs-and-confessions-of-a-justified-sinner/master/images/cover.jpg",
+  2
+ ],
+ "32": [
+  "https://raw.githubusercontent.com/standardebooks/charlotte-perkins-gilman_herland/master/images/cover.jpg",
+  2
+ ],
+ "1156": [
+  "https://raw.githubusercontent.com/standardebooks/sinclair-lewis_babbitt/master/images/cover.jpg",
+  2
+ ],
+ "589": [
+  "https://raw.githubusercontent.com/standardebooks/robert-louis-stevenson_catriona/master/images/cover.jpg",
+  2
+ ],
+ "605": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-rice-burroughs_pellucidar/master/images/cover.jpg",
+  2
+ ],
+ "910": [
+  "https://raw.githubusercontent.com/standardebooks/jack-london_white-fang/master/images/cover.jpg",
+  2
+ ],
+ "1081": [
+  "https://raw.githubusercontent.com/standardebooks/nikolai-gogol_dead-souls_c-j-hogarth/master/images/cover.jpg",
+  2
+ ],
+ "1261": [
+  "https://raw.githubusercontent.com/standardebooks/zane-grey_betty-zane/master/images/cover.jpg",
+  2
+ ],
+ "543": [
+  "https://raw.githubusercontent.com/standardebooks/sinclair-lewis_main-street/master/images/cover.jpg",
+  2
+ ],
+ "718": [
+  "https://raw.githubusercontent.com/standardebooks/h-g-wells_tono-bungay/master/images/cover.jpg",
+  2
+ ],
+ "1377": [
+  "https://raw.githubusercontent.com/GITenberg/The-Talisman_1377/HEAD/1377-h/images/0236m.jpg",
+  false
+ ],
+ "765": [
+  "https://raw.githubusercontent.com/standardebooks/a-merritt_the-moon-pool/master/images/cover.jpg",
+  2
+ ],
+ "139": [
+  "https://raw.githubusercontent.com/standardebooks/arthur-conan-doyle_the-lost-world/master/images/cover.jpg",
+  2
+ ],
+ "68": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-rice-burroughs_the-warlord-of-mars/master/images/cover.jpg",
+  2
+ ],
+ "965": [
+  "https://raw.githubusercontent.com/standardebooks/alexandre-dumas_the-black-tulip_p-f-collier-and-son/master/images/cover.jpg",
+  2
+ ],
+ "64": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-rice-burroughs_the-gods-of-mars/master/images/cover.jpg",
+  2
+ ],
+ "121": [
+  "https://raw.githubusercontent.com/standardebooks/jane-austen_northanger-abbey/master/images/cover.jpg",
+  2
+ ],
+ "711": [
+  "https://raw.githubusercontent.com/standardebooks/h-rider-haggard_allan-quatermain/master/images/cover.jpg",
+  2
+ ],
+ "90": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-rice-burroughs_the-son-of-tarzan/master/images/cover.jpg",
+  2
+ ],
+ "766": [
+  "https://raw.githubusercontent.com/standardebooks/charles-dickens_david-copperfield/master/images/cover.jpg",
+  2
+ ],
+ "903": [
+  "https://raw.githubusercontent.com/standardebooks/arthur-conan-doyle_the-white-company/master/images/cover.jpg",
+  2
+ ],
+ "968": [
+  "https://raw.githubusercontent.com/standardebooks/charles-dickens_martin-chuzzlewit/master/images/cover.jpg",
+  2
+ ],
+ "78": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-rice-burroughs_tarzan-of-the-apes/master/images/cover.jpg",
+  2
+ ],
+ "284": [
+  "https://raw.githubusercontent.com/standardebooks/edith-wharton_the-house-of-mirth/master/images/cover.jpg",
+  2
+ ],
+ "369": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-rice-burroughs_the-outlaw-of-torn/master/images/cover.jpg",
+  2
+ ],
+ "583": [
+  "https://raw.githubusercontent.com/standardebooks/wilkie-collins_the-woman-in-white/master/images/cover.jpg",
+  2
+ ],
+ "1059": [
+  "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-world-set-free/master/images/cover.jpg",
+  2
+ ],
+ "1259": [
+  "https://raw.githubusercontent.com/standardebooks/alexandre-dumas_twenty-years-after_estes-and-lauriat/master/images/cover.jpg",
+  2
+ ],
+ "1400": [
+  "https://raw.githubusercontent.com/standardebooks/charles-dickens_great-expectations/master/images/cover.jpg",
+  2
+ ],
+ "580": [
+  "https://raw.githubusercontent.com/standardebooks/charles-dickens_the-pickwick-papers/master/images/cover.jpg",
+  2
+ ],
+ "541": [
+  "https://raw.githubusercontent.com/standardebooks/edith-wharton_the-age-of-innocence/master/images/cover.jpg",
+  2
+ ],
+ "778": [
+  "https://raw.githubusercontent.com/standardebooks/e-nesbit_five-children-and-it/master/images/cover.jpg",
+  2
+ ],
+ "1461": [
+  "https://raw.githubusercontent.com/GITenberg/A-Legend-of-Montrose_1461/HEAD/1461-h/images/0681m.jpg",
+  false
+ ],
+ "696": [
+  "https://raw.githubusercontent.com/standardebooks/horace-walpole_the-castle-of-otranto/master/images/cover.jpg",
+  2
+ ],
+ "1268": [
+  "https://raw.githubusercontent.com/standardebooks/jules-verne_the-mysterious-island_stephen-w-white/master/images/cover.jpg",
+  2
+ ],
+ "479": [
+  "https://raw.githubusercontent.com/standardebooks/frances-hodgson-burnett_little-lord-fauntleroy/master/images/cover.jpg",
+  2
+ ],
+ "460": [
+  "https://raw.githubusercontent.com/GITenberg/The-Dawn-of-a-To-morrow_460/HEAD/460-h/images/d177.gif",
+  false
+ ],
+ "471": [
+  "https://raw.githubusercontent.com/GITenberg/The-Bride-of-Lammermoor_471/HEAD/471-h/images/0001m.jpg",
+  false
+ ],
+ "1267": [
+  "https://raw.githubusercontent.com/standardebooks/ernest-bramah_kai-lungs-golden-hours/master/images/cover.jpg",
+  2
+ ],
+ "1480": [
+  "https://raw.githubusercontent.com/standardebooks/thomas-hughes_tom-browns-school-days/master/images/cover.jpg",
+  2
+ ],
+ "154": [
+  "https://raw.githubusercontent.com/standardebooks/william-dean-howells_the-rise-of-silas-lapham/master/images/cover.jpg",
+  2
+ ],
+ "175": [
+  "https://raw.githubusercontent.com/standardebooks/gaston-leroux_the-phantom-of-the-opera_alexander-teixeira-de-mattos/master/images/cover.jpg",
+  2
+ ],
+ "1013": [
+  "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-first-men-in-the-moon/master/images/cover.jpg",
+  2
+ ],
+ "1300": [
+  "https://raw.githubusercontent.com/standardebooks/zane-grey_riders-of-the-purple-sage/master/images/cover.jpg",
+  2
+ ],
+ "133": [
+  "https://raw.githubusercontent.com/standardebooks/harold-frederic_the-damnation-of-theron-ware/master/images/cover.jpg",
+  2
+ ],
+ "77": [
+  "https://raw.githubusercontent.com/standardebooks/nathaniel-hawthorne_the-house-of-the-seven-gables/master/images/cover.jpg",
+  2
+ ],
+ "652": [
+  "https://raw.githubusercontent.com/GITenberg/Rasselas-Prince-of-Abyssinia_652/HEAD/652-h/images/covers.jpg",
+  true
+ ],
+ "974": [
+  "https://raw.githubusercontent.com/standardebooks/joseph-conrad_the-secret-agent/master/images/cover.jpg",
+  2
+ ],
+ "1327": [
+  "https://raw.githubusercontent.com/standardebooks/elizabeth-von-arnim_elizabeth-and-her-german-garden/master/images/cover.jpg",
+  2
+ ],
+ "840": [
+  "https://raw.githubusercontent.com/standardebooks/r-d-blackmore_lorna-doone/master/images/cover.jpg",
+  2
+ ],
+ "169": [
+  "https://raw.githubusercontent.com/standardebooks/william-morris_the-well-at-the-worlds-end/master/images/cover.jpg",
+  2
+ ],
+ "1184": [
+  "https://raw.githubusercontent.com/standardebooks/alexandre-dumas_the-count-of-monte-cristo_chapman-and-hall/master/images/cover.jpg",
+  2
+ ],
+ "1298": [
+  "https://raw.githubusercontent.com/standardebooks/owen-wister_the-virginian/master/images/cover.jpg",
+  2
+ ],
+ "160": [
+  "https://raw.githubusercontent.com/standardebooks/kate-chopin_the-awakening/master/images/cover.jpg",
+  2
+ ],
+ "864": [
+  "https://raw.githubusercontent.com/standardebooks/robert-louis-stevenson_the-master-of-ballantrae/master/images/cover.jpg",
+  2
+ ],
+ "86": [
+  "https://raw.githubusercontent.com/standardebooks/mark-twain_a-connecticut-yankee-in-king-arthurs-court/master/images/cover.jpg",
+  2
+ ],
+ "1083": [
+  "https://raw.githubusercontent.com/standardebooks/joseph-conrad_the-arrow-of-gold/master/images/cover.jpg",
+  2
+ ],
+ "940": [
+  "https://raw.githubusercontent.com/standardebooks/james-fenimore-cooper_the-last-of-the-mohicans/master/images/cover.jpg",
+  2
+ ],
+ "83": [
+  "https://raw.githubusercontent.com/standardebooks/jules-verne_from-the-earth-to-the-moon_louis-mercier/master/images/cover.jpg",
+  2
+ ],
+ "678": [
+  "https://raw.githubusercontent.com/GITenberg/The-Cricket-on-the-Hearth--A-Fairy-Tale-of-Home_678/HEAD/678-h/images/p0s.jpg",
+  false
+ ],
+ "1079": [
+  "https://raw.githubusercontent.com/standardebooks/laurence-sterne_the-life-and-opinions-of-tristram-shandy-gentleman/master/images/cover.jpg",
+  2
+ ],
+ "158": [
+  "https://raw.githubusercontent.com/standardebooks/jane-austen_emma/master/images/cover.jpg",
+  2
+ ],
+ "166": [
+  "https://raw.githubusercontent.com/standardebooks/edith-wharton_summer/master/images/cover.jpg",
+  2
+ ],
+ "1438": [
+  "https://raw.githubusercontent.com/standardebooks/wilkie-collins_no-name/master/images/cover.jpg",
+  2
+ ],
+ "394": [
+  "https://raw.githubusercontent.com/standardebooks/elizabeth-gaskell_cranford/master/images/cover.jpg",
+  2
+ ],
+ "559": [
+  "https://raw.githubusercontent.com/standardebooks/john-buchan_greenmantle/master/images/cover.jpg",
+  2
+ ],
+ "155": [
+  "https://raw.githubusercontent.com/standardebooks/wilkie-collins_the-moonstone/master/images/cover.jpg",
+  2
+ ],
+ "560": [
+  "https://raw.githubusercontent.com/standardebooks/john-buchan_mr-standfast/master/images/cover.jpg",
+  2
+ ],
+ "244": [
+  "https://raw.githubusercontent.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet/master/images/cover.jpg",
+  2
+ ],
+ "558": [
+  "https://raw.githubusercontent.com/standardebooks/john-buchan_the-thirty-nine-steps/master/images/cover.jpg",
+  2
+ ],
+ "706": [
+  "https://raw.githubusercontent.com/standardebooks/e-w-hornung_the-amateur-cracksman/master/images/cover.jpg",
+  2
+ ],
+ "1167": [
+  "https://raw.githubusercontent.com/standardebooks/anna-katharine-green_a-strange-disappearance/master/images/cover.jpg",
+  2
+ ],
+ "223": [
+  "https://raw.githubusercontent.com/standardebooks/g-k-chesterton_the-wisdom-of-father-brown/master/images/cover.jpg",
+  2
+ ],
+ "108": [
+  "https://raw.githubusercontent.com/standardebooks/arthur-conan-doyle_the-return-of-sherlock-holmes/master/images/cover.jpg",
+  2
+ ],
+ "204": [
+  "https://raw.githubusercontent.com/standardebooks/g-k-chesterton_the-innocence-of-father-brown/master/images/cover.jpg",
+  2
+ ],
+ "93": [
+  "https://raw.githubusercontent.com/GITenberg/Tom-Sawyer-Detective_93/HEAD/93-h/images/{0181}.jpg",
+  false
+ ],
+ "738": [
+  "https://raw.githubusercontent.com/GITenberg/The-Puzzle-of-Dickens-s-Last-Plot_738/HEAD/738-h/images/p76s.jpg",
+  false
+ ],
+ "170": [
+  "https://raw.githubusercontent.com/standardebooks/wilkie-collins_the-haunted-hotel/master/images/cover.jpg",
+  2
+ ],
+ "1563": [
+  "https://raw.githubusercontent.com/standardebooks/maurice-leblanc_the-crystal-stopper_alexander-teixeira-de-mattos/master/images/cover.jpg",
+  2
+ ],
+ "1685": [
+  "https://raw.githubusercontent.com/standardebooks/gaston-leroux_the-mystery-of-the-yellow-room_brentanos/master/images/cover.jpg",
+  2
+ ],
+ "2688": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-wallace_the-clue-of-the-twisted-candle/master/images/cover.jpg",
+  2
+ ],
+ "1695": [
+  "https://raw.githubusercontent.com/standardebooks/g-k-chesterton_the-man-who-was-thursday/master/images/cover.jpg",
+  2
+ ],
+ "1718": [
+  "https://raw.githubusercontent.com/standardebooks/g-k-chesterton_manalive/master/images/cover.jpg",
+  2
+ ],
+ "2014": [
+  "https://raw.githubusercontent.com/standardebooks/marie-belloc-lowndes_the-lodger/master/images/cover.jpg",
+  2
+ ],
+ "2883": [
+  "https://raw.githubusercontent.com/standardebooks/carolyn-wells_the-gold-bag/master/images/cover.jpg",
+  2
+ ],
+ "76": [
+  "https://raw.githubusercontent.com/standardebooks/mark-twain_the-adventures-of-huckleberry-finn/master/images/cover.jpg",
+  2
+ ],
+ "421": [
+  "https://raw.githubusercontent.com/standardebooks/robert-louis-stevenson_kidnapped/master/images/cover.jpg",
+  2
+ ],
+ "271": [
+  "https://raw.githubusercontent.com/standardebooks/anna-sewell_black-beauty/master/images/cover.jpg",
+  2
+ ],
+ "209": [
+  "https://raw.githubusercontent.com/standardebooks/henry-james_the-turn-of-the-screw/master/images/cover.jpg",
+  2
+ ],
+ "289": [
+  "https://raw.githubusercontent.com/standardebooks/kenneth-grahame_the-wind-in-the-willows/master/images/cover.jpg",
+  2
+ ],
+ "12": [
+  "https://raw.githubusercontent.com/standardebooks/lewis-carroll_through-the-looking-glass_john-tenniel/master/images/cover.jpg",
+  2
+ ],
+ "33": [
+  "https://raw.githubusercontent.com/standardebooks/nathaniel-hawthorne_the-scarlet-letter/master/images/cover.jpg",
+  2
+ ],
+ "1448": [
+  "https://raw.githubusercontent.com/standardebooks/johanna-spyri_heidi_elisabeth-p-stork/master/images/cover.jpg",
+  2
+ ],
+ "1450": [
+  "https://raw.githubusercontent.com/standardebooks/eleanor-h-porter_pollyanna/master/images/cover.jpg",
+  2
+ ],
+ "486": [
+  "https://raw.githubusercontent.com/standardebooks/l-frank-baum_ozma-of-oz/master/images/cover.jpg",
+  2
+ ],
+ "956": [
+  "https://raw.githubusercontent.com/GITenberg/Tik-Tok-of-Oz_52176/HEAD/52176-h/images/cover.jpg",
+  true
+ ],
+ "485": [
+  "https://raw.githubusercontent.com/standardebooks/l-frank-baum_the-road-to-oz/master/images/cover.jpg",
+  2
+ ],
+ "47": [
+  "https://raw.githubusercontent.com/standardebooks/l-m-montgomery_anne-of-avonlea/master/images/cover.jpg",
+  2
+ ],
+ "236": [
+  "https://raw.githubusercontent.com/standardebooks/rudyard-kipling_the-jungle-book/master/images/cover.jpg",
+  2
+ ],
+ "419": [
+  "https://raw.githubusercontent.com/GITenberg/The-Magic-of-Oz_50194/HEAD/50194-h/images/cover.jpg",
+  true
+ ],
+ "153": [
+  "https://raw.githubusercontent.com/standardebooks/thomas-hardy_jude-the-obscure/master/images/cover.jpg",
+  2
+ ],
+ "976": [
+  "https://raw.githubusercontent.com/GITenberg/Tanglewood-Tales_51995/HEAD/51995-h/images/cover.jpg",
+  true
+ ],
+ "1033": [
+  "https://raw.githubusercontent.com/GITenberg/Rose-O-the-River_1033/HEAD/1033-h/images/rose-1.jpg",
+  false
+ ],
+ "51": [
+  "https://raw.githubusercontent.com/standardebooks/l-m-montgomery_anne-of-the-island/master/images/cover.jpg",
+  2
+ ],
+ "957": [
+  "https://raw.githubusercontent.com/GITenberg/The-Scarecrow-of-Oz_51263/HEAD/51263-h/images/cover.jpg",
+  true
+ ],
+ "44": [
+  "https://raw.githubusercontent.com/standardebooks/willa-cather_the-song-of-the-lark/master/images/cover.jpg",
+  2
+ ],
+ "754": [
+  "https://raw.githubusercontent.com/GITenberg/The-Story-of-Mankind_46399/HEAD/46399-h/images/cover.jpg",
+  true
+ ],
+ "982": [
+  "https://raw.githubusercontent.com/GITenberg/A-Book-of-Nonsense_13646/HEAD/13646-h/images/007.gif",
+  false
+ ],
+ "1098": [
+  "https://raw.githubusercontent.com/standardebooks/booth-tarkington_the-turmoil/master/images/cover.jpg",
+  2
+ ],
+ "640": [
+  "https://raw.githubusercontent.com/GITenberg/The-Yellow-Fairy-Book_28314/HEAD/28314-h/images/0011.png",
+  false
+ ],
+ "709": [
+  "https://raw.githubusercontent.com/standardebooks/george-macdonald_the-princess-and-curdie/master/images/cover.jpg",
+  2
+ ],
+ "837": [
+  "https://raw.githubusercontent.com/standardebooks/e-nesbit_the-story-of-the-amulet/master/images/cover.jpg",
+  2
+ ],
+ "873": [
+  "https://raw.githubusercontent.com/GITenberg/A-House-of-Pomegranates_873/HEAD/873-h/images/covers.jpg",
+  true
+ ],
+ "836": [
+  "https://raw.githubusercontent.com/standardebooks/e-nesbit_the-phoenix-and-the-carpet/master/images/cover.jpg",
+  2
+ ],
+ "708": [
+  "https://raw.githubusercontent.com/standardebooks/george-macdonald_the-princess-and-the-goblin/master/images/cover.jpg",
+  2
+ ],
+ "74": [
+  "https://raw.githubusercontent.com/standardebooks/mark-twain_the-adventures-of-tom-sawyer/master/images/cover.jpg",
+  2
+ ],
+ "501": [
+  "https://raw.githubusercontent.com/standardebooks/hugh-lofting_the-story-of-doctor-dolittle/master/images/cover.jpg",
+  2
+ ],
+ "1154": [
+  "https://raw.githubusercontent.com/standardebooks/hugh-lofting_the-voyages-of-doctor-dolittle/master/images/cover.jpg",
+  2
+ ],
+ "902": [
+  "https://raw.githubusercontent.com/GITenberg/The-Happy-Prince-and-Other-Tales_902/HEAD/902-h/images/covers.jpg",
+  true
+ ],
+ "964": [
+  "https://raw.githubusercontent.com/GITenberg/The-Merry-Adventures-of-Robin-Hood_10148/HEAD/10148-h/images/frontis.jpg",
+  false
+ ],
+ "110": [
+  "https://raw.githubusercontent.com/standardebooks/thomas-hardy_tess-of-the-durbervilles/master/images/cover.jpg",
+  2
+ ],
+ "646": [
+  "https://raw.githubusercontent.com/standardebooks/r-m-ballantyne_the-coral-island/master/images/cover.jpg",
+  2
+ ],
+ "677": [
+  "https://raw.githubusercontent.com/GITenberg/The-Heroes--Or-Greek-Fairy-Tales-for-My-Children_677/HEAD/677-h/images/p4s.jpg",
+  false
+ ],
+ "794": [
+  "https://raw.githubusercontent.com/GITenberg/The-Wouldbegoods_32466/HEAD/32466-h/images/cover.jpg",
+  true
+ ],
+ "111": [
+  "https://raw.githubusercontent.com/standardebooks/gene-stratton-porter_freckles/master/images/cover.jpg",
+  2
+ ],
+ "2266": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_king-lear/master/images/cover.jpg",
+  2
+ ],
+ "887": [
+  "https://raw.githubusercontent.com/GITenberg/Intentions_51236/HEAD/51236-h/images/fr.jpg",
+  false
+ ],
+ "885": [
+  "https://raw.githubusercontent.com/standardebooks/oscar-wilde_an-ideal-husband/master/images/cover.jpg",
+  2
+ ],
+ "854": [
+  "https://raw.githubusercontent.com/standardebooks/oscar-wilde_a-woman-of-no-importance/master/images/cover.jpg",
+  2
+ ],
+ "1097": [
+  "https://raw.githubusercontent.com/standardebooks/george-bernard-shaw_mrs-warrens-profession/master/images/cover.jpg",
+  2
+ ],
+ "844": [
+  "https://raw.githubusercontent.com/standardebooks/oscar-wilde_the-importance-of-being-earnest/master/images/cover.jpg",
+  2
+ ],
+ "943": [
+  "https://raw.githubusercontent.com/standardebooks/george-bernard-shaw_misalliance/master/images/cover.jpg",
+  2
+ ],
+ "554": [
+  "https://raw.githubusercontent.com/GITenberg/The-Contrast_29228/HEAD/29228-h/images/image_427.png",
+  false
+ ],
+ "1292": [
+  "https://raw.githubusercontent.com/standardebooks/william-congreve_the-way-of-the-world/master/images/cover.jpg",
+  2
+ ],
+ "790": [
+  "https://raw.githubusercontent.com/standardebooks/oscar-wilde_lady-windermeres-fan/master/images/cover.jpg",
+  2
+ ],
+ "1192": [
+  "https://raw.githubusercontent.com/GITenberg/The-Old-Bachelor--a-Comedy_1192/HEAD/1192-h/images/fps.jpg",
+  false
+ ],
+ "1533": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_macbeth/master/images/cover.jpg",
+  2
+ ],
+ "2250": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_richard-ii/master/images/cover.jpg",
+  2
+ ],
+ "3134": [
+  "https://raw.githubusercontent.com/GITenberg/Backlog-Studies_3134/HEAD/3134-h/images/{0008}.jpg",
+  false
+ ],
+ "342": [
+  "https://raw.githubusercontent.com/GITenberg/Margaret-Ogilvy_342/HEAD/342-h/images/p0as.jpg",
+  false
+ ],
+ "338": [
+  "https://raw.githubusercontent.com/standardebooks/zitkala-sa_old-indian-legends/master/images/cover.jpg",
+  2
+ ],
+ "1": [
+  "https://raw.githubusercontent.com/GITenberg/United-States-Declaration-of-Independence_1/HEAD/1-h/aimages/dec1th.jpg",
+  false
+ ],
+ "906": [
+  "https://raw.githubusercontent.com/GITenberg/Abraham-Lincoln_42526/HEAD/42526-h/images/frontis.jpg",
+  false
+ ],
+ "3050": [
+  "https://raw.githubusercontent.com/GITenberg/Notes-of-a-War-Correspondent_3050/HEAD/3050-h/images/p0s.jpg",
+  false
+ ],
+ "24538": [
+  "https://raw.githubusercontent.com/GITenberg/1914_24538/HEAD/24538-h/images/map1-small.jpg",
+  false
+ ],
+ "11212": [
+  "https://raw.githubusercontent.com/GITenberg/Modern-India_11212/HEAD/11212-h/fig001a.jpg",
+  false
+ ],
+ "3130": [
+  "https://raw.githubusercontent.com/GITenberg/Captain-John-Smith_55475/HEAD/55475-h/images/cover.jpg",
+  true
+ ],
+ "17987": [
+  "https://raw.githubusercontent.com/GITenberg/The-Mound-Builders_17987/HEAD/17987-h/images/image001.jpg",
+  false
+ ],
+ "2156": [
+  "https://raw.githubusercontent.com/GITenberg/China-and-the-Manchus_2156/HEAD/2156-h/images/cover.jpg",
+  true
+ ],
+ "27995": [
+  "https://raw.githubusercontent.com/GITenberg/The-History-of-London_27995/HEAD/27995-h/images/image_001.jpg",
+  false
+ ],
+ "10891": [
+  "https://raw.githubusercontent.com/GITenberg/Algonquin-Indian-Tales_10891/HEAD/10891-h/images/Illus001.jpg",
+  false
+ ],
+ "11138": [
+  "https://raw.githubusercontent.com/GITenberg/The-Comic-History-Of-England_44860/HEAD/44860-h/images/frontispiecem.jpg",
+  false
+ ],
+ "13833": [
+  "https://raw.githubusercontent.com/GITenberg/Blackfeet-Indian-Stories_13833/HEAD/13833-h/images/cover.jpg",
+  true
+ ],
+ "43607": [
+  "https://raw.githubusercontent.com/GITenberg/Builders-of-United-Italy_43607/HEAD/43607-h/images/illo_001.jpg",
+  false
+ ],
+ "769": [
+  "https://raw.githubusercontent.com/standardebooks/okakura-kakuzo_the-book-of-tea/master/images/cover.jpg",
+  2
+ ],
+ "365": [
+  "https://raw.githubusercontent.com/standardebooks/mary-austin_the-land-of-little-rain/master/images/cover.jpg",
+  2
+ ],
+ "2055": [
+  "https://raw.githubusercontent.com/standardebooks/richard-henry-dana-jr_two-years-before-the-mast/master/images/cover.jpg",
+  2
+ ],
+ "1936": [
+  "https://raw.githubusercontent.com/GITenberg/Letters-from-England-1846-1849_1936/HEAD/1936-h/images/fps.jpg",
+  false
+ ],
+ "24551": [
+  "https://raw.githubusercontent.com/GITenberg/Oxford_24551/HEAD/24551-h/images/illus01.jpg",
+  false
+ ],
+ "27250": [
+  "https://raw.githubusercontent.com/GITenberg/What-I-Saw-in-America_27250/HEAD/27250-h/images/titlepage.jpg",
+  false
+ ],
+ "16183": [
+  "https://raw.githubusercontent.com/GITenberg/In-Indian-Mexico--1908-_16183/HEAD/16183-h/images/image001.jpg",
+  false
+ ],
+ "36069": [
+  "https://raw.githubusercontent.com/GITenberg/Explorers-and-Travellers_36069/HEAD/36069-h/images/img002.jpg",
+  false
+ ],
+ "45899": [
+  "https://raw.githubusercontent.com/GITenberg/Studies-of-Travel--Italy_45899/HEAD/45899-h/images/freeman.jpg",
+  false
+ ],
+ "22749": [
+  "https://raw.githubusercontent.com/GITenberg/From-Edinburgh-to-India--amp--Burmah_22749/HEAD/22749-h/images/iscover.jpg",
+  true
+ ],
+ "10765": [
+  "https://raw.githubusercontent.com/GITenberg/Thrilling-Adventures-by-Land-and-Sea_10765/HEAD/10765-h/016.png",
+  false
+ ],
+ "24818": [
+  "https://raw.githubusercontent.com/GITenberg/Sketches-of-Travel-in-Normandy-and-Maine_24818/HEAD/24818-h/images/image1.jpg",
+  false
+ ],
+ "1894": [
+  "https://raw.githubusercontent.com/GITenberg/Visit-to-Iceland-and-the-Scandinavian-North_1894/HEAD/1894-h/images/titles.jpg",
+  false
+ ],
+ "15483": [
+  "https://raw.githubusercontent.com/GITenberg/Rambles-and-Recollections-of-an-Indian-Official_15483/HEAD/15483-h/images/slee1.jpg",
+  false
+ ],
+ "18495": [
+  "https://raw.githubusercontent.com/GITenberg/The-Drama-of-the-Forests--Romance-and-Adventure_18495/HEAD/18495-h/images/img-020.jpg",
+  false
+ ],
+ "39615": [
+  "https://raw.githubusercontent.com/GITenberg/The-Life-and-Adventures-of-Bruce-the-African-Traveller_39615/HEAD/39615-h/images/i002.jpg",
+  false
+ ],
+ "23066": [
+  "https://raw.githubusercontent.com/GITenberg/The-Prairie-Traveler--13-A-Hand-book-for-Overland-Expeditions_23066/HEAD/23066-h/images/001.jpg",
+  false
+ ],
+ "21218": [
+  "https://raw.githubusercontent.com/GITenberg/Mayfair-Belgravia-and-BayswaterThe-Fascination-of-London_21218/HEAD/21218-h/images/image_001.jpg",
+  false
+ ],
+ "1265": [
+  "https://raw.githubusercontent.com/standardebooks/lytton-strachey_queen-victoria/master/images/cover.jpg",
+  2
+ ],
+ "590": [
+  "https://raw.githubusercontent.com/GITenberg/Robert-Louis-Stevenson--A-Record-an-Estimate-and-a-Memorial_590/HEAD/590-h/images/p6s.jpg",
+  false
+ ],
+ "138": [
+  "https://raw.githubusercontent.com/GITenberg/George-Sand_13038/HEAD/13038-h/images/imag001.jpg",
+  false
+ ],
+ "2447": [
+  "https://raw.githubusercontent.com/standardebooks/lytton-strachey_eminent-victorians/master/images/cover.jpg",
+  2
+ ],
+ "2044": [
+  "https://raw.githubusercontent.com/standardebooks/henry-adams_the-education-of-henry-adams/master/images/cover.jpg",
+  2
+ ],
+ "2040": [
+  "https://raw.githubusercontent.com/standardebooks/thomas-de-quincey_confessions-of-an-english-opium-eater/master/images/cover.jpg",
+  2
+ ],
+ "2386": [
+  "https://raw.githubusercontent.com/GITenberg/Theodore-Roosevelt_4252/HEAD/4252-h/images/fronticepiece.png",
+  false
+ ],
+ "944": [
+  "https://raw.githubusercontent.com/standardebooks/charles-darwin_the-voyage-of-the-beagle/master/images/cover.jpg",
+  2
+ ],
+ "97": [
+  "https://raw.githubusercontent.com/standardebooks/edwin-a-abbott_flatland/master/images/cover.jpg",
+  2
+ ],
+ "1227": [
+  "https://raw.githubusercontent.com/GITenberg/The-Expression-of-the-Emotions-in-Man-and-Animals_1227/HEAD/1227-h/images/fig3.jpg",
+  false
+ ],
+ "3031": [
+  "https://raw.githubusercontent.com/standardebooks/ernest-thompson-seton_wild-animals-i-have-known/master/images/cover.jpg",
+  2
+ ],
+ "2485": [
+  "https://raw.githubusercontent.com/GITenberg/The-Movements-and-Habits-of-Climbing-Plants_2485/HEAD/2485-h/images/covers.jpg",
+  true
+ ],
+ "2298": [
+  "https://raw.githubusercontent.com/GITenberg/Great-Astronomers_2298/HEAD/2298-h/images/ill_front_sml.jpg",
+  false
+ ],
+ "26346": [
+  "https://raw.githubusercontent.com/GITenberg/Our-Bird-Comrades_26346/HEAD/26346-h/images/img-covert.jpg",
+  true
+ ],
+ "26500": [
+  "https://raw.githubusercontent.com/GITenberg/Anecdotes-of-Dogs_26500/HEAD/26500-h/images/spaniel_newfoundland.jpg",
+  false
+ ],
+ "27285": [
+  "https://raw.githubusercontent.com/GITenberg/The-Foot-path-Way_27285/HEAD/27285-h/images/frontcover.jpg",
+  true
+ ],
+ "22101": [
+  "https://raw.githubusercontent.com/GITenberg/Wood-Folk-at-School_22101/HEAD/22101-h/images/ill-cover.jpg",
+  true
+ ],
+ "28613": [
+  "https://raw.githubusercontent.com/GITenberg/Pioneers-of-Science_28613/HEAD/28613-h/images/cover.jpg",
+  true
+ ],
+ "25267": [
+  "https://raw.githubusercontent.com/GITenberg/Astronomy-for-Amateurs_25267/HEAD/25267-h/images/frontis.jpg",
+  false
+ ],
+ "35937": [
+  "https://raw.githubusercontent.com/GITenberg/Are-the-Planets-Inhabited-_35937/HEAD/35937-h/images/title.jpg",
+  false
+ ],
+ "26556": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-and-Marvels-of-Astronomy_26556/HEAD/26556-h/images/image1.jpg",
+  false
+ ],
+ "1320": [
+  "https://raw.githubusercontent.com/GITenberg/Criminal-Psychology--a-manual-for-judges-practitioners-and-students_1320/HEAD/1320-h/images/cover.jpg",
+  true
+ ],
+ "852": [
+  "https://raw.githubusercontent.com/standardebooks/john-dewey_democracy-and-education/master/images/cover.jpg",
+  2
+ ],
+ "1325": [
+  "https://raw.githubusercontent.com/standardebooks/jane-addams_twenty-years-at-hull-house/master/images/cover.jpg",
+  2
+ ],
+ "1998": [
+  "https://raw.githubusercontent.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common/master/images/cover.jpg",
+  2
+ ],
+ "20220": [
+  "https://raw.githubusercontent.com/GITenberg/The-Mind-and-Its-Education_20220/HEAD/20220-h/images/f005-tn.jpg",
+  false
+ ],
+ "34721": [
+  "https://raw.githubusercontent.com/GITenberg/The-Lighter-Side-of-School-Life_34721/HEAD/34721-h/images/coverx.jpg",
+  true
+ ],
+ "14357": [
+  "https://raw.githubusercontent.com/GITenberg/Rudolph-Eucken---a-philosophy-of-life_14357/HEAD/14357-h/images/frontispiece-th.png",
+  false
+ ],
+ "38841": [
+  "https://raw.githubusercontent.com/GITenberg/The-Commercial-Restraints-of-Ireland_38841/HEAD/38841-h/images/frontis.jpg",
+  false
+ ],
+ "17299": [
+  "https://raw.githubusercontent.com/GITenberg/Fifty-Years-of-Railway-Life-in-England-Scotland-and-Ireland_17299/HEAD/17299-h/images/tatlow.jpg",
+  false
+ ],
+ "21660": [
+  "https://raw.githubusercontent.com/GITenberg/An-Introduction-to-the-Industrial-and-Social-History-of-England_21660/HEAD/21660-h/images/img001.jpg",
+  false
+ ],
+ "26601": [
+  "https://raw.githubusercontent.com/GITenberg/Gambia_26601/HEAD/26601-h/images/image_017.jpg",
+  false
+ ],
+ "13271": [
+  "https://raw.githubusercontent.com/GITenberg/Rides-on-Railways_13271/HEAD/13271-h/images/ill1s.jpg",
+  false
+ ],
+ "34463": [
+  "https://raw.githubusercontent.com/GITenberg/How-to-Invest-Money_34463/HEAD/34463-h/images/icover.jpg",
+  true
+ ],
+ "30731": [
+  "https://raw.githubusercontent.com/GITenberg/Industrial-Conspiracies_30731/HEAD/30731-h/images/cover.jpg",
+  true
+ ],
+ "40975": [
+  "https://raw.githubusercontent.com/GITenberg/Life-in-a-Railway-Factory_40975/HEAD/40975-h/images/cover.jpg",
+  true
+ ],
+ "37290": [
+  "https://raw.githubusercontent.com/GITenberg/The-life-and-teaching-of-Karl-Marx_37290/HEAD/37290-h/images/cover.jpg",
+  true
+ ],
+ "45092": [
+  "https://raw.githubusercontent.com/GITenberg/The-Post-Office-of-India-and-its-Story_45092/HEAD/45092-h/images/frontispiece.jpg",
+  false
+ ],
+ "45188": [
+  "https://raw.githubusercontent.com/GITenberg/The-International-Development-of-China_45188/HEAD/45188-h/images/figure_2.jpg",
+  false
+ ],
+ "167": [
+  "https://raw.githubusercontent.com/GITenberg/American-Hand-Book-of-the-Daguerreotype_167/HEAD/167-h/images/AMDG_TTL.GIF",
+  false
+ ],
+ "168": [
+  "https://raw.githubusercontent.com/GITenberg/The-History-and-Practice-of-the-Art-of-Photography_168/HEAD/168-h/images/HIPHO_5.GIF",
+  false
+ ],
+ "19408": [
+  "https://raw.githubusercontent.com/GITenberg/The-Amateur-Garden_19408/HEAD/19408-h/images/img001tb.jpg",
+  false
+ ],
+ "17514": [
+  "https://raw.githubusercontent.com/GITenberg/The-Garden-You-and-I_17514/HEAD/17514-h/images/cover.jpg",
+  true
+ ],
+ "24671": [
+  "https://raw.githubusercontent.com/GITenberg/Making-a-Garden-of-Perennials_24671/HEAD/24671-h/images/frontis.jpg",
+  false
+ ],
+ "35916": [
+  "https://raw.githubusercontent.com/GITenberg/A-History-of-the-Growth-of-the-Steam-Engine_35916/HEAD/35916-h/images/illocover.jpg",
+  true
+ ],
+ "19465": [
+  "https://raw.githubusercontent.com/GITenberg/Draining-for-Profit-and-Draining-for-Health_19465/HEAD/19465-h/images/image01.png",
+  false
+ ],
+ "21254": [
+  "https://raw.githubusercontent.com/GITenberg/In-AfricaHunting-Adventures-in-the-Big-Game-Country_21254/HEAD/21254-h/images/p007s.png",
+  false
+ ],
+ "25278": [
+  "https://raw.githubusercontent.com/GITenberg/Amateur-Gardencraft--A-Book-for-the-Home-Maker-and-Garden-Lover_25278/HEAD/25278-h/images/frontispiece.jpg",
+  false
+ ],
+ "38782": [
+  "https://raw.githubusercontent.com/GITenberg/Inventors_38782/HEAD/38782-h/images/004.jpg",
+  false
+ ],
+ "52825": [
+  "https://raw.githubusercontent.com/GITenberg/Petroleum_52825/HEAD/52825-h/images/cover.jpg",
+  true
+ ],
+ "53288": [
+  "https://raw.githubusercontent.com/GITenberg/Seat-Weaving_53288/HEAD/53288-h/images/sw01.jpg",
+  false
+ ],
+ "26052": [
+  "https://raw.githubusercontent.com/GITenberg/James-B.-Eads_26052/HEAD/26052-h/images/001.jpg",
+  false
+ ],
+ "39483": [
+  "https://raw.githubusercontent.com/GITenberg/Farm-Boys-and-Girls_39483/HEAD/39483-h/images/plate_i.png",
+  false
+ ],
+ "42517": [
+  "https://raw.githubusercontent.com/GITenberg/Historic-Inventions_42517/HEAD/42517-h/images/cover.jpg",
+  true
+ ],
+ "45541": [
+  "https://raw.githubusercontent.com/GITenberg/The-Art-of-Inventing_45541/HEAD/45541-h/images/i_cover.jpg",
+  true
+ ],
+ "44341": [
+  "https://raw.githubusercontent.com/GITenberg/Minimum-Gauge-Railways_44341/HEAD/44341-h/images/plate03s.jpg",
+  false
+ ],
+ "45599": [
+  "https://raw.githubusercontent.com/GITenberg/A-Woman-s-Hardy-Garden_45599/HEAD/45599-h/images/ill_f_cover.jpg",
+  true
+ ],
+ "38829": [
+  "https://raw.githubusercontent.com/GITenberg/Garden-Craft-Old-and-New_38829/HEAD/38829-h/images/cover.jpg",
+  true
+ ],
+ "39049": [
+  "https://raw.githubusercontent.com/GITenberg/Old-Time-GardensNewly-Set-Forth_39049/HEAD/39049-h/images/title.jpg",
+  false
+ ],
+ "42344": [
+  "https://raw.githubusercontent.com/GITenberg/My-AirshipsThe-Story-of-My-Life_42344/HEAD/42344-h/images/i_005.jpg",
+  false
+ ],
+ "43965": [
+  "https://raw.githubusercontent.com/GITenberg/InventionThe-Master-key-to-Progress_43965/HEAD/43965-h/images/i_cover.jpg",
+  true
+ ],
+ "26801": [
+  "https://raw.githubusercontent.com/GITenberg/Village-Improvements-and-Farm-Villages_26801/HEAD/26801-h/images/i0078.jpg",
+  false
+ ],
+ "40190": [
+  "https://raw.githubusercontent.com/GITenberg/Science-and-Practice-in-Farm-Cultivation_40190/HEAD/40190-h/images/cover.jpg",
+  true
+ ],
+ "13015": [
+  "https://raw.githubusercontent.com/GITenberg/Tales-of-Old-Japan_13015/HEAD/13015-h/images/frontis.jpg",
+  false
+ ],
+ "15250": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-and-Legends-of-China_15250/HEAD/15250-h/img/p044.jpg",
+  false
+ ],
+ "6745": [
+  "https://raw.githubusercontent.com/GITenberg/Miss-Parloa-s-New-Cook-Book_6745/HEAD/6745-h/Images/Plate02.png",
+  false
+ ],
+ "13493": [
+  "https://raw.githubusercontent.com/GITenberg/The-American-Frugal-Housewife_13493/HEAD/13493-h/images/1-1.png",
+  false
+ ],
+ "31982": [
+  "https://raw.githubusercontent.com/GITenberg/Dressed-Game-and-Poultry---la-Mode_31982/HEAD/31982-h/images/cover.jpg",
+  true
+ ],
+ "29982": [
+  "https://raw.githubusercontent.com/GITenberg/Culture-and-CookingArt-in-the-Kitchen_29982/HEAD/29982-h/images/cover2.jpg",
+  true
+ ],
+ "22114": [
+  "https://raw.githubusercontent.com/GITenberg/A-Plain-Cookery-Book-for-the-Working-Classes_22114/HEAD/22114-h/images/i005.png",
+  false
+ ],
+ "51780": [
+  "https://raw.githubusercontent.com/GITenberg/The-Olive_51780/HEAD/51780-h/images/cover.jpg",
+  true
+ ],
+ "51762": [
+  "https://raw.githubusercontent.com/GITenberg/Manx-Fairy-Tales_51762/HEAD/51762-h/images/new-cover.jpg",
+  true
+ ],
+ "53040": [
+  "https://raw.githubusercontent.com/GITenberg/The-Art-of-Living_53040/HEAD/53040-h/images/cover.jpg",
+  true
+ ],
+ "33870": [
+  "https://raw.githubusercontent.com/GITenberg/Chess-Fundamentals_33870/HEAD/33870-h/images/Fig1.jpg",
+  false
+ ],
+ "38120": [
+  "https://raw.githubusercontent.com/GITenberg/Bridge-Axioms-and-Laws_38120/HEAD/38120-h/images/cover.jpg",
+  true
+ ],
+ "16459": [
+  "https://raw.githubusercontent.com/GITenberg/Musical-Memories_16459/HEAD/16459-h/images/ill00s.jpg",
+  false
+ ],
+ "2648": [
+  "https://raw.githubusercontent.com/GITenberg/George-Cruikshank_38318/HEAD/38318-h/images/illus004fs.jpg",
+  false
+ ],
+ "26151": [
+  "https://raw.githubusercontent.com/GITenberg/The-Tapestry-Book_26151/HEAD/26151-h/images/tapestry001.jpg",
+  false
+ ],
+ "51700": [
+  "https://raw.githubusercontent.com/GITenberg/Gift-Card-Designing_51700/HEAD/51700-h/images/cover.jpg",
+  true
+ ],
+ "20571": [
+  "https://raw.githubusercontent.com/GITenberg/Woman-s-Work-in-Music_20571/HEAD/20571-h/images/illus-cover.jpg",
+  true
+ ],
+ "26388": [
+  "https://raw.githubusercontent.com/GITenberg/A-Humorous-History-of-England_26388/HEAD/26388-h/images/cover.png",
+  true
+ ],
+ "19138": [
+  "https://raw.githubusercontent.com/GITenberg/Resonance-in-Singing-and-Speaking_19138/HEAD/19138-h/images/image03.jpg",
+  false
+ ],
+ "28056": [
+  "https://raw.githubusercontent.com/GITenberg/Music-and-Some-Highly-Musical-People_28056/HEAD/28056-h/images/trotter.png",
+  false
+ ],
+ "18900": [
+  "https://raw.githubusercontent.com/GITenberg/A-Text-Book-of-the-History-of-Painting_18900/HEAD/18900-h/images/image_005.jpg",
+  false
+ ],
+ "20139": [
+  "https://raw.githubusercontent.com/GITenberg/Old-Fogy--His-Musical-Opinions-and-Grotesques_20139/HEAD/20139-h/images/001.png",
+  false
+ ],
+ "15604": [
+  "https://raw.githubusercontent.com/GITenberg/Piano-Mastery--Talks-with-Master-Pianists-and-Teachers_15604/HEAD/15604-h/images/002.png",
+  false
+ ],
+ "15535": [
+  "https://raw.githubusercontent.com/GITenberg/Violin-Mastery--Talks-with-Master-Violinists-and-Teachers_15535/HEAD/15535-h/images/p000a_m.jpg",
+  false
+ ],
+ "30412": [
+  "https://raw.githubusercontent.com/GITenberg/On-the-Execution-of-Music-and-Principally-of-Ancient-Music_30412/HEAD/30412-h/images/ill_001.jpg",
+  false
+ ],
+ "13291": [
+  "https://raw.githubusercontent.com/GITenberg/The-World-s-Great-Men-of-Music--Story-Lives-of-Master-Musicians_13291/HEAD/13291-h/images/gmm009.jpg",
+  false
+ ],
+ "23981": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p024.jpg",
+  2
+ ],
+ "23982": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_069.jpg",
+  2
+ ],
+ "24098": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p271.jpg",
+  2
+ ],
+ "23844": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_206b.jpg",
+  2
+ ],
+ "25288": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-Dragon_67168/HEAD/67168-h/images/frontispiece1.jpg",
+  2
+ ],
+ "889": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_100b.jpg",
+  2
+ ],
+ "6624": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p228.jpg",
+  2
+ ],
+ "1409": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-Manchuria-Korea-Russian-Turkestan_71965/HEAD/71965-h/images/illus10.jpg",
+  2
+ ],
+ "25167": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i073.jpg",
+  2
+ ],
+ "24137": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i115.jpg",
+  2
+ ],
+ "25196": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_091b.jpg",
+  2
+ ],
+ "25160": [
+  "https://raw.githubusercontent.com/GITenberg/A-Chinese-Wonder-Book_18674/HEAD/18674-h/images/0270-1.jpg",
+  2
+ ],
+ "23938": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_249.jpg",
+  2
+ ],
+ "24047": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i033b.jpg",
+  2
+ ],
+ "23877": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_242.jpg",
+  2
+ ],
+ "25247": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_189b.jpg",
+  2
+ ],
+ "25349": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_166.jpg",
+  2
+ ],
+ "23911": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus21.jpg",
+  2
+ ],
+ "23849": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-theater_69475/HEAD/69475-h/images/painting1.jpg",
+  2
+ ],
+ "24169": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i079a.jpg",
+  2
+ ],
+ "25379": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_141.jpg",
+  2
+ ],
+ "24226": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_056.jpg",
+  2
+ ],
+ "7216": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus13.jpg",
+  2
+ ],
+ "24138": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_198.jpg",
+  2
+ ],
+ "25246": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-theater_69475/HEAD/69475-h/images/painting2.jpg",
+  2
+ ],
+ "25252": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_171.jpg",
+  2
+ ],
+ "26888": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_203.jpg",
+  2
+ ],
+ "24230": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus12.jpg",
+  2
+ ],
+ "7217": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i004.jpg",
+  2
+ ],
+ "23909": [
+  "https://raw.githubusercontent.com/GITenberg/A-Chinese-Wonder-Book_18674/HEAD/18674-h/images/0271-1.jpg",
+  2
+ ],
+ "25131": [
+  "https://raw.githubusercontent.com/GITenberg/A-Chinese-Wonder-Book_18674/HEAD/18674-h/images/0268-1.jpg",
+  2
+ ],
+ "52206": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i167.jpg",
+  2
+ ],
+ "51620": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_226.jpg",
+  2
+ ],
+ "25297": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_054.jpg",
+  2
+ ],
+ "25517": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_181.jpg",
+  2
+ ],
+ "24112": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_206.jpg",
+  2
+ ],
+ "25228": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_048.jpg",
+  2
+ ],
+ "24272": [
+  "https://raw.githubusercontent.com/GITenberg/Sidelights-on-Chinese-Life_39486/HEAD/39486-h/images/img36.jpg",
+  2
+ ],
+ "24068": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i057a.jpg",
+  2
+ ],
+ "25327": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i177.jpg",
+  2
+ ],
+ "25606": [
+  "https://raw.githubusercontent.com/GITenberg/Sidelights-on-Chinese-Life_39486/HEAD/39486-h/images/img14.jpg",
+  2
+ ],
+ "24049": [
+  "https://raw.githubusercontent.com/GITenberg/Sidelights-on-Chinese-Life_39486/HEAD/39486-h/images/img38.jpg",
+  2
+ ],
+ "24021": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i057b.jpg",
+  2
+ ],
+ "25421": [
+  "https://raw.githubusercontent.com/GITenberg/A-Chinese-Wonder-Book_18674/HEAD/18674-h/images/0252-1.jpg",
+  2
+ ],
+ "25314": [
+  "https://raw.githubusercontent.com/GITenberg/A-Chinese-Wonder-Book_18674/HEAD/18674-h/images/0260-1.jpg",
+  2
+ ],
+ "24051": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_074.jpg",
+  2
+ ],
+ "poems-song": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus22.jpg",
+  2
+ ],
+ "27107": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_187.jpg",
+  2
+ ],
+ "23865": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_204.jpg",
+  2
+ ],
+ "27216": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_084.jpg",
+  2
+ ],
+ "24224": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_204b.jpg",
+  2
+ ],
+ "23839": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus06.jpg",
+  2
+ ],
+ "7375": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_001.jpg",
+  2
+ ],
+ "25280": [
+  "https://raw.githubusercontent.com/GITenberg/A-Chinese-Wonder-Book_18674/HEAD/18674-h/images/0264-1.jpg",
+  2
+ ],
+ "25271": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i093.jpg",
+  2
+ ],
+ "23818": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_229.jpg",
+  2
+ ],
+ "7340": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i129.jpg",
+  2
+ ],
+ "26872": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_122.jpg",
+  2
+ ],
+ "25128": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i043.jpg",
+  2
+ ],
+ "27119": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-theater_69475/HEAD/69475-h/images/painting3.jpg",
+  2
+ ],
+ "24099": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_006.jpg",
+  2
+ ],
+ "23863": [
+  "https://raw.githubusercontent.com/GITenberg/A-Chinese-Wonder-Book_18674/HEAD/18674-h/images/0254-1.jpg",
+  2
+ ],
+ "24041": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_192.jpg",
+  2
+ ],
+ "24264": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_179.jpg",
+  2
+ ],
+ "25350": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_160.jpg",
+  2
+ ],
+ "25217": [
+  "https://raw.githubusercontent.com/GITenberg/Sidelights-on-Chinese-Life_39486/HEAD/39486-h/images/img26.jpg",
+  2
+ ],
+ "7367": [
+  "https://raw.githubusercontent.com/GITenberg/A-Chinese-Wonder-Book_18674/HEAD/18674-h/images/0256-1.jpg",
+  2
+ ],
+ "25168": [
+  "https://raw.githubusercontent.com/GITenberg/Sidelights-on-Chinese-Life_39486/HEAD/39486-h/images/img15.jpg",
+  2
+ ],
+ "24079": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i159.jpg",
+  2
+ ],
+ "25414": [
+  "https://raw.githubusercontent.com/GITenberg/Sidelights-on-Chinese-Life_39486/HEAD/39486-h/images/img45.jpg",
+  2
+ ],
+ "23962": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_106.jpg",
+  2
+ ],
+ "23950": [
+  "https://raw.githubusercontent.com/GITenberg/A-Chinese-Wonder-Book_18674/HEAD/18674-h/images/0250-1.jpg",
+  2
+ ],
+ "23850": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus29.jpg",
+  2
+ ],
+ "24733": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_182.jpg",
+  2
+ ],
+ "25377": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_134.jpg",
+  2
+ ],
+ "7215": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i079b.jpg",
+  2
+ ],
+ "27145": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_082.jpg",
+  2
+ ],
+ "25328": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus25.jpg",
+  2
+ ],
+ "25460": [
+  "https://raw.githubusercontent.com/GITenberg/Sidelights-on-Chinese-Life_39486/HEAD/39486-h/images/img27.jpg",
+  2
+ ],
+ "24154": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i053.jpg",
+  2
+ ],
+ "26920": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i057c.jpg",
+  2
+ ],
+ "23816": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_060.jpg",
+  2
+ ],
+ "23842": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i153.jpg",
+  2
+ ],
+ "24050": [
+  "https://raw.githubusercontent.com/GITenberg/Sidelights-on-Chinese-Life_39486/HEAD/39486-h/images/img35.jpg",
+  2
+ ],
+ "25360": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i147.jpg",
+  2
+ ],
+ "25374": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_203b.jpg",
+  2
+ ],
+ "26979": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i033a.jpg",
+  2
+ ],
+ "25273": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_182b.jpg",
+  2
+ ],
+ "25501": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_208.jpg",
+  2
+ ],
+ "23864": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus30.jpg",
+  2
+ ],
+ "27122": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_201.jpg",
+  2
+ ],
+ "27292": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus01.jpg",
+  2
+ ],
+ "25248": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_080.jpg",
+  2
+ ],
+ "24232": [
+  "https://raw.githubusercontent.com/GITenberg/Sidelights-on-Chinese-Life_39486/HEAD/39486-h/images/img25.jpg",
+  2
+ ],
+ "23822": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_189.jpg",
+  2
+ ],
+ "24193": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-theater_69475/HEAD/69475-h/images/painting4.jpg",
+  2
+ ],
+ "24240": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_091.jpg",
+  2
+ ],
+ "27165": [
+  "https://raw.githubusercontent.com/GITenberg/A-Chinese-Wonder-Book_18674/HEAD/18674-h/images/0266-1.jpg",
+  2
+ ],
+ "24113": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_221.jpg",
+  2
+ ],
+ "25229": [
+  "https://raw.githubusercontent.com/GITenberg/Sidelights-on-Chinese-Life_39486/HEAD/39486-h/images/img21.jpg",
+  2
+ ],
+ "23906": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-theater_69475/HEAD/69475-h/images/illus06.jpg",
+  2
+ ],
+ "25391": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_144.jpg",
+  2
+ ],
+ "25218": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_104b.jpg",
+  2
+ ],
+ "24141": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_208b.jpg",
+  2
+ ],
+ "25324": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pottery-and-porcelain-vol-II-An-account-of-the-potter-s-art-in-China-from-primitive-t__68762/HEAD/68762-h/images/i099.jpg",
+  2
+ ],
+ "25298": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus09.jpg",
+  2
+ ],
+ "24037": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus08.jpg",
+  2
+ ],
+ "25332": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_064.jpg",
+  2
+ ],
+ "24042": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus18.jpg",
+  2
+ ],
+ "52280": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_150.jpg",
+  2
+ ],
+ "25169": [
+  "https://raw.githubusercontent.com/GITenberg/A-Chinese-Wonder-Book_18674/HEAD/18674-h/images/0258-1.jpg",
+  2
+ ],
+ "27403": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus16.jpg",
+  2
+ ],
+ "23948": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_235.jpg",
+  2
+ ],
+ "23907": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_100.jpg",
+  2
+ ],
+ "25381": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus10.jpg",
+  2
+ ],
+ "25397": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_024.jpg",
+  2
+ ],
+ "24048": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_086.jpg",
+  2
+ ],
+ "25289": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_030.jpg",
+  2
+ ],
+ "25417": [
+  "https://raw.githubusercontent.com/GITenberg/A-Chinese-Wonder-Book_18674/HEAD/18674-h/images/0262-1.jpg",
+  2
+ ],
+ "25249": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus15.jpg",
+  2
+ ],
+ "23835": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-China-b-Travels-in-east-north-central-and-western-China_72882/HEAD/72882-h/images/i_120.jpg",
+  2
+ ],
+ "24178": [
+  "https://raw.githubusercontent.com/GITenberg/Sidelights-on-Chinese-Life_39486/HEAD/39486-h/images/img16.jpg",
+  2
+ ],
+ "23824": [
+  "https://raw.githubusercontent.com/GITenberg/Sidelights-on-Chinese-Life_39486/HEAD/39486-h/images/frontis.jpg",
+  2
+ ],
+ "23945": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus07.jpg",
+  2
+ ],
+ "25696": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-mettle_71727/HEAD/71727-h/images/illus03.jpg",
+  2
+ ],
+ "25376": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p088.jpg",
+  2
+ ],
+ "23949": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img059.jpg",
+  2
+ ],
+ "27414": [
+  "https://raw.githubusercontent.com/GITenberg/Village-Life-in-China--A-Study-in-Sociology_33485/HEAD/33485-h/images/fp188left.jpg",
+  2
+ ],
+ "26876": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p230.jpg",
+  2
+ ],
+ "52276": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-theater_69475/HEAD/69475-h/images/illus12.jpg",
+  2
+ ],
+ "23823": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i095.jpg",
+  2
+ ],
+ "25362": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-Manchuria-Korea-Russian-Turkestan_71965/HEAD/71965-h/images/illus18.jpg",
+  2
+ ],
+ "25557": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-Dragon_67168/HEAD/67168-h/images/p017.jpg",
+  2
+ ],
+ "25245": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-Dragon_67168/HEAD/67168-h/images/p035.jpg",
+  2
+ ],
+ "25225": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i119.jpg",
+  2
+ ],
+ "poems-tang": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img073.jpg",
+  2
+ ],
+ "51828": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p184.jpg",
+  2
+ ],
+ "25365": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p096.jpg",
+  2
+ ],
+ "24239": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i123.jpg",
+  2
+ ],
+ "27017": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-Dragon_67168/HEAD/67168-h/images/p013.jpg",
+  2
+ ],
+ "26873": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i067.jpg",
+  2
+ ],
+ "52199": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-theater_69475/HEAD/69475-h/images/illus01.jpg",
+  2
+ ],
+ "25346": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-Dragon_67168/HEAD/67168-h/images/p043.jpg",
+  2
+ ],
+ "52269": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-Manchuria-Korea-Russian-Turkestan_71965/HEAD/71965-h/images/illus03.jpg",
+  2
+ ],
+ "23841": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i091.jpg",
+  2
+ ],
+ "25187": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img125.jpg",
+  2
+ ],
+ "24038": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i099.jpg",
+  2
+ ],
+ "27291": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img097.jpg",
+  2
+ ],
+ "23873": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img141.jpg",
+  2
+ ],
+ "25367": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-Manchuria-Korea-Russian-Turkestan_71965/HEAD/71965-h/images/illus05.jpg",
+  2
+ ],
+ "25260": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/frontispiece.jpg",
+  2
+ ],
+ "25558": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-Dragon_67168/HEAD/67168-h/images/p059.jpg",
+  2
+ ],
+ "24228": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p300.jpg",
+  2
+ ],
+ "25263": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i077b.jpg",
+  2
+ ],
+ "24136": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i121.jpg",
+  2
+ ],
+ "7376": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-Dragon_67168/HEAD/67168-h/images/p030.jpg",
+  2
+ ],
+ "23983": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-Dragon_67168/HEAD/67168-h/images/p026.jpg",
+  2
+ ],
+ "26161": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i055.jpg",
+  2
+ ],
+ "23814": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i077a.jpg",
+  2
+ ],
+ "24032": [
+  "https://raw.githubusercontent.com/GITenberg/Village-Life-in-China--A-Study-in-Sociology_33485/HEAD/33485-h/images/fp188right.jpg",
+  2
+ ],
+ "23825": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-Dragon_67168/HEAD/67168-h/images/frontispiece2.jpg",
+  2
+ ],
+ "26970": [
+  "https://raw.githubusercontent.com/GITenberg/Village-Life-in-China--A-Study-in-Sociology_33485/HEAD/33485-h/images/fp141left.jpg",
+  2
+ ],
+ "25521": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p168.jpg",
+  2
+ ],
+ "25366": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p124.jpg",
+  2
+ ],
+ "25559": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p140.jpg",
+  2
+ ],
+ "23912": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img101.jpg",
+  2
+ ],
+ "24316": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img137.jpg",
+  2
+ ],
+ "25214": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p112.jpg",
+  2
+ ],
+ "24327": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i107.jpg",
+  2
+ ],
+ "25194": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img047.jpg",
+  2
+ ],
+ "23915": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img105.jpg",
+  2
+ ],
+ "23910": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img085.jpg",
+  2
+ ],
+ "24114": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-Dragon_67168/HEAD/67168-h/images/p055.jpg",
+  2
+ ],
+ "26729": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-Dragon_67168/HEAD/67168-h/images/p001.jpg",
+  2
+ ],
+ "24040": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p200.jpg",
+  2
+ ],
+ "24028": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-Dragon_67168/HEAD/67168-h/images/p063.jpg",
+  2
+ ],
+ "24039": [
+  "https://raw.githubusercontent.com/GITenberg/The-face-of-Manchuria-Korea-Russian-Turkestan_71965/HEAD/71965-h/images/illus17.jpg",
+  2
+ ],
+ "52238": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p380.jpg",
+  2
+ ],
+ "25380": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i081.jpg",
+  2
+ ],
+ "24234": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-theater_69475/HEAD/69475-h/images/illus02.jpg",
+  2
+ ],
+ "23876": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p081.jpg",
+  2
+ ],
+ "25352": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img067.jpg",
+  2
+ ],
+ "25242": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img145.jpg",
+  2
+ ],
+ "25385": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i057.jpg",
+  2
+ ],
+ "27166": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img077.jpg",
+  2
+ ],
+ "25262": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img133.jpg",
+  2
+ ],
+ "23827": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p136.jpg",
+  2
+ ],
+ "23855": [
+  "https://raw.githubusercontent.com/GITenberg/Village-Life-in-China--A-Study-in-Sociology_33485/HEAD/33485-h/images/fp141right.jpg",
+  2
+ ],
+ "23817": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p152.jpg",
+  2
+ ],
+ "27332": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p056.jpg",
+  2
+ ],
+ "24111": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i031.jpg",
+  2
+ ],
+ "24110": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-PaintersA-Critical-Study_22288/HEAD/22288-h/images/img119.jpg",
+  2
+ ],
+ "25192": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i051.jpg",
+  2
+ ],
+ "23833": [
+  "https://raw.githubusercontent.com/GITenberg/Chinese-pictures-b-notes-on-photographs-made-in-China_71968/HEAD/71968-h/images/i065.jpg",
+  2
+ ],
+ "24059": [
+  "https://raw.githubusercontent.com/GITenberg/The-Chinese-Dragon_67168/HEAD/67168-h/images/p050.jpg",
+  2
+ ],
+ "25347": [
+  "https://raw.githubusercontent.com/GITenberg/Myths-of-China-and-Japan-with-illustrations-in-colour-monochrome-after-paintings-and-photogra__67344/HEAD/67344-h/images/p104.jpg",
+  2
+ ],
+ "16317": [
+  "https://raw.githubusercontent.com/standardebooks/marcus-aurelius_meditations_george-long/master/images/cover.jpg",
+  2
+ ],
+ "4507": [
+  "https://raw.githubusercontent.com/standardebooks/rudolph-erich-raspe_the-surprising-adventures-of-baron-munchausen/master/images/cover.jpg",
+  2
+ ],
+ "25598": [
+  "https://raw.githubusercontent.com/standardebooks/washington-irving_the-sketchbook-of-geoffrey-crayon-gent/master/images/cover.jpg",
+  2
+ ],
+ "6435": [
+  "https://raw.githubusercontent.com/GITenberg/Amateur-Gardencraft--A-Book-for-the-Home-Maker-and-Garden-Lover_25278/HEAD/25278-h/images/illo_p008.jpg",
+  2
+ ],
+ "35066": [
+  "https://raw.githubusercontent.com/standardebooks/mary-de-morgan_the-windfairies/master/images/cover.jpg",
+  2
+ ],
+ "31073": [
+  "https://raw.githubusercontent.com/GITenberg/A-Woman-s-Hardy-Garden_45599/HEAD/45599-h/images/ill_f_001.jpg",
+  2
+ ],
+ "72479": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-rice-burroughs_tarzan-and-the-ant-men/master/images/cover.jpg",
+  2
+ ],
+ "2449": [
+  "https://raw.githubusercontent.com/standardebooks/charles-dickens_hard-times/master/images/cover.jpg",
+  2
+ ],
+ "17307": [
+  "https://raw.githubusercontent.com/standardebooks/p-g-wodehouse_mr-mulliner-stories/master/images/cover.jpg",
+  2
+ ],
+ "71184": [
+  "https://raw.githubusercontent.com/standardebooks/theodore-dreiser_the-titan/master/images/cover.jpg",
+  2
+ ],
+ "24841": [
+  "https://raw.githubusercontent.com/standardebooks/dashiell-hammett_continental-op-stories/master/images/cover.jpg",
+  2
+ ],
+ "10865": [
+  "https://raw.githubusercontent.com/GITenberg/A-Text-Book-of-the-History-of-Painting_18900/HEAD/18900-h/images/image_023.jpg",
+  2
+ ],
+ "31605": [
+  "https://raw.githubusercontent.com/GITenberg/The-American-Frugal-Housewife_13493/HEAD/13493-h/images/1-2.png",
+  2
+ ],
+ "66331": [
+  "https://raw.githubusercontent.com/GITenberg/The-Olive_51780/HEAD/51780-h/images/i_039_sml.jpg",
+  2
+ ],
+ "18680": [
+  "https://raw.githubusercontent.com/GITenberg/Petroleum_52825/HEAD/52825-h/images/i_f01.jpg",
+  2
+ ],
+ "19133": [
+  "https://raw.githubusercontent.com/GITenberg/My-AirshipsThe-Story-of-My-Life_42344/HEAD/42344-h/images/i_026b.jpg",
+  2
+ ],
+ "7213": [
+  "https://raw.githubusercontent.com/GITenberg/Farm-Boys-and-Girls_39483/HEAD/39483-h/images/plate_iii.png",
+  2
+ ],
+ "60979": [
+  "https://raw.githubusercontent.com/GITenberg/Inventors_38782/HEAD/38782-h/images/047.jpg",
+  2
+ ],
+ "29562": [
+  "https://raw.githubusercontent.com/GITenberg/Cyclopedia-of-Commerce-Accountancy-Business-Administration-v.-1_46424/HEAD/46424-h/images/ill-023.jpg",
+  2
+ ],
+ "2274": [
+  "https://raw.githubusercontent.com/GITenberg/Cyclopedia-of-Commerce-Accountancy-Business-Administration-v.-1_46424/HEAD/46424-h/images/ill-016.jpg",
+  2
+ ],
+ "3037": [
+  "https://raw.githubusercontent.com/GITenberg/A-History-of-the-Growth-of-the-Steam-Engine_35916/HEAD/35916-h/images/illo009.png",
+  2
+ ],
+ "4238": [
+  "https://raw.githubusercontent.com/GITenberg/The-Amateur-Garden_19408/HEAD/19408-h/images/img016tb.jpg",
+  2
+ ],
+ "1319": [
+  "https://raw.githubusercontent.com/GITenberg/Amateur-Gardencraft--A-Book-for-the-Home-Maker-and-Garden-Lover_25278/HEAD/25278-h/images/illo_p037.jpg",
+  2
+ ],
+ "15154": [
+  "https://raw.githubusercontent.com/GITenberg/Letters-from-a-Self-Made-Merchant-to-His-SonPierrepont-facetiously-known-to-his-intimates-as-__21959/HEAD/21959-h/images/illus01.png",
+  2
+ ],
+ "7309": [
+  "https://raw.githubusercontent.com/GITenberg/Letters-from-a-Self-Made-Merchant-to-His-SonPierrepont-facetiously-known-to-his-intimates-as-__21959/HEAD/21959-h/images/illus03.png",
+  2
+ ],
+ "4359": [
+  "https://raw.githubusercontent.com/GITenberg/My-AirshipsThe-Story-of-My-Life_42344/HEAD/42344-h/images/i_026a.jpg",
+  2
+ ],
+ "6949": [
+  "https://raw.githubusercontent.com/GITenberg/A-History-of-the-Growth-of-the-Steam-Engine_35916/HEAD/35916-h/images/illo033.png",
+  2
+ ],
+ "32027": [
+  "https://raw.githubusercontent.com/GITenberg/Inventors_38782/HEAD/38782-h/images/018.jpg",
+  2
+ ],
+ "1497": [
+  "https://raw.githubusercontent.com/GITenberg/Oxford_24551/HEAD/24551-h/images/illus04.jpg",
+  2
+ ],
+ "40914": [
+  "https://raw.githubusercontent.com/GITenberg/Explorers-and-Travellers_36069/HEAD/36069-h/images/img027.jpg",
+  2
+ ],
+ "37423": [
+  "https://raw.githubusercontent.com/standardebooks/etsu-inagaki-sugimoto_a-daughter-of-the-samurai/master/images/cover.jpg",
+  2
+ ],
+ "4763": [
+  "https://raw.githubusercontent.com/standardebooks/lewis-carroll_a-tangled-tale/master/images/cover.jpg",
+  2
+ ],
+ "28696": [
+  "https://raw.githubusercontent.com/standardebooks/bertrand-russell_roads-to-freedom/master/images/cover.jpg",
+  2
+ ],
+ "31796": [
+  "https://raw.githubusercontent.com/standardebooks/margaret-oliphant_salem-chapel/master/images/cover.jpg",
+  2
+ ],
+ "36801": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-rice-burroughs_jungle-tales-of-tarzan/master/images/cover.jpg",
+  2
+ ],
+ "59": [
+  "https://raw.githubusercontent.com/standardebooks/e-h-young_miss-mole/master/images/cover.jpg",
+  2
+ ],
+ "10731": [
+  "https://raw.githubusercontent.com/standardebooks/george-macdonald_unspoken-sermons/master/images/cover.jpg",
+  2
+ ],
+ "804": [
+  "https://raw.githubusercontent.com/standardebooks/honore-de-balzac_a-daughter-of-eve_ellen-marriage/master/images/cover.jpg",
+  2
+ ],
+ "689": [
+  "https://raw.githubusercontent.com/standardebooks/leo-tolstoy_hadji-murad_aylmer-maude/master/images/cover.jpg",
+  2
+ ],
+ "402": [
+  "https://raw.githubusercontent.com/standardebooks/booth-tarkington_national-avenue/master/images/cover.jpg",
+  2
+ ],
+ "219": [
+  "https://raw.githubusercontent.com/standardebooks/joseph-conrad_a-personal-record/master/images/cover.jpg",
+  2
+ ],
+ "2160": [
+  "https://raw.githubusercontent.com/standardebooks/john-stuart-mill_the-autobiography-of-john-stuart-mill/master/images/cover.jpg",
+  2
+ ],
+ "2590": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_the-two-gentlemen-of-verona/master/images/cover.jpg",
+  2
+ ],
+ "850": [
+  "https://raw.githubusercontent.com/standardebooks/arthur-w-pinero_the-second-mrs-tanqueray/master/images/cover.jpg",
+  2
+ ],
+ "502": [
+  "https://raw.githubusercontent.com/standardebooks/sutton-e-griggs_overshadowed/master/images/cover.jpg",
+  2
+ ],
+ "938": [
+  "https://raw.githubusercontent.com/standardebooks/noah-brooks_our-baseball-club-and-how-it-won-the-championship/master/images/cover.jpg",
+  2
+ ],
+ "966": [
+  "https://raw.githubusercontent.com/standardebooks/thomas-love-peacock_nightmare-abbey/master/images/cover.jpg",
+  2
+ ],
+ "1204": [
+  "https://raw.githubusercontent.com/standardebooks/john-locke_some-thoughts-concerning-education/master/images/cover.jpg",
+  2
+ ],
+ "388": [
+  "https://raw.githubusercontent.com/standardebooks/pierre-souvestre_marcel-allain_fantomas_cranstoun-metcalfe/master/images/cover.jpg",
+  2
+ ],
+ "611": [
+  "https://raw.githubusercontent.com/standardebooks/john-buchan_huntingtower/master/images/cover.jpg",
+  2
+ ],
+ "1231": [
+  "https://raw.githubusercontent.com/standardebooks/p-g-wodehouse_the-gold-bat/master/images/cover.jpg",
+  2
+ ],
+ "349": [
+  "https://raw.githubusercontent.com/standardebooks/l-frank-baum_dorothy-and-the-wizard-in-oz/master/images/cover.jpg",
+  2
+ ],
+ "1386": [
+  "https://raw.githubusercontent.com/standardebooks/ralph-waldo-emerson_essays/master/images/cover.jpg",
+  2
+ ],
+ "96": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-rice-burroughs_beyond-thirty/master/images/cover.jpg",
+  2
+ ],
+ "126": [
+  "https://raw.githubusercontent.com/standardebooks/arthur-conan-doyle_the-adventures-of-sherlock-holmes/master/images/cover.jpg",
+  2
+ ],
+ "157": [
+  "https://raw.githubusercontent.com/standardebooks/fred-m-white_the-midnight-guest/master/images/cover.jpg",
+  2
+ ],
+ "339": [
+  "https://raw.githubusercontent.com/standardebooks/dorothy-canfield-fisher_the-homemaker/master/images/cover.jpg",
+  2
+ ],
+ "384": [
+  "https://raw.githubusercontent.com/standardebooks/frances-hodgson-burnett_the-secret-garden/master/images/cover.jpg",
+  2
+ ],
+ "1460": [
+  "https://raw.githubusercontent.com/standardebooks/franklin-w-dixon_the-shore-road-mystery/master/images/cover.jpg",
+  2
+ ],
+ "298": [
+  "https://raw.githubusercontent.com/standardebooks/rudyard-kipling_kim/master/images/cover.jpg",
+  2
+ ],
+ "508": [
+  "https://raw.githubusercontent.com/standardebooks/nathaniel-hawthorne_the-blithedale-romance/master/images/cover.jpg",
+  2
+ ],
+ "604": [
+  "https://raw.githubusercontent.com/standardebooks/paul-laurence-dunbar_the-sport-of-the-gods/master/images/cover.jpg",
+  2
+ ],
+ "389": [
+  "https://raw.githubusercontent.com/standardebooks/arthur-machen_the-hill-of-dreams/master/images/cover.jpg",
+  2
+ ],
+ "149": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-rice-burroughs_pirates-of-venus/master/images/cover.jpg",
+  2
+ ],
+ "327": [
+  "https://raw.githubusercontent.com/standardebooks/carolyn-keene_the-secret-of-the-old-clock/master/images/cover.jpg",
+  2
+ ],
+ "538": [
+  "https://raw.githubusercontent.com/standardebooks/george-bernard-shaw_the-man-of-destiny/master/images/cover.jpg",
+  2
+ ],
+ "1206": [
+  "https://raw.githubusercontent.com/standardebooks/siegfried-sassoon_memoirs-of-an-infantry-officer/master/images/cover.jpg",
+  2
+ ],
+ "1313": [
+  "https://raw.githubusercontent.com/standardebooks/alan-sullivan_the-jade-god/master/images/cover.jpg",
+  2
+ ],
+ "403": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_much-ado-about-nothing/master/images/cover.jpg",
+  2
+ ],
+ "1472": [
+  "https://raw.githubusercontent.com/standardebooks/theodore-dreiser_sister-carrie/master/images/cover.jpg",
+  2
+ ],
+ "904": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_timon-of-athens/master/images/cover.jpg",
+  2
+ ],
+ "1077": [
+  "https://raw.githubusercontent.com/standardebooks/charles-darwin_the-origin-of-species/master/images/cover.jpg",
+  2
+ ],
+ "332": [
+  "https://raw.githubusercontent.com/standardebooks/ambrose-bierce_in-the-midst-of-life/master/images/cover.jpg",
+  2
+ ],
+ "775": [
+  "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-invisible-man/master/images/cover.jpg",
+  2
+ ],
+ "1076": [
+  "https://raw.githubusercontent.com/standardebooks/daisy-ashford_the-young-visiters/master/images/cover.jpg",
+  2
+ ],
+ "1036": [
+  "https://raw.githubusercontent.com/standardebooks/noel-loomis_short-science-fiction/master/images/cover.jpg",
+  2
+ ],
+ "1078": [
+  "https://raw.githubusercontent.com/standardebooks/charlotte-m-yonge_the-clever-woman-of-the-family/master/images/cover.jpg",
+  2
+ ],
+ "286": [
+  "https://raw.githubusercontent.com/standardebooks/baroness-orczy_the-old-man-in-the-corner/master/images/cover.jpg",
+  2
+ ],
+ "555": [
+  "https://raw.githubusercontent.com/standardebooks/saki_short-fiction/master/images/cover.jpg",
+  2
+ ],
+ "1299": [
+  "https://raw.githubusercontent.com/standardebooks/willa-cather_one-of-ours/master/images/cover.jpg",
+  2
+ ],
+ "1014": [
+  "https://raw.githubusercontent.com/standardebooks/abraham-cahan_the-rise-of-david-levinsky/master/images/cover.jpg",
+  2
+ ],
+ "1188": [
+  "https://raw.githubusercontent.com/standardebooks/anton-chekhov_the-cherry-orchard_constance-garnett/master/images/cover.jpg",
+  2
+ ],
+ "472": [
+  "https://raw.githubusercontent.com/standardebooks/charles-w-chesnutt_the-conjure-woman/master/images/cover.jpg",
+  2
+ ],
+ "1366": [
+  "https://raw.githubusercontent.com/standardebooks/arthur-ransome_swallows-and-amazons/master/images/cover.jpg",
+  2
+ ],
+ "1441": [
+  "https://raw.githubusercontent.com/standardebooks/r-h-tawney_the-acquisitive-society/master/images/cover.jpg",
+  2
+ ],
+ "450": [
+  "https://raw.githubusercontent.com/standardebooks/isaac-asimov_short-science-fiction/master/images/cover.jpg",
+  2
+ ],
+ "624": [
+  "https://raw.githubusercontent.com/standardebooks/richard-henry-dana-jr_to-cuba-and-back/master/images/cover.jpg",
+  2
+ ],
+ "932": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket/master/images/cover.jpg",
+  2
+ ],
+ "1095": [
+  "https://raw.githubusercontent.com/standardebooks/dornford-yates_perishable-goods/master/images/cover.jpg",
+  2
+ ],
+ "1312": [
+  "https://raw.githubusercontent.com/standardebooks/italo-svevo_confessions-of-zeno_beryl-de-zoete/master/images/cover.jpg",
+  2
+ ],
+ "375": [
+  "https://raw.githubusercontent.com/standardebooks/lloyd-c-douglas_magnificent-obsession/master/images/cover.jpg",
+  2
+ ],
+ "1262": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_troilus-and-cressida/master/images/cover.jpg",
+  2
+ ],
+ "1429": [
+  "https://raw.githubusercontent.com/standardebooks/friedrich-nietzsche_beyond-good-and-evil_helen-zimmern/master/images/cover.jpg",
+  2
+ ],
+ "1477": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_loves-labours-lost/master/images/cover.jpg",
+  2
+ ],
+ "1484": [
+  "https://raw.githubusercontent.com/standardebooks/e-nesbit_the-story-of-the-treasure-seekers/master/images/cover.jpg",
+  2
+ ],
+ "164": [
+  "https://raw.githubusercontent.com/standardebooks/jules-verne_dick-sands-the-boy-captain_ellen-e-frewer/master/images/cover.jpg",
+  2
+ ],
+ "1390": [
+  "https://raw.githubusercontent.com/standardebooks/a-p-herbert_the-house-by-the-river/master/images/cover.jpg",
+  2
+ ],
+ "1396": [
+  "https://raw.githubusercontent.com/standardebooks/p-g-wodehouse_short-fiction/master/images/cover.jpg",
+  2
+ ],
+ "307": [
+  "https://raw.githubusercontent.com/standardebooks/e-m-forster_howards-end/master/images/cover.jpg",
+  2
+ ],
+ "456": [
+  "https://raw.githubusercontent.com/standardebooks/h-g-wells_the-wheels-of-chance/master/images/cover.jpg",
+  2
+ ],
+ "644": [
+  "https://raw.githubusercontent.com/standardebooks/charles-dickens_a-christmas-carol/master/images/cover.jpg",
+  2
+ ],
+ "561": [
+  "https://raw.githubusercontent.com/standardebooks/anthony-trollope_the-last-chronicle-of-barset/master/images/cover.jpg",
+  2
+ ],
+ "512": [
+  "https://raw.githubusercontent.com/standardebooks/h-c-bailey_call-mr-fortune/master/images/cover.jpg",
+  2
+ ],
+ "528": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_alls-well-that-ends-well/master/images/cover.jpg",
+  2
+ ],
+ "1027": [
+  "https://raw.githubusercontent.com/standardebooks/ethel-voynich_the-gadfly/master/images/cover.jpg",
+  2
+ ],
+ "1458": [
+  "https://raw.githubusercontent.com/standardebooks/maria-lowell_poetry/master/images/cover.jpg",
+  2
+ ],
+ "1353": [
+  "https://raw.githubusercontent.com/standardebooks/jules-verne_facing-the-flag_f-tennyson-neely/master/images/cover.jpg",
+  2
+ ],
+ "385": [
+  "https://raw.githubusercontent.com/standardebooks/p-g-wodehouse_indiscretions-of-archie/master/images/cover.jpg",
+  2
+ ],
+ "322": [
+  "https://raw.githubusercontent.com/standardebooks/robert-louis-stevenson_travel-essays/master/images/cover.jpg",
+  2
+ ],
+ "401": [
+  "https://raw.githubusercontent.com/standardebooks/frank-norris_mcteague/master/images/cover.jpg",
+  2
+ ],
+ "773": [
+  "https://raw.githubusercontent.com/standardebooks/oscar-wilde_childrens-stories/master/images/cover.jpg",
+  2
+ ],
+ "1437": [
+  "https://raw.githubusercontent.com/standardebooks/honore-de-balzac_a-start-in-life_clara-bell/master/images/cover.jpg",
+  2
+ ],
+ "343": [
+  "https://raw.githubusercontent.com/standardebooks/franklin-w-dixon_hunting-for-hidden-gold/master/images/cover.jpg",
+  2
+ ],
+ "1223": [
+  "https://raw.githubusercontent.com/standardebooks/honore-de-balzac_beatrix_james-waring/master/images/cover.jpg",
+  2
+ ],
+ "1387": [
+  "https://raw.githubusercontent.com/standardebooks/virgil_the-aeneid_john-dryden/master/images/cover.jpg",
+  2
+ ],
+ "1439": [
+  "https://raw.githubusercontent.com/standardebooks/benjamin-franklin_the-autobiography-of-benjamin-franklin/master/images/cover.jpg",
+  2
+ ],
+ "491": [
+  "https://raw.githubusercontent.com/standardebooks/alexander-berkman_the-bolshevik-myth/master/images/cover.jpg",
+  2
+ ],
+ "1142": [
+  "https://raw.githubusercontent.com/standardebooks/joseph-conrad_almayers-folly/master/images/cover.jpg",
+  2
+ ],
+ "1195": [
+  "https://raw.githubusercontent.com/standardebooks/henry-james_the-ambassadors/master/images/cover.jpg",
+  2
+ ],
+ "1389": [
+  "https://raw.githubusercontent.com/standardebooks/honore-de-balzac_ursule-mirouet_clara-bell/master/images/cover.jpg",
+  2
+ ],
+ "283": [
+  "https://raw.githubusercontent.com/standardebooks/edith-wharton_ethan-frome/master/images/cover.jpg",
+  2
+ ],
+ "478": [
+  "https://raw.githubusercontent.com/standardebooks/john-meade-falkner_the-nebuly-coat/master/images/cover.jpg",
+  2
+ ],
+ "1160": [
+  "https://raw.githubusercontent.com/standardebooks/jack-london_lost-face/master/images/cover.jpg",
+  2
+ ],
+ "1291": [
+  "https://raw.githubusercontent.com/standardebooks/john-buchan_short-fiction/master/images/cover.jpg",
+  2
+ ],
+ "1374": [
+  "https://raw.githubusercontent.com/standardebooks/arnold-bennett_riceyman-steps/master/images/cover.jpg",
+  2
+ ],
+ "297": [
+  "https://raw.githubusercontent.com/standardebooks/andre-norton_the-time-traders/master/images/cover.jpg",
+  2
+ ],
+ "494": [
+  "https://raw.githubusercontent.com/standardebooks/joseph-conrad_an-outcast-of-the-islands/master/images/cover.jpg",
+  2
+ ],
+ "860": [
+  "https://raw.githubusercontent.com/standardebooks/richard-brinsley-sheridan_the-school-for-scandal/master/images/cover.jpg",
+  2
+ ],
+ "1032": [
+  "https://raw.githubusercontent.com/standardebooks/f-scott-fitzgerald_the-beautiful-and-damned/master/images/cover.jpg",
+  2
+ ],
+ "2554": [
+  "https://raw.githubusercontent.com/standardebooks/mary-augusta-ward_lady-roses-daughter/master/images/cover.jpg",
+  2
+ ],
+ "305": [
+  "https://raw.githubusercontent.com/standardebooks/emile-gaboriau_the-mystery-of-orcival_holt-williams/master/images/cover.jpg",
+  2
+ ],
+ "481": [
+  "https://raw.githubusercontent.com/standardebooks/arthur-quiller-couch_on-the-art-of-writing/master/images/cover.jpg",
+  2
+ ],
+ "547": [
+  "https://raw.githubusercontent.com/standardebooks/w-e-b-du-bois_the-souls-of-black-folk/master/images/cover.jpg",
+  2
+ ],
+ "707": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-rice-burroughs_the-master-mind-of-mars/master/images/cover.jpg",
+  2
+ ],
+ "1314": [
+  "https://raw.githubusercontent.com/standardebooks/john-cowper-powys_wolf-solent/master/images/cover.jpg",
+  2
+ ],
+ "431": [
+  "https://raw.githubusercontent.com/standardebooks/e-m-forster_where-angels-fear-to-tread/master/images/cover.jpg",
+  2
+ ],
+ "1447": [
+  "https://raw.githubusercontent.com/standardebooks/thomas-paine_the-age-of-reason/master/images/cover.jpg",
+  2
+ ],
+ "1442": [
+  "https://raw.githubusercontent.com/standardebooks/george-gissing_new-grub-street/master/images/cover.jpg",
+  2
+ ],
+ "1218": [
+  "https://raw.githubusercontent.com/standardebooks/elizabeth-von-arnim_the-enchanted-april/master/images/cover.jpg",
+  2
+ ],
+ "2451": [
+  "https://raw.githubusercontent.com/standardebooks/g-a-henty_beric-the-briton/master/images/cover.jpg",
+  2
+ ],
+ "1748": [
+  "https://raw.githubusercontent.com/standardebooks/jean-grave_moribund-society-and-anarchy_voltairine-de-cleyre/master/images/cover.jpg",
+  2
+ ],
+ "2736": [
+  "https://raw.githubusercontent.com/standardebooks/anthony-trollope_phineas-finn/master/images/cover.jpg",
+  2
+ ],
+ "1703": [
+  "https://raw.githubusercontent.com/standardebooks/george-eliot_romola/master/images/cover.jpg",
+  2
+ ],
+ "1686": [
+  "https://raw.githubusercontent.com/standardebooks/anthony-trollope_the-claverings/master/images/cover.jpg",
+  2
+ ],
+ "2861": [
+  "https://raw.githubusercontent.com/standardebooks/oliver-la-farge_laughing-boy/master/images/cover.jpg",
+  2
+ ],
+ "2287": [
+  "https://raw.githubusercontent.com/standardebooks/marcel-proust_in-search-of-lost-time_c-k-scott-moncrieff/master/images/cover.jpg",
+  2
+ ],
+ "1626": [
+  "https://raw.githubusercontent.com/standardebooks/wilkie-collins_man-and-wife/master/images/cover.jpg",
+  2
+ ],
+ "1857": [
+  "https://raw.githubusercontent.com/standardebooks/anna-katharine-green_lost-mans-lane/master/images/cover.jpg",
+  2
+ ],
+ "1741": [
+  "https://raw.githubusercontent.com/standardebooks/matthew-henson_a-negro-explorer-at-the-north-pole/master/images/cover.jpg",
+  2
+ ],
+ "1597": [
+  "https://raw.githubusercontent.com/standardebooks/a-e-w-mason_at-the-villa-rose/master/images/cover.jpg",
+  2
+ ],
+ "41": [
+  "https://raw.githubusercontent.com/standardebooks/edison-marshall_shepherds-of-the-wild/master/images/cover.jpg",
+  2
+ ],
+ "507": [
+  "https://raw.githubusercontent.com/standardebooks/george-eliot_the-mill-on-the-floss/master/images/cover.jpg",
+  2
+ ],
+ "238": [
+  "https://raw.githubusercontent.com/standardebooks/william-beckford_vathek_samuel-henley/master/images/cover.jpg",
+  2
+ ],
+ "440": [
+  "https://raw.githubusercontent.com/standardebooks/mary-parker-follett_the-new-state/master/images/cover.jpg",
+  2
+ ],
+ "506": [
+  "https://raw.githubusercontent.com/standardebooks/p-g-wodehouse_uneasy-money/master/images/cover.jpg",
+  2
+ ],
+ "296": [
+  "https://raw.githubusercontent.com/standardebooks/stephen-leacock_sunshine-sketches-of-a-little-town/master/images/cover.jpg",
+  2
+ ],
+ "163": [
+  "https://raw.githubusercontent.com/standardebooks/louisa-may-alcott_little-women/master/images/cover.jpg",
+  2
+ ],
+ "337": [
+  "https://raw.githubusercontent.com/standardebooks/dorothy-l-sayers_the-unpleasantness-at-the-bellona-club/master/images/cover.jpg",
+  2
+ ],
+ "316": [
+  "https://raw.githubusercontent.com/standardebooks/l-m-montgomery_anne-of-green-gables/master/images/cover.jpg",
+  2
+ ],
+ "671": [
+  "https://raw.githubusercontent.com/standardebooks/leonid-andreyev_he-who-gets-slapped_gregory-zilboorg/master/images/cover.jpg",
+  2
+ ],
+ "697": [
+  "https://raw.githubusercontent.com/standardebooks/george-macdonald_at-the-back-of-the-north-wind/master/images/cover.jpg",
+  2
+ ],
+ "503": [
+  "https://raw.githubusercontent.com/standardebooks/walter-pater_marius-the-epicurean/master/images/cover.jpg",
+  2
+ ],
+ "557": [
+  "https://raw.githubusercontent.com/standardebooks/h-p-lovecraft_short-fiction/master/images/cover.jpg",
+  2
+ ],
+ "19": [
+  "https://raw.githubusercontent.com/standardebooks/ernest-hemingway_short-fiction/master/images/cover.jpg",
+  2
+ ],
+ "641": [
+  "https://raw.githubusercontent.com/standardebooks/tom-godwin_the-survivors/master/images/cover.jpg",
+  2
+ ],
+ "1354": [
+  "https://raw.githubusercontent.com/standardebooks/l-m-montgomery_emily-of-new-moon/master/images/cover.jpg",
+  2
+ ],
+ "293": [
+  "https://raw.githubusercontent.com/standardebooks/edna-ferber_cimarron/master/images/cover.jpg",
+  2
+ ],
+ "399": [
+  "https://raw.githubusercontent.com/standardebooks/franklin-w-dixon_the-mystery-of-cabin-island/master/images/cover.jpg",
+  2
+ ],
+ "496": [
+  "https://raw.githubusercontent.com/standardebooks/baroness-orczy_the-laughing-cavalier/master/images/cover.jpg",
+  2
+ ],
+ "544": [
+  "https://raw.githubusercontent.com/standardebooks/l-m-montgomery_the-blue-castle/master/images/cover.jpg",
+  2
+ ],
+ "1375": [
+  "https://raw.githubusercontent.com/standardebooks/william-hope-hodgson_the-house-on-the-borderland/master/images/cover.jpg",
+  2
+ ],
+ "498": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_the-winters-tale/master/images/cover.jpg",
+  2
+ ],
+ "1391": [
+  "https://raw.githubusercontent.com/standardebooks/theodore-dreiser_an-american-tragedy/master/images/cover.jpg",
+  2
+ ],
+ "582": [
+  "https://raw.githubusercontent.com/standardebooks/beatrix-potter_short-fiction/master/images/cover.jpg",
+  2
+ ],
+ "1015": [
+  "https://raw.githubusercontent.com/standardebooks/alexandre-dumas_the-vicomte-de-bragelonne_george-routledge-and-co/master/images/cover.jpg",
+  2
+ ],
+ "137": [
+  "https://raw.githubusercontent.com/standardebooks/frank-hamilton-cushing_zuni-folktales/master/images/cover.jpg",
+  2
+ ],
+ "484": [
+  "https://raw.githubusercontent.com/standardebooks/edward-payson-roe_barriers-burned-away/master/images/cover.jpg",
+  2
+ ],
+ "1367": [
+  "https://raw.githubusercontent.com/standardebooks/walter-de-la-mare_memoirs-of-a-midget/master/images/cover.jpg",
+  2
+ ],
+ "1524": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_antony-and-cleopatra/master/images/cover.jpg",
+  2
+ ],
+ "994": [
+  "https://raw.githubusercontent.com/standardebooks/j-m-synge_short-plays/master/images/cover.jpg",
+  2
+ ],
+ "1050": [
+  "https://raw.githubusercontent.com/standardebooks/henry-seton-merriman_the-sowers/master/images/cover.jpg",
+  2
+ ],
+ "1254": [
+  "https://raw.githubusercontent.com/standardebooks/george-bernard-shaw_the-doctors-dilemma/master/images/cover.jpg",
+  2
+ ],
+ "875": [
+  "https://raw.githubusercontent.com/standardebooks/oscar-wilde_poetry/master/images/cover.jpg",
+  2
+ ],
+ "1328": [
+  "https://raw.githubusercontent.com/standardebooks/j-m-synge_the-well-of-the-saints/master/images/cover.jpg",
+  2
+ ],
+ "1244": [
+  "https://raw.githubusercontent.com/standardebooks/dashiell-hammett_the-dain-curse/master/images/cover.jpg",
+  2
+ ],
+ "1191": [
+  "https://raw.githubusercontent.com/standardebooks/ronald-a-knox_the-viaduct-murder/master/images/cover.jpg",
+  2
+ ],
+ "1945": [
+  "https://raw.githubusercontent.com/standardebooks/h-c-mcneile_the-black-gang/master/images/cover.jpg",
+  2
+ ],
+ "1753": [
+  "https://raw.githubusercontent.com/standardebooks/anton-chekhov_ivanov_constance-garnett/master/images/cover.jpg",
+  2
+ ],
+ "2543": [
+  "https://raw.githubusercontent.com/standardebooks/d-h-lawrence_the-lost-girl/master/images/cover.jpg",
+  2
+ ],
+ "575": [
+  "https://raw.githubusercontent.com/standardebooks/maurice-leblanc_813_alexander-teixeira-de-mattos/master/images/cover.jpg",
+  2
+ ],
+ "855": [
+  "https://raw.githubusercontent.com/standardebooks/fergus-hume_the-green-mummy/master/images/cover.jpg",
+  2
+ ],
+ "1434": [
+  "https://raw.githubusercontent.com/standardebooks/erich-maria-remarque_all-quiet-on-the-western-front_a-w-wheen/master/images/cover.jpg",
+  2
+ ],
+ "1022": [
+  "https://raw.githubusercontent.com/standardebooks/henry-david-thoreau_essays/master/images/cover.jpg",
+  2
+ ],
+ "857": [
+  "https://raw.githubusercontent.com/standardebooks/j-m-barrie_the-little-white-bird/master/images/cover.jpg",
+  2
+ ],
+ "858": [
+  "https://raw.githubusercontent.com/standardebooks/john-stuart-mill_the-subjection-of-women/master/images/cover.jpg",
+  2
+ ],
+ "319": [
+  "https://raw.githubusercontent.com/standardebooks/plato_dialogues_benjamin-jowett/master/images/cover.jpg",
+  2
+ ],
+ "625": [
+  "https://raw.githubusercontent.com/standardebooks/dorothy-l-sayers_robert-eustace_the-documents-in-the-case/master/images/cover.jpg",
+  2
+ ],
+ "1205": [
+  "https://raw.githubusercontent.com/standardebooks/barry-goldwater_the-conscience-of-a-conservative/master/images/cover.jpg",
+  2
+ ],
+ "379": [
+  "https://raw.githubusercontent.com/standardebooks/william-james_the-varieties-of-religious-experience/master/images/cover.jpg",
+  2
+ ],
+ "880": [
+  "https://raw.githubusercontent.com/standardebooks/john-keats_poetry/master/images/cover.jpg",
+  2
+ ],
+ "1462": [
+  "https://raw.githubusercontent.com/standardebooks/joseph-conrad_victory/master/images/cover.jpg",
+  2
+ ],
+ "70": [
+  "https://raw.githubusercontent.com/standardebooks/mark-twain_the-autobiography-of-mark-twain/master/images/cover.jpg",
+  2
+ ],
+ "1295": [
+  "https://raw.githubusercontent.com/standardebooks/anthony-berkeley_the-layton-court-mystery/master/images/cover.jpg",
+  2
+ ],
+ "849": [
+  "https://raw.githubusercontent.com/standardebooks/s-s-van-dine_the-canary-murder-case/master/images/cover.jpg",
+  2
+ ],
+ "1276": [
+  "https://raw.githubusercontent.com/standardebooks/william-wells-brown_clotel/master/images/cover.jpg",
+  2
+ ],
+ "742": [
+  "https://raw.githubusercontent.com/standardebooks/bertha-von-suttner_lay-down-your-arms_t-holmes/master/images/cover.jpg",
+  2
+ ],
+ "1309": [
+  "https://raw.githubusercontent.com/standardebooks/margaret-oliphant_phoebe-junior/master/images/cover.jpg",
+  2
+ ],
+ "623": [
+  "https://raw.githubusercontent.com/standardebooks/yevgeny-zamyatin_we_gregory-zilboorg/master/images/cover.jpg",
+  2
+ ],
+ "2944": [
+  "https://raw.githubusercontent.com/standardebooks/m-p-shiel_the-purple-cloud/master/images/cover.jpg",
+  2
+ ],
+ "2945": [
+  "https://raw.githubusercontent.com/standardebooks/phillis-wheatley_poems-on-various-subjects-religious-and-moral/master/images/cover.jpg",
+  2
+ ],
+ "3107": [
+  "https://raw.githubusercontent.com/standardebooks/zitkala-sa_american-indian-stories/master/images/cover.jpg",
+  2
+ ],
+ "3118": [
+  "https://raw.githubusercontent.com/standardebooks/mary-roberts-rinehart_the-man-in-lower-ten/master/images/cover.jpg",
+  2
+ ],
+ "2385": [
+  "https://raw.githubusercontent.com/standardebooks/evelyn-waugh_decline-and-fall/master/images/cover.jpg",
+  2
+ ],
+ "1209": [
+  "https://raw.githubusercontent.com/GITenberg/Notes-of-a-War-Correspondent_3050/HEAD/3050-h/images/p24s.jpg",
+  2
+ ],
+ "6": [
+  "https://raw.githubusercontent.com/GITenberg/Thrilling-Adventures-by-Land-and-Sea_10765/HEAD/10765-h/105.png",
+  2
+ ],
+ "99": [
+  "https://raw.githubusercontent.com/GITenberg/Visit-to-Iceland-and-the-Scandinavian-North_1894/HEAD/1894-h/images/p0s.jpg",
+  2
+ ],
+ "340": [
+  "https://raw.githubusercontent.com/GITenberg/Modern-India_11212/HEAD/11212-h/fig003.jpg",
+  2
+ ],
+ "1470": [
+  "https://raw.githubusercontent.com/GITenberg/Notes-of-a-War-Correspondent_3050/HEAD/3050-h/images/p10s.jpg",
+  2
+ ],
+ "606": [
+  "https://raw.githubusercontent.com/GITenberg/Abraham-Lincoln_42526/HEAD/42526-h/images/facing026.jpg",
+  2
+ ],
+ "1349": [
+  "https://raw.githubusercontent.com/GITenberg/A-Legend-of-Montrose_1461/HEAD/1461-h/images/0651m.jpg",
+  2
+ ],
+ "147": [
+  "https://raw.githubusercontent.com/GITenberg/Memoirs-of-Extraordinary-Popular-Delusions-and-the-Madness-of-Crowds_24518/HEAD/24518-h/images/th_image06.png",
+  2
+ ],
+ "756": [
+  "https://raw.githubusercontent.com/GITenberg/Rides-on-Railways_13271/HEAD/13271-h/images/ill3s.jpg",
+  2
+ ],
+ "1335": [
+  "https://raw.githubusercontent.com/GITenberg/In-Indian-Mexico--1908-_16183/HEAD/16183-h/images/image003a.jpg",
+  2
+ ],
+ "1360": [
+  "https://raw.githubusercontent.com/GITenberg/Abraham-Lincoln_42526/HEAD/42526-h/images/facing022.jpg",
+  2
+ ],
+ "1301": [
+  "https://raw.githubusercontent.com/GITenberg/Letters-from-England-1846-1849_1936/HEAD/1936-h/images/p8s.jpg",
+  2
+ ],
+ "566": [
+  "https://raw.githubusercontent.com/GITenberg/Thrilling-Adventures-by-Land-and-Sea_10765/HEAD/10765-h/047.png",
+  2
+ ],
+ "1346": [
+  "https://raw.githubusercontent.com/GITenberg/In-Indian-Mexico--1908-_16183/HEAD/16183-h/images/image002a.jpg",
+  2
+ ],
+ "2645": [
+  "https://raw.githubusercontent.com/GITenberg/Thrilling-Adventures-by-Land-and-Sea_10765/HEAD/10765-h/084.png",
+  2
+ ],
+ "1479": [
+  "https://raw.githubusercontent.com/GITenberg/Autobiography-of-Andrew-Carnegie_17976/HEAD/17976-h/images/image02.jpg",
+  2
+ ],
+ "2096": [
+  "https://raw.githubusercontent.com/GITenberg/Sketches-of-Travel-in-Normandy-and-Maine_24818/HEAD/24818-h/images/image2.jpg",
+  2
+ ],
+ "2482": [
+  "https://raw.githubusercontent.com/GITenberg/Rides-on-Railways_13271/HEAD/13271-h/images/ill2s.jpg",
+  2
+ ],
+ "2418": [
+  "https://raw.githubusercontent.com/GITenberg/Modern-India_11212/HEAD/11212-h/fig002.jpg",
+  2
+ ],
+ "16444": [
+  "https://raw.githubusercontent.com/GITenberg/Tales-of-Old-Japan_13015/HEAD/13015-h/images/004.jpg",
+  2
+ ],
+ "17968": [
+  "https://raw.githubusercontent.com/GITenberg/A-Legend-of-Montrose_1461/HEAD/1461-h/images/0795m.jpg",
+  2
+ ],
+ "2577": [
+  "https://raw.githubusercontent.com/GITenberg/From-Edinburgh-to-India--amp--Burmah_22749/HEAD/22749-h/images/is003.jpg",
+  2
+ ],
+ "15586": [
+  "https://raw.githubusercontent.com/GITenberg/Sketches-of-Travel-in-Normandy-and-Maine_24818/HEAD/24818-h/images/image4.jpg",
+  2
+ ],
+ "2331": [
+  "https://raw.githubusercontent.com/GITenberg/From-Edinburgh-to-India--amp--Burmah_22749/HEAD/22749-h/images/is020.jpg",
+  2
+ ],
+ "1932": [
+  "https://raw.githubusercontent.com/GITenberg/An-Introduction-to-the-Industrial-and-Social-History-of-England_21660/HEAD/21660-h/images/img003.jpg",
+  2
+ ],
+ "1861": [
+  "https://raw.githubusercontent.com/GITenberg/Visit-to-Iceland-and-the-Scandinavian-North_1894/HEAD/1894-h/images/p50s.jpg",
+  2
+ ],
+ "7960": [
+  "https://raw.githubusercontent.com/GITenberg/Autobiography-of-Andrew-Carnegie_17976/HEAD/17976-h/images/image03.jpg",
+  2
+ ],
+ "2272": [
+  "https://raw.githubusercontent.com/GITenberg/Rides-on-Railways_13271/HEAD/13271-h/images/ill4s.jpg",
+  2
+ ],
+ "1039": [
+  "https://raw.githubusercontent.com/GITenberg/Algonquin-Indian-Tales_10891/HEAD/10891-h/images/Illus002.jpg",
+  2
+ ],
+ "983": [
+  "https://raw.githubusercontent.com/GITenberg/Abraham-Lincoln_42526/HEAD/42526-h/images/facing021.jpg",
+  2
+ ],
+ "1371": [
+  "https://raw.githubusercontent.com/GITenberg/Algonquin-Indian-Tales_10891/HEAD/10891-h/images/Illus008.jpg",
+  2
+ ],
+ "977": [
+  "https://raw.githubusercontent.com/GITenberg/Visit-to-Iceland-and-the-Scandinavian-North_1894/HEAD/1894-h/images/p164s.jpg",
+  2
+ ],
+ "886": [
+  "https://raw.githubusercontent.com/GITenberg/Tales-of-Old-Japan_13015/HEAD/13015-h/images/008.jpg",
+  2
+ ],
+ "1436": [
+  "https://raw.githubusercontent.com/GITenberg/Modern-India_11212/HEAD/11212-h/fig004.jpg",
+  2
+ ],
+ "755": [
+  "https://raw.githubusercontent.com/GITenberg/The-Drama-of-the-Forests--Romance-and-Adventure_18495/HEAD/18495-h/images/img-front.jpg",
+  2
+ ],
+ "648": [
+  "https://raw.githubusercontent.com/GITenberg/From-Edinburgh-to-India--amp--Burmah_22749/HEAD/22749-h/images/is018.jpg",
+  2
+ ],
+ "1049": [
+  "https://raw.githubusercontent.com/GITenberg/Sketches-of-Travel-in-Normandy-and-Maine_24818/HEAD/24818-h/images/image3.jpg",
+  2
+ ],
+ "326": [
+  "https://raw.githubusercontent.com/GITenberg/Tales-of-Old-Japan_13015/HEAD/13015-h/images/015.jpg",
+  2
+ ],
+ "2064": [
+  "https://raw.githubusercontent.com/GITenberg/An-Introduction-to-the-Industrial-and-Social-History-of-England_21660/HEAD/21660-h/images/img004.jpg",
+  2
+ ],
+ "2660": [
+  "https://raw.githubusercontent.com/GITenberg/The-Prairie-Traveler--13-A-Hand-book-for-Overland-Expeditions_23066/HEAD/23066-h/images/004.jpg",
+  2
+ ],
+ "3128": [
+  "https://raw.githubusercontent.com/GITenberg/Notes-of-a-War-Correspondent_3050/HEAD/3050-h/images/p28s.jpg",
+  2
+ ],
+ "2067": [
+  "https://raw.githubusercontent.com/GITenberg/Memoirs-of-Extraordinary-Popular-Delusions-and-the-Madness-of-Crowds_24518/HEAD/24518-h/images/th_image05.png",
+  2
+ ],
+ "2159": [
+  "https://raw.githubusercontent.com/GITenberg/Blackfeet-Indian-Stories_13833/HEAD/13833-h/images/front.jpg",
+  2
+ ],
+ "5249": [
+  "https://raw.githubusercontent.com/GITenberg/Oxford_24551/HEAD/24551-h/images/illus05.jpg",
+  2
+ ],
+ "2311": [
+  "https://raw.githubusercontent.com/GITenberg/Algonquin-Indian-Tales_10891/HEAD/10891-h/images/Illus004.jpg",
+  2
+ ],
+ "2036": [
+  "https://raw.githubusercontent.com/standardebooks/sax-rohmer_the-insidious-dr-fu-manchu/master/images/cover.jpg",
+  2
+ ],
+ "2605": [
+  "https://raw.githubusercontent.com/standardebooks/john-rhode_the-murders-in-praed-street/master/images/cover.jpg",
+  2
+ ],
+ "2394": [
+  "https://raw.githubusercontent.com/standardebooks/agatha-christie_the-secret-of-chimneys/master/images/cover.jpg",
+  2
+ ],
+ "1863": [
+  "https://raw.githubusercontent.com/standardebooks/dorothy-l-sayers_whose-body/master/images/cover.jpg",
+  2
+ ],
+ "412": [
+  "https://raw.githubusercontent.com/standardebooks/charles-dickens_the-old-curiosity-shop/master/images/cover.jpg",
+  2
+ ],
+ "202": [
+  "https://raw.githubusercontent.com/standardebooks/frederick-douglass_narrative-of-the-life-of-frederick-douglass/master/images/cover.jpg",
+  2
+ ],
+ "947": [
+  "https://raw.githubusercontent.com/standardebooks/jack-london_the-sea-wolf/master/images/cover.jpg",
+  2
+ ],
+ "336": [
+  "https://raw.githubusercontent.com/standardebooks/john-muir_my-first-summer-in-the-sierra/master/images/cover.jpg",
+  2
+ ],
+ "813": [
+  "https://raw.githubusercontent.com/standardebooks/robert-williams-wood_how-to-tell-the-birds-from-the-flowers-and-other-woodcuts/master/images/cover.jpg",
+  2
+ ],
+ "405": [
+  "https://raw.githubusercontent.com/standardebooks/georgette-heyer_the-great-roxhythe/master/images/cover.jpg",
+  2
+ ],
+ "1337": [
+  "https://raw.githubusercontent.com/standardebooks/may-sinclair_mary-olivier-a-life/master/images/cover.jpg",
+  2
+ ],
+ "318": [
+  "https://raw.githubusercontent.com/standardebooks/olaudah-equiano_the-interesting-narrative-of-the-life-of-olaudah-equiano/master/images/cover.jpg",
+  2
+ ],
+ "1336": [
+  "https://raw.githubusercontent.com/standardebooks/christopher-marlowe_the-tragical-history-of-doctor-faustus/master/images/cover.jpg",
+  2
+ ],
+ "1066": [
+  "https://raw.githubusercontent.com/standardebooks/pierre-choderlos-de-laclos_dangerous-liaisons_thomas-moore/master/images/cover.jpg",
+  2
+ ],
+ "1085": [
+  "https://raw.githubusercontent.com/standardebooks/hermann-hesse_siddhartha_various-translators/master/images/cover.jpg",
+  2
+ ],
+ "656": [
+  "https://raw.githubusercontent.com/standardebooks/owen-johnson_stover-at-yale/master/images/cover.jpg",
+  2
+ ],
+ "1037": [
+  "https://raw.githubusercontent.com/standardebooks/mor-jokai_the-slaves-of-the-padishah_robert-nisbet-bain/master/images/cover.jpg",
+  2
+ ],
+ "1491": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-rice-burroughs_the-cave-girl/master/images/cover.jpg",
+  2
+ ],
+ "843": [
+  "https://raw.githubusercontent.com/standardebooks/charles-dickens_bleak-house/master/images/cover.jpg",
+  2
+ ],
+ "712": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-rice-burroughs_the-moon-maid/master/images/cover.jpg",
+  2
+ ],
+ "838": [
+  "https://raw.githubusercontent.com/standardebooks/l-t-hobhouse_liberalism/master/images/cover.jpg",
+  2
+ ],
+ "3029": [
+  "https://raw.githubusercontent.com/standardebooks/arthur-ransome_racundras-first-cruise/master/images/cover.jpg",
+  2
+ ],
+ "523": [
+  "https://raw.githubusercontent.com/standardebooks/virginia-woolf_orlando/master/images/cover.jpg",
+  2
+ ],
+ "1815": [
+  "https://raw.githubusercontent.com/GITenberg/Abraham-Lincoln_42526/HEAD/42526-h/images/frontis.jpg",
+  false
+ ],
+ "1702": [
+  "https://raw.githubusercontent.com/standardebooks/frances-ellen-watkins-harper_poetry/master/images/cover.jpg",
+  2
+ ],
+ "1560": [
+  "https://raw.githubusercontent.com/standardebooks/margaret-oliphant_miss-marjoribanks/master/images/cover.jpg",
+  2
+ ],
+ "2323": [
+  "https://raw.githubusercontent.com/standardebooks/jules-verne_ticket-no-9672_laura-e-kendall/master/images/cover.jpg",
+  2
+ ],
+ "26131": [
+  "https://raw.githubusercontent.com/standardebooks/james-joyce_a-portrait-of-the-artist-as-a-young-man/master/images/cover.jpg",
+  2
+ ],
+ "14992": [
+  "https://raw.githubusercontent.com/standardebooks/louis-joseph-vance_the-lone-wolf/master/images/cover.jpg",
+  2
+ ],
+ "1216": [
+  "https://raw.githubusercontent.com/GITenberg/Our-Bird-Comrades_26346/HEAD/26346-h/images/img-frontt.jpg",
+  2
+ ],
+ "1331": [
+  "https://raw.githubusercontent.com/GITenberg/Our-Bird-Comrades_26346/HEAD/26346-h/images/img-021t.jpg",
+  2
+ ],
+ "414": [
+  "https://raw.githubusercontent.com/GITenberg/A-Short-History-of-the-World_35461/HEAD/35461-h/images/img-6.jpg",
+  2
+ ],
+ "1043": [
+  "https://raw.githubusercontent.com/GITenberg/Anecdotes-of-Dogs_26500/HEAD/26500-h/images/retriever.jpg",
+  2
+ ],
+ "1225": [
+  "https://raw.githubusercontent.com/GITenberg/Anecdotes-of-Dogs_26500/HEAD/26500-h/images/deerhounds.jpg",
+  2
+ ],
+ "1408": [
+  "https://raw.githubusercontent.com/GITenberg/A-Short-History-of-the-World_35461/HEAD/35461-h/images/img-7.jpg",
+  2
+ ],
+ "1315": [
+  "https://raw.githubusercontent.com/GITenberg/A-Short-History-of-the-World_35461/HEAD/35461-h/images/img-3.jpg",
+  2
+ ],
+ "2938": [
+  "https://raw.githubusercontent.com/GITenberg/The-Movements-and-Habits-of-Climbing-Plants_2485/HEAD/2485-h/images/p54s.jpg",
+  2
+ ],
+ "2284": [
+  "https://raw.githubusercontent.com/GITenberg/Our-Bird-Comrades_26346/HEAD/26346-h/images/img-034t.jpg",
+  2
+ ],
+ "2884": [
+  "https://raw.githubusercontent.com/GITenberg/Wood-Folk-at-School_22101/HEAD/22101-h/images/ill-p023.jpg",
+  2
+ ],
+ "1887": [
+  "https://raw.githubusercontent.com/GITenberg/Astronomy-for-Amateurs_25267/HEAD/25267-h/images/fig01.jpg",
+  2
+ ],
+ "2927": [
+  "https://raw.githubusercontent.com/GITenberg/The-Movements-and-Habits-of-Climbing-Plants_2485/HEAD/2485-h/images/p73s.jpg",
+  2
+ ],
+ "1909": [
+  "https://raw.githubusercontent.com/GITenberg/Wood-Folk-at-School_22101/HEAD/22101-h/images/ill-p005.jpg",
+  2
+ ],
+ "2089": [
+  "https://raw.githubusercontent.com/standardebooks/lysander-spooner_no-treason/master/images/cover.jpg",
+  2
+ ],
+ "3163": [
+  "https://raw.githubusercontent.com/standardebooks/frederic-mistral_mireio_harriet-waters-preston/master/images/cover.jpg",
+  2
+ ],
+ "2929": [
+  "https://raw.githubusercontent.com/standardebooks/georgette-heyer_beauvallet/master/images/cover.jpg",
+  2
+ ],
+ "2690": [
+  "https://raw.githubusercontent.com/standardebooks/dorothy-l-sayers_lord-peter-views-the-body/master/images/cover.jpg",
+  2
+ ],
+ "10251": [
+  "https://raw.githubusercontent.com/standardebooks/langston-hughes_not-without-laughter/master/images/cover.jpg",
+  2
+ ],
+ "25292": [
+  "https://raw.githubusercontent.com/standardebooks/frank-norris_the-pit/master/images/cover.jpg",
+  2
+ ],
+ "6605": [
+  "https://raw.githubusercontent.com/standardebooks/samuel-butler_erewhon-revisited/master/images/cover.jpg",
+  2
+ ],
+ "4511": [
+  "https://raw.githubusercontent.com/standardebooks/siegfried-sassoon_memoirs-of-a-foxhunting-man/master/images/cover.jpg",
+  2
+ ],
+ "8172": [
+  "https://raw.githubusercontent.com/standardebooks/john-donne_poetry/master/images/cover.jpg",
+  2
+ ],
+ "15636": [
+  "https://raw.githubusercontent.com/standardebooks/agatha-christie_the-man-in-the-brown-suit/master/images/cover.jpg",
+  2
+ ],
+ "10773": [
+  "https://raw.githubusercontent.com/standardebooks/seneca_moral-letters-to-lucilius_richard-m-gummere/master/images/cover.jpg",
+  2
+ ],
+ "14474": [
+  "https://raw.githubusercontent.com/standardebooks/james-joyce_dubliners/master/images/cover.jpg",
+  2
+ ],
+ "3772": [
+  "https://raw.githubusercontent.com/standardebooks/anna-katharine-green_that-affair-next-door/master/images/cover.jpg",
+  2
+ ],
+ "1440": [
+  "https://raw.githubusercontent.com/standardebooks/anne-parrish_the-perennial-bachelor/master/images/cover.jpg",
+  2
+ ],
+ "477": [
+  "https://raw.githubusercontent.com/standardebooks/dorothy-m-richardson_deadlock/master/images/cover.jpg",
+  2
+ ],
+ "448": [
+  "https://raw.githubusercontent.com/standardebooks/peter-kropotkin_the-conquest-of-bread_chapman-and-hall/master/images/cover.jpg",
+  2
+ ],
+ "446": [
+  "https://raw.githubusercontent.com/standardebooks/john-william-polidori_the-vampire/master/images/cover.jpg",
+  2
+ ],
+ "1347": [
+  "https://raw.githubusercontent.com/standardebooks/sabine-baring-gould_mehalah/master/images/cover.jpg",
+  2
+ ],
+ "1016": [
+  "https://raw.githubusercontent.com/standardebooks/leo-tolstoy_the-kingdom-of-god-is-within-you_leo-wiener/master/images/cover.jpg",
+  2
+ ],
+ "10378": [
+  "https://raw.githubusercontent.com/standardebooks/margaret-ayer-barnes_years-of-grace/master/images/cover.jpg",
+  2
+ ],
+ "1233": [
+  "https://raw.githubusercontent.com/standardebooks/mikhail-artsybashev_sanine_percy-pinkerton/master/images/cover.jpg",
+  2
+ ],
+ "1271": [
+  "https://raw.githubusercontent.com/standardebooks/grazia-deledda_after-the-divorce_maria-hornor-lansdale/master/images/cover.jpg",
+  2
+ ],
+ "1187": [
+  "https://raw.githubusercontent.com/standardebooks/jack-london_the-son-of-the-wolf/master/images/cover.jpg",
+  2
+ ],
+ "1420": [
+  "https://raw.githubusercontent.com/standardebooks/t-e-lawrence_seven-pillars-of-wisdom/master/images/cover.jpg",
+  2
+ ],
+ "1140": [
+  "https://raw.githubusercontent.com/standardebooks/captain-charles-johnson_a-general-history-of-the-pirates/master/images/cover.jpg",
+  2
+ ],
+ "988": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_richard-iii/master/images/cover.jpg",
+  2
+ ],
+ "455": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_henry-iv-part-ii/master/images/cover.jpg",
+  2
+ ],
+ "908": [
+  "https://raw.githubusercontent.com/standardebooks/dashiell-hammett_the-maltese-falcon/master/images/cover.jpg",
+  2
+ ],
+ "71": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_cymbeline/master/images/cover.jpg",
+  2
+ ],
+ "475": [
+  "https://raw.githubusercontent.com/standardebooks/maurice-leblanc_the-eight-strokes-of-the-clock_alexander-teixeira-de-mattos/master/images/cover.jpg",
+  2
+ ],
+ "2434": [
+  "https://raw.githubusercontent.com/standardebooks/jose-rizal_el-filibusterismo_charles-e-derbyshire/master/images/cover.jpg",
+  2
+ ],
+ "27942": [
+  "https://raw.githubusercontent.com/standardebooks/georgette-heyer_the-transformation-of-philip-jettan/master/images/cover.jpg",
+  2
+ ],
+ "2162": [
+  "https://raw.githubusercontent.com/standardebooks/thornton-w-burgess_green-forest-stories/master/images/cover.jpg",
+  2
+ ],
+ "2352": [
+  "https://raw.githubusercontent.com/standardebooks/epictetus_discourses_george-long/master/images/cover.jpg",
+  2
+ ],
+ "2541": [
+  "https://raw.githubusercontent.com/standardebooks/j-sheridan-le-fanu_uncle-silas/master/images/cover.jpg",
+  2
+ ],
+ "3053": [
+  "https://raw.githubusercontent.com/standardebooks/mina-loy_poetry/master/images/cover.jpg",
+  2
+ ],
+ "2033": [
+  "https://raw.githubusercontent.com/standardebooks/angela-brazil_a-popular-schoolgirl/master/images/cover.jpg",
+  2
+ ],
+ "2816": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-wallace_room-13/master/images/cover.jpg",
+  2
+ ],
+ "1632": [
+  "https://raw.githubusercontent.com/standardebooks/willa-cather_my-antonia/master/images/cover.jpg",
+  2
+ ],
+ "4754": [
+  "https://raw.githubusercontent.com/standardebooks/mignon-g-eberhart_the-patient-in-room-18/master/images/cover.jpg",
+  2
+ ],
+ "2801": [
+  "https://raw.githubusercontent.com/standardebooks/h-beam-piper_four-day-planet/master/images/cover.jpg",
+  2
+ ],
+ "9304": [
+  "https://raw.githubusercontent.com/standardebooks/s-s-van-dine_the-greene-murder-case/master/images/cover.jpg",
+  2
+ ],
+ "4280": [
+  "https://raw.githubusercontent.com/standardebooks/e-nesbit_the-house-of-arden/master/images/cover.jpg",
+  2
+ ],
+ "7370": [
+  "https://raw.githubusercontent.com/standardebooks/lord-dunsany_the-charwomans-shadow/master/images/cover.jpg",
+  2
+ ],
+ "16406": [
+  "https://raw.githubusercontent.com/standardebooks/moliere_tartuffe_curtis-hidden-page/master/images/cover.jpg",
+  2
+ ],
+ "25172": [
+  "https://raw.githubusercontent.com/standardebooks/james-branch-cabell_the-line-of-love/master/images/cover.jpg",
+  2
+ ],
+ "1575": [
+  "https://raw.githubusercontent.com/standardebooks/ludwig-wittgenstein_tractatus-logico-philosophicus_c-k-ogden/master/images/cover.jpg",
+  2
+ ],
+ "18440": [
+  "https://raw.githubusercontent.com/standardebooks/nikolai-gogol_short-fiction_various-translators/master/images/cover.jpg",
+  2
+ ],
+ "15221": [
+  "https://raw.githubusercontent.com/standardebooks/w-somerset-maugham_on-a-chinese-screen/master/images/cover.jpg",
+  2
+ ],
+ "15759": [
+  "https://raw.githubusercontent.com/standardebooks/f-marion-crawford_khaled/master/images/cover.jpg",
+  2
+ ],
+ "22364": [
+  "https://raw.githubusercontent.com/standardebooks/franklin-w-dixon_the-missing-chums/master/images/cover.jpg",
+  2
+ ],
+ "444": [
+  "https://raw.githubusercontent.com/GITenberg/Amateur-Gardencraft--A-Book-for-the-Home-Maker-and-Garden-Lover_25278/HEAD/25278-h/images/illo_p034.jpg",
+  2
+ ],
+ "360": [
+  "https://raw.githubusercontent.com/GITenberg/The-Garden-You-and-I_17514/HEAD/17514-h/images/illus-32.jpg",
+  2
+ ],
+ "1297": [
+  "https://raw.githubusercontent.com/GITenberg/Making-a-Garden-of-Perennials_24671/HEAD/24671-h/images/003.jpg",
+  2
+ ],
+ "13045": [
+  "https://raw.githubusercontent.com/GITenberg/Inventors_38782/HEAD/38782-h/images/021.jpg",
+  2
+ ],
+ "29493": [
+  "https://raw.githubusercontent.com/GITenberg/Minimum-Gauge-Railways_44341/HEAD/44341-h/images/plate04s.jpg",
+  2
+ ],
+ "12004": [
+  "https://raw.githubusercontent.com/GITenberg/Cyclopedia-of-Commerce-Accountancy-Business-Administration-v.-1_46424/HEAD/46424-h/images/ill-012.jpg",
+  2
+ ],
+ "29256": [
+  "https://raw.githubusercontent.com/GITenberg/Old-Gorgon-GrahamMore-Letters-from-a-Self-Made-Merchant-to-His-Son_12106/HEAD/12106-h/Images/04.jpg",
+  2
+ ],
+ "44145": [
+  "https://raw.githubusercontent.com/GITenberg/Old-Gorgon-GrahamMore-Letters-from-a-Self-Made-Merchant-to-His-Son_12106/HEAD/12106-h/Images/03.jpg",
+  2
+ ],
+ "17196": [
+  "https://raw.githubusercontent.com/GITenberg/The-Amateur-Garden_19408/HEAD/19408-h/images/img038tb.jpg",
+  2
+ ],
+ "11424": [
+  "https://raw.githubusercontent.com/GITenberg/Letters-from-a-Self-Made-Merchant-to-His-SonPierrepont-facetiously-known-to-his-intimates-as-__21959/HEAD/21959-h/images/illus02.png",
+  2
+ ],
+ "11774": [
+  "https://raw.githubusercontent.com/GITenberg/Making-a-Garden-of-Perennials_24671/HEAD/24671-h/images/002.jpg",
+  2
+ ],
+ "4529": [
+  "https://raw.githubusercontent.com/GITenberg/Farm-Boys-and-Girls_39483/HEAD/39483-h/images/plate_iv.png",
+  2
+ ],
+ "15962": [
+  "https://raw.githubusercontent.com/GITenberg/A-Woman-s-Hardy-Garden_45599/HEAD/45599-h/images/ill_f_005.jpg",
+  2
+ ],
+ "44396": [
+  "https://raw.githubusercontent.com/GITenberg/Old-Time-GardensNewly-Set-Forth_39049/HEAD/39049-h/images/i001.jpg",
+  2
+ ],
+ "29276": [
+  "https://raw.githubusercontent.com/GITenberg/A-History-of-the-Growth-of-the-Steam-Engine_35916/HEAD/35916-h/images/illo034.png",
+  2
+ ],
+ "8436": [
+  "https://raw.githubusercontent.com/GITenberg/Farm-Boys-and-Girls_39483/HEAD/39483-h/images/plate_ii.png",
+  2
+ ],
+ "29881": [
+  "https://raw.githubusercontent.com/GITenberg/Old-Time-GardensNewly-Set-Forth_39049/HEAD/39049-h/images/i002.jpg",
+  2
+ ],
+ "33088": [
+  "https://raw.githubusercontent.com/GITenberg/A-Woman-s-Hardy-Garden_45599/HEAD/45599-h/images/frontis.jpg",
+  2
+ ],
+ "814": [
+  "https://raw.githubusercontent.com/GITenberg/Old-Gorgon-GrahamMore-Letters-from-a-Self-Made-Merchant-to-His-Son_12106/HEAD/12106-h/Images/01.jpg",
+  2
+ ],
+ "683": [
+  "https://raw.githubusercontent.com/GITenberg/The-Amateur-Garden_19408/HEAD/19408-h/images/img026tb.jpg",
+  2
+ ],
+ "1378": [
+  "https://raw.githubusercontent.com/GITenberg/My-AirshipsThe-Story-of-My-Life_42344/HEAD/42344-h/images/i_022.jpg",
+  2
+ ],
+ "979": [
+  "https://raw.githubusercontent.com/GITenberg/The-Garden-You-and-I_17514/HEAD/17514-h/images/frontis.jpg",
+  2
+ ],
+ "819": [
+  "https://raw.githubusercontent.com/GITenberg/The-Garden-You-and-I_17514/HEAD/17514-h/images/illus-028.jpg",
+  2
+ ],
+ "725": [
+  "https://raw.githubusercontent.com/standardebooks/maurice-leblanc_the-golden-triangle_alexander-teixeira-de-mattos/master/images/cover.jpg",
+  2
+ ],
+ "476": [
+  "https://raw.githubusercontent.com/standardebooks/jane-austen_persuasion/master/images/cover.jpg",
+  2
+ ],
+ "404": [
+  "https://raw.githubusercontent.com/standardebooks/arnold-bennett_anna-of-the-five-towns/master/images/cover.jpg",
+  2
+ ],
+ "861": [
+  "https://raw.githubusercontent.com/standardebooks/thomas-paine_essays/master/images/cover.jpg",
+  2
+ ],
+ "25244": [
+  "https://raw.githubusercontent.com/standardebooks/jessie-redmon-fauset_plum-bun/master/images/cover.jpg",
+  2
+ ],
+ "21708": [
+  "https://raw.githubusercontent.com/standardebooks/ray-bradbury_short-fiction/master/images/cover.jpg",
+  2
+ ],
+ "24931": [
+  "https://raw.githubusercontent.com/standardebooks/sophocles_oedipus-rex_francis-storr/master/images/cover.jpg",
+  2
+ ],
+ "3810": [
+  "https://raw.githubusercontent.com/standardebooks/george-bernard-shaw_the-apple-cart/master/images/cover.jpg",
+  2
+ ],
+ "4924": [
+  "https://raw.githubusercontent.com/standardebooks/edgar-wallace_the-crimson-circle/master/images/cover.jpg",
+  2
+ ],
+ "24579": [
+  "https://raw.githubusercontent.com/standardebooks/p-g-wodehouse_jeeves-stories/master/images/cover.jpg",
+  2
+ ],
+ "45946": [
+  "https://raw.githubusercontent.com/standardebooks/baroness-orczy_the-elusive-pimpernel/master/images/cover.jpg",
+  2
+ ],
+ "38758": [
+  "https://raw.githubusercontent.com/standardebooks/frederick-rolfe_hadrian-the-seventh/master/images/cover.jpg",
+  2
+ ],
+ "4525": [
+  "https://raw.githubusercontent.com/standardebooks/anthony-trollope_dr-wortles-school/master/images/cover.jpg",
+  2
+ ],
+ "16594": [
+  "https://raw.githubusercontent.com/standardebooks/frances-noyes-hart_the-bellamy-trial/master/images/cover.jpg",
+  2
+ ],
+ "31243": [
+  "https://raw.githubusercontent.com/standardebooks/george-macdonald_lilith/master/images/cover.jpg",
+  2
+ ],
+ "1451": [
+  "https://raw.githubusercontent.com/GITenberg/The-Olive_51780/HEAD/51780-h/images/i_013_sml.jpg",
+  2
+ ],
+ "26311": [
+  "https://raw.githubusercontent.com/GITenberg/Seat-Weaving_53288/HEAD/53288-h/images/sw03.jpg",
+  2
+ ],
+ "37680": [
+  "https://raw.githubusercontent.com/GITenberg/The-American-Frugal-Housewife_13493/HEAD/13493-h/images/1-3.png",
+  2
+ ],
+ "6429": [
+  "https://raw.githubusercontent.com/GITenberg/The-Tapestry-Book_26151/HEAD/26151-h/images/tapestry003th.jpg",
+  2
+ ],
+ "10136": [
+  "https://raw.githubusercontent.com/GITenberg/The-Tapestry-Book_26151/HEAD/26151-h/images/tapestry005th.jpg",
+  2
+ ],
+ "12519": [
+  "https://raw.githubusercontent.com/GITenberg/The-Olive_51780/HEAD/51780-h/images/i_038_sml.jpg",
+  2
+ ],
+ "28681": [
+  "https://raw.githubusercontent.com/standardebooks/mark-rutherford_the-autobiography-of-mark-rutherford/master/images/cover.jpg",
+  2
+ ],
+ "14594": [
+  "https://raw.githubusercontent.com/standardebooks/daphne-du-maurier_short-fiction/master/images/cover.jpg",
+  2
+ ],
+ "9101": [
+  "https://raw.githubusercontent.com/standardebooks/p-g-wodehouse_mike/master/images/cover.jpg",
+  2
+ ],
+ "30441": [
+  "https://raw.githubusercontent.com/standardebooks/fyodor-sologub_the-little-demon_john-cournos_richard-aldington/master/images/cover.jpg",
+  2
+ ],
+ "15616": [
+  "https://raw.githubusercontent.com/standardebooks/ford-madox-ford_the-last-post/master/images/cover.jpg",
+  2
+ ],
+ "18542": [
+  "https://raw.githubusercontent.com/standardebooks/william-wollaston_the-religion-of-nature-delineated/master/images/cover.jpg",
+  2
+ ],
+ "41795": [
+  "https://raw.githubusercontent.com/standardebooks/william-shakespeare_the-merchant-of-venice/master/images/cover.jpg",
+  2
+ ],
+ "23634": [
+  "https://raw.githubusercontent.com/standardebooks/a-e-w-mason_the-prisoner-in-the-opal/master/images/cover.jpg",
+  2
+ ],
+ "1487": [
+  "https://raw.githubusercontent.com/GITenberg/A-Text-Book-of-the-History-of-Painting_18900/HEAD/18900-h/images/image_025.jpg",
+  2
+ ],
+ "2176": [
+  "https://raw.githubusercontent.com/GITenberg/Musical-Memories_16459/HEAD/16459-h/images/ill02s.jpg",
+  2
+ ],
+ "4386": [
+  "https://raw.githubusercontent.com/GITenberg/Violin-Mastery--Talks-with-Master-Violinists-and-Teachers_15535/HEAD/15535-h/images/p014a_m.jpg",
+  2
+ ],
+ "16467": [
+  "https://raw.githubusercontent.com/GITenberg/Violin-Mastery--Talks-with-Master-Violinists-and-Teachers_15535/HEAD/15535-h/images/p038a_m.jpg",
+  2
+ ],
+ "3751": [
+  "https://raw.githubusercontent.com/GITenberg/The-World-s-Great-Men-of-Music--Story-Lives-of-Master-Musicians_13291/HEAD/13291-h/images/gmm008.jpg",
+  2
+ ],
+ "2589": [
+  "https://raw.githubusercontent.com/GITenberg/Musical-Memories_16459/HEAD/16459-h/images/ill01s.jpg",
+  2
+ ],
+ "18560": [
+  "https://raw.githubusercontent.com/GITenberg/A-Text-Book-of-the-History-of-Painting_18900/HEAD/18900-h/images/image_027.jpg",
+  2
+ ],
+ "31799": [
+  "https://raw.githubusercontent.com/GITenberg/The-World-s-Great-Men-of-Music--Story-Lives-of-Master-Musicians_13291/HEAD/13291-h/images/gmm010.jpg",
+  2
+ ],
+ "2901": [
+  "https://raw.githubusercontent.com/GITenberg/Violin-Mastery--Talks-with-Master-Violinists-and-Teachers_15535/HEAD/15535-h/images/p066a_m.jpg",
+  2
+ ],
+ "2398": [
+  "https://raw.githubusercontent.com/GITenberg/Musical-Memories_16459/HEAD/16459-h/images/ill03s.jpg",
+  2
+ ],
+ "17244": [
+  "https://raw.githubusercontent.com/GITenberg/The-World-s-Great-Men-of-Music--Story-Lives-of-Master-Musicians_13291/HEAD/13291-h/images/gmm011.jpg",
+  2
+ ]
+}

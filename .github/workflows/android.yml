@@ -1,0 +1,85 @@
+name: Build and test OwnNoted for Android
+on:
+  push:
+    branches: [main, ownnoted-057, claude/clever-galileo-ip6119]
+    paths: ['android/**', '!android/test_gemma.py', 'public/**', 'offline/build.py', 'offline/store.js', 'desktop/speech_files.py', '.github/workflows/android.yml']
+permissions:
+  contents: read
+env:
+  PYTHONUNBUFFERED: "1"
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [26, 34, 35, 36]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build the app
+        run: |
+          python offline/build.py
+          python android/get_voice.py
+          gradle -p android assembleDebug assembleRelease --no-daemon --console=plain
+          ls -l android/app/build/outputs/apk/*/
+      - name: Keep the packages with this run
+        if: matrix.api == 34
+        uses: actions/upload-artifact@v4
+        with:
+          name: OwnNoted-Android-unsigned
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          compression-level: 0
+          if-no-files-found: error
+      - name: Allow emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          pip install websockets==15.0.1
+      - name: Test on an emulator
+        env:
+          NO_PICTURES: ${{ matrix.api > 26 && '1' || '' }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          # With two cores the newest Android waited for the processor eight times longer than it ran.
+          cores: 4
+          ram-size: 4096M
+          disk-size: 8192M
+          # The newest emulators stop working while pictures are taken with the usual graphics setting.
+          emulator-options: -no-window -gpu ${{ matrix.api > 26 && 'swangle_indirect' || 'swiftshader_indirect' }} -no-snapshot -noaudio -no-boot-anim
+          script: |
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            python android/test_${{ matrix.api == 26 && 'old' || 'app' }}.py
+            ${{ matrix.api == 34 && 'python android/test_ai.py' || 'true' }}
+            ${{ matrix.api == 34 && 'python android/test_ear.py' || 'true' }}
+            ${{ matrix.api == 26 && 'true' || 'python android/test_daily.py' }}
+            python android/test_stress.py
+      - name: Say why the emulator stopped
+        if: failure()
+        run: free -m; df -h /; sudo dmesg | tail -25; pgrep -af qemu | cut -c1-200 || echo "The emulator is gone"
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: OwnNoted-Android-screens-${{ matrix.api }}
+          path: |
+            *.png
+            crash-log.txt

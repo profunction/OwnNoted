@@ -1,0 +1,41 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.profunction.ownnoted"
+    compileSdk 36
+    defaultConfig {
+        applicationId "com.profunction.ownnoted"
+        minSdk 26
+        targetSdk 36
+        versionCode 595
+        versionName "0.24.0"
+        ndk { abiFilters "arm64-v8a", "armeabi-v7a" }
+    }
+    // Only the emulator has this processor.
+    buildTypes { debug { ndk { abiFilters "x86_64" } } }
+    // The voice is read straight from the package, which works only while its files are not compressed.
+    androidResources { noCompress "onnx", "fst" }
+    packaging { jniLibs { excludes += ["**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so"] } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // The whole app is the offline page made by offline/build.py.
+    sourceSets.main.assets.srcDirs = [layout.buildDirectory.dir("page").get().asFile, file("src/main/speech"), file("voice")]
+}
+
+def page = tasks.register("copyPage", Sync) {
+    from(rootProject.file("../dist/android"))
+    into(layout.buildDirectory.dir("page"))
+    doFirst {
+        if (!rootProject.file("../dist/android/index.html").isFile()) throw new GradleException("Run python3 offline/build.py first")
+    }
+}
+tasks.named("preBuild") { dependsOn page }
+
+dependencies {
+    implementation "com.google.mlkit:translate:17.0.3"
+    implementation "com.google.ai.edge.litertlm:litertlm-android:0.19.1"
+    implementation "com.android.billingclient:billing:9.2.1"
+    implementation "k2fsa:sherpa-onnx:2.0.4@aar"
+}

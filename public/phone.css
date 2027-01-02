@@ -1,0 +1,372 @@
+/* Phones: one slim bar on top, the five main pages under the thumb, everything else in the menu. */
+#phoneMenuButton, header .phone-icon { display: none; }
+#phoneMenu { width: min(480px, 100vw); padding: 18px 16px; }
+#phoneMenu .phone-menu-head { display: flex; justify-content: space-between; align-items: center; }
+#phoneMenu h2 { margin: 0; font-size: 19px; }
+:is(#phoneMenu, .home-features) h3 { margin: 14px 0 6px; font-size: 13px; color: var(--muted, #4e6190); }
+.phone-menu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.phone-menu-grid button { display: grid; justify-items: center; align-content: start; gap: 7px; min-height: 78px;
+  padding: 11px 3px; font-size: 13px; line-height: 1.25; border: 1px solid var(--border); background: var(--soft-sheet, #f1f4ff);
+  color: var(--ink); white-space: normal; overflow-wrap: anywhere; }
+.phone-menu-grid .workspace-icon { width: 22px; height: 22px; flex-basis: 22px; color: var(--accent, #435bb5); }
+@media (max-width: 680px) {
+  :root { --phone-bar: calc(62px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(var(--phone-bar) + 78px); }
+  body.phone-typing { padding-bottom: 12px; }
+  header { position: sticky; top: 0; z-index: 15; padding: 6px 10px; flex-wrap: nowrap; gap: 6px; background: var(--sheet, #fff); }
+  header > strong { flex: 1; font-size: 18px; gap: 8px; min-width: 0; }
+  header > strong i { transform: scale(.75); margin: -4px; }
+  #phoneMenuButton { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: transparent; }
+  .header-actions { flex-wrap: nowrap; gap: 0; }
+  .header-actions > button:not(#add) { width: 44px; height: 44px; padding: 0; font-size: 21px; background: transparent; border: 0; }
+  #globalFind kbd, #appLanguage { display: none; }
+
+  header nav { position: fixed; inset: auto 0 0; z-index: 16; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
+    padding: 4px 4px env(safe-area-inset-bottom); background: var(--sheet, #fff); border-top: 1px solid var(--border);
+    box-shadow: 0 -5px 18px #253d6114; }
+  header nav button { flex-direction: column; justify-content: center; gap: 3px; min-height: 56px; padding: 4px 1px;
+    font-size: 11.5px; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; background: transparent; }
+  header nav button.active { background: transparent; font-weight: 750; }
+  .header-actions .phone-icon { display: block; width: 22px; height: 22px; margin: auto; }
+  .header-actions > button:not(#add):has(.phone-icon) { font-size: 0; }
+  header nav svg, header nav .workspace-icon { display: block; width: 23px; height: 23px; flex: 0 0 23px; }
+  header nav button.active svg { box-sizing: content-box; padding: 2px 14px; margin: -2px 0; border-radius: 14px; background: #e3e8ff; }
+  .dark-theme header nav button.active svg { background: #34456f; }
+  .dark-theme header nav button.active { color: #c3d0ff; }
+  header nav [data-view="3"] { display: none; }
+
+  /* The new-entry button floats above the page bar. */
+  #add { position: fixed; inset-inline-end: 16px; bottom: calc(var(--phone-bar) + 14px); z-index: 14;
+    min-height: 52px; padding: 0 19px; border-radius: 17px; box-shadow: 0 8px 22px #3447a84d; }
+  #add[hidden] { display: none; }
+  .phone-typing header nav, .phone-typing #add { display: none; }
+  #meetingCaptureBar { inset-inline: 10px; width: auto; max-width: none; bottom: calc(var(--phone-bar) + 10px); }
+  body:has(#meetingCaptureBar:not([hidden])) #add { bottom: calc(var(--phone-bar) + 88px); }
+
+  main { width: auto; margin: 10px 12px; }
+  #offlineBackup:not([open]) { display: none; }
+  main > section > .row:first-child { flex-wrap: wrap; gap: 6px; }
+  #heading { font-size: 21px; margin: 2px 0; flex: 1; }
+  #query { order: 3; flex: 1 1 100%; }
+  #featureLinks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #featureLinks > button { flex: 0 0 auto; min-height: 38px; }
+  #dates { flex-wrap: wrap; }
+  #dates #layout { margin-inline-start: auto; }
+
+  /* The page bar and menu already hold these shortcuts, and the timer has its own place. */
+  .workspace-sidebar { background: transparent; border: 0; padding: 0; gap: 0; }
+  .workspace-sidebar > .workspace-find, .workspace-sidebar > .workspace-nav-list:last-child { display: none; }
+  .workspace-sidebar .workspace-views { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .workspace-views button { flex: 0 0 auto; border: 1px solid var(--border); }
+  body:not([data-view="10"], [data-view="3"]) #plannerAside { display: none; }
+
+  dialog { max-width: calc(100vw - 16px); }
+  #bookshelfReader { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 10px 12px; border-radius: 0; }
+  #bookshelfReader[open] { gap: 6px; }
+  #bookText { max-height: none; }
+  .book-reader-voice { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .book-reader-voice > * { flex: 0 0 auto; }
+  .book-reader-voice select { max-width: 150px; min-height: 42px; }
+  .book-reader-voice small:empty { display: none; }
+  .book-reader-footer button { min-height: 44px; }
+  #phoneMenu { width: 100vw; max-width: none; margin: auto 0 0; border-radius: 22px 22px 0 0;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom)); max-height: 88dvh; overflow: auto; }
+}
+@media (max-width: 350px) { .phone-menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Jarvis */
+#jarvisButton { display: none; -webkit-tap-highlight-color: transparent; }
+#jarvisDialog { width: min(520px, 100vw); height: min(860px, 100dvh); padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); border: 0;
+  background: radial-gradient(120% 70% at 50% 30%, #0c1c3f, #050a18 60%, #02040b); color: #e4f3ff; overflow: hidden; }
+#jarvisDialog[open] { display: grid; grid-template: auto auto auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 8px; justify-items: center; }
+#jarvisDialog > * { max-width: 100%; }
+.jarvis-head { display: flex; align-items: center; gap: 8px; width: 100%; }
+.jarvis-head strong { flex: 1; letter-spacing: 2px; font-size: 17px; font-weight: 600; color: #a9e2ff; }
+#jarvisDialog :is(select, input) { width: auto; min-height: 44px; color: #e4f3ff; background: #0b1828; border: 1px solid #2d5378; border-radius: 12px; }
+#jarvisDialog button:not(.primary) { min-height: 44px; color: #cfeaff; background: #0b1a2b; border: 1px solid #24476a; border-radius: 12px; }
+#jarvisOrb { width: min(100%, 38dvh); aspect-ratio: 1; pointer-events: none; user-select: none; transition: width .25s; }
+#jarvisStars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#jarvisDialog > :not(#jarvisStars) { position: relative; }
+#jarvisStatus { margin: 0; min-height: 24px; text-align: center; color: #b8dcf5; }
+#jarvisModels { grid-row: 5; width: 100%; display: grid; gap: 8px; }
+.phone-typing #jarvisModels { display: none; }
+.jarvis-model { padding: 10px 12px; background: #0b1c2e; border: 1px solid #24476a; border-radius: 14px; text-align: center; }
+#jarvisDialog #jarvisModel[data-state="ready"] { padding: 6px 12px; background: none; border: 0; }
+#jarvisModel[data-state="ready"] p { margin: 0; }
+.jarvis-model p { margin: 0 0 6px; font-size: 14px; line-height: 1.45; color: #cfe6f8; }
+.jarvis-model button { margin: 2px 4px; }
+.jarvis-model progress { width: 100%; accent-color: #59c8ff; }
+#jarvisDialog .jarvis-model[data-state="none"] button { color: #04121f; background: #8fdcff; border-color: #8fdcff; font-weight: 600; }
+#jarvisDialog:has(.jarvis-heard) #jarvisModel[data-state="ready"], .phone-typing #jarvisModel { display: none; }
+#jarvisDialog:has(.jarvis-heard) #jarvisOrb { width: min(100%, 26dvh); }
+#jarvisForm { grid-row: 7; }
+#jarvisLog { grid-row: 6; width: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+#jarvisLog p { margin: 0; padding: 10px 13px; border-radius: 15px; max-width: 86%; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+#jarvisLog .feature-links { flex-shrink: 0; }
+.jarvis-heard { align-self: flex-end; background: #1f4fae; color: #fff; }
+.jarvis-reply { align-self: flex-start; background: #0f2438; border: 1px solid #1d4060; }
+.jarvis-hint { align-self: center; font-size: 14px; color: #ffe2a8; background: #2a2210; border: 1px solid #6b5520; }
+.jarvis-examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: auto 0; }
+#jarvisForm { display: flex; gap: 8px; width: 100%; }
+/* The voice switch */
+#jarvisDialog #jarvisHush { min-height: 40px; margin-inline-start: 10px; padding: 0 14px; font-size: 14px; }
+.jarvis-switches { grid-row: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.phone-typing .jarvis-switches { display: none; }
+#jarvisDialog .jarvis-switches > button { -webkit-tap-highlight-color: transparent; display: flex; align-items: center; gap: 11px; min-height: 54px; padding: 0 10px 0 18px; border-radius: 27px; font-size: 16px; font-weight: 600; }
+#jarvisDialog #jarvisMic[hidden], .phone-typing #jarvisMic { display: none !important; }
+.jarvis-switches svg { width: 24px; height: 24px; }
+.jarvis-switches .voice-knob { width: 46px; height: 28px; border-radius: 14px; background: #2b4660; position: relative; }
+.jarvis-switches .voice-knob::before { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #cfe0ee; transition: translate .18s; }
+#jarvisDialog .jarvis-switches > button[aria-checked="true"] { color: #04121f; background: #8fdcff; border-color: #8fdcff; }
+.jarvis-switches [aria-checked="true"] .voice-knob { background: #1476c9; }
+.jarvis-switches [aria-checked="true"] .voice-knob::before { translate: 18px 0; background: #fff; }
+#jarvisDialog:has(#jarvisEar:not([hidden])) #jarvisOrb { width: min(100%, 24dvh); }
+#jarvisDialog:has(.jarvis-heard) #jarvisEar:is([data-state="none"], [data-state="failed"]) p { font-size: 13px; }
+#jarvisStars, #jarvisButton svg { pointer-events: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
+#jarvisForm input { flex: 1; min-width: 0; font-size: 16px; }
+#jarvisText::placeholder { color: #9dbbd6; }
+@media (max-width: 680px) {
+  /* The assistant covers the whole phone, so the page behind it is not drawn. */
+  body:has(#jarvisDialog[open]) :is(header, main, #jarvisButton) { visibility: hidden; }
+  #jarvisDialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
+  .phone-typing #jarvisOrb { width: 96px; }
+  #jarvisButton { display: block; position: fixed; inset-inline-start: 14px; bottom: calc(var(--phone-bar) + 12px); z-index: 14;
+    width: 58px; height: 58px; padding: 0; overflow: hidden; border-radius: 50%; border: 0; color: #fff; background: #17294d; box-shadow: 0 6px 18px #0d1f4666; }
+  #jarvisButton svg { display: block; width: 27px; height: 27px; margin: auto; }
+  .phone-typing #jarvisButton { display: none; -webkit-tap-highlight-color: transparent; }
+  body:has(#meetingCaptureBar:not([hidden])) #jarvisButton { bottom: calc(var(--phone-bar) + 88px); }
+}
+
+/* Long titles and large text stay inside the screen. */
+.workspace-composer, .workspace-home-main, #libraryDialogBody { grid-template-columns: minmax(0, 1fr); }
+.fc .fc-col-header-cell-cushion { display: block; }
+.fc .dayHead { width: 100%; }
+.dark-theme .fc :is(.fc-col-header-cell, .fc-timegrid-slot-label, .fc-timegrid-axis) { background: var(--sheet); }
+.dark-theme .dayHead b { color: var(--ink); }
+.dark-theme .fc :is(.fc-event-title, .fc-event-time) { color: #223354; }
+@media (max-width: 680px) {
+  #compose .row { flex-wrap: wrap; }
+  #prev, #next { min-width: 42px; min-height: 42px; }
+  #layout button, .card :is(.go, .check), #newNoteFolder { min-height: 42px; }
+  #goalTable .goal-star { min-width: 40px; min-height: 40px; }
+  #editor :is(#close, #cancelEdit, [type="submit"]) { min-width: 42px; min-height: 42px; }
+  body:has(#notebookActions[open]) #add { display: none; }
+}
+.show-more { display: block; width: 100%; min-height: 44px; margin: 10px 0; text-align: center; }
+#jarvisPlan { flex-shrink: 0; display: grid; gap: 6px; padding: 10px; background: #0b1c2e; border: 1px solid #24476a; border-radius: 14px; }
+.plan-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 44px; align-items: center; gap: 8px; }
+.plan-row span { overflow-wrap: anywhere; }
+.plan-row small { color: #9dbbd6; }
+#jarvisDialog .plan-row input { padding: 6px; color-scheme: dark; }
+
+/* Removing things */
+#undoBar { position: fixed; left: 50%; bottom: calc(var(--phone-bar, 0px) + 84px); transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 12px;
+  width: max-content; max-width: calc(100vw - 24px); padding: 8px 8px 8px 16px; color: #fff; background: #1d2742; border-radius: 14px; box-shadow: 0 8px 26px #0005; }
+#undoBar[hidden] { display: none; }
+#undoBar span { overflow-wrap: anywhere; }
+#undoBar button { flex-shrink: 0; min-height: 44px; color: #a9c4ff; background: none; border: 0; font-weight: 600; }
+#noteChoiceBar { display: flex; flex-wrap: wrap; gap: 6px; grid-column: 1 / -1; }
+#noteChoiceBar[hidden] { display: none; }
+#notebookList button[aria-pressed] strong::before { content: "○ "; }
+#notebookList button[aria-pressed="true"] strong::before { content: "● "; }
+.danger, .remove-tab, #notebookDelete, #deleteNoteFolder { color: #c02f3d; }
+.danger:disabled { opacity: .5; }
+.habit-row, .chat-line { display: flex; align-items: center; gap: 8px; }
+.habit-row > :first-child, .chat-line > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.delete-choices { flex-shrink: 0; display: grid; gap: 6px; }
+.dark-theme :is(button.danger, button.remove-tab, #notebookDelete, #deleteNoteFolder) { color: #ff8d98; }
+#chooseNotes, #deleteNoteFolder { grid-column: 1 / -1; }
+@media (max-width: 680px) { #notebookDate { display: none; } }
+/* Blurring the whole page behind a window is too much work for a phone. */
+@media (max-width: 680px) { dialog::backdrop { backdrop-filter: none; background: #14203a99; } }
+/* Cards outside the screen are not drawn. */
+@media (max-width: 680px) { #content > .row.card { content-visibility: auto; contain-intrinsic-size: auto 163px; } }
+@media (max-width: 680px) {
+  header nav [data-view="11"] { display: none; }
+  /* Spending has a top bar and a page bar of its own. */
+  :is(.money-open, .map-open) :is(body > header, #offlineBackup) , :is(.money-open, .map-open) > header { display: none; }
+  :is(.money-open, .map-open) main { margin-top: 0; }
+  :is(.money-open, .map-open) main > section > .row:first-child, :is(.money-open, .map-open) #featureLinks { display: none; }
+  .money-top { position: sticky; top: 0; z-index: 6; margin-inline: -12px; padding: 3px 8px; background: var(--sheet, #fff); border-bottom: 1px solid var(--border); }
+  .money-bar { position: fixed; inset: auto 0 0; margin: 0; padding-bottom: env(safe-area-inset-bottom); z-index: 14; }
+  :is(#moneyPage, #mapPage) .money-add { position: fixed; inset-inline-end: 16px; bottom: calc(var(--phone-bar) + 12px); z-index: 14; }
+  .phone-typing :is(.money-bar, .money-add) { display: none !important; }
+  #noteFill { font-weight: 700; }
+}
+@media (max-width: 680px), (pointer: coarse) { #notebookActions :is(#turnDirection, label[for=turnDirection]) { display: none; } }
+/* Calm sizes: small shapes, but every control keeps enough room for a finger. */
+@media (max-width: 680px) {
+  :root { --phone-bar: calc(56px + env(safe-area-inset-bottom)); }
+  header { padding: 3px 10px; }
+  header > strong { font-size: 17px; }
+  header nav { padding: 3px 4px env(safe-area-inset-bottom); }
+  header nav button { min-height: 50px; padding: 2px 1px; font-size: 11px; }
+  header nav svg, header nav .workspace-icon { width: 21px; height: 21px; flex-basis: 21px; }
+  /* One round plus on every page. Its words stay for screen readers. */
+  #add { width: 50px; min-height: 0; height: 50px; padding: 0; font-size: 0; border-radius: 50%; }
+  #add::before { content: "＋"; font-size: 24px; line-height: 50px; }
+  #jarvisButton { width: 46px; height: 46px; box-shadow: 0 4px 12px #0d1f4640; }
+  #jarvisButton svg { width: 22px; height: 22px; }
+  :is(#moneyPage, #mapPage) .money-add { width: 50px; height: 50px; font-size: 25px; box-shadow: 0 5px 14px #3447a84d; }
+  .money-bar button { min-height: 52px; padding: 5px 2px; font-size: 11.5px; }
+  .money-bar .workspace-icon { width: 21px; height: 21px; }
+  .money-top { min-height: 46px; padding-block: 0; }
+  .money-tabs button { min-height: 42px; font-size: 14px; }
+  .money-row { min-height: 50px; }
+  :is(#moneyPage, #mapPage) button.primary { min-height: 42px; padding: 8px 20px; font-size: 14px; }
+  :is(#moneyPage, #mapPage) .bill-row > button.primary { min-height: 40px; padding: 5px 14px; }
+  .money-form > .feature-links > button { min-height: 44px; }
+  .money-amount-line > * { min-height: 50px; }
+  .money-form .money-field > :is(input, select) { min-height: 42px; padding-block: 7px; }
+  .workspace-sidebar .workspace-views button { min-height: 38px; padding: 6px 12px; font-size: 13px; }
+  .workspace-sidebar .workspace-views svg { width: 17px; height: 17px; }
+  .workspace-card .workspace-nav-list { gap: 0; }
+  .workspace-card .workspace-nav-list button { min-height: 42px; }
+  main :is(.workspace-card, .workspace-composer, .workspace-resource-card) button.primary, .workspace-composer button { min-height: 42px; padding: 7px 15px; }
+  .workspace-resource-card > button:not(.primary) { min-height: 40px; padding: 6px 14px; border: 1px solid var(--border); }
+  #libraryDialog button.primary { min-height: 42px; }
+  .phone-menu-grid button { min-height: 68px; padding: 9px 3px; font-size: 12.5px; gap: 5px; }
+  #jarvisDialog .jarvis-switches > button { min-height: 46px; padding: 0 8px 0 13px; gap: 8px; font-size: 15px; }
+  .resource-categories button, .settings-categories button { min-height: 38px; padding: 6px 12px; }
+  :is(#moneyPage, #mapPage) :is(.money-card, .feature-links) > button:not(.primary, .money-share) { min-height: 40px; padding: 6px 15px; }
+  button.bookshelf-cover { min-height: 134px; padding: 12px 10px 10px 14px; }
+  .bookshelf-cover strong { font-size: 16.5px; }
+  #dates button, #prev, #next { min-height: 38px; }
+}
+@media (max-width: 680px) { :is(.money-open, .map-open) main { margin-top: 0 !important; } }
+#jarvisDialog .jarvis-hint button { display: block; margin: 8px auto 0; }
+/* The entry form covers the page. A long page behind it is not drawn again each time the keyboard opens. */
+@media (max-width: 680px) { body:has(#editor[open]) main { visibility: hidden; } }
+@media (max-width: 680px) {
+  .workspace-home.is-overview > .workspace-sidebar { display: none; }
+  .home-features > h3:first-child { margin-top: 2px; }
+}
+
+/* A phone held sideways has little height, so the top bar becomes one slim line with the menu in it. */
+#phoneMenu .phone-turn { margin-inline-start: auto; }
+@media (min-width: 681px) and (max-height: 500px) and (pointer: coarse) {
+  header { padding: 5px 12px; flex-wrap: nowrap; gap: 8px; }
+  header > strong { font-size: 0; gap: 0; flex: 0 0 auto; }
+  header > strong i { transform: scale(.75); margin: -4px; }
+  #phoneMenuButton { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; background: transparent; }
+  header nav { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  header nav button { flex: 0 0 auto; min-height: 44px; }
+  #globalFind kbd, #appLanguage, #offlineBackup:not([open]) { display: none; }
+  main { margin-top: 8px; }
+  #phoneMenu { width: min(760px, 96vw); max-height: 94dvh; overflow: auto; }
+  #phoneMenu .phone-menu-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  dialog { max-height: 96dvh; }
+}
+
+/* One page, one colour, for every feature. */
+body, dialog { --feature: #3f51c7; --feature-2: #1b2459; }
+[data-feature="board"] { --feature: #1f6fb2; --feature-2: #10365f; }
+[data-feature="review"] { --feature: #8a4fa8; --feature-2: #3d1f55; }
+[data-feature="sketch"] { --feature: #a8620b; --feature-2: #57300a; }
+[data-feature="projects"] { --feature: #2f7d4f; --feature-2: #123c2a; }
+[data-feature="study"] { --feature: #0f7c85; --feature-2: #0b3a46; }
+[data-feature="advice"] { --feature: #b1433f; --feature-2: #581b26; }
+[data-feature="books"] { --feature: #8c5a33; --feature-2: #3f2414; }
+[data-feature="chat"], [data-feature="account"] { --feature: #4757d6; --feature-2: #1b2459; }
+[data-feature="meetings"] { --feature: #b03a6f; --feature-2: #501a40; }
+[data-feature="resources"] { --feature: #6a4fc0; --feature-2: #2d1f63; }
+[data-feature="databases"] { --feature: #4a6072; --feature-2: #1d2b38; }
+[data-feature="focus"] { --feature: #c0482d; --feature-2: #5a1c1a; }
+[data-feature="backup"], [data-feature="sync"] { --feature: #297673; --feature-2: #113c44; }
+[data-feature="charts"] { --feature: #2b69b8; --feature-2: #152f66; }
+[data-feature="ideas"] { --feature: #96690c; --feature-2: #46300a; }
+.feature-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 18px; color: #fff; background: linear-gradient(120deg, var(--feature), var(--feature-2)); }
+.feature-top[hidden] { display: none; }
+.feature-top .feature-home { display: none; }
+.feature-mark { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: #ffffff26; }
+.feature-mark .workspace-icon { width: 23px; height: 23px; }
+.feature-top div { flex: 1; display: grid; min-width: 0; line-height: 1.35; }
+.feature-top b { font-size: 19px; }
+.feature-top div span { font-size: 13.5px; }
+.feature-top em { flex: none; max-width: 40%; font-style: normal; font-size: 13px; text-align: end; }
+.feature-page main > section > .row:first-child > h1 { display: none; }
+.feature-page main button.primary { background: var(--feature); }
+.feature-page main .workspace-views button[aria-pressed="true"] { color: var(--feature); }
+@media (max-width: 680px) {
+  .feature-page { --phone-bar: env(safe-area-inset-bottom); }
+  .feature-page > header { position: static; display: block; height: 0; min-height: 0; padding: 0; margin: 0; border: 0; overflow: visible; background: none; box-shadow: none; backdrop-filter: none; }
+  .feature-page > header > :not(.header-actions), .feature-page .header-actions > :not(#add) { display: none !important; }
+  .feature-page main { margin-top: 0 !important; padding-top: 0; }
+  .feature-page .feature-top { margin: 0 calc(50% - 50vw) 12px; padding: max(12px, env(safe-area-inset-top)) 16px 14px; border-radius: 0 0 22px 22px; }
+  .feature-top .feature-home { display: grid; place-items: center; flex: none; width: 42px; height: 42px; min-height: 0; padding: 0; border: 0; border-radius: 50%; color: #fff; background: #ffffff1f; }
+  .feature-top .feature-mark { display: none; }
+  .feature-page main > section > .row:first-child, .feature-page #featureLinks, .feature-page .workspace-views, .feature-page .workspace-find, .feature-page .workspace-sidebar > .workspace-nav-list:last-child { display: none; }
+  .feature-page #add { background: var(--feature); }
+  [data-feature="focus"] main > section, [data-feature="backup"] main > :is(section, aside), [data-feature="focus"] #plannerAside .quick { display: none !important; }
+  [data-feature="focus"] #plannerAside { display: block !important; }
+  [data-feature="focus"] #plannerAside .focus { padding-block: 34px; }
+  [data-feature="focus"] #plannerAside #clock { font-size: 84px; }
+  body:not([data-feature="backup"]) #offlineBackup { display: none; }
+  #libraryDialog[data-feature]:not([data-feature=""]) { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 16px 24px; border: 0; border-radius: 0; }
+  #libraryDialog[data-feature]:not([data-feature=""]) > .row:first-child { margin: 0 -16px 16px; padding: max(12px, env(safe-area-inset-top)) 16px 14px; border-radius: 0 0 22px 22px; color: #fff; background: linear-gradient(120deg, var(--feature), var(--feature-2)); }
+  #libraryDialog[data-feature]:not([data-feature=""]) > .row:first-child h2 { margin: 0; color: #fff; }
+  #libraryDialog[data-feature]:not([data-feature=""]) > .row:first-child button { width: 42px; height: 42px; border: 0; border-radius: 50%; color: #fff; background: #ffffff26; }
+  #libraryDialog[data-feature]:not([data-feature=""]) button.primary { background: var(--feature); }
+  .feature-page[data-feature="backup"] #offlineBackup { margin-top: 76px !important; padding: 0 16px; font-size: 14px !important; }
+  .feature-page[data-feature="backup"] #offlineBackup summary { display: none; }
+  .feature-page[data-feature="backup"] .feature-top { position: absolute; top: 0; left: 0; right: 0; margin: 0; }
+}
+.feature-page #heading { display: none; }
+.feature-page[data-feature="resources"] .workspace-main > h2:first-child { display: none; }
+
+/* Home on a phone. */
+.workspace-card:is(.today-list, .notes-list) { display: grid; gap: 4px; align-items: stretch; justify-items: stretch; }
+.today-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.today-head h2 { margin: 0; font-size: 19px; }
+.today-head > span { color: var(--muted, #4e6190); font-size: 14px; }
+.today-row { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--border); }
+.today-dot { width: 8px; height: 8px; margin-inline-start: 7px; border-radius: 50%; background: var(--accent, #435bb5); }
+:is(.today-list, .notes-list) .today-name { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 6px 0; border: 0; background: none; box-shadow: none; color: var(--ink); text-align: start; }
+.today-name b { min-width: 0; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.today-name small { flex: none; font-size: 14px; color: var(--muted, #4e6190); }
+.is-over .today-name b { color: var(--muted, #4e6190); font-weight: 400; }
+.today-list .today-more { justify-self: start; background: none; border: 0; }
+.workspace-home .today-empty { margin: 8px 0; color: var(--muted, #4e6190); }
+.today-write { display: flex; gap: 8px; margin-top: 10px; }
+.today-write input { flex: 1; min-width: 0; min-height: 46px; font-size: 16px; }
+.today-write button { flex: 0 0 48px; display: grid; place-items: center; padding: 0; }
+.home-features .today-head h3 { margin: 0; font-size: 15px; }
+.home-features .today-change { min-height: 40px; padding: 4px 10px; border: 0; background: none; box-shadow: none; color: var(--accent, #435bb5); font-size: 14px; }
+.home-features .today-all { width: 100%; margin-top: 8px; }
+.tile-choices button[aria-pressed="true"] { outline: 2px solid var(--accent, #435bb5); outline-offset: -2px; font-weight: 700; }
+#noteFolder { min-width: 0; }
+@media (max-width: 680px) {
+  .workspace-home-main > .home-languages { margin: 4px 0 0; }
+  /* The round buttons cover nothing that is being read. */
+  #add, #jarvisButton, .money-add { transition: translate .2s, opacity .2s; }
+  .is-reading :is(#add, .money-add), .is-reading:is(.feature-page, .money-open, .map-open) #jarvisButton { translate: 0 150px; opacity: 0; pointer-events: none; }
+  /* Where the page bar is, the voice button is a part of it. */
+  header nav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  header nav button:nth-of-type(3) { grid-column: 4; }
+  body:not(.feature-page, .money-open, .map-open) #jarvisButton { inset-inline-start: calc(4px + (100vw - 8px) * 5 / 12 - 23px); bottom: calc(env(safe-area-inset-bottom) + 6px); z-index: 17; box-shadow: none; }
+  /* The menu holds these pages. */
+  #featureLinks { display: none; }
+  .feature-links#dayPages { margin-top: 0; }
+  #chooseNotes { justify-self: start; min-height: 40px; padding: 4px 12px; border: 0; background: none; color: var(--accent, #435bb5); }
+  /* A goal is one line. Its kind, first step and times open when they are wanted. */
+  #dailyGoal #goalTable thead { display: none; }
+  #dailyGoal #goalTable tr { grid-template-columns: 38px minmax(0, 1fr) 44px; }
+  #dailyGoal #goalTable .goal-category { grid-area: auto; grid-column: 2 / -1; }
+  #dailyGoal #goalTable .goal-category select { width: 100%; }
+  #dailyGoal #goalTable .goal-time, #dailyGoal #goalTable .goal-tools { grid-column: 2 / -1; }
+  #dailyGoal #goalTable tr:not(.goal-open) :is(.goal-category, .goal-step, .goal-time, .goal-tools) { display: none; }
+  #dailyGoal #goalTable tr.goal-open :is(input:not([type=checkbox]), select) { min-height: 40px; font-size: 14px; }
+  #dailyGoal #goalTable .goal-time-range { max-width: none; }
+  .goal-open :is(.goal-step, .goal-time)::before { content: attr(data-label); display: block; margin: 4px 0 2px; font-size: 13px; color: var(--muted, #4e6190); }
+  #dailyGoal #goalTable .goal-open .goal-step input { width: 100%; border: 1px solid var(--border); border-radius: 9px; padding-inline: 10px; }
+}
+.goal-details { display: none; }
+@media (max-width: 680px) {
+  #dailyGoal:not(.goal-compact) #goalTable .goal-details { display: block; grid-area: 1 / 3; padding: 0; }
+  .goal-details button { width: 44px; height: 44px; padding: 0; border: 0; background: none; box-shadow: none; font-size: 20px; color: var(--muted, #4e6190); }
+  .goal-details small { display: block; }
+}
+@media (max-width: 680px) { :lang(ms) > body > header nav button { font-size: 10px; overflow-wrap: normal; } }
+/* What is used less, folded under one line. */
+.phone-more { margin-top: 14px; border: 1px solid var(--border); border-radius: 14px; } .phone-more summary { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; min-height: 52px; padding: 8px 14px; cursor: pointer; list-style: none; } .phone-more summary::-webkit-details-marker { display: none; }
+.phone-more summary h3 { margin: 0; } .phone-more summary small { grid-row: 2; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; } .phone-more summary::after { content: "⌄"; grid-row: 1 / 3; grid-column: 2; font-size: 20px; } .phone-more[open] summary::after { content: "⌃"; } .phone-more .phone-menu-grid { padding: 0 10px 12px; }
